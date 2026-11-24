@@ -40,19 +40,19 @@ We classify autism (ASD) versus typical controls (TC) from the ABIDE phenotypic 
 of the input cells are missing, mostly in site-specific blocks. With every imputer fit on training
 subjects only (inductive), an 806-configuration validation study shows that zero-fill is the worst choice for tree ensembles; MICE with a random forest raises validation AUROC
 from 0.638 to 0.673, and an unselected average of 2{,}001 follow-up models reaches 0.685 (5/5 seeds).
-IQ carries most of the signal, head motion is a confound, and subject groups show no diagnostic
-homophily. Next: robustness to missingness mechanisms, inductive GRAPE, and ABIDE II.
+An inductive GRAPE reaches 0.671, and an unsaturated learning curve motivates adding ABIDE II. IQ
+carries most of the signal, head motion is a confound, and subject groups show no diagnostic homophily.
 \end{abstract}
 
 %--------------------------------------------------------------------------------------------
 \section{Introduction}
 ABIDE~\cite{dimartino2014abide} pools 1{,}112 subjects (539 ASD, 573 TC) from 20 sites. The task uses
 49 columns: demographics, IQ scores and test type, 14 WISC-IV subscores, 16 MRI quality metrics, and QC
-rater verdicts (118 features after one-hot encoding). Labels are scarce and missing values are structured: WISC-IV exists at one site only and VIQ is absent at four sites. We ask:
+rater verdicts. Labels are scarce and missing values are structured: WISC-IV exists at one site only and VIQ is absent at four sites. We ask:
 \textbf{Q1} Which imputation suits a 222-subject training set, and how robust is it when missingness
 grows or changes mechanism?
-\textbf{Q2} What does a strictly inductive (new-patient) setting cost a joint imputation--classification
-model, and can external subjects (ABIDE II~\cite{dimartino2017abide2}) recover it?
+\textbf{Q2} How does a joint imputation--classification model do in a strictly inductive (new-patient)
+setting, and do external subjects (ABIDE II~\cite{dimartino2017abide2}) help?
 \textbf{Q3} Does the signal come from cognition or scan quality, and do subject groups carry
 structure that a (hyper)graph could exploit?\footnote{Our team changed its topic after the proposal to
 course Option~3 (Medical AI).}
@@ -77,11 +77,10 @@ $\frac15\sum_s \mathrm{AUROC}_{\mathcal{V}_s}$; each compared final model is tes
 once; boosting models and MLPs early-stop on validation, as the baseline does. Feature sets: F1 cleans categories (\texttt{-9999} strings, duplicate test names), F2 adds
 missingness flags, F3 adds VIQ$-$PIQ and FIQ$-\overline{\mathrm{VP}}$, and F5 drops columns over 90\%
 missing.
-\paragraph{Inductive GRAPE.} Subjects and features form a bipartite graph with edges
-$\{(i,j):M_{ij}=1\}$. The encoder uses the edges of training subjects only and minimizes
-$\sum_{i\in\mathcal{T}_s,M_{ij}=1}\ell(\hat x_{ij},x_{ij})+\lambda\sum_{i\in\mathcal{T}_s}\mathrm{BCE}(\hat y_i,y_i)$.
-A new subject is attached through its own observed entries only, never through other validation
-or test subjects; a sigmoid decoder keeps imputations in $[0,1]$.
+\paragraph{Inductive GRAPE.} Subjects and features form a bipartite graph, one edge per observed
+$x_{ij}$. Feature nodes aggregate only training subjects, and a new subject is attached through its
+own entries, so its score never depends on other held-out subjects. Training uses BCE on
+$\mathcal{T}_s$ (plus optional edge reconstruction), with epochs chosen by 5-fold CV inside $\mathcal{T}_s$.
 \paragraph{Robustness and homophily.} We hide a further fraction $r$ of observed entries under MCAR,
 site-block (a column removed for whole sites), or MNAR (probability rising with the value) and also
 score the imputation error on them (label-dependent masking would leak the diagnosis).
@@ -105,8 +104,7 @@ AUROC $.638{\pm}.028$ (test $.585$ and $.632$, our only test run). All other num
 Tab.~\ref{tab:res}).
 (i) Zero-fill is the worst choice for every tree ensemble (HistGB on F0: 0.610 vs.\ $\geq$0.625): after
 scaling, a missing IQ becomes the lowest IQ (median error 68 points).
-(ii) On F0 the imputers differ little; MICE pays off with F3 (RF 0.673 vs.\ 0.656 with mean). MICE errs
-by 4.4 IQ points (median) but extrapolates up to about 230, which hurts LogReg and the MLP on F0.
+(ii) On F0 the imputers differ little; MICE pays off with F3 (RF 0.673 vs.\ 0.656 with mean).
 (iii) The best RF beats the baseline on 4/5 seeds ($+0.034$, paired $t$-test $p=0.17$).
 (iv) A follow-up round (E1) adds MissForest, multiple imputation, ExtraTrees, LightGBM, CatBoost,
 TabPFN v2, a training-only site $z$-score, and F3 column subsets: 2{,}001 inductive configurations
@@ -125,7 +123,6 @@ Baseline: F0 + zero + MLP & .622{\scriptsize$\pm$.027} & .638{\scriptsize$\pm$.0
 MLP: F3 + MICE & \textbf{.637}{\scriptsize$\pm$.029} & .656{\scriptsize$\pm$.051} & 2/5 \\
 RF: F3 + MICE-clip & .631{\scriptsize$\pm$.030} & .673{\scriptsize$\pm$.027} & 4/5 \\
 \midrule
-CatBoost: F3 + MissForest & .612{\scriptsize$\pm$.026} & .687{\scriptsize$\pm$.017} & 5/5 \\
 Ens.\ of OOF-chosen winners$^\ast$ & .625{\scriptsize$\pm$.026} & .681{\scriptsize$\pm$.017} & 5/5 \\
 Ens.\ of all 2{,}001 configs$^\ast$ & .623{\scriptsize$\pm$.021} & \textbf{.685}{\scriptsize$\pm$.013} & 5/5 \\
 \bottomrule
@@ -135,8 +132,12 @@ Rows without $^\ast$ are chosen on validation. seeds$\uparrow$: seeds beating th
 \label{tab:res}
 \end{table}
 
-\paragraph{Q3: where is the signal?} An RF on IQ alone gives 0.646; dropping IQ costs $-0.095$ (all
-features: 0.669). QC/motion metrics alone give 0.564 and dropping them costs $-0.027$: ASD subjects move
+\paragraph{Q2: GRAPE and data size.} The plain average of 48 inductive GRAPE configurations gives
+AUROC $.671{\pm}.019$, above the baseline on 5/5 seeds ($p=0.025$): on par with single trees, below
+the tree ensembles. With 55/111/166/222 training subjects the ensemble gives .623/.650/.658/.683, about $+0.03$ per doubling,
+so more labeled subjects (ABIDE II) should help.
+
+\paragraph{Q3: where is the signal?} An RF on IQ alone gives 0.646; dropping IQ costs $-0.095$. QC/motion metrics alone give 0.564 and dropping them costs $-0.027$: ASD subjects move
 more (median FD 0.090 vs.\ 0.076\,mm, $d{=}0.31$), so part of the accuracy reflects scan quality. Site
 (0.499) and missingness flags (0.491) alone are at chance. The homophily lift (training labels) is
 $-0.005$ (site), $-0.002$ (sex), $0.000$ (age quintile), and $+0.027$ (FIQ quintile): groups carry
@@ -148,8 +149,8 @@ almost no label structure beyond IQ.
 Platt scaling; pick one single and one ensemble model for the test.
 \textbf{E2} (\mbox{조명희}, Q1): accuracy, AUROC, and imputation error versus $r$ under the three mechanisms
 for MICE, MissForest, native-NaN boosting, and GRAPE.
-\textbf{E3} (\mbox{박소연}, Q2): inductive GRAPE versus attaching validation subjects jointly, and
-training with ABIDE II minus re-scans of ABIDE I participants.
+\textbf{E3} (\mbox{박소연}, Q2): wider GRAPE models, and training with ABIDE II minus re-scans of
+ABIDE I participants.
 \textbf{E4} (\mbox{김동윤}, Q3): homophily, a hypergraph model (low priority), FD control (drop or
 regress out on training rows), and SHAP.
 \mbox{김명준} writes the report and checks the protocol; \mbox{조명희} runs the single final test.
