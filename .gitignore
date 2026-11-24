@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# trained model files are kept on a separate server, not in git
+models/**/*.joblib

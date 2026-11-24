@@ -139,11 +139,27 @@ def random_split(n, seed, train_ratio=0.2, val_ratio=0.2):
 def impute(X, tr, how, fit_on='train'):
     """Return a dense array. Imputers are fit on the training rows (or on all rows' features, label-free)."""
     X = np.array(X, dtype=float, copy=True)
+    fit_rows = tr if fit_on == 'train' else np.arange(len(X))
+    return apply_imputer(fit_imputer(X[fit_rows], how), X, how)
+
+
+def apply_imputer(imp, X, how):
+    """Transform with an imputer from fit_imputer (None for 'none' / 'zero')."""
+    X = np.array(X, dtype=float, copy=True)
     if how == 'none':
         return X
     if how == 'zero':
         return np.nan_to_num(X, nan=0.0)
-    fit_rows = tr if fit_on == 'train' else np.arange(len(X))
+    out = np.nan_to_num(imp.transform(X), nan=0.0)
+    if how == 'miceclip' or how.startswith('micepost'):  # features are min-max scaled / one-hot: range [0, 1]
+        out = np.clip(out, 0.0, 1.0)
+    return out
+
+
+def fit_imputer(X_fit, how):
+    """Fit the imputer `how` on the rows X_fit; returns a fitted sklearn imputer (None for 'none' / 'zero')."""
+    if how in ('none', 'zero'):
+        return None
     if how == 'mean':
         imp = SimpleImputer(strategy='mean', keep_empty_features=True)
     elif how == 'median':
@@ -165,11 +181,7 @@ def impute(X, tr, how, fit_on='train'):
                                keep_empty_features=True, skip_complete=True)
     else:
         raise ValueError(how)
-    imp.fit(X[fit_rows])
-    out = np.nan_to_num(imp.transform(X), nan=0.0)
-    if how == 'miceclip' or how.startswith('micepost'):  # features are min-max scaled / one-hot: range [0, 1]
-        out = np.clip(out, 0.0, 1.0)
-    return out
+    return imp.fit(np.array(X_fit, dtype=float, copy=True))
 
 
 # ----------------------------------------------------------------------------- models
@@ -198,27 +210,36 @@ def fit_predict(model, Xtr, ytr, Xva, yva, Xevs, seed, hp):
 
 def fit_model(model, Xtr, ytr, Xva, yva, seed, hp):
     """Return a function X -> P(ASD)."""
+    m, sc = fit_estimator(model, Xtr, ytr, Xva, yva, seed, hp)
+    return lambda Z: m.predict_proba(Z if sc is None else sc.transform(Z))[:, 1]
+
+
+def fit_estimator(model, Xtr, ytr, Xva, yva, seed, hp):
+    """Fit on the training rows (validation rows only as the early-stopping set where the model has one).
+
+    Returns (estimator, scaler or None); P(ASD) = estimator.predict_proba(scaler.transform(Z) if scaler else Z)[:, 1].
+    """
     if model == 'mlp':
         m = train_mlp(Xtr, ytr, Xva, yva, seed, **hp)
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return m, None
     if model == 'lr':
         sc = StandardScaler().fit(Xtr)
-        m = LogisticRegression(C=hp.get('C', 0.1), max_iter=5000, penalty=hp.get('penalty', 'l2'),
+        m = LogisticRegression(C=hp.get('C', 0.1), max_iter=5000, penalty=hp.get('penalty', 'l2'), random_state=seed,
                                solver='liblinear' if hp.get('penalty') == 'l1' else 'lbfgs')
         m.fit(sc.transform(Xtr), ytr)
-        return lambda Z: m.predict_proba(sc.transform(Z))[:, 1]
+        return m, sc
     if model == 'rf':
         m = RandomForestClassifier(n_estimators=hp.get('n', 500), min_samples_leaf=hp.get('leaf', 1),
                                    max_features=hp.get('mf', 'sqrt'), random_state=seed, n_jobs=1)
         m.fit(Xtr, ytr)
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return m, None
     if model == 'hgb':
         m = HistGradientBoostingClassifier(learning_rate=hp.get('lr', 0.05), max_iter=hp.get('iters', 200),
                                            max_depth=hp.get('depth', 3), l2_regularization=hp.get('l2', 1.0),
                                            min_samples_leaf=hp.get('leaf', 10), early_stopping=False,
                                            random_state=seed)
         m.fit(Xtr, ytr)
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return m, None
     if model == 'xgb':
         from xgboost import XGBClassifier
         m = XGBClassifier(n_estimators=2000, learning_rate=hp.get('lr', 0.03), max_depth=hp.get('depth', 3),
@@ -226,13 +247,13 @@ def fit_model(model, Xtr, ytr, Xva, yva, seed, hp):
                           reg_lambda=hp.get('l2', 1.0), eval_metric='logloss', early_stopping_rounds=100,
                           random_state=seed, n_jobs=1, tree_method='hist')
         m.fit(Xtr, ytr, eval_set=[(Xva, yva)], verbose=False)
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return m, None
     if model == 'et':
         from sklearn.ensemble import ExtraTreesClassifier
         m = ExtraTreesClassifier(n_estimators=hp.get('n', 500), min_samples_leaf=hp.get('leaf', 1),
                                  max_features=hp.get('mf', 'sqrt'), random_state=seed, n_jobs=1)
         m.fit(Xtr, ytr)
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return m, None
     if model == 'lgbm':
         from lightgbm import LGBMClassifier, early_stopping
         m = LGBMClassifier(n_estimators=2000, learning_rate=hp.get('lr', 0.03), num_leaves=hp.get('leaves', 8),
@@ -241,14 +262,14 @@ def fit_model(model, Xtr, ytr, Xva, yva, seed, hp):
                            random_state=seed, n_jobs=1, verbose=-1)
         m.fit(Xtr, ytr, eval_set=[(Xva, yva)], eval_metric='binary_logloss',
               callbacks=[early_stopping(100, verbose=False)])
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return m, None
     if model == 'cat':
         from catboost import CatBoostClassifier
         m = CatBoostClassifier(iterations=2000, learning_rate=hp.get('lr', 0.03), depth=hp.get('depth', 4),
                                l2_leaf_reg=hp.get('l2', 3.0), random_seed=seed, verbose=0, thread_count=1,
                                allow_writing_files=False, early_stopping_rounds=100)
         m.fit(Xtr, ytr, eval_set=(Xva, yva))
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return m, None
     if model == 'tabpfn':  # pretrained prior-fitted transformer for small tables; handles NaN itself
         from tabpfn import TabPFNClassifier
         from tabpfn.constants import ModelVersion
@@ -256,7 +277,7 @@ def fit_model(model, Xtr, ytr, Xva, yva, seed, hp):
         m = TabPFNClassifier.create_default_for_version(ModelVersion.V2, n_estimators=hp.get('n', 8),
                                                         random_state=seed, device=hp.get('device', 'cuda'))
         m.fit(Xtr, ytr)
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return m, None
     raise ValueError(model)
 
 
