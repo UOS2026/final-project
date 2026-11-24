@@ -75,7 +75,7 @@ def score(name, members, preds, y, splits, base_auc, how='mean'):
     d = pd.DataFrame(out)
     up = int((d.auc.values > base_auc).sum())
     return dict(name=name, members=' + '.join('|'.join(m) for m in members), n_members=len(members),
-                val_auc=d.auc.mean(), auc_sd=d.auc.std(), acc_05=d.acc.mean(), acc_thr=d.acc_thr.mean(),
+                val_auc=d.auc.mean(), auc_sd=d.auc.std(), acc_05=d.acc.mean(), acc_sd=d.acc.std(), acc_thr=d.acc_thr.mean(),
                 acc_platt=d.acc_platt.mean(), thr_mean=d.thr.mean(), seeds_auc_up=up)
 
 
@@ -92,7 +92,7 @@ def grand_balanced(a, preds, y, splits, base_auc):
                         acc_platt=accuracy_score(y[va], platt(y[tr], po, pv) > 0.5)))
     d = pd.DataFrame(out)
     return dict(name='grand: family-balanced', members=f'{len(a)} configs, {len(fams)} families',
-                n_members=len(a), val_auc=d.auc.mean(), auc_sd=d.auc.std(), acc_05=d.acc.mean(),
+                n_members=len(a), val_auc=d.auc.mean(), auc_sd=d.auc.std(), acc_05=d.acc.mean(), acc_sd=d.acc.std(),
                 acc_thr=d.acc_thr.mean(), acc_platt=d.acc_platt.mean(), thr_mean=d.thr.mean(),
                 seeds_auc_up=int((d.auc.values > base_auc).sum()))
 
