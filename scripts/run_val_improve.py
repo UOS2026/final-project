@@ -33,6 +33,23 @@ FEATURES = {
     'F3 clean+ind+derived': dict(clean_cats=True, derived=True, indicators=True),
     'F4i F3+site_norm(train)': dict(clean_cats=True, derived=True, indicators=True, site_norm=True),
 }
+QC_PREFIXES = ('anat_', 'func_', 'qc_')
+CORE_PREFIXES = ('AGE_AT_SCAN', 'SEX', 'HANDEDNESS', 'FIQ', 'VIQ', 'PIQ', 'EYE_STATUS', 'SITE_ID')
+
+
+def _strip_miss(c):
+    return c[len('MISS_'):] if c.startswith('MISS_') else c
+
+
+# Stage 3b column subsets of F3 (a column's MISS_ indicator follows the column):
+#   noQC  drops the image-quality / head-motion measures (anat_*, func_*, qc_* ratings), a known confound
+#   noSite drops the acquisition-site one-hot
+#   core  keeps demographics + IQ (+ test types, eye status, site) only
+SUBSETS = {
+    'F3-noQC': lambda c: not _strip_miss(c).startswith(QC_PREFIXES),
+    'F3-noSite': lambda c: not _strip_miss(c).startswith('SITE_ID'),
+    'F3-core': lambda c: _strip_miss(c).startswith(CORE_PREFIXES),
+}
 N_MI = 5  # members of the multiple imputation ('mi5')
 CPU_MODELS = {
     'rf':   [{'leaf': l, 'mf': mf} for l in (1, 3, 5) for mf in ('sqrt', 0.3)],
@@ -43,12 +60,26 @@ CPU_MODELS = {
     'mlp':  [{}, {'alpha': 1e-2}, {'hidden': (128,), 'alpha': 1e-1}],
     'lr':   [{'C': c} for c in (0.01, 0.03, 0.1)],
 }
+# Stage 3c: wider grids around the stage-3 family winners (selection later by OOF AUROC, not validation)
+CPU_MODELS_3C = {
+    'cat':  [{'depth': d, 'l2': l2, 'lr': lr} for d in (4, 6, 8) for l2 in (1.0, 3.0, 10.0) for lr in (0.03, 0.1)],
+    'rf':   [{'n': 1000, 'leaf': l, 'mf': mf} for l in (1, 2, 3, 5, 8) for mf in ('sqrt', 0.1, 0.2, 0.3, 0.5)],
+    'et':   [{'n': 1000, 'leaf': l, 'mf': mf} for l in (1, 2, 3, 5) for mf in ('sqrt', 0.3, 0.5)],
+    'xgb':  [{'depth': d, 'mcw': m, 'col': c} for d in (1, 2, 3, 4) for m in (1, 5, 10) for c in (0.3, 0.6)],
+    'lgbm': [{'leaves': lv, 'mcs': c} for lv in (2, 4, 8, 16) for c in (5, 10, 20, 40)],
+    'mlp':  [{'hidden': h, 'alpha': a} for h in ((32,), (64,), (128,), (64, 32)) for a in (1e-3, 1e-2, 1e-1)],
+    'lr':   [{'C': c} for c in (0.003, 0.01, 0.03, 0.1, 0.3, 1.0)]
+            + [{'C': c, 'penalty': 'l1'} for c in (0.03, 0.1, 0.3)],
+}
 NATIVE_NAN = ('xgb', 'lgbm', 'cat')
 GPU_MODELS = {'tabpfn': [{'n': 8}, {'n': 32}]}
 GPU_IMPUTERS = ['none', 'miceclip', 'missforest']
 
 
 def features(L, df, feat, tr):
+    if feat in SUBSETS:
+        X, y = L.preprocess_v2(df, **FEATURES['F3 clean+ind+derived'])
+        return X[[c for c in X.columns if SUBSETS[feat](c)]], y
     kw = dict(FEATURES[feat])
     if kw.get('site_norm'):
         kw['site_rows'] = tr  # inductive: site statistics from the training split only
@@ -107,6 +138,14 @@ def main():
         imp = group.split(':', 1)[1]
         jobs = [(f, imp, s, CPU_MODELS) for f in FEATURES for s in range(5)]
         tag = f'cpu_{imp}'
+    elif group.startswith('cpu3c:'):  # stage 3c: wider grids, one imputer, F1/F3/F4i
+        imp = group.split(':', 1)[1]
+        jobs = [(f, imp, s, CPU_MODELS_3C) for f in FEATURES for s in range(5)]
+        tag = f'cpu3c_{imp}'
+    elif group.startswith('sub:'):  # stage 3b: F3 column subsets, one imputer
+        imp = group.split(':', 1)[1]
+        jobs = [(f, imp, s, CPU_MODELS) for f in SUBSETS for s in range(5)]
+        tag = f'sub_{imp}'
     elif group == 'gpu':
         jobs = [(f, i, s, GPU_MODELS) for f in FEATURES for i in GPU_IMPUTERS for s in range(5)]
         tag = 'gpu_tabpfn'
