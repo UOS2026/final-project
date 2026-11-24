@@ -11,6 +11,8 @@ Usage:
             gpu             TabPFN on the GPU (imputers none / miceclip / missforest)
             smoke           tiny local check (seed 0, one feature, rf + lgbm)
             smoke_srv       tiny server check (seed 0, CatBoost + TabPFN)
+            lc:<imputer>    learning curve (25/50/75/100 % of the training split)
+            lcm:<imputer>   ABIDE II simulation: 25/50 % core + the rest without QC / WISC columns (task_lcm)
 Writes <out_dir>/<tag>.csv (one row per feature, imputer, model, hp, seed) and <tag>_preds.pkl
 ({key: (val_prob, oof_prob)} with key = (feat, imp, model, hp_json, seed)).
 """
@@ -154,6 +156,48 @@ def task_lc(csv, feat, imp, seed, frac, rep):
     return rows, preds
 
 
+# Stage 5 pre-check for ABIDE II (validation only): ABIDE II's phenotypic file has no QAP quality measures
+# (anat_*, func_*), no qc_* ratings and no WISC-IV subscales, and comes from other site labels. Simulate adding
+# such subjects: keep a stratified `frac` core of the training split as is (the same draws as the learning
+# curve) and add the rest of the training split with those columns blanked ('qc'), plus a relabelled site
+# ('qcsite'). Validation subjects are never altered.
+LCM_FRACS = (0.25, 0.5)
+LCM_MASKS = ('qc', 'qcsite')
+ABIDE2_MISSING = ('anat_', 'func_', 'qc_', 'WISC_IV_')
+
+
+def task_lcm(csv, feat, imp, seed, frac, rep, mask):
+    sys.path.insert(0, LIB)
+    import abide_lab as L
+    from sklearn.metrics import accuracy_score, roc_auc_score
+    from sklearn.model_selection import train_test_split
+    df = L.load_raw(csv)
+    tr, va, _ = L.random_split(len(df), seed)
+    y0 = (df['DX_GROUP'] == 1).astype(int).to_numpy()
+    core = train_test_split(tr, train_size=frac, stratify=y0[tr], random_state=1000 * seed + rep)[0]
+    added = np.setdiff1d(tr, core)
+    df = df.copy()
+    cols = [c for c in df.columns if c.startswith(ABIDE2_MISSING)]
+    df.loc[added, cols] = np.nan
+    if mask == 'qcsite':
+        df['SITE_ID'] = df['SITE_ID'].astype(object)
+        df.loc[added, 'SITE_ID'] = 'II_' + df.loc[added, 'SITE_ID'].astype(str)
+    X, y = features(L, df, feat, tr)
+    Xs = imputations(L, X, tr, imp, seed)
+    rows, preds = [], {}
+    for model, hps in LC_MODELS.items():
+        if imp == 'none' and model not in NATIVE_NAN:
+            continue
+        for hp in hps:
+            p_va, oof = fit_with_oof(L, model, Xs, y, tr, va, seed, hp)
+            hj = json.dumps(hp)
+            rows.append(dict(feat=feat, imp=imp, model=model, hp=hj, seed=seed, frac=frac, rep=rep, mask=mask,
+                             n_core=len(core), n_train=len(tr), val_acc=accuracy_score(y[va], p_va > 0.5),
+                             val_auc=roc_auc_score(y[va], p_va), oof_auc=roc_auc_score(y[tr], oof)))
+            preds[(feat, imp, model, hj, seed, frac, rep, mask)] = (p_va.astype(np.float32), oof.astype(np.float32))
+    return rows, preds
+
+
 def task(csv, feat, imp, seed, models):
     sys.path.insert(0, LIB)
     import abide_lab as L
@@ -204,21 +248,27 @@ def main():
         small = {'cat': CPU_MODELS['cat'][:1], 'tabpfn': GPU_MODELS['tabpfn'][:1]}
         jobs = [('F3 clean+ind+derived', 'none', 0, small), ('F4i F3+site_norm(train)', 'miceclip', 0, small)]
         tag = 'smoke_srv'
-    elif not group.startswith('lc:'):  # 'lc:<imputer>' (learning curve) is handled below
+    elif not group.startswith(('lc:', 'lcm:')):  # learning-curve groups are handled below
         raise SystemExit(group)
     t = time.time()
-    if group.startswith('lc:'):  # learning curve, one imputer; F3 only
-        imp = group.split(':', 1)[1]
-        jobs = [('F3 clean+ind+derived', imp, s, f, r) for s in range(5) for f in LC_FRACS
-                for r in range(1 if f >= 1.0 else LC_REPS)]
-        res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task_lc)(csv, *j) for j in jobs)
+    if group.startswith(('lc:', 'lcm:')):  # learning curve (lc) / ABIDE II simulation (lcm), one imputer; F3
+        kind, imp = group.split(':', 1)
+        if kind == 'lc':
+            jobs = [('F3 clean+ind+derived', imp, s, f, r) for s in range(5) for f in LC_FRACS
+                    for r in range(1 if f >= 1.0 else LC_REPS)]
+            res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task_lc)(csv, *j) for j in jobs)
+        else:
+            jobs = [('F3 clean+ind+derived', imp, s, f, r, m) for s in range(5) for f in LCM_FRACS
+                    for r in range(LC_REPS) for m in LCM_MASKS]
+            res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task_lcm)(csv, *j) for j in jobs)
         rows = [r for rr, _ in res for r in rr]
         preds = {k: v for _, pp in res for k, v in pp.items()}
-        tag = f'lc_{imp}'
+        tag = f'{kind}_{imp}'
         pd.DataFrame(rows).to_csv(os.path.join(out, f'{tag}.csv'), index=False)
         with open(os.path.join(out, f'{tag}_preds.pkl'), 'wb') as fh:
             pickle.dump(preds, fh)
-        d = pd.DataFrame(rows).groupby(['model', 'frac'])[['val_auc']].mean().unstack().round(3)
+        keys = ['model', 'frac'] + (['mask'] if kind == 'lcm' else [])
+        d = pd.DataFrame(rows).groupby(keys)[['val_auc']].mean().unstack('frac').round(3)
         print(tag, 'rows', len(rows), 'sec %.0f' % (time.time() - t))
         print(d.to_string())
         return
