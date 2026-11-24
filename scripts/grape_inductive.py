@@ -19,6 +19,7 @@ Usage:
   python -I grape_inductive.py <abide.csv> <out_dir> <task_id> <n_parts> [grid]
     task_id in [0, 3*n_parts): feature set = task_id // n_parts, grid part = task_id % n_parts
   python -I grape_inductive.py <abide.csv> <out_dir> smoke
+  python -I grape_inductive.py <abide.csv> <out_dir> lc <part> <n_parts>   (learning curve, see run_lc)
 Writes <out_dir>/grape_<grid>_<feat>_<part>.csv and *_preds.pkl in the same format as
 run_val_improve.py: {(feat, 'graph', 'grape', hp_json, seed): (val_prob, oof_prob)}.
 """
@@ -63,6 +64,9 @@ GRIDS = {
     # g4: g3 favoured dim 128 and chose ~1000-1300 of 1500 epochs -> dim 256, up to 3000 epochs
     'g4': dict(select=['cv'], epochs=[3000], layers=[1, 2], dim=[128, 256], dropout=[0.0], norm=[False],
                aux=[0.0, 1.0], wd=[1e-4], lr=[1e-3], keep=[0.5]),
+    # g5: faster learning rate, deeper nets, stronger edge dropping (run alongside g4)
+    'g5': dict(select=['cv'], epochs=[2000], layers=[2, 3], dim=[128, 256], dropout=[0.0], norm=[False],
+               aux=[1.0], wd=[1e-4], lr=[3e-3], keep=[0.3, 0.5]),
 }
 DEV = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
@@ -332,6 +336,44 @@ def run(csv, out, feat, hps, seeds, tag):
     return rows
 
 
+# Learning curve: the g3/g4 settings that did well (G2, dim 128, keep .5), refit on the same stratified
+# 25/50/75/100 % subsamples of each training split as run_val_improve.py's lc groups (same random_state).
+LC_FEAT = 'G2 clean+derived'
+LC_HPS = [dict(select='cv', epochs=1500, layers=l, dim=128, dropout=0.0, norm=False, aux=a, wd=1e-4, lr=1e-3,
+               keep=0.5) for l in (1, 2) for a in (0.0, 1.0)]
+LC_FRACS, LC_REPS = (0.25, 0.5, 0.75, 1.0), 3
+
+
+def run_lc(csv, out, part, n_parts):
+    """Each (config, seed, fraction, draw) unit fit on the subsample only, scored on the full validation split.
+    Keys: (feat, 'graph', 'grape', hp_json, seed, frac, rep) as in results/lc."""
+    from sklearn.model_selection import train_test_split
+    df = L.load_raw(csv)
+    units = [(h, s, f, r) for h in range(len(LC_HPS)) for s in range(5) for f in LC_FRACS
+             for r in range(LC_REPS if f < 1.0 else 1)][part::n_parts]
+    X, y = L.preprocess_v2(df, **FEATURES[LC_FEAT])
+    cells = Cells(X.to_numpy(float))
+    rows, preds, tag = [], {}, f'lc_grape_p{part}'
+    for h, seed, frac, rep in units:
+        hp, t = LC_HPS[h], time.time()
+        tr_full, va, _ = L.random_split(len(df), seed)
+        tr = tr_full if frac >= 1.0 else train_test_split(
+            tr_full, train_size=frac, stratify=y[tr_full], random_state=1000 * seed + rep)[0]
+        tr = np.sort(tr)
+        p_va, oof, ep = run_config_cv(cells, y, tr, va, seed, hp)
+        hj = json.dumps(hp, sort_keys=True)
+        rows.append(dict(feat=LC_FEAT, imp='graph', model='grape', hp=hj, seed=seed, frac=frac, rep=rep,
+                         n_train=len(tr), val_acc=accuracy_score(y[va], p_va > 0.5),
+                         val_auc=roc_auc_score(y[va], p_va), oof_auc=roc_auc_score(y[tr], oof), best_epoch=ep,
+                         sec=time.time() - t))
+        preds[(LC_FEAT, 'graph', 'grape', hj, seed, frac, rep)] = (p_va.astype(np.float32), oof.astype(np.float32))
+        print(f"cfg {h} seed {seed} frac {frac} rep {rep} n {len(tr)} val_auc {rows[-1]['val_auc']:.3f} ep {ep} "
+              f"{rows[-1]['sec']:.0f}s", flush=True)
+        pd.DataFrame(rows).to_csv(os.path.join(out, f'{tag}.csv'), index=False)
+        with open(os.path.join(out, f'{tag}_preds.pkl'), 'wb') as fh:
+            pickle.dump(preds, fh)
+
+
 def main():
     csv, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
@@ -339,6 +381,9 @@ def main():
     if sys.argv[3] == 'smoke':
         hp = dict(layers=2, dim=32, dropout=0.0, aux=1.0, wd=1e-4, lr=1e-3, keep=0.7)
         run(csv, out, 'G2 clean+derived', [hp], [0], 'grape_smoke')
+        return
+    if sys.argv[3] == 'lc':  # python -I grape_inductive.py <csv> <out> lc <part> <n_parts>
+        run_lc(csv, out, int(sys.argv[4]), int(sys.argv[5]))
         return
     task, n_parts = int(sys.argv[3]), int(sys.argv[4])
     grid = sys.argv[5] if len(sys.argv) > 5 else 'g1'
