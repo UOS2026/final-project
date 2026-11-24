@@ -1,7 +1,38 @@
 # Trained models (ABIDE, Option 3)
 
 The `.joblib` model files are **not in git** (several are ~110 MB, 1.9 GB in total; GitHub refuses files over 100 MB).
-They are kept on a separate server. This folder in the repo holds only this README and `index.csv`.
+They are attached, one zip per model, to the private GitHub Release
+[**models-stage2**](https://github.com/UOS2026/final-project/releases/tag/models-stage2). This folder in the repo
+holds only this README and `index.csv`.
+
+## Download
+Each zip (`abide_<name>.zip`) holds `<name>/seed0.joblib` … `seed4.joblib` plus a copy of this README and `index.csv`.
+Unzip it into `models/stage2_inductive/` so the files land at `models/stage2_inductive/<name>/seed{s}.joblib`.
+
+| zip | size |
+|---|---|
+| abide_00_baseline_zero_mlp.zip | 1.2 MB |
+| abide_01_rf_F3_miceclip.zip | 536 MB |
+| abide_02_xgb_F3_mice.zip | 533 MB |
+| abide_03_mlp_F3_mice.zip | 535 MB |
+| abide_04_hgb_F1_mice.zip | 283 MB |
+| abide_05_lr_F1_median.zip | 0.03 MB |
+
+- **In the browser**: open the Release link while signed in to GitHub (the repo is private), download the zips you
+  need under *Assets*, and extract each into `models/stage2_inductive/`.
+- **With the GitHub CLI**, from the repo root (needs `gh auth login` once):
+
+```powershell
+gh release download models-stage2 -R UOS2026/final-project -D models/zips
+Get-ChildItem models/zips/*.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath models/stage2_inductive -Force }
+```
+
+```bash
+gh release download models-stage2 -R UOS2026/final-project -D models/zips
+for z in models/zips/*.zip; do unzip -o "$z" -d models/stage2_inductive; done
+```
+
+  Add `-p 'abide_01_*'` to `gh release download` to fetch only one model. `models/zips/` is gitignored.
 
 ## What is saved
 `stage2_inductive/<name>/seed{0..4}.joblib`: one file per seed (splits from `random_split(1112, seed)`).
