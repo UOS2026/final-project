@@ -66,7 +66,7 @@ plt.close(fig)
 F = 'F3 clean+ind+derived'
 t = best[best.feat == F].pivot(index='imp', columns='model', values='val_auc')
 t = t.reindex(index=[k for k, _ in IMPS], columns=[k for k, _ in MODELS])
-fig, ax = plt.subplots(figsize=(3.4, 1.72))
+fig, ax = plt.subplots(figsize=(3.4, 1.45))
 im = ax.imshow(t.values, cmap=cmap, vmin=vmin, vmax=vmax, aspect='auto')
 for i in range(t.shape[0]):
     for j in range(t.shape[1]):
