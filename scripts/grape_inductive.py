@@ -60,6 +60,9 @@ GRIDS = {
     # g3: g2 picked dim 64 / no dropout and epochs near its 600 cap -> wider nets, up to 1500 epochs
     'g3': dict(select=['cv'], epochs=[1500], layers=[1, 2], dim=[64, 128], dropout=[0.0], norm=[False],
                aux=[0.0, 1.0], wd=[1e-4], lr=[1e-3], keep=[0.5, 0.7]),
+    # g4: g3 favoured dim 128 and chose ~1000-1300 of 1500 epochs -> dim 256, up to 3000 epochs
+    'g4': dict(select=['cv'], epochs=[3000], layers=[1, 2], dim=[128, 256], dropout=[0.0], norm=[False],
+               aux=[0.0, 1.0], wd=[1e-4], lr=[1e-3], keep=[0.5]),
 }
 DEV = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
