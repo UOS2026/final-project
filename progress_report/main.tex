@@ -1,0 +1,177 @@
+% AI Lab (40180-01) Final Project - 2. Progress Report (Option 3: Medical AI, ABIDE)
+% Compile on Overleaf with the official CVPR template files (cvpr.sty, ieeenat_fullname.bst):
+%   New Project -> Templates -> "CVPR 2025 Submission Template", then replace main.tex / add main.bib and figures/.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[final]{cvpr}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{kotex}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2025}
+
+\title{Learning from Unlabeled Subjects: Imputation-Centric Autism Classification\\on ABIDE Phenotypic Data \\ \large Progress Report}
+
+\author{김명준 \quad 김동윤 \quad 조명희 \quad 박소연\\
+University of Seoul, AI Lab (40180-01)}
+
+\begin{document}
+\maketitle
+
+%--------------------------------------------------------------------------------------------
+\begin{abstract}
+We classify autism spectrum disorder (ASD) versus typical controls (TC) from the ABIDE phenotypic and
+image-quality table under the course protocol: 20/20/60 train/val/test splits, five seeds, and
+model selection on validation only. Only 222 subjects are labeled per split, and 35\% of the input
+cells are missing in site-specific blocks. So far we (i) reproduced the zero-fill MLP baseline,
+(ii) ran a 1{,}410-configuration validation study of feature set $\times$ missing-value handling
+$\times$ classifier, and (iii) attributed the predictive signal to feature groups. Three findings
+shape the rest of the project. First, missingness itself is not diagnostic: missing flags alone
+reach chance-level AUROC. Second, the imputer matters at least as much as the classifier. Zero-fill
+is the worst choice for tree ensembles. A chained-equation (MICE) imputer fit on the features of
+\emph{all} subjects (no labels), followed by a random forest, raises validation AUROC from 0.638 to
+0.687. Third, part of the signal is head motion, a
+known confound. Our final method will learn imputation and diagnosis jointly on a subject--feature
+graph (GRAPE~\cite{you2020grape}). It will use unlabeled subjects for imputation and labeled
+subjects only for the diagnosis loss.
+\end{abstract}
+
+%--------------------------------------------------------------------------------------------
+\section{Introduction}
+ABIDE~\cite{dimartino2014abide} pools 1{,}112 subjects (539 ASD, 573 TC) from 20 sites. The task
+uses 49 phenotypic and MRI quality-control (QC) columns: demographics, IQ scores and the IQ test
+used, WISC-IV subscores, 16 structural/functional MRI quality metrics, and rater verdicts. After one-hot encoding
+these become 118 features. The setting is hard in two ways. Labels are scarce: only 20\% of
+subjects are labeled for training. Missing values are structured: whole blocks are absent by site
+protocol. For example, WISC-IV exists only at KKI, and VIQ is absent at four sites. We ask three questions.
+\textbf{Q1:} Which missing-value strategy suits a 222-sample training set?
+\textbf{Q2:} Can the 890 \emph{unlabeled} subjects help through imputation?
+\textbf{Q3:} Where does the signal come from: cognition (IQ) or scan quality (motion)?
+\footnote{Our team changed its topic after the proposal to course Option~3 (Medical AI).}
+
+\section{Related Work}
+Deep models on ABIDE resting-state connectivity reach about 70\% accuracy~\cite{heinsfeld2018}.
+We instead study the tabular phenotype setting. Classical imputers include kNN~\cite{troyanskaya2001},
+MICE~\cite{vanbuuren2011mice}, and MissForest~\cite{stekhoven2012missforest}. Missing-data
+theory~\cite{little2019} separates ignorable from informative (MNAR) missingness. GRAPE~\cite{you2020grape}
+treats a data matrix as a bipartite graph and learns imputation and label prediction jointly. Site
+effects are usually harmonized with ComBat-style location/scale adjustment~\cite{johnson2007combat}.
+Head motion is a well-documented source of spurious group differences in fMRI~\cite{power2012motion}.
+We use gradient boosting~\cite{chen2016xgboost} and random forests~\cite{breiman2001rf} as strong
+tabular baselines.
+
+%--------------------------------------------------------------------------------------------
+\section{Method}
+\paragraph{Setup.} Let $X\in\mathbb{R}^{N\times d}$ be the min-max scaled features with observation
+mask $M\in\{0,1\}^{N\times d}$, and let $y\in\{0,1\}^N$ be the labels (ASD$=1$). For each seed
+$s\in\{0,\dots,4\}$ the given \texttt{random\_split} returns index sets $(\mathcal{T}_s,\mathcal{V}_s,\mathcal{E}_s)$.
+A pipeline has three parts: an imputer $\phi$ fit on rows $\mathcal{F}$, a classifier $f_\theta$
+trained on $\{(\phi(x_i),y_i)\}_{i\in\mathcal{T}_s}$, and a configuration chosen by
+$\frac15\sum_s \mathrm{AUROC}_{\mathcal{V}_s}$. We compare two settings. In the \emph{inductive}
+setting, $\mathcal{F}=\mathcal{T}_s$. In the \emph{transductive} setting, $\mathcal{F}$ is all rows,
+features only; no label outside $\mathcal{T}_s$ is ever read.
+\paragraph{Feature variants.} F1 fixes categorical noise: \texttt{-9999} strings become missing, and
+duplicate test names (e.g., \texttt{Ravens}/\texttt{RAVENS}) are merged. F2 adds missingness flags.
+F3 adds VIQ$-$PIQ and FIQ$-\overline{\mathrm{VP}}$. F4 adds per-site z-scoring (label-free,
+ComBat-like). F5 drops columns that are more than 90\% missing.
+\paragraph{Proposed final model.} We will build a bipartite graph whose nodes are subjects and
+features and whose edges are the observed entries $\{(i,j):M_{ij}=1\}$, with site attached as a
+subject attribute. A GRAPE encoder is trained on the edges of all $N$ subjects with an edge
+reconstruction loss, plus a diagnosis loss on $\mathcal{T}_s$ only:
+\begin{equation}
+\mathcal{L}= \textstyle\sum_{(i,j):M_{ij}=1}\ell\big(\hat x_{ij},x_{ij}\big)
++\lambda\sum_{i\in\mathcal{T}_s}\mathrm{BCE}\big(\hat y_i,y_i\big).
+\end{equation}
+A sigmoid edge decoder keeps imputations inside the observed $[0,1]$ range. This targets the
+heavy-tailed MICE errors we found (Sec.~\ref{sec:progress}).
+
+%--------------------------------------------------------------------------------------------
+\section{Progress So Far}\label{sec:progress}
+\paragraph{Baseline.} Running the provided zero-fill MLP gives validation accuracy/AUROC
+$0.622{\pm}0.027$/$0.638{\pm}0.028$ and test $0.585{\pm}0.027$/$0.632{\pm}0.035$. These test numbers
+are the only ones we have computed; every number for our own models is from validation.
+
+\paragraph{Q1/Q2: imputation $\times$ model.} We evaluated 6 feature sets, 10 imputers, and 5
+classifiers (LogReg, MLP, HistGB, XGBoost, RF), each with 4--7 hyper-parameter settings, over 5
+seeds. Fig.~\ref{fig:heat} shows the results.
+(i) Zero-fill is the worst choice for every tree ensemble (HistGB: 0.610). Because of the min-max
+scaling, a missing IQ becomes the lowest IQ in the dataset, about 68 points off on average. For
+LogReg and the MLP the imputer matters less.
+(ii) Tree ensembles benefit most from MICE, which exploits the near-linear IQ structure (corr of
+FIQ with $\frac{\mathrm{VIQ}+\mathrm{PIQ}}{2}$ is 0.989) and has a median error of about 4 IQ points.
+MICE also has rare linear extrapolations of 150--350 points, which hurt the MLP and LogReg.
+Clipping to $[0,1]$ partly fixes this (LogReg with F4: 0.642$\to$0.663).
+(iii) Fitting the imputer on all subjects' features adds $+0.02$--$0.03$ AUROC for the trees.
+Unlabeled subjects help (Q2).
+Table~\ref{tab:res} summarizes the best settings so far.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_imputer_x_model.pdf}
+\caption{Validation AUROC (mean of 5 seeds; best hyper-parameter per cell). Boxed cell: provided
+baseline. Rows below the line fit the imputer on all subjects' features (no labels).}
+\label{fig:heat}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Setting (validation, mean$\pm$sd over seeds 0--4) & Acc & AUROC \\
+\midrule
+Baseline: zero-fill + MLP & .622{\scriptsize$\pm$.027} & .638{\scriptsize$\pm$.028}\\
+Best MLP: F4 + MICE-clip$^\dagger$ ($\alpha{=}0.1$) & \textbf{.646}{\scriptsize$\pm$.030} & .663{\scriptsize$\pm$.034}\\
+Best inductive: F3 + MICE-clip + RF & .631{\scriptsize$\pm$.030} & .673{\scriptsize$\pm$.027}\\
+Best transductive: F4 + MICE-clip$^\dagger$ + RF & .626{\scriptsize$\pm$.018} & \textbf{.687}{\scriptsize$\pm$.021}\\
+\bottomrule
+\end{tabular}
+\caption{Results so far. $^\dagger$imputer fit on all subjects' features (no labels). The
+transductive RF improves AUROC on 5/5 seeds over the baseline. Test is deferred until the final
+models are fixed.}
+\label{tab:res}
+\end{table}
+
+\paragraph{Q3: where is the signal?} Fig.~\ref{fig:groups} retrains RF on one feature group at a time
+(left) and on all but one group (right). IQ dominates: IQ alone gives 0.646, and dropping it costs
+$-0.096$. MRI-QC/motion metrics alone reach 0.564, and dropping them costs $-0.027$. ASD subjects
+move more (median FD 0.093 vs 0.071\,mm, $d{=}0.38$), so part of the accuracy reflects scan quality,
+not diagnosis. Site alone and missingness flags alone are at chance, so missingness is not
+diagnostic (ASD and TC missing rates differ by at most 5\,pp).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig6_signal_groups.pdf}
+\caption{Feature-group attribution (RF, MICE fit on the training rows, validation AUROC over 5 seeds).}
+\label{fig:groups}
+\end{figure*}
+
+%--------------------------------------------------------------------------------------------
+\section{Plan and Responsibilities}
+\textbf{Remaining experiments} (all model selection on validation; each compared final model is
+tested \emph{once}; 5-seed mean$\pm$sd).
+\textbf{E1} GRAPE joint imputation and classification, with and without unlabeled subjects (Q2).
+\textbf{E2} Range-preserving imputers (MICE-clip, MissForest) and imputation-error analysis (Q1).
+\textbf{E3} Motion control: drop FD features vs.\ regress FD out on the training rows (Q3).
+\textbf{E4} Accuracy fixes: validation-chosen threshold, calibration, and an RF+XGB+MLP ensemble.
+Before E1 we will ask the TA whether label-free use of all subjects' features is allowed. Inductive
+results are reported in either case.
+
+\noindent\textbf{Timeline.} 11/27--12/3: E1--E3. 12/4--12/6: E4 and final selection on validation.
+12/7: single test run. 12/8--12/10: report and slides.
+
+\noindent\textbf{Team.}
+박소연: pipeline code, UBAI server runs, GRAPE implementation (E1).
+조명희: quantitative experiments, imputer benchmark and calibration (E2, E4), final test run.
+김동윤: confound and attribution analysis, figures (E3).
+김명준: method formalization, related work, protocol compliance, writing.
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
+}
+\end{document}

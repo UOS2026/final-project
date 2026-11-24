@@ -1,0 +1,5 @@
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done  44 tasks      | elapsed:  2.4min
+[Parallel(n_jobs=14)]: Done 134 tasks      | elapsed:  6.4min
+[Parallel(n_jobs=14)]: Done 240 out of 240 | elapsed: 11.8min finished
+rows 5970 sec 707
