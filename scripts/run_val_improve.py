@@ -86,9 +86,12 @@ def features(L, df, feat, tr):
     return L.preprocess_v2(df, **kw)
 
 
-def imputations(L, X, tr, imp):
+def imputations(L, X, tr, imp, seed=0):
     if imp == 'mi5':
         return [L.impute(X, tr, f'micepost{k}', 'train') for k in range(N_MI)]
+    if imp == 'grape':  # stage 4b: inductive GRAPE imputer (label-free, fit on training subjects' cells)
+        from grape_inductive import grape_impute
+        return [grape_impute(X.to_numpy(float), tr, seed)]
     return [L.impute(X, tr, imp, 'train')]
 
 
@@ -107,6 +110,50 @@ def fit_with_oof(L, model, Xs, y, tr, va, seed, hp, k=5):
     return p_va, oof
 
 
+# Learning curve: a few strong stage-3 configurations refit on a stratified fraction of the training split
+LC_MODELS = {
+    'cat': [{'depth': 4, 'l2': 1.0, 'lr': 0.1}, {'depth': 6}],
+    'rf': [{'n': 1000, 'leaf': 3, 'mf': 'sqrt'}],
+    'et': [{'n': 1000, 'leaf': 3, 'mf': 0.3}],
+    'xgb': [{'depth': 2, 'mcw': 1}],
+    'lgbm': [{'leaves': 4, 'mcs': 10}],
+    'mlp': [{}],
+    'lr': [{'C': 0.01}],
+}
+LC_FRACS = (0.25, 0.5, 0.75, 1.0)
+LC_REPS = 3  # subsample draws per seed and fraction (1 for the full split)
+
+
+def task_lc(csv, feat, imp, seed, frac, rep):
+    """Learning-curve point: train rows = a stratified `frac` subsample (draw `rep`) of the seed's training
+    split; imputer and models fit on those rows only; scored on the full validation split."""
+    sys.path.insert(0, LIB)
+    import abide_lab as L
+    from sklearn.metrics import accuracy_score, roc_auc_score
+    from sklearn.model_selection import train_test_split
+    df = L.load_raw(csv)
+    tr_full, va, _ = L.random_split(len(df), seed)
+    X, y = features(L, df, feat, tr_full)
+    tr = tr_full if frac >= 1.0 else train_test_split(
+        tr_full, train_size=frac, stratify=y[tr_full], random_state=1000 * seed + rep)[0]
+    tr = np.sort(tr)
+    if FEATURES.get(feat, {}).get('site_norm'):
+        X, y = features(L, df, feat, tr)  # site statistics from the subsample only
+    Xs = imputations(L, X, tr, imp, seed)
+    rows, preds = [], {}
+    for model, hps in LC_MODELS.items():
+        if imp == 'none' and model not in NATIVE_NAN:
+            continue
+        for hp in hps:
+            p_va, oof = fit_with_oof(L, model, Xs, y, tr, va, seed, hp)
+            hj = json.dumps(hp)
+            rows.append(dict(feat=feat, imp=imp, model=model, hp=hj, seed=seed, frac=frac, rep=rep, n_train=len(tr),
+                             val_acc=accuracy_score(y[va], p_va > 0.5), val_auc=roc_auc_score(y[va], p_va),
+                             oof_auc=roc_auc_score(y[tr], oof)))
+            preds[(feat, imp, model, hj, seed, frac, rep)] = (p_va.astype(np.float32), oof.astype(np.float32))
+    return rows, preds
+
+
 def task(csv, feat, imp, seed, models):
     sys.path.insert(0, LIB)
     import abide_lab as L
@@ -114,7 +161,7 @@ def task(csv, feat, imp, seed, models):
     df = L.load_raw(csv)
     tr, va, _ = L.random_split(len(df), seed)
     X, y = features(L, df, feat, tr)
-    Xs = imputations(L, X, tr, imp)
+    Xs = imputations(L, X, tr, imp, seed)
     rows, preds = [], {}
     for model, hps in models.items():
         if imp == 'none' and model not in NATIVE_NAN + ('tabpfn',):
@@ -157,9 +204,24 @@ def main():
         small = {'cat': CPU_MODELS['cat'][:1], 'tabpfn': GPU_MODELS['tabpfn'][:1]}
         jobs = [('F3 clean+ind+derived', 'none', 0, small), ('F4i F3+site_norm(train)', 'miceclip', 0, small)]
         tag = 'smoke_srv'
-    else:
+    elif not group.startswith('lc:'):  # 'lc:<imputer>' (learning curve) is handled below
         raise SystemExit(group)
     t = time.time()
+    if group.startswith('lc:'):  # learning curve, one imputer; F3 only
+        imp = group.split(':', 1)[1]
+        jobs = [('F3 clean+ind+derived', imp, s, f, r) for s in range(5) for f in LC_FRACS
+                for r in range(1 if f >= 1.0 else LC_REPS)]
+        res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task_lc)(csv, *j) for j in jobs)
+        rows = [r for rr, _ in res for r in rr]
+        preds = {k: v for _, pp in res for k, v in pp.items()}
+        tag = f'lc_{imp}'
+        pd.DataFrame(rows).to_csv(os.path.join(out, f'{tag}.csv'), index=False)
+        with open(os.path.join(out, f'{tag}_preds.pkl'), 'wb') as fh:
+            pickle.dump(preds, fh)
+        d = pd.DataFrame(rows).groupby(['model', 'frac'])[['val_auc']].mean().unstack().round(3)
+        print(tag, 'rows', len(rows), 'sec %.0f' % (time.time() - t))
+        print(d.to_string())
+        return
     res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task)(csv, *j) for j in jobs)
     rows = [r for rr, _ in res for r in rr]
     preds = {k: v for _, pp in res for k, v in pp.items()}

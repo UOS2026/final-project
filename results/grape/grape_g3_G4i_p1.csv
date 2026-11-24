@@ -1,0 +1,3 @@
+feat,imp,model,hp,seed,n_feat,val_acc,val_auc,oof_auc,best_epoch,sec
+G4i clean+derived+site_norm(train),graph,grape,"{""aux"": 0.0, ""dim"": 64, ""dropout"": 0.0, ""epochs"": 1500, ""keep"": 0.7, ""layers"": 1, ""lr"": 0.001, ""norm"": false, ""select"": ""cv"", ""wd"": 0.0001}",0,115,0.6486486486486487,0.6824121418716014,0.645698051948052,1490,91.23464107513428
+G4i clean+derived+site_norm(train),graph,grape,"{""aux"": 0.0, ""dim"": 64, ""dropout"": 0.0, ""epochs"": 1500, ""keep"": 0.7, ""layers"": 2, ""lr"": 0.001, ""norm"": false, ""select"": ""cv"", ""wd"": 0.0001}",0,115,0.6126126126126126,0.6626085545004463,0.6330357142857144,1390,188.32434177398682

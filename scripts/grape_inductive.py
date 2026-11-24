@@ -57,6 +57,9 @@ GRIDS = {
     # until scoring); smaller / shallower nets, LayerNorm option
     'g2': dict(select=['cv'], layers=[1, 2], dim=[16, 32, 64], dropout=[0.0, 0.5], norm=[False, True],
                aux=[0.0, 1.0], wd=[1e-4], lr=[1e-3], keep=[0.5]),
+    # g3: g2 picked dim 64 / no dropout and epochs near its 600 cap -> wider nets, up to 1500 epochs
+    'g3': dict(select=['cv'], epochs=[1500], layers=[1, 2], dim=[64, 128], dropout=[0.0], norm=[False],
+               aux=[0.0, 1.0], wd=[1e-4], lr=[1e-3], keep=[0.5, 0.7]),
 }
 DEV = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
@@ -238,6 +241,40 @@ def run_config_cv(cells, y, tr, va, seed, hp, k=5):
     ep = (i + 1) * every
     model, _ = fit_record(cells, y, tr, None, seed, hp, ep, every)
     return predict(model, cells, tr, va), oof, ep
+
+
+def grape_impute(X, tr, seed, dim=64, layers=2, keep=0.7, epochs=1000, lr=1e-3):
+    """GRAPE as an inductive, label-free imputer (GRAPE's original task).
+
+    Trained on the observed cells of the training subjects only: each epoch a random (1 - keep) share of
+    their edges is hidden and reconstructed from the rest (MSE). Then every missing cell is predicted:
+    training subjects use the training graph; every other subject only receives messages from its own
+    observed cells (feature -> subject), so its imputation depends on the training data and itself only.
+    Observed cells are kept; imputed values are clipped to [0, 1] (min-max / one-hot range)."""
+    X = np.array(X, dtype=float, copy=True)
+    cells = Cells(X)
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    model = GrapeClassifier(cells.n_subj, cells.n_feat, dim, layers, 0.0).to(DEV)
+    opt = torch.optim.Adam(model.parameters(), lr=lr)
+    k_idx = cells.idx(tr)
+    for _ in range(epochs):
+        model.train()
+        m = torch.rand(len(k_idx), device=DEV) < keep
+        h = model.embed(cells.graph(k_idx[m]))
+        d = k_idx[~m]
+        loss = F.mse_loss(model.reconstruct(h, cells.row[d], cells.col[d]), cells.val[d])
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    model.eval()
+    others = np.setdiff1d(np.arange(cells.n_subj), tr)
+    r, c = np.nonzero(np.isnan(X))
+    with torch.no_grad():
+        h = model.embed(cells.graph(k_idx, cells.idx(others)))
+        p = model.reconstruct(h, torch.as_tensor(r, device=DEV), torch.as_tensor(c, device=DEV)).cpu().numpy()
+    X[r, c] = np.clip(p, 0.0, 1.0)
+    return X
 
 
 @torch.no_grad()

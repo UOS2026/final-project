@@ -162,6 +162,11 @@ def main():
     # No selection at all: average every configuration that ran on all seeds (plain, and family-balanced).
     allcfg = [tuple(r[c] for c in CFG) for _, r in a.iterrows()]
     res.append(score('grand: every config', allcfg, preds, y, splits, base_auc))
+    by_oof = a.sort_values('oof_auc', ascending=False)
+    for q in (0.1, 0.25, 0.5):  # the top q of all configurations by mean OOF AUROC (training labels only)
+        top = by_oof.head(max(2, int(round(q * len(a)))))
+        res.append(score(f'oofsel grand: top {int(q * 100)}% configs', [tuple(r[c] for c in CFG) for _, r in top.iterrows()],
+                         preds, y, splits, base_auc))
     res.append(grand_balanced(a, preds, y, splits, base_auc))
     out = pd.DataFrame(res).sort_values('val_auc', ascending=False)
     out.to_csv(os.path.join(d, 'posthoc_summary.csv'), index=False)
