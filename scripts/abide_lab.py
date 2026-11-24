@@ -61,14 +61,36 @@ def _clean_cat(s):
     return s
 
 
-def preprocess_v2(df, clean_cats=True, derived=True, indicators=True, site_norm=False, drop_sparse=False):
+def _site_z_train(num, site, rows, min_n=3):
+    """Per-site z-score whose mean/sd come from `rows` (the training split) only.
+
+    A site/column with fewer than `min_n` observed training values falls back to the global training
+    mean/sd of that column; a column with no usable sd is only centred.
+    """
+    ref, ref_site = num.iloc[rows], site.iloc[rows].to_numpy()
+    g_mu, g_sd = ref.mean(), ref.std()
+    out = num.copy()
+    for s in site.unique():
+        r = ref[ref_site == s]
+        ok = (r.notna().sum() >= min_n) & r.std().notna() & (r.std() > 0)
+        mu = r.mean().where(ok, g_mu).fillna(0.0)
+        sd = r.std().where(ok, g_sd)
+        sd = sd.where(sd.notna() & (sd > 0), 1.0)
+        m = (site == s).to_numpy()
+        out.loc[m] = (num.loc[m] - mu) / sd
+    return out
+
+
+def preprocess_v2(df, clean_cats=True, derived=True, indicators=True, site_norm=False, drop_sparse=False,
+                  site_rows=None):
     """Feature-engineering variant.
 
     clean_cats : '-9999' strings -> NaN, case-fold IQ test names (Ravens/RAVENS/ravens, PPVT/ppvt)
     derived    : VIQ-PIQ gap, FIQ minus mean(VIQ,PIQ)
     indicators : one 0/1 missingness flag per original column that has any missing value
-    site_norm  : z-score every numeric feature inside its acquisition site (label-free, all subjects),
-                 a ComBat-like location/scale harmonisation
+    site_norm  : z-score every numeric feature inside its acquisition site, a ComBat-like location/scale
+                 harmonisation. site_rows=None uses all subjects (transductive, label-free; old F4);
+                 site_rows=<training indices> uses the training split only (inductive; F4i)
     drop_sparse: drop numeric columns that are >90 % missing (WISC_IV_*, AGE_AT_MPRAGE, BMI)
     """
     num_cols, cat_cols = column_lists(df)
@@ -80,7 +102,9 @@ def preprocess_v2(df, clean_cats=True, derived=True, indicators=True, site_norm=
     if drop_sparse:
         keep = num.columns[num.isna().mean() <= 0.9]
         num = num[keep]
-    if site_norm:
+    if site_norm and site_rows is not None:
+        num = _site_z_train(num, df['SITE_ID'], site_rows)
+    elif site_norm:
         g = df['SITE_ID']
         mu = num.groupby(g).transform('mean')
         sd = num.groupby(g).transform('std').replace(0, np.nan)
@@ -129,11 +153,21 @@ def impute(X, tr, how, fit_on='train'):
     elif how in ('mice', 'miceclip'):
         imp = IterativeImputer(estimator=BayesianRidge(), max_iter=10, random_state=0,
                                keep_empty_features=True, skip_complete=True)
+    elif how.startswith('micepost'):  # 'micepost<k>': one posterior draw (multiple imputation member k)
+        imp = IterativeImputer(estimator=BayesianRidge(), max_iter=10, sample_posterior=True,
+                               random_state=int(how[len('micepost'):]), keep_empty_features=True,
+                               skip_complete=True)
+    elif how == 'missforest':  # MissForest-style: iterative tree-ensemble regression, stays inside observed range
+        from sklearn.ensemble import ExtraTreesRegressor
+        imp = IterativeImputer(estimator=ExtraTreesRegressor(n_estimators=50, min_samples_leaf=2, max_features=0.5,
+                                                             random_state=0, n_jobs=1),
+                               max_iter=5, initial_strategy='median', random_state=0,
+                               keep_empty_features=True, skip_complete=True)
     else:
         raise ValueError(how)
     imp.fit(X[fit_rows])
     out = np.nan_to_num(imp.transform(X), nan=0.0)
-    if how == 'miceclip':  # every feature is min-max scaled / one-hot, so the valid range is [0, 1]
+    if how == 'miceclip' or how.startswith('micepost'):  # features are min-max scaled / one-hot: range [0, 1]
         out = np.clip(out, 0.0, 1.0)
     return out
 
@@ -192,6 +226,36 @@ def fit_model(model, Xtr, ytr, Xva, yva, seed, hp):
                           reg_lambda=hp.get('l2', 1.0), eval_metric='logloss', early_stopping_rounds=100,
                           random_state=seed, n_jobs=1, tree_method='hist')
         m.fit(Xtr, ytr, eval_set=[(Xva, yva)], verbose=False)
+        return lambda Z: m.predict_proba(Z)[:, 1]
+    if model == 'et':
+        from sklearn.ensemble import ExtraTreesClassifier
+        m = ExtraTreesClassifier(n_estimators=hp.get('n', 500), min_samples_leaf=hp.get('leaf', 1),
+                                 max_features=hp.get('mf', 'sqrt'), random_state=seed, n_jobs=1)
+        m.fit(Xtr, ytr)
+        return lambda Z: m.predict_proba(Z)[:, 1]
+    if model == 'lgbm':
+        from lightgbm import LGBMClassifier, early_stopping
+        m = LGBMClassifier(n_estimators=2000, learning_rate=hp.get('lr', 0.03), num_leaves=hp.get('leaves', 8),
+                           min_child_samples=hp.get('mcs', 10), subsample=0.8, subsample_freq=1,
+                           colsample_bytree=hp.get('col', 0.6), reg_lambda=hp.get('l2', 1.0),
+                           random_state=seed, n_jobs=1, verbose=-1)
+        m.fit(Xtr, ytr, eval_set=[(Xva, yva)], eval_metric='binary_logloss',
+              callbacks=[early_stopping(100, verbose=False)])
+        return lambda Z: m.predict_proba(Z)[:, 1]
+    if model == 'cat':
+        from catboost import CatBoostClassifier
+        m = CatBoostClassifier(iterations=2000, learning_rate=hp.get('lr', 0.03), depth=hp.get('depth', 4),
+                               l2_leaf_reg=hp.get('l2', 3.0), random_seed=seed, verbose=0, thread_count=1,
+                               allow_writing_files=False, early_stopping_rounds=100)
+        m.fit(Xtr, ytr, eval_set=(Xva, yva))
+        return lambda Z: m.predict_proba(Z)[:, 1]
+    if model == 'tabpfn':  # pretrained prior-fitted transformer for small tables; handles NaN itself
+        from tabpfn import TabPFNClassifier
+        from tabpfn.constants import ModelVersion
+        # v2 weights: openly downloadable (v2.5+ need a separate licence acceptance)
+        m = TabPFNClassifier.create_default_for_version(ModelVersion.V2, n_estimators=hp.get('n', 8),
+                                                        random_state=seed, device=hp.get('device', 'cuda'))
+        m.fit(Xtr, ytr)
         return lambda Z: m.predict_proba(Z)[:, 1]
     raise ValueError(model)
 

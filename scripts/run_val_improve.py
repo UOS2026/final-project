@@ -1,0 +1,136 @@
+"""Stage 3 validation-only study: stronger imputers / models, with out-of-fold (OOF) train predictions
+so that thresholds, calibration and ensembles can be fit without looking at validation labels.
+
+Inductive only (decided 2026-11-24): every imputer and the per-site z-score (F4i) are fit on the
+training split of each seed; validation/test subjects are only transformed. Test indices are never
+scored here.
+
+Usage:
+  python -I run_val_improve.py <abide.csv> <out_dir> <group> [n_jobs]
+    group = cpu:<imputer>   one imputer, all features x seeds, all CPU models
+            gpu             TabPFN on the GPU (imputers none / miceclip / missforest)
+            smoke           tiny local check (seed 0, one feature, rf + lgbm)
+            smoke_srv       tiny server check (seed 0, CatBoost + TabPFN)
+Writes <out_dir>/<tag>.csv (one row per feature, imputer, model, hp, seed) and <tag>_preds.pkl
+({key: (val_prob, oof_prob)} with key = (feat, imp, model, hp_json, seed)).
+"""
+import json
+import os
+import pickle
+import sys
+import time
+
+LIB = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, LIB)
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
+import numpy as np
+import pandas as pd
+from joblib import Parallel, delayed
+
+FEATURES = {
+    'F1 clean':             dict(clean_cats=True, derived=False, indicators=False),
+    'F3 clean+ind+derived': dict(clean_cats=True, derived=True, indicators=True),
+    'F4i F3+site_norm(train)': dict(clean_cats=True, derived=True, indicators=True, site_norm=True),
+}
+N_MI = 5  # members of the multiple imputation ('mi5')
+CPU_MODELS = {
+    'rf':   [{'leaf': l, 'mf': mf} for l in (1, 3, 5) for mf in ('sqrt', 0.3)],
+    'et':   [{'leaf': l, 'mf': mf} for l in (1, 3) for mf in ('sqrt', 0.3)],
+    'xgb':  [{'depth': d, 'mcw': m} for d in (2, 3) for m in (1, 5)],
+    'lgbm': [{'leaves': lv, 'mcs': c} for lv in (4, 8) for c in (10, 20)],
+    'cat':  [{'depth': d} for d in (3, 4, 6)],
+    'mlp':  [{}, {'alpha': 1e-2}, {'hidden': (128,), 'alpha': 1e-1}],
+    'lr':   [{'C': c} for c in (0.01, 0.03, 0.1)],
+}
+NATIVE_NAN = ('xgb', 'lgbm', 'cat')
+GPU_MODELS = {'tabpfn': [{'n': 8}, {'n': 32}]}
+GPU_IMPUTERS = ['none', 'miceclip', 'missforest']
+
+
+def features(L, df, feat, tr):
+    kw = dict(FEATURES[feat])
+    if kw.get('site_norm'):
+        kw['site_rows'] = tr  # inductive: site statistics from the training split only
+    return L.preprocess_v2(df, **kw)
+
+
+def imputations(L, X, tr, imp):
+    if imp == 'mi5':
+        return [L.impute(X, tr, f'micepost{k}', 'train') for k in range(N_MI)]
+    return [L.impute(X, tr, imp, 'train')]
+
+
+def fit_with_oof(L, model, Xs, y, tr, va, seed, hp, k=5):
+    """Val probabilities from the model fit on the whole training split, plus 5-fold OOF probabilities on
+    the training rows (the same validation rows serve only as the early-stopping set, as in the baseline)."""
+    from sklearn.model_selection import StratifiedKFold
+    p_va, oof = np.zeros(len(va)), np.zeros(len(tr))
+    folds = list(StratifiedKFold(k, shuffle=True, random_state=seed).split(tr, y[tr]))
+    for X in Xs:  # multiple imputation: average over the imputed copies
+        f = L.fit_model(model, X[tr], y[tr], X[va], y[va], seed, hp)
+        p_va += f(X[va]) / len(Xs)
+        for a, b in folds:
+            g = L.fit_model(model, X[tr[a]], y[tr[a]], X[va], y[va], seed, hp)
+            oof[b] += g(X[tr[b]]) / len(Xs)
+    return p_va, oof
+
+
+def task(csv, feat, imp, seed, models):
+    sys.path.insert(0, LIB)
+    import abide_lab as L
+    from sklearn.metrics import accuracy_score, roc_auc_score
+    df = L.load_raw(csv)
+    tr, va, _ = L.random_split(len(df), seed)
+    X, y = features(L, df, feat, tr)
+    Xs = imputations(L, X, tr, imp)
+    rows, preds = [], {}
+    for model, hps in models.items():
+        if imp == 'none' and model not in NATIVE_NAN + ('tabpfn',):
+            continue
+        for hp in hps:
+            t = time.time()
+            p_va, oof = fit_with_oof(L, model, Xs, y, tr, va, seed, hp)
+            hj = json.dumps(hp)
+            rows.append(dict(feat=feat, imp=imp, model=model, hp=hj, seed=seed, n_feat=X.shape[1],
+                             val_acc=accuracy_score(y[va], p_va > 0.5), val_auc=roc_auc_score(y[va], p_va),
+                             oof_auc=roc_auc_score(y[tr], oof), sec=time.time() - t))
+            preds[(feat, imp, model, hj, seed)] = (p_va.astype(np.float32), oof.astype(np.float32))
+    return rows, preds
+
+
+def main():
+    csv, out, group = sys.argv[1], sys.argv[2], sys.argv[3]
+    n_jobs = int(sys.argv[4]) if len(sys.argv) > 4 else 8
+    os.makedirs(out, exist_ok=True)
+    if group.startswith('cpu:'):
+        imp = group.split(':', 1)[1]
+        jobs = [(f, imp, s, CPU_MODELS) for f in FEATURES for s in range(5)]
+        tag = f'cpu_{imp}'
+    elif group == 'gpu':
+        jobs = [(f, i, s, GPU_MODELS) for f in FEATURES for i in GPU_IMPUTERS for s in range(5)]
+        tag = 'gpu_tabpfn'
+    elif group == 'smoke':
+        small = {'rf': CPU_MODELS['rf'][:1], 'lgbm': CPU_MODELS['lgbm'][:1]}
+        jobs = [('F4i F3+site_norm(train)', 'mi5', 0, small), ('F3 clean+ind+derived', 'missforest', 0, small)]
+        tag = 'smoke'
+    elif group == 'smoke_srv':  # server check of the packages that are not installed locally
+        small = {'cat': CPU_MODELS['cat'][:1], 'tabpfn': GPU_MODELS['tabpfn'][:1]}
+        jobs = [('F3 clean+ind+derived', 'none', 0, small), ('F4i F3+site_norm(train)', 'miceclip', 0, small)]
+        tag = 'smoke_srv'
+    else:
+        raise SystemExit(group)
+    t = time.time()
+    res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task)(csv, *j) for j in jobs)
+    rows = [r for rr, _ in res for r in rr]
+    preds = {k: v for _, pp in res for k, v in pp.items()}
+    pd.DataFrame(rows).to_csv(os.path.join(out, f'{tag}.csv'), index=False)
+    with open(os.path.join(out, f'{tag}_preds.pkl'), 'wb') as fh:
+        pickle.dump(preds, fh)
+    print(tag, 'rows', len(rows), 'sec %.0f' % (time.time() - t))
+    d = pd.DataFrame(rows).groupby(['feat', 'imp', 'model', 'hp'])[['val_auc', 'val_acc', 'oof_auc']].mean()
+    print(d.sort_values('val_auc', ascending=False).head(15).round(3).to_string())
+
+
+if __name__ == '__main__':
+    main()
