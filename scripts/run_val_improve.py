@@ -13,6 +13,8 @@ Usage:
             smoke_srv       tiny server check (seed 0, CatBoost + TabPFN)
             lc:<imputer>    learning curve (25/50/75/100 % of the training split)
             lcm:<imputer>   ABIDE II simulation: 25/50 % core + the rest without QC / WISC columns (task_lcm)
+            aug:<imputer>   augmentation of the training split: none / SMOTE / TabDDPM-style diffusion (task_aug)
+    imputer 'diff' = CSDI-style diffusion imputer (diffusion_tab.py), e.g. cpu:diff
 Writes <out_dir>/<tag>.csv (one row per feature, imputer, model, hp, seed) and <tag>_preds.pkl
 ({key: (val_prob, oof_prob)} with key = (feat, imp, model, hp_json, seed)).
 """
@@ -94,6 +96,9 @@ def imputations(L, X, tr, imp, seed=0):
     if imp == 'grape':  # stage 4b: inductive GRAPE imputer (label-free, fit on training subjects' cells)
         from grape_inductive import grape_impute
         return [grape_impute(X.to_numpy(float), tr, seed)]
+    if imp == 'diff':  # stage 6: CSDI-style diffusion imputer (label-free, fit on the training rows)
+        from diffusion_tab import diff_impute
+        return [diff_impute(X.to_numpy(float), tr, seed)]
     return [L.impute(X, tr, imp, 'train')]
 
 
@@ -198,6 +203,57 @@ def task_lcm(csv, feat, imp, seed, frac, rep, mask):
     return rows, preds
 
 
+# Stage 6 (validation only): data augmentation of the training split. 'ddpm' = class-conditional TabDDPM-style
+# diffusion with an MLP denoiser, 'smote' = classical SMOTE, 'none' = no augmentation (same configurations).
+# The generator is fit on the imputed training rows of the seed only; synthetic rows join the training set of
+# every model (validation rows stay the early-stopping set). No OOF predictions here (the generator would have
+# to be refit inside every fold), so oof_auc is NaN.
+AUG_METHODS = ('none', 'smote', 'ddpm')
+AUG_RATIOS = (1.0, 2.0)  # synthetic rows per real training row
+
+
+def task_aug(csv, feat, imp, seed, method):
+    sys.path.insert(0, LIB)
+    import abide_lab as L
+    from sklearn.metrics import accuracy_score, roc_auc_score
+    df = L.load_raw(csv)
+    tr, va, _ = L.random_split(len(df), seed)
+    X, y = features(L, df, feat, tr)
+    cols = list(X.columns)
+    Xi = imputations(L, X, tr, imp, seed)[0]
+    rows, preds = [], {}
+    t0 = time.time()
+    if method == 'none':
+        synth = {0.0: (np.zeros((0, Xi.shape[1])), np.zeros(0, int))}
+    else:
+        from diffusion_tab import TabDDPM, smote, snap
+        n_max = int(max(AUG_RATIOS) * len(tr))
+        if method == 'smote':
+            Xs, ys = smote(Xi[tr], y[tr], n_max, seed)
+        else:
+            import torch
+            torch.set_num_threads(int(os.environ.get('OMP_NUM_THREADS', '1')))
+            Xs, ys = TabDDPM(seed=seed).fit(Xi[tr], y[tr]).sample(n_max, seed)
+        _, cat_cols = L.column_lists(df)
+        Xs = snap(Xs, cols, cat_cols)
+        synth = {r: (Xs[:int(r * len(tr))], ys[:int(r * len(tr))]) for r in AUG_RATIOS}
+    gen_sec = time.time() - t0
+    for ratio, (Xs, ys) in synth.items():
+        Xtr, ytr = np.vstack([Xi[tr], Xs]), np.r_[y[tr], ys]
+        for model, hps in LC_MODELS.items():
+            for hp in hps:
+                f = L.fit_model(model, Xtr, ytr, Xi[va], y[va], seed, hp)
+                p_va = f(Xi[va])
+                hj = json.dumps(hp)
+                rows.append(dict(feat=feat, imp=imp, model=model, hp=hj, seed=seed, method=method, ratio=ratio,
+                                 n_syn=len(ys), syn_pos=float(np.mean(ys)) if len(ys) else np.nan,
+                                 val_acc=accuracy_score(y[va], p_va > 0.5), val_auc=roc_auc_score(y[va], p_va),
+                                 oof_auc=np.nan, gen_sec=gen_sec))
+                preds[(feat, imp, model, hj, seed, method, ratio)] = (p_va.astype(np.float32),
+                                                                       np.full(len(tr), np.nan, np.float32))
+    return rows, preds
+
+
 def task(csv, feat, imp, seed, models):
     sys.path.insert(0, LIB)
     import abide_lab as L
@@ -248,12 +304,15 @@ def main():
         small = {'cat': CPU_MODELS['cat'][:1], 'tabpfn': GPU_MODELS['tabpfn'][:1]}
         jobs = [('F3 clean+ind+derived', 'none', 0, small), ('F4i F3+site_norm(train)', 'miceclip', 0, small)]
         tag = 'smoke_srv'
-    elif not group.startswith(('lc:', 'lcm:')):  # learning-curve groups are handled below
+    elif not group.startswith(('lc:', 'lcm:', 'aug:')):  # handled below
         raise SystemExit(group)
     t = time.time()
-    if group.startswith(('lc:', 'lcm:')):  # learning curve (lc) / ABIDE II simulation (lcm), one imputer; F3
+    if group.startswith(('lc:', 'lcm:', 'aug:')):  # learning curve / ABIDE II simulation / augmentation; F3
         kind, imp = group.split(':', 1)
-        if kind == 'lc':
+        if kind == 'aug':
+            jobs = [('F3 clean+ind+derived', imp, s, m) for s in range(5) for m in AUG_METHODS]
+            res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task_aug)(csv, *j) for j in jobs)
+        elif kind == 'lc':
             jobs = [('F3 clean+ind+derived', imp, s, f, r) for s in range(5) for f in LC_FRACS
                     for r in range(1 if f >= 1.0 else LC_REPS)]
             res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task_lc)(csv, *j) for j in jobs)
@@ -267,8 +326,11 @@ def main():
         pd.DataFrame(rows).to_csv(os.path.join(out, f'{tag}.csv'), index=False)
         with open(os.path.join(out, f'{tag}_preds.pkl'), 'wb') as fh:
             pickle.dump(preds, fh)
-        keys = ['model', 'frac'] + (['mask'] if kind == 'lcm' else [])
-        d = pd.DataFrame(rows).groupby(keys)[['val_auc']].mean().unstack('frac').round(3)
+        if kind == 'aug':
+            d = pd.DataFrame(rows).groupby(['model', 'method', 'ratio'])[['val_auc']].mean().unstack('model').round(3)
+        else:
+            keys = ['model', 'frac'] + (['mask'] if kind == 'lcm' else [])
+            d = pd.DataFrame(rows).groupby(keys)[['val_auc']].mean().unstack('frac').round(3)
         print(tag, 'rows', len(rows), 'sec %.0f' % (time.time() - t))
         print(d.to_string())
         return
