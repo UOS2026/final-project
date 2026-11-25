@@ -9,6 +9,8 @@ Usage:
   python -I run_val_improve.py <abide.csv> <out_dir> <group> [n_jobs]
     group = cpu:<imputer>   one imputer, all features x seeds, all CPU models
             gpu             TabPFN on the GPU (imputers none / miceclip / missforest)
+            gpu_icl         TabICL v2 on the GPU (same imputers)
+            cpu9:<imputer>  SVM / GP / kNN / LDA / TabM-style MLP (CPU9_MODELS)
             smoke           tiny local check (seed 0, one feature, rf + lgbm)
             smoke_srv       tiny server check (seed 0, CatBoost + TabPFN)
             lc:<imputer>    learning curve (25/50/75/100 % of the training split)
@@ -77,6 +79,14 @@ CPU_MODELS_3C = {
 }
 NATIVE_NAN = ('xgb', 'lgbm', 'cat')
 GPU_MODELS = {'tabpfn': [{'n': 8}, {'n': 32}]}
+ICL_MODELS = {'tabicl': [{'n': 8}, {'n': 32}]}  # stage 9: TabICL v2 (group 'gpu_icl')
+CPU9_MODELS = {  # stage 9b: model families not tried before (group 'cpu9:<imputer>')
+    'svm': [{'C': c} for c in (0.3, 1.0, 3.0)],
+    'gpc': [{}],
+    'knn': [{'k': k} for k in (15, 31)],
+    'lda': [{}],
+    'tabm': [{'hidden': h, 'dropout': dr} for h in (128, 256) for dr in (0.1, 0.3)],
+}
 GPU_IMPUTERS = ['none', 'miceclip', 'missforest']
 
 
@@ -264,7 +274,7 @@ def task(csv, feat, imp, seed, models):
     Xs = imputations(L, X, tr, imp, seed)
     rows, preds = [], {}
     for model, hps in models.items():
-        if imp == 'none' and model not in NATIVE_NAN + ('tabpfn',):
+        if imp == 'none' and model not in NATIVE_NAN + ('tabpfn', 'tabicl'):
             continue
         for hp in hps:
             t = time.time()
@@ -296,6 +306,13 @@ def main():
     elif group == 'gpu':
         jobs = [(f, i, s, GPU_MODELS) for f in FEATURES for i in GPU_IMPUTERS for s in range(5)]
         tag = 'gpu_tabpfn'
+    elif group.startswith('cpu9:'):
+        imp = group.split(':', 1)[1]
+        jobs = [(f, imp, s, CPU9_MODELS) for f in FEATURES for s in range(5)]
+        tag = f'cpu9_{imp}'
+    elif group == 'gpu_icl':
+        jobs = [(f, i, s, ICL_MODELS) for f in FEATURES for i in GPU_IMPUTERS for s in range(5)]
+        tag = 'gpu_tabicl'
     elif group == 'smoke':
         small = {'rf': CPU_MODELS['rf'][:1], 'lgbm': CPU_MODELS['lgbm'][:1]}
         jobs = [('F4i F3+site_norm(train)', 'mi5', 0, small), ('F3 clean+ind+derived', 'missforest', 0, small)]

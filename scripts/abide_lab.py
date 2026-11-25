@@ -278,6 +278,35 @@ def fit_estimator(model, Xtr, ytr, Xva, yva, seed, hp):
                                                         random_state=seed, device=hp.get('device', 'cuda'))
         m.fit(Xtr, ytr)
         return m, None
+    if model in ('svm', 'gpc', 'knn', 'lda'):  # stage 9b: kernel / distance / linear-discriminant families
+        from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+        from sklearn.gaussian_process import GaussianProcessClassifier
+        from sklearn.gaussian_process.kernels import RBF, ConstantKernel
+        from sklearn.neighbors import KNeighborsClassifier
+        from sklearn.svm import SVC
+        sc = StandardScaler().fit(Xtr)
+        if model == 'svm':
+            m = SVC(C=hp.get('C', 1.0), kernel='rbf', gamma='scale', probability=True, random_state=seed)
+        elif model == 'gpc':
+            m = GaussianProcessClassifier(kernel=ConstantKernel(1.0) * RBF(length_scale=hp.get('ls', 10.0)),
+                                          random_state=seed)
+        elif model == 'knn':
+            m = KNeighborsClassifier(n_neighbors=hp.get('k', 15), weights='distance')
+        else:
+            m = LinearDiscriminantAnalysis(solver='lsqr', shrinkage='auto')
+        m.fit(sc.transform(Xtr), ytr)
+        return m, sc
+    if model == 'tabm':  # stage 9b: TabM-style parameter-efficient MLP ensemble (scripts/tabm_lite.py)
+        from tabm_lite import TabMLite
+        m = TabMLite(hidden=hp.get('hidden', 256), dropout=hp.get('dropout', 0.1), k=hp.get('k', 32), seed=seed)
+        m.fit(np.asarray(Xtr, float), np.asarray(ytr), np.asarray(Xva, float), np.asarray(yva))
+        return m, None
+    if model == 'tabicl':  # TabICL v2 (pretrained in-context tabular model, Qu et al.); handles NaN itself
+        from tabicl import TabICLClassifier
+        m = TabICLClassifier(n_estimators=hp.get('n', 8), random_state=seed, device=hp.get('device', 'cuda'),
+                             allow_auto_download=False)  # checkpoint pre-downloaded to ~/.cache/huggingface
+        m.fit(Xtr, ytr)
+        return m, None
     raise ValueError(model)
 
 
