@@ -70,7 +70,9 @@ class Denoiser(nn.Module if nn else object):
 
 # ----------------------------------------------------------------------------- 1. imputer
 class DiffImputer:
-    def __init__(self, T=100, hidden=512, layers=4, steps=4000, batch=64, lr=1e-3, k_samples=10, seed=0, p_hist=0.0):
+    def __init__(self, T=100, hidden=512, layers=4, steps=12000, batch=64, lr=1e-3, k_samples=10, seed=0, p_hist=0.0):
+        # steps=12000 / hidden=512 chosen by held-out RMSE on hidden observed training cells (ubai/diff_tune.sbatch,
+        # label-free): .134 vs .159 at 4000 steps; miceclip .0735
         self.T, self.hidden, self.layers, self.steps, self.batch = T, hidden, layers, steps, batch
         self.lr, self.k, self.seed, self.p_hist = lr, k_samples, seed, p_hist
 
