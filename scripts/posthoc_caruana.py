@@ -27,7 +27,7 @@ BASE = np.array([.667, .644, .633, .654, .593])  # baseline val AUROC per seed
 
 def auc_rows(P, y):
     """AUROC of every row of P (n_models x n) against y, vectorised via ranks."""
-    r = np.apply_along_axis(rankdata, 1, P)
+    r = rankdata(P, axis=1)  # vectorised; average ranks for ties
     n1 = y.sum()
     n0 = len(y) - n1
     return (r[:, y == 1].sum(1) - n1 * (n1 + 1) / 2) / (n1 * n0)
@@ -66,7 +66,7 @@ def main():
         O = np.array([preds[k][1] for k in ks], dtype=float)
         lg = lambda p: np.log(np.clip(p, 1e-4, 1 - 1e-4) / (1 - np.clip(p, 1e-4, 1 - 1e-4)))
         res = {'grand mean': V.mean(0), 'grand logit-mean': 1 / (1 + np.exp(-lg(V).mean(0)))}
-        for steps, bags in ((25, 20), (50, 20), (100, 50)):
+        for steps, bags in ((25, 10), (50, 10), (100, 20)):
             w = caruana(O, y[tr], steps, bags, seed=s)
             res[f'caruana s{steps} b{bags}'] = w @ V
             if steps == 50:
