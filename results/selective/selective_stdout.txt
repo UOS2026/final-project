@@ -1,0 +1,59 @@
+                                   val_auc          aurc       
+                                      mean    std   mean    std
+model                                                          
+Baseline: zero fill + MLP            0.638  0.028  0.349  0.038
+Grand ensemble (2,001 configs)       0.685  0.013  0.290  0.017
+OOF-selected ensemble (8 families)   0.681  0.017  0.295  0.017
+OOF-selected CatBoost                0.669  0.025  0.311  0.026
+                                             acc         ...   spec       
+                                            mean    std  ...   mean    std
+model                              target                ...              
+Baseline: zero fill + MLP          0.2     0.720  0.078  ...  0.529  0.060
+                                   0.3     0.669  0.074  ...  0.576  0.058
+                                   0.5     0.647  0.031  ...  0.645  0.073
+                                   0.7     0.617  0.029  ...  0.647  0.077
+                                   1.0     0.622  0.027  ...  0.638  0.077
+Grand ensemble (2,001 configs)     0.2     0.800  0.042  ...  0.774  0.128
+                                   0.3     0.764  0.059  ...  0.752  0.151
+                                   0.5     0.714  0.027  ...  0.716  0.112
+                                   0.7     0.671  0.010  ...  0.685  0.063
+                                   1.0     0.623  0.021  ...  0.626  0.062
+OOF-selected ensemble (8 families) 0.2     0.796  0.048  ...  0.756  0.109
+                                   0.3     0.758  0.016  ...  0.726  0.080
+                                   0.5     0.694  0.017  ...  0.706  0.065
+                                   0.7     0.667  0.025  ...  0.700  0.049
+                                   1.0     0.625  0.026  ...  0.658  0.044
+OOF-selected CatBoost              0.2     0.764  0.051  ...  0.759  0.158
+                                   0.3     0.731  0.044  ...  0.720  0.121
+                                   0.5     0.690  0.044  ...  0.717  0.065
+                                   0.7     0.654  0.027  ...  0.692  0.034
+                                   1.0     0.630  0.020  ...  0.657  0.036
+
+[20 rows x 6 columns]
+                                          coverage          ...    sens    spec
+                                              mean     std  ...    mean    mean
+model                              target                   ...                
+Grand ensemble (2,001 configs)     0.3      0.3297  0.0308  ...  0.7713  0.7729
+                                   0.5      0.5288  0.0068  ...  0.7101  0.7133
+                                   0.7      0.7072  0.0236  ...  0.6578  0.6906
+OOF-selected ensemble (8 families) 0.3      0.3162  0.0482  ...  0.7719  0.7454
+                                   0.5      0.5405  0.0391  ...  0.6770  0.6983
+                                   0.7      0.7216  0.0330  ...  0.6416  0.6904
+OOF-selected CatBoost              0.3      0.3342  0.0644  ...  0.7164  0.6939
+                                   0.5      0.5135  0.0516  ...  0.6599  0.7038
+                                   0.7      0.7261  0.0347  ...  0.6168  0.6895
+
+[9 rows x 6 columns]
+                                                              n  ...        
+                                                           mean  ...     std
+model                              group                         ...        
+Baseline: zero fill + MLP          labeled (top 50%)      111.0  ...  0.4090
+                                   referred (bottom 50%)  111.0  ...  0.6201
+Grand ensemble (2,001 configs)     labeled (top 50%)      111.0  ...  0.5308
+                                   referred (bottom 50%)  111.0  ...  0.4076
+OOF-selected ensemble (8 families) labeled (top 50%)      111.0  ...  0.4593
+                                   referred (bottom 50%)  111.0  ...  0.3721
+OOF-selected CatBoost              labeled (top 50%)      111.0  ...  0.4886
+                                   referred (bottom 50%)  111.0  ...  0.3043
+
+[8 rows x 14 columns]

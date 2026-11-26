@@ -1,0 +1,11 @@
+,,n,n,asd_rate,asd_rate,fiq_median,fiq_median,fiq_missing,fiq_missing,fd_median,fd_median,female,female,age_median,age_median
+,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+model,group,,,,,,,,,,,,,,
+Baseline: zero fill + MLP,labeled (top 50%),111.0,0.0,0.5207,0.0478,109.65,2.2472,0.0757,0.0137,0.0978,0.0096,0.1514,0.0863,14.012,0.409
+Baseline: zero fill + MLP,referred (bottom 50%),111.0,0.0,0.4865,0.018,107.8,1.9235,0.0595,0.0217,0.0785,0.0081,0.1225,0.0316,15.0502,0.6201
+"Grand ensemble (2,001 configs)",labeled (top 50%),111.0,0.0,0.5315,0.0518,107.95,2.9917,0.0613,0.0195,0.0894,0.0067,0.1423,0.0429,14.3364,0.5308
+"Grand ensemble (2,001 configs)",referred (bottom 50%),111.0,0.0,0.4757,0.0499,109.1,1.7464,0.0739,0.0173,0.0843,0.0136,0.1315,0.0435,14.708,0.4076
+OOF-selected ensemble (8 families),labeled (top 50%),111.0,0.0,0.5351,0.06,108.55,2.5763,0.0721,0.011,0.0889,0.0058,0.1369,0.0553,14.4863,0.4593
+OOF-selected ensemble (8 families),referred (bottom 50%),111.0,0.0,0.4721,0.0629,109.2,1.9235,0.0631,0.0156,0.0829,0.0132,0.1369,0.0553,14.78,0.3721
+OOF-selected CatBoost,labeled (top 50%),111.0,0.0,0.5243,0.0499,106.35,3.1898,0.0721,0.018,0.0847,0.0074,0.1387,0.0444,14.568,0.4886
+OOF-selected CatBoost,referred (bottom 50%),111.0,0.0,0.4829,0.0531,109.6,2.1909,0.0631,0.0,0.0897,0.0153,0.1351,0.0393,14.608,0.3043
