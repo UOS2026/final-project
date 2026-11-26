@@ -12,6 +12,7 @@
 |---|---|
 | `main` | 교수님 자료 원본만 (슬라이드 PDF, `Option_3.zip`, 압축 푼 `data_option3/`) |
 | `soyeon` | 분석 코드·결과·그림·노트북·보고서 초안 전부 |
+| `dongyun` | `soyeon` + 거부 옵션(selective prediction) 분석 (stage 14) |
 
 ## 규칙 (Medical_Classification.ipynb §4)
 1. 분할은 `random_split(len(y), seed)`, seed 0–4 (학습 20 / 검증 20 / 테스트 60). 결과는 5 seed 평균 ± sd로 보고합니다.
@@ -36,6 +37,22 @@ Baseline 테스트 값: acc .585 ± .027, AUROC .632 ± .035.
 - **0 채우기가 문제입니다.** min-max 스케일 뒤의 0은 "최저 IQ"를 뜻하므로 IQ 오차가 ~68점입니다.
 - **MICE의 성격:** MICE는 정확하지만(IQ 중앙값 오차 ~4점) 가끔 극단적으로 외삽합니다. 그래서 트리 모델에는 좋고 MLP·LR에는 나쁩니다.
 - **신호의 출처:** 신호는 대부분 IQ에서 옵니다(IQ만 .646). 머리 움직임(FD) 같은 MRI 품질 지표도 교란변수로 작용합니다(이것만 .564).
+
+## dongyun 브랜치: 거부 옵션 (stage 14, validation only)
+모델이 확신하는 피험자만 판정하고 나머지는 보류(정밀 평가로 의뢰)했을 때의 정확도를 봤습니다. 새로 학습한 모델은 없고, stage 3에서 저장한 예측(`results/{improve,subsets,improve3c}/*_preds.pkl`)을 그대로 씁니다. baseline만 다시 학습합니다.
+
+| 커버리지 (판정 비율) | Baseline (zero-fill + MLP) | Grand ensemble (2,001 configs) |
+|---|---|---|
+| 100% (전원 판정) | .622 ± .027 | .622 ± .021 |
+| 70% | .617 ± .029 | .670 ± .010 |
+| 50% | .647 ± .032 | **.714 ± .027** |
+| 30% | .669 ± .074 | .764 ± .059 |
+
+- 전원 판정에서는 정확도가 같습니다. 애매한 피험자를 보류하면 앙상블이 앞섭니다. 커버리지 50%에서 +.067이고, 5 seed 모두 앞섰습니다(paired t, p = .021).
+- **test에 쓸 규칙:** 보류 기준값을 학습 세트의 OOF 예측으로만 정합니다. 이 규칙을 validation에 적용하면 목표 50%에서 실제 커버리지 .53, 정확도 .709입니다.
+- 선택적 정확도는 전체 정확도와 직접 비교하면 안 됩니다. 항상 커버리지와 함께 보고합니다.
+- 코드 `scripts/run_selective.py` · 결과 `results/selective/` · 노트 `results/stage14_selective_note.md` · 그림 `figures/fig9_selective.png`
+- 재현 (UBAI, 약 5초): `.venv/bin/python -I scripts/run_selective.py data_option3/abide.csv results results/selective figures`
 
 ## 폴더
 | 경로 | 내용 |

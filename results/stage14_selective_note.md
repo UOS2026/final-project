@@ -62,4 +62,4 @@ The labeled and referred halves look alike on these medians. The abstention is n
 ```powershell
 .venv\Scripts\python -I scripts\run_selective.py data_option3\abide.csv results results\selective figures
 ```
-About 1 minute on a laptop CPU; most of it is loading the prediction pickles and refitting the baseline MLP.
+About 5 s on a UBAI CPU node (`.venv/bin/python` on Linux), about 1 minute on a laptop.
