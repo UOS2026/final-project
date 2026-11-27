@@ -62,3 +62,66 @@ Each row shows the best configuration of that model, ranked by mean val AUROC. T
 - `stats_preds.pkl`: keys `(feat, imp, model, hp_json, seed)` → `(val_prob, None)`.
 - `stats_univariate.csv`: the univariate tests of every seed, training rows only.
 - `stats_glm_coefs.csv`: GLM coefficients and standard errors.
+
+# Part 2: more classical methods (`scripts/run_stats2.py`, `results/stats2/`)
+
+Same rules as part 1: everything is estimated on the training split, validation is only scored, test is never used.
+
+New options:
+- **Site handling.**
+  - `none`
+  - `combat`: ComBat-style harmonisation (Johnson et al. 2007).
+    - Site location and scale come from the training residuals after removing the diagnosis effect, shrunk by empirical Bayes.
+    - The same shift is applied to training and validation rows without their labels.
+- **Imputation.** Median, MICE-clip, or `mi5`: 5 MICE posterior draws, with each model's probabilities averaged over the draws (Rubin-style pooling at the prediction level).
+
+## Validation AUROC (best configuration per model)
+
+| model | best variant | val AUROC | val acc |
+|---|---|---|---|
+| **quadratic-IQ GLM**: VIQ, FIQ, PIQ, mean FD + VIQ², FIQ², VIQ·FIQ (7 slopes) | F1 / median | **.679 ± .056** | **.644** |
+| same model, average over all 12 feature / imputer / site variants (no selection) | — | .675 | — |
+| spline additive model (part 1) | F1 / median | .660 ± .019 | .625 |
+| QDA on VIQ, FIQ, PIQ, mean FD | F1 / MICE-clip / combat | .655 ± .049 | .605 |
+| larger quadratic GLM: all IQ squares and products, FD², sex, age (13 slopes) | F3 / median | .653 ± .044 | .623 |
+| Bayesian logistic, Cauchy(0, .25) priors (Gelman et al. 2008) | F1 / median / combat | .644 ± .024 | .616 |
+| PLS-DA, 5 components | F1 / median / combat | .642 ± .016 | .624 |
+| restricted cubic splines on IQ, FD, age + interactions, ridge | F1 / median | .641 ± .023 | .620 |
+| Firth logistic on the AIC set | F3 / median | .637 ± .036 | .600 |
+| GLMM with a random site intercept, AIC fixed set | F3 / median | .636 ± .034 | .597 |
+| GLM with pairwise interactions of VIQ, FIQ, FD, age, sex | F3 / MICE-clip | .636 ± .022 | .611 |
+| principal-component logistic regression, 5 PCs | F1 / MICE-clip | .636 ± .069 | .598 |
+| kernel-density naive Bayes | F3 / median | .624 ± .088 | .582 |
+| GLMM / Firth on the fixed clinical set | — | .620–.622 | .59 |
+
+The quadratic GLM scores by seed: .617 / .729 / .644 / .745 / .660. It is good on average but unstable.
+
+## What part 2 adds
+
+### The IQ variance finding
+- **ASD subjects spread much wider in IQ.**
+  - On every training split, the SD of FIQ, VIQ and PIQ is about 15–18 in ASD and 11–13 in TC.
+  - Levene p < .05 in 14 of 15 (seed × IQ) tests.
+  - So ASD is more likely at both low and high IQ, not only at low IQ.
+- **A linear GLM cannot express this, but squared IQ terms can.**
+  - The likelihood-ratio test of the three quadratic terms gives p < .05 in 4 of 5 seeds.
+  - In the interaction GLM, VIQ·FIQ is the only term significant in 3 of 5 seeds.
+- **A 7-slope quadratic GLM is the best classical model** (.675–.679).
+  - It comes within .01 of CatBoost (.687) and the grand ensemble (.685).
+  - Its accuracy (.644) is the highest of any model so far, but the seed-to-seed spread is large (SD .056).
+
+### Exploratory blend with the grand ensemble
+Averaging the rank of the quadratic-GLM predictions with the 1,914-config stage-3 grand ensemble gives .695 at weight .25 and .697 at weight .5.
+- The quadratic-GLM input is the average of all 12 variants, so no variant was chosen.
+- It is better in only 3 of 5 seeds (paired p = .26 / .45), so it is not a reliable gain.
+
+### Methods that did not help
+- **Site random effects (GLMM)** add nothing over the plain GLM (.620 vs .623): once IQ and motion are in the model, site carries little information.
+- **ComBat harmonisation** does not help on average (mean val AUROC over all configurations .613 vs .614 without it).
+- **Multiple imputation** (`mi5`, pooled) is slightly worse than a single imputation (.607 vs .614–.618).
+- **Firth correction** changes almost nothing. With 222 subjects and 7–15 predictors, there is no separation to correct.
+
+## Files
+`results/stats2/`:
+- `stats2_val.csv`: one row per model × configuration × seed.
+- `stats2_preds.pkl`: keys `(feat, 'imp|harm', model, hp_json, seed)` → `(val_prob, None)`.
