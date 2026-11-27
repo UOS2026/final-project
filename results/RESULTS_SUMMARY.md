@@ -60,6 +60,24 @@ Its session saved `results/s14/*.csv` and `*_preds.pkl` on 11-25 but wrote no no
 - The foundation models gain at most +.008 from a univariate pre-filter, and they still stay below the trees.
 - Stage 15 (`run_stage15_extra_cols.py`: SUB_IN_SMP, medication status) has an empty results folder, so it has not run.
 
+## Paper reproductions: NeurIPS 2026 / ICML 2026 (11-27)
+
+Four 2026 papers close to our task were checked on their own benchmarks, then applied to ABIDE.
+- On the papers' own benchmarks the numbers are **test** numbers, as in each paper's protocol; they have nothing to do with ABIDE.
+- On ABIDE everything is validation only and inductive.
+- Each verdict was verified by recomputing from the saved outputs.
+
+| paper | venue | code | own benchmark: verdict | ABIDE val AUROC | notes |
+|---|---|---|---|---|---|
+| IICN: joint imputer + classifier, adversarial (arXiv 2610.04273) | NeurIPS 2026 | link 404, so own reimplementation | **not reproduced**. On UCI (25 folds) it never beats mean imputation + the same MLP on incomplete rows (Diabetes −1.1 pp, p = .018). The paper's large gaps come from weak "Mean" numbers on Hepatitis and Thyroid. | .615–.625 (same MLP with mean fill .623–.632) | repro_iicn_note |
+| Diff-Joint: diffusion + "meaningful missingness" mask (arXiv 2606.05073) | NeurIPS 2026 | repo empty, so own reimplementation | **reproduced** on its synthetic BN data (MCAR 10 %: ACC 77.9 vs 78.3, MM recall / precision 92.8 / 73.2 vs 92.0 / 73.5). Most of the ACC gain is the metric: marking every candidate cell as missing already gives 69 %. | .652 (MICE-clip .667, our diffusion imputer .670; p = .34) | repro_diffjoint_note |
+| GNNmim: zero fill + mask into a GNN (arXiv 2601.04855) | ICML 2026 | MIT; read, not run | **partly reproduced**. Robust everywhere (within .012 of the best), but the gain over mean imputation is mostly one dataset (Electric), and about 2/3 of that gap comes from the paper giving the two models different encoders. The released code restores the last weights, not the best. | .617 on an inductive kNN graph; the same MLP without the graph gives .634 (graph −.017, p = .036) | repro_gnnmim_note |
+| AugMask: augment, then mask the loss when training diffusion models on incomplete tables (arXiv 2606.03347) | ICML 2026 | MIT; official code run | **reproduced**. README numbers within ±0.5; AugMask > AugFull > NoAug on Magic, 3 seeds, for TabDiff and CDTD. | LGBM-S as a stochastic imputer, M = 10 draws: .681 (MICE-clip .675, MissForest .681; p = .48). Synthetic rows from a generator: no gain. | repro_augmask_note |
+
+- TabICLv2 (ICML 2026) was already part of stage 9, at .676.
+- None of the four methods beats the final RF (.680) or the grand ensemble (.685) on ABIDE.
+- The two reproduced papers make claims about generation or imputation quality, not about classification on a small labelled set.
+
 ## Open team decisions
 - **SRS (stage 8) and DSM-IV-TR subtype (stage 13) as training-only targets.** Neither is ever a feature, but both touch columns the team excluded. Neither changes the ensemble.
 - **Medication status (stage 15).** It is almost a label proxy: 134 of 136 medicated subjects are ASD. Use it, if at all, as a sensitivity analysis only.
@@ -70,6 +88,6 @@ Its session saved `results/s14/*.csv` and `*_preds.pkl` on 11-25 but wrote no no
 - **IQ test-type columns (11-27).** At some sites the IQ test depended on the diagnosis (UCLA_1, UCLA_2, UM_1, SBL, TRINITY). Without these columns the final RF gives .655 ± .030 instead of .680 (5/5 seeds lower, p = .006). The columns are notebook inputs and the baseline uses them too, so the final model stays as it is. Reports give both numbers: ".680 with all notebook inputs, .655 without the IQ test-type columns". See `ablation_testtype_note.md` (5b84da6).
 
 ## Conclusion so far
-- Every axis has been tried: features, imputers, models, graphs, diffusion, augmentation, distillation, labels, ensembling and classical statistics. All of them saturate at val AUROC .67–.69.
+- Every axis has been tried: features, imputers, models, graphs, diffusion, augmentation, distillation, labels, ensembling, classical statistics and four 2026 NeurIPS / ICML methods. All of them saturate at val AUROC .67–.69.
 - The selection-free grand ensemble (.685) has not been beaten significantly.
 - The learning curves point to the 222 labelled training subjects as the limit.
