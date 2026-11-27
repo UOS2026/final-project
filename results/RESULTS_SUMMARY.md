@@ -64,7 +64,7 @@ Its session saved `results/s14/*.csv` and `*_preds.pkl` on 11-25 but wrote no no
 - **SRS (stage 8) and DSM-IV-TR subtype (stage 13) as training-only targets.** Neither is ever a feature, but both touch columns the team excluded. Neither changes the ensemble.
 - **Medication status (stage 15).** It is almost a label proxy: 134 of 136 medicated subjects are ASD. Use it, if at all, as a sensitivity analysis only.
 - **ABIDE II.** It is allowed only as a separate, clearly labelled experiment, and needs the user's NITRC login.
-- **Final models for the single test run on 12/7.** One single model, e.g. the saved final RF, plus one ensemble, e.g. the grand ensemble, both chosen by validation only.
+- **The test run on 12/7.** The team chose the RF as the final model (11-27), so the saved final RF gets the single test run. Whether the grand ensemble is also tested once, as a compared model, is still open.
 
 ## Conclusion so far
 - Every axis has been tried: features, imputers, models, graphs, diffusion, augmentation, distillation, labels, ensembling and classical statistics. All of them saturate at val AUROC .67–.69.
