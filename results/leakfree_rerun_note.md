@@ -61,23 +61,26 @@ Rows are taken from `summary/family_summary.csv`.
 | SVM / GP / kNN / LDA / TabM-lite | 6–24 | .624–.643 → .586–.610 | .640–.656 → .598–.624 | .641–.660 → .605–.631 |
 | boosters with kNN / mean imputers | 96–144 | .638–.660 → .624–.632 | .665–.689 → .656–.658 | .658–.683 → .651–.657 |
 | boosters with GRAPE / diffusion imputers | 96–168 | .647–.655 → .617–.626 | .682–.690 → .657–.660 | .669–.679 → .650–.652 |
-| **pooled grand ensemble, all families** | 3,747 / 3,831 | | **.683 → .639** | |
+| **pooled grand ensemble, all families** | 3,831 / 3,831 | | **.683 → .639** | |
 
-### New models (first run here, leak-free)
+### New models (first run here)
 
-| model | configs | mean | best |
-|---|---|---|---|
-| TabM, official (pytabkit `TabM_D`, ICLR 2025) | 6 | .633 | .653 |
-| MLP-PLR (pytabkit) | 6 | .627 | .654 |
-| FT-Transformer (pytabkit) | 6 | .627 | .648 |
-| RealTabR (pytabkit) | 6 | .610 | .632 |
-| RealMLP (pytabkit `RealMLP_TD`, NeurIPS 2024) | 6 | .612 | .618 |
-| xRFM (pytabkit) | 6 | .596 | .611 |
-| HGNN, inductive (`scripts/hgnn_lite.py`, after Feng et al. AAAI 2019) | 48 | .564 (avg ens .592) | .614 |
+| model | configs | mean, original → leak-free | avg ens, original → leak-free | best, original → leak-free |
+|---|---|---|---|---|
+| TabM, official (pytabkit `TabM_D`, ICLR 2025) | 6 | .676 → .633 | .691 → .645 | **.692** → .653 |
+| FT-Transformer (pytabkit) | 6 | .659 → .627 | .676 → .643 | .678 → .648 |
+| MLP-PLR (pytabkit) | 6 | .654 → .627 | .674 → .646 | .675 → .654 |
+| RealTabR (pytabkit) | 6 | .642 → .610 | .660 → .630 | .659 → .632 |
+| RealMLP (pytabkit `RealMLP_TD`, NeurIPS 2024) | 6 | .646 → .612 | .672 → .632 | .658 → .618 |
+| xRFM (pytabkit) | 6 | .643 → .596 | .653 → .606 | .649 → .611 |
+| HGNN, inductive (`scripts/hgnn_lite.py`, after Feng et al. AAAI 2019) | 48 | .598 → .564 | .637 → .592 | .661 → .614 |
 
-- Each pytabkit model is run with its tuned defaults on 3 feature sets × 2 imputers.
-- HGNN covers kNN or kNN + attribute hyperedges, k 5 / 10, hidden 32 / 64.
-- On the original inputs these models are a reference run in `results/newmodels`.
+- **Setup.**
+  - Each pytabkit model runs with its tuned defaults on 3 feature sets × 2 imputers.
+  - HGNN covers kNN or kNN + attribute hyperedges, k 5 / 10, hidden 32 / 64.
+  - The original-input runs are in `results/newmodels`.
+- **Original inputs.** The official TabM is the best single model ever seen here: its best configuration reaches .692, above CatBoost's .687.
+- **Leak-free.** TabM loses .039 and ends at .653, below the boosters. The deep tabular models gain most from the leaked test-type and missingness patterns. All of them lose .03–.05.
 
 ## 3. Further statistical methods (`run_stats3.py`, original → leak-free)
 
@@ -130,8 +133,8 @@ rank-averaged with equal weights. The sets were fixed beforehand:
 | T + B | 4 | .693 | .667 | −.014 |
 | S + T + B | 6 | **.699** | **.681** | +.001 (p = .92) |
 | S + T + B + O | 10 | .697 | .664 | −.016 |
-| all families | 18 / 25 | .688 | .647 | −.033 |
-| all families minus statistics | 16 / 23 | .681 | .639 | −.041 |
+| all families | 25 / 25 | .687 | .647 | −.033 |
+| all families minus statistics | 23 / 23 | .683 | .639 | −.041 |
 
 - **More is not better.** Leak-free, the average over all 25 families (.647) is well below the 3-member S + T (.680). Weak, correlated families dilute the strong ones.
 - **The statistics are the members that add information.** Every set is better with S than without it. With all families: +.008 leak-free, +.007 original. The quadratic-IQ GLM captures the unequal IQ spread, which the trees use only indirectly.
