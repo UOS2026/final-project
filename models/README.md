@@ -47,7 +47,10 @@ this README, `index.csv`, `reproduce_models.ipynb` (which rebuilds the stage-2 f
   - 2026-11-27에 PC(Windows)에서 만들었다.
   - 다섯 seed 모두 `results/rf_focus/rf_focus_val.csv`의 val 점수와 정확히 같았다.
   - 다시 불러온 파일도 같은 예측을 냈다.
-  - UBAI(Linux)에서 같은 값이 나오는지는 확인하지 않았다.
+  - 2026-11-27에 UBAI(Linux, `~/ailab_final/venv`, scikit-learn 1.9.1, numpy 2.5.4)에서도 같은 명령으로 다시 만들어 보았다.
+    - 다섯 seed 모두 val AUROC와 정확도가 PC와 같았다.
+    - 1112명 전체의 imputation 결과, IQ 편차 통계, P(ASD)도 PC 파일과 소수점 끝자리까지 같았다(최대 차이 0).
+    - 테스트 행은 예측값만 비교했고 점수는 내지 않았다.
 - **불러오기**
   ```python
   import sys, joblib
