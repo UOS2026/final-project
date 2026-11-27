@@ -8,7 +8,11 @@ this README, `index.csv`, `reproduce_models.ipynb` (which rebuilds the stage-2 f
 
 ## 최종 RF (`final_rf/`)
 
-팀 최종 모델로 쓰는 랜덤 포레스트다. `results/rf_focus`의 RF 설정 288개 중 평균 val AUROC가 가장 높은 것을 골랐다.
+> **11-28 결정: 메인 결과는 누수를 제거한 입력으로 낸다** (`results/RESULTS_SUMMARY.md`의 Decided 절).
+> 아래 모델은 노트북 원래 입력으로 학습한 것이라 참고용이 됐다. 누수 제거 입력의 val AUROC는 .659다.
+> 누수 제거 최종 모델은 무엇으로 할지 정한 뒤 따로 저장한다.
+
+노트북 원래 입력으로 만든 팀 최종 모델 후보(11-27)인 랜덤 포레스트다. `results/rf_focus`의 RF 설정 288개 중 평균 val AUROC가 가장 높은 것을 골랐다.
 
 - **모델**
   - 피처: F3에 IQ 편차 변수 7개를 더한 168개다.

@@ -126,19 +126,23 @@ Validation only.
   xRFM .611, HGNN .614 (best configurations).
 
 ## Open team decisions
-- **Leak-free comparison (11-28).** Which model takes the single test run on 12/7?
-  - (a) Keep the final RF and report its leak-free number next to it.
-  - (b) Make the leak-free rank average of GLM + RF (.675) the main model, compared with the leak-free baseline (.564).
-  - (c) Test both, once each, as compared models.
+- **Which leak-free model takes the single test run on 12/7.** Leak-free inputs are decided. The candidates, all chosen without validation selection, are:
+  - (a) rank average of the GLM average, the pattern submodels and the RF, 1/3 each: .680 ± .035
+  - (b) the RF recipe alone: .659 ± .028
 
-  See `leakfree_rerun_note.md`.
+  See `leakfree_rerun_note.md` §3b–3c.
 - **SRS (stage 8) and DSM-IV-TR subtype (stage 13) as training-only targets.** Neither is ever a feature, but both touch columns the team excluded. Neither changes the ensemble.
 - **Medication status (stage 15).** It is almost a label proxy: 134 of 136 medicated subjects are ASD. Use it, if at all, as a sensitivity analysis only.
 - **ABIDE II.** It is allowed only as a separate, clearly labelled experiment, and needs the user's NITRC login.
 - **The test run on 12/7.** The team chose the RF as the final model (11-27), so the saved final RF gets the single test run. Whether the grand ensemble is also tested once, as a compared model, is still open.
 
 ## Decided
-- **IQ test-type columns (11-27).** At some sites the IQ test depended on the diagnosis (UCLA_1, UCLA_2, UM_1, SBL, TRINITY). Without these columns the final RF gives .655 ± .030 instead of .680 (5/5 seeds lower, p = .006). The columns are notebook inputs and the baseline uses them too, so the final model stays as it is. Reports give both numbers: ".680 with all notebook inputs, .655 without the IQ test-type columns". See `ablation_testtype_note.md` (5b84da6).
+- **Leak-free inputs are the main setting (11-28, the user's decision; supersedes the 11-27 entry below).**
+  - Every main result, the final model and the 12/7 test use the leak-free inputs of `leakage_note.md`. They are built by `scripts/leakfree.py`, with the rule fit on each seed's training rows.
+  - Numbers on the original notebook inputs are kept as a reference column only.
+  - Like-for-like comparisons use the leak-free baseline (.564 val). The official notebook baseline (.638 val, .632 test) is reported next to it.
+  - Still open: which leak-free model takes the test run (see Open team decisions).
+- **IQ test-type columns (11-27), superseded on 11-28.** At some sites the IQ test depended on the diagnosis (UCLA_1, UCLA_2, UM_1, SBL, TRINITY). Without these columns the final RF gives .655 ± .030 instead of .680 (5/5 seeds lower, p = .006). The columns are notebook inputs and the baseline uses them too, so the final model stays as it is. Reports give both numbers: ".680 with all notebook inputs, .655 without the IQ test-type columns". See `ablation_testtype_note.md` (5b84da6).
 
 ## Conclusion so far
 - Every axis has been tried: features, imputers, models, graphs, diffusion, augmentation, distillation, labels, ensembling, classical statistics and four 2026 NeurIPS / ICML methods. All of them saturate at val AUROC .67–.69.
