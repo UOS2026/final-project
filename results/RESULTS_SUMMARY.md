@@ -15,7 +15,7 @@ Updated 2026-11-27 by the session that owns `progress_report/`. It collects the 
 | baseline: zero fill + MLP (notebook) | .638 ± .028 | .622 | test .585 acc / .632 AUROC (the only test run) |
 | **grand ensemble: plain average of all 2,001 stage-3 configurations** | **.685 ± .013** | .623 | none; 5/5 seeds up, paired p = .024 |
 | ensemble of the family winners, chosen by OOF on training rows | .681 ± .017 | .625 | training labels only; p = .012 |
-| **final RF** (F3 + IQ-deviation features, MissForest, leaf 5, sqrt, max_samples .5, entropy) | .680 ± .026 | .631 | best of 288 by validation, so slightly optimistic. Saved in Release `models-final-rf` (1aa187e). |
+| **final RF** (F3 + IQ-deviation features, MissForest, leaf 5, sqrt, max_samples .5, entropy) | .680 ± .026 | .631 | best of 288 by validation, so slightly optimistic. Saved in Release `models-final-rf` (1aa187e). Without the IQ test-type columns: .655 ± .030 (sensitivity, reported alongside; `ablation_testtype_note`). |
 | CatBoost (best single model) | .687 ± .017 | .612 | chosen by validation, so optimistic; chosen by OOF instead it gives .669 |
 | top-5 family ensemble | .698 ± .018 | .631 | chosen by validation, so optimistic |
 | quadratic-IQ GLM (7 slopes) | .679 ± .056 | **.644** | best classical model; unstable across seeds |
@@ -65,6 +65,9 @@ Its session saved `results/s14/*.csv` and `*_preds.pkl` on 11-25 but wrote no no
 - **Medication status (stage 15).** It is almost a label proxy: 134 of 136 medicated subjects are ASD. Use it, if at all, as a sensitivity analysis only.
 - **ABIDE II.** It is allowed only as a separate, clearly labelled experiment, and needs the user's NITRC login.
 - **The test run on 12/7.** The team chose the RF as the final model (11-27), so the saved final RF gets the single test run. Whether the grand ensemble is also tested once, as a compared model, is still open.
+
+## Decided
+- **IQ test-type columns (11-27).** At some sites the IQ test depended on the diagnosis (UCLA_1, UCLA_2, UM_1, SBL, TRINITY). Without these columns the final RF gives .655 ± .030 instead of .680 (5/5 seeds lower, p = .006). The columns are notebook inputs and the baseline uses them too, so the final model stays as it is. Reports give both numbers: ".680 with all notebook inputs, .655 without the IQ test-type columns". See `ablation_testtype_note.md` (5b84da6).
 
 ## Conclusion so far
 - Every axis has been tried: features, imputers, models, graphs, diffusion, augmentation, distillation, labels, ensembling and classical statistics. All of them saturate at val AUROC .67–.69.

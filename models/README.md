@@ -23,6 +23,11 @@ this README, `index.csv`, `reproduce_models.ipynb` (which rebuilds the stage-2 f
   - seed별 AUROC: .661 / .656 / .670 / .717 / .698.
   - 기존 RF(`01_rf_F3_miceclip`)는 .673 / .632다.
   - 288개 중 최댓값이라 조금 낙관적이다. 기존 RF보다 높은 seed는 5개 중 3개다.
+  - **민감도 (함께 보고한다)**: IQ 검사 종류 열을 빼면 AUROC가 .655 ± .030이다.
+    - 뺀 열은 원-핫 34개와 결측 표시 3개다.
+    - seed 5개 모두 낮아졌다.
+    - 일부 사이트에서 검사 종류가 진단에 따라 달랐다.
+    - 이 열은 노트북 입력이어서 모델은 그대로 둔다(팀 결정 11-27). 근거는 `results/ablation_testtype_note.md`에 있다.
 - **파일**: `final_rf/seed{0..4}.joblib`이다.
   - 파일 하나가 23 MB, 다섯 개 합쳐 115 MB다.
   - git에는 `final_rf/index.csv`만 있다.
