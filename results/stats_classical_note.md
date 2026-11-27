@@ -108,7 +108,7 @@ The quadratic GLM scores by seed: .617 / .729 / .644 / .745 / .660. It is good o
   - In the interaction GLM, VIQ·FIQ is the only term significant in 3 of 5 seeds.
 - **A 7-slope quadratic GLM is the best classical model** (.675–.679).
   - It comes within .01 of CatBoost (.687) and the grand ensemble (.685).
-  - Its accuracy (.644) is the highest of any model so far, but the seed-to-seed spread is large (SD .056).
+  - Its accuracy (.644) is higher than the grand ensemble (.623) and CatBoost (.612), but the seed-to-seed spread is large (SD .056).
 
 ### Exploratory blend with the grand ensemble
 Averaging the rank of the quadratic-GLM predictions with the 1,914-config stage-3 grand ensemble gives .695 at weight .25 and .697 at weight .5.
