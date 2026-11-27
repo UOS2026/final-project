@@ -137,7 +137,7 @@ rank-averaged with equal weights. The sets were fixed beforehand:
 | all families minus statistics | 23 / 23 | .683 | .639 | −.041 |
 
 - **More is not better.** Leak-free, the average over all 25 families (.647) is well below the 3-member S + T (.680). Weak, correlated families dilute the strong ones.
-- **The statistics are the members that add information.** Every set is better with S than without it. With all families: +.008 leak-free, +.007 original. The quadratic-IQ GLM captures the unequal IQ spread, which the trees use only indirectly.
+- **The statistics are the members that add information.** Every set is better with S than without it. With all families: +.008 leak-free, +.004 original. The quadratic-IQ GLM captures the unequal IQ spread, which the trees use only indirectly.
 - **The boosters add something only on the original inputs.** There S + T + B gives .699. Leak-free they add nothing: .681 vs .680. Part of their contribution was the leak.
 - These sets are compared on validation, so naming the best of the seven is mildly optimistic. The conclusion that adding more is not better holds on both inputs.
 
