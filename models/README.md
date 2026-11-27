@@ -26,6 +26,20 @@ this README, `index.csv`, `reproduce_models.ipynb` (which rebuilds the stage-2 f
 - **파일**: `final_rf/seed{0..4}.joblib`이다.
   - 파일 하나가 23 MB, 다섯 개 합쳐 115 MB다.
   - git에는 `final_rf/index.csv`만 있다.
+- **받기**: private GitHub Release [**models-final-rf**](https://github.com/UOS2026/final-project/releases/tag/models-final-rf)에 zip 하나(113 MB)로 올려 두었다.
+  - zip을 `models/final_rf/`에 풀면 된다.
+  - 2026-11-27에 다시 받아서 확인했다. zip과 joblib 5개 모두 PC 원본과 sha256이 같다.
+  ```powershell
+  gh release download models-final-rf -R UOS2026/final-project -D models/zips
+  Expand-Archive models/zips/abide_rf_final_F3iqdev_missforest.zip -DestinationPath models/final_rf -Force
+  ```
+  ```bash
+  gh release download models-final-rf -R UOS2026/final-project -D models/zips
+  unzip -o models/zips/abide_rf_final_F3iqdev_missforest.zip -d models/final_rf
+  ```
+  - UBAI에는 `gh`가 없고 저장소가 private라 `wget`으로는 받을 수 없다. 두 가지 방법이 있다.
+    1. PC에서 받아 `scp`로 올린다.
+    2. 아래 명령으로 다시 만든다.
 - **만들기**: final/에서 아래 명령을 실행한다. CPU로 약 1분 걸린다.
   ```bash
   python -I scripts/save_final_rf.py data_option3/abide.csv models
