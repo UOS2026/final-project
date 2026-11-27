@@ -40,55 +40,12 @@ import abide_lab as L  # noqa: E402
 from run_rf_focus import FEAT, apply_iqdev, iqdev_stats  # noqa: E402
 from run_val_grid import FEATURES  # noqa: E402
 
-K = 2
-TT = ('FIQ_TEST_TYPE', 'VIQ_TEST_TYPE', 'PIQ_TEST_TYPE')
-QC = ('anat_', 'func_', 'qc_')
+from leakfree import QC, TT, detect_cells, harmonise, keep  # noqa: E402,F401
+
 RF_VARIANTS = ('full', 'no_tt', 'harmonised', 'harmonised_no_tt', 'harmonised_noqc', 'strict')
 BASE_VARIANTS = ('full', 'no_tt', 'harmonised', 'harmonised_no_tt')
 HARM = ('harmonised', 'harmonised_no_tt', 'harmonised_noqc', 'strict')
 NO_TT = ('no_tt', 'harmonised_no_tt', 'strict')
-
-
-def process_state(df, col):
-    if col in TT:
-        return L._clean_cat(df[col]).str.lower().fillna('MISSING').astype(str).to_numpy()
-    miss = L._clean_cat(df[col]).isna() if df[col].dtype == object else df[col].isna()
-    return np.where(miss.to_numpy(), 'MISSING', 'OBSERVED')
-
-
-def detect_cells(df, y, rows, k=K):
-    """(site, column) pairs whose process state is exclusive to one group, from the given (training) rows only."""
-    num, cat = L.column_lists(df)
-    site = L._clean_cat(df['SITE_ID']).astype(str).to_numpy()
-    cells = []
-    for col in num + cat:
-        if col == 'SITE_ID':
-            continue
-        d = pd.DataFrame({'st': process_state(df, col)[rows], 'site': site[rows], 'y': y[rows]})
-        for s, g in d.groupby('site'):
-            n_by = g.y.value_counts()
-            for state, gg in g.groupby('st'):
-                c = gg.y.value_counts()
-                if any(c.get(a, 0) >= k and c.get(b, 0) == 0 and n_by.get(b, 0) >= k for a, b in ((1, 0), (0, 1))):
-                    cells.append((s, col, state))
-    return cells
-
-
-def harmonise(df, cells):
-    out = df.copy()
-    site = L._clean_cat(df['SITE_ID']).astype(str)
-    for s, col, _ in cells:
-        out.loc[site == s, col] = np.nan
-    return out
-
-
-def keep(cols, drop_tt, drop_qc):
-    def bad(c):
-        base = c[5:] if c.startswith('MISS_') else c
-        if drop_tt and base.startswith(TT):
-            return True
-        return drop_qc and base.startswith(QC)
-    return [c for c in cols if not bad(c)]
 
 
 def run_rf(df, y, variant, seed):

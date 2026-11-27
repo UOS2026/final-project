@@ -1,0 +1,124 @@
+# Leak-free rerun of every model family (validation only)
+
+Written 2026-11-28. All numbers are **validation** AUROC, mean ± sd over seeds 0–4, inductive. **No test numbers.**
+
+**Inputs.** Every run uses the leak-free inputs of `leakage_note.md`:
+- Per seed, a rule on the 222 training rows blanks each site × column whose missingness or IQ-test name belongs to one diagnosis only.
+- All three IQ test-type columns are dropped.
+- Code: `scripts/leakfree.py`; `ABIDE_LEAKFREE=1` switches the runners to these inputs.
+
+**Runs.**
+
+| what | where | code |
+|---|---|---|
+| stage-3 grid, kNN/mean, GRAPE- and diffusion-imputer grids, stage-9 families, HGNN | UBAI CPU | `ubai/leakfree_cpu.sbatch` → `run_val_improve.py` |
+| TabPFN v2, TabICL v2 | UBAI GPU | `ubai/leakfree_gpu.sbatch` |
+| GRAPE classifier g3 | UBAI GPU | `ubai/leakfree_grape.sbatch` → `run_grape_leakfree.py` |
+| pytabkit models | UBAI CPU | `ubai/leakfree_new.sbatch` |
+| classical statistics | PC | `run_stats.py`, `run_stats2.py`, `run_stats3.py` |
+
+- Summaries come from `run_posthoc.py` and `scripts/summarize_leakfree.py`.
+- Raw outputs are in `results/leakfree/*`; the tables below are in `results/leakfree/summary/`.
+
+## 1. Headline (leak-free)
+
+| model | val AUROC | seeds above baseline | vs baseline p | vs final RF | per seed |
+|---|---|---|---|---|---|
+| notebook baseline (zero fill + MLP) | .564 ± .033 | — | — | −.095 (p = .017) | .619 / .548 / .570 / .532 / .551 |
+| final RF recipe (F3 + IQ deviation, MissForest) | .659 ± .028 | 5/5 | .017 | — | .642 / .630 / .651 / .700 / .672 |
+| quadratic-IQ GLM, plain average of its 12 variants (no selection) | .670 ± .041 | 5/5 | .029 | +.011 (p = .56) | .629 / .703 / .626 / .715 / .676 |
+| **rank average: GLM average + final RF** (weight .5, fixed beforehand) | **.675 ± .034** | 5/5 | .018 | +.016 (p = .16) | .642 / .678 / .646 / .725 / .686 |
+| pattern submodels of the quadratic GLM (no imputation) | .676 ± .043 | 5/5 | .025 | +.017 (p = .45) | .629 / .722 / .661 / .720 / .647 |
+| stage-3 grand ensemble (plain average of the 2,001 configurations) | .641 ± .013 | 5/5 | .009 | −.019 (p = .15) | .635 / .622 / .656 / .645 / .643 |
+| rank average: GLM average + stage-3 grand | .669 ± .024 | 5/5 | .014 | +.010 (p = .35) | |
+| best by validation (optimistic): ensemble of the top-3 families + TabPFN | .670 ± .018 | 5/5 | | | |
+| best single by validation (optimistic): LightGBM, F3 + MICE | .660 ± .030 | 5/5 | | | |
+
+- Nothing differs significantly from the final RF (p ≥ .15).
+- Every row beats the leak-free baseline on 5/5 seeds (p ≤ .03).
+
+## 2. Every family: original inputs vs leak-free
+
+The table has three columns per condition:
+- **mean**: mean over configurations, no selection.
+- **avg ens**: AUROC of the plain average of the family's configurations, no selection.
+- **best**: the configuration chosen on validation, so optimistic.
+
+Rows are taken from `summary/family_summary.csv`.
+
+| family | n | mean, original → leak-free | avg ens, original → leak-free | best, original → leak-free |
+|---|---|---|---|---|
+| CatBoost (stage-3 grid) | 351 | .660 → .619 | .697 → .659 | .687 → .654 |
+| LightGBM | 288 | .647 → .630 | .684 → .663 | .682 → .660 |
+| XGBoost | 468 | .646 → .631 | .683 → .663 | .673 → .658 |
+| RandomForest | 426 | .653 → .620 | .677 → .641 | .673 → .648 |
+| ExtraTrees | 228 | .646 → .591 | .658 → .600 | .666 → .629 |
+| TabPFN v2 | 18 | .653 → .618 | .669 → .633 | .669 → .643 |
+| MLP | 195 | .633 → .577 | .653 → .593 | .657 → .606 |
+| logistic regression | 135 | .615 → .576 | .642 → .592 | .651 → .624 |
+| TabICL v2 | 18 | .660 → .620 | .676 → .634 | .673 → .641 |
+| GRAPE classifier (g3) | 48 | .658 → .601 | .671 → .617 | .680 → .627 |
+| SVM / GP / kNN / LDA / TabM-lite | 6–24 | .624–.643 → .586–.610 | .640–.656 → .598–.624 | .641–.660 → .605–.631 |
+| boosters with kNN / mean imputers | 96–144 | .638–.660 → .624–.632 | .665–.689 → .656–.658 | .658–.683 → .651–.657 |
+| boosters with GRAPE / diffusion imputers | 96–168 | .647–.655 → .617–.626 | .682–.690 → .657–.660 | .669–.679 → .650–.652 |
+| **pooled grand ensemble, all families** | 3,747 / 3,831 | | **.683 → .639** | |
+
+### New models (first run here, leak-free)
+
+| model | configs | mean | best |
+|---|---|---|---|
+| TabM, official (pytabkit `TabM_D`, ICLR 2025) | 6 | .633 | .653 |
+| MLP-PLR (pytabkit) | 6 | .627 | .654 |
+| FT-Transformer (pytabkit) | 6 | .627 | .648 |
+| RealTabR (pytabkit) | 6 | .610 | .632 |
+| RealMLP (pytabkit `RealMLP_TD`, NeurIPS 2024) | 6 | .612 | .618 |
+| xRFM (pytabkit) | 6 | .596 | .611 |
+| HGNN, inductive (`scripts/hgnn_lite.py`, after Feng et al. AAAI 2019) | 48 | .564 (avg ens .592) | .614 |
+
+- Each pytabkit model is run with its tuned defaults on 3 feature sets × 2 imputers.
+- HGNN covers kNN or kNN + attribute hyperedges, k 5 / 10, hidden 32 / 64.
+- On the original inputs these models are a reference run in `results/newmodels`.
+
+## 3. Further statistical methods (`run_stats3.py`, original → leak-free)
+
+Every internal choice is made on the training rows: fractional-polynomial powers, shrinkage, weights.
+
+| method | original | leak-free | note |
+|---|---|---|---|
+| quadratic-IQ GLM, F1 + median (best of 12 variants by validation) | .679 | .675 | stats2 reference, reproduced exactly |
+| plain average of the 12 GLM variants | .671 | .670 | no selection |
+| BIC-weighted average / variant chosen by training OOF AUROC | .670 / .644 | .664 / .651 | training-based weighting does not beat equal weights |
+| pattern submodels (Mercaldo & Blume 2020), no imputation | .680 | .676 | 7 patterns, no fallback needed |
+| regularised discriminant analysis (Friedman 1989), median, 4 key variables | .680 | .675 | chooses separate class covariances (λ = 0, γ = .3) |
+| multivariable fractional polynomials, median, 6 / 4 variables | .665 / .646 | .664 / .660 | mostly picks linear terms, so it misses the IQ curvature |
+| Gaussian generative model, missing values integrated out (EM), 4 / 6 variables | .665 / .657 | .664 / .654 | chooses separate class covariances (λ = 0) |
+| rank average: GLM average + final RF | .685 | .675 | |
+| final RF recipe (same run) | .680 | .659 | |
+
+With MICE-clip in place of median imputation, every GLM-type model is .02–.04 lower, on both inputs.
+
+## 4. Reading
+
+- **Every family loses .02–.06 once the process leakage is gone.**
+  - The boosters lose least (XGBoost / LightGBM about −.02).
+  - MLP, logistic regression, ExtraTrees, SVM, GRAPE and TabICL lose most (−.04 to −.06).
+  - Those models leaned on the IQ test-type one-hots and the site-specific missingness. The baseline (−.074) is the extreme case.
+- **The selection-free grand ensembles fall furthest**: .685 → .641 for stage 3, .683 → .639 pooled. Averaging thousands of configurations now averages in many weak, leak-dependent ones. Per family, the plain averages of the boosters (.659–.663) stay above the grand ensemble.
+- **Without the leak, the simple statistical model is as good as anything.**
+  - The quadratic-IQ GLM barely moves (.671 → .670 averaged). It uses only VIQ, FIQ, PIQ and head motion.
+  - Its rank average with the final RF (.675 ± .034) and the pattern submodels (.676) are the best leak-free numbers obtained without validation selection.
+  - None of them is significantly above the final RF (.659).
+- **The structure agrees with the unequal-variance view.** RDA and the Gaussian generative model both choose separate class covariances, which is the quadratic log-likelihood ratio of two normals with different spreads. Neither beats the 7-slope GLM.
+- **New deep tabular models and HGNN stay below the boosters.** The graph structure hurts here, as it did with GRAPE and GNNmim.
+- **Gain over the baseline, like for like:**
+  - leak-free: +.095 (final RF) to +.11 (GLM + RF rank average)
+  - original inputs: +.042
+
+## 5. Open (team decision)
+
+Which model takes the single test run on 12/7? Some options:
+- (a) Keep the final RF as decided on 11-27, and report it next to its leak-free number.
+- (b) Make the leak-free rank average of GLM + RF the main model, with the leak-free baseline as its comparator.
+- (c) Test both as compared models, each once.
+
+This note does not choose.

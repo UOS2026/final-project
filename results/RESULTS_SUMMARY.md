@@ -101,10 +101,36 @@ whether it was measured, depends on the diagnosis.
 The baseline depends on the leak far more (−.074) than the final RF does (−.021). QC and motion are confounds,
 not leakage. Removing them changes the leak-free RF by −.003 on average, with unstable seeds.
 
+## Leak-free rerun of every family (11-28)
+
+Full write-up: `leakfree_rerun_note.md`. Every stage-3/3c/3d/9 family, TabPFN, TabICL, GRAPE, the classical
+statistics, six new deep tabular models (pytabkit) and an inductive HGNN were rerun on the leak-free inputs.
+Validation only.
+
+| validation AUROC | original inputs | leak-free |
+|---|---|---|
+| notebook baseline | .638 | .564 |
+| final RF recipe | .680 | .659 |
+| stage-3 grand ensemble (2,001 configs, no selection) | .685 | .641 |
+| quadratic-IQ GLM, average of 12 variants (no selection) | .671 | .670 |
+| **rank average: GLM average + final RF** (weight .5 fixed) | .685 | **.675 ± .034** (5/5 seeds above baseline) |
+| pattern submodels of the GLM (no imputation) | .680 | .676 |
+| best family average (LightGBM / XGBoost, no selection) | .684 / .683 | .663 / .663 |
+| best by validation (top-3 families + TabPFN; optimistic) | .697 | .670 |
+
+- Every family loses .02–.06. The boosters lose least; MLP, LR, ExtraTrees, SVM, GRAPE and TabICL lose most.
+- Without the leak, the 7-slope GLM, which uses only IQ and head motion, is as good as any model. None of the
+  leak-free rows differs significantly from the final RF (p ≥ .15).
+- New models stay below the boosters, leak-free: TabM .653, MLP-PLR .654, FT-T .648, RealTabR .632, RealMLP .618,
+  xRFM .611, HGNN .614 (best configurations).
+
 ## Open team decisions
-- **Leak-free comparison (11-28).** Should the leak-free RF become the main model? Or should it, together with
-  the leak-free baseline, be tested once on 12/7 as a compared pair next to the final RF? The leakage note
-  suggests reporting both comparisons.
+- **Leak-free comparison (11-28).** Which model takes the single test run on 12/7?
+  - (a) Keep the final RF and report its leak-free number next to it.
+  - (b) Make the leak-free rank average of GLM + RF (.675) the main model, compared with the leak-free baseline (.564).
+  - (c) Test both, once each, as compared models.
+
+  See `leakfree_rerun_note.md`.
 - **SRS (stage 8) and DSM-IV-TR subtype (stage 13) as training-only targets.** Neither is ever a feature, but both touch columns the team excluded. Neither changes the ensemble.
 - **Medication status (stage 15).** It is almost a label proxy: 134 of 136 medicated subjects are ASD. Use it, if at all, as a sensitivity analysis only.
 - **ABIDE II.** It is allowed only as a separate, clearly labelled experiment, and needs the user's NITRC login.
@@ -115,5 +141,7 @@ not leakage. Removing them changes the leak-free RF by −.003 on average, with 
 
 ## Conclusion so far
 - Every axis has been tried: features, imputers, models, graphs, diffusion, augmentation, distillation, labels, ensembling, classical statistics and four 2026 NeurIPS / ICML methods. All of them saturate at val AUROC .67–.69.
-- The selection-free grand ensemble (.685) has not been beaten significantly.
+- The selection-free grand ensemble (.685) has not been beaten significantly on the original inputs.
+- On the leak-free inputs (11-28) everything falls by .02–.06. The grand ensemble drops to .641, and the
+  simple quadratic-IQ GLM (.670), alone or rank-averaged with the RF (.675), is as good as any model.
 - The learning curves point to the 222 labelled training subjects as the limit.

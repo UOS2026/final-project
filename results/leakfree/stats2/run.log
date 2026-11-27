@@ -1,0 +1,21 @@
+[Parallel(n_jobs=12)]: Using backend LokyBackend with 12 concurrent workers.
+[Parallel(n_jobs=12)]: Done  50 out of  60 | elapsed:   19.5s remaining:    3.8s
+[Parallel(n_jobs=12)]: Done  60 out of  60 | elapsed:   39.5s finished
+                feat      imp   harm           model            hp   auc    sd   acc  n
+            F1 clean   median   none        glm_quad            {} 0.675 0.051 0.636  5
+            F1 clean   median   none   glm_quad_full            {} 0.658 0.045 0.620  5
+            F1 clean miceclip combat         qda_key            {} 0.652 0.049 0.601  5
+            F1 clean   median   none       rcs_inter   {"C": 0.03} 0.645 0.021 0.620  5
+F3 clean+ind+derived miceclip   none          kde_nb    {"q": 0.2} 0.641 0.073 0.598  5
+            F1 clean   median   none       glm_inter            {} 0.635 0.028 0.605  5
+            F1 clean      mi5   none            sgam    {"C": 0.1} 0.634 0.011 0.612  5
+F3 clean+ind+derived   median   none         glm_pre            {} 0.618 0.025 0.586  5
+F3 clean+ind+derived miceclip   none       firth_pre            {} 0.618 0.020 0.579  5
+F3 clean+ind+derived   median   none        glmm_pre {"tau2": 0.1} 0.616 0.023 0.583  5
+F3 clean+ind+derived   median combat           plsda      {"k": 1} 0.604 0.021 0.572  5
+F3 clean+ind+derived   median combat             pcr      {"k": 3} 0.602 0.034 0.568  5
+            F1 clean      mi5 combat        glmm_aic {"tau2": 0.1} 0.601 0.026 0.595  5
+            F1 clean      mi5 combat firth_quad_full            {} 0.601 0.027 0.598  5
+            F1 clean      mi5 combat       firth_aic            {} 0.601 0.027 0.598  5
+            F1 clean   median combat           bayes   {"s": 0.25} 0.592 0.028 0.568  5
+            F1 clean   median combat           lasso    {"C": 0.3} 0.591 0.028 0.572  5

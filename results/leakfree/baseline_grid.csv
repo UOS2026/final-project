@@ -1,0 +1,6 @@
+feat,imp,fit_on,model,hp,seed,val_auc,val_acc
+F0 baseline,zero,train,mlp,{},0,0.618699780861943,0.5990990990990991
+F0 baseline,zero,train,mlp,{},1,0.5478084415584416,0.5765765765765766
+F0 baseline,zero,train,mlp,{},2,0.5700980392156864,0.5765765765765766
+F0 baseline,zero,train,mlp,{},3,0.5318561805048292,0.5315315315315315
+F0 baseline,zero,train,mlp,{},4,0.5514018691588786,0.5675675675675675

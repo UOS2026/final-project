@@ -11,6 +11,9 @@ Usage:
             gpu             TabPFN on the GPU (imputers none / miceclip / missforest)
             gpu_icl         TabICL v2 on the GPU (same imputers)
             cpu9:<imputer>  SVM / GP / kNN / LDA / TabM-style MLP (CPU9_MODELS)
+            hgnn:<imputer>  inductive hypergraph network after HGNN (HGNN_MODELS)
+            ptk:<imputer>   RealMLP / TabM / FT-Transformer / RealTabR / MLP-PLR / xRFM from pytabkit (PTK_MODELS)
+    ABIDE_LEAKFREE=1 in the environment: leak-free inputs (scripts/leakfree.py, results/leakage_note.md)
             smoke           tiny local check (seed 0, one feature, rf + lgbm)
             smoke_srv       tiny server check (seed 0, CatBoost + TabPFN)
             lc:<imputer>    learning curve (25/50/75/100 % of the training split)
@@ -87,10 +90,22 @@ CPU9_MODELS = {  # stage 9b: model families not tried before (group 'cpu9:<imput
     'lda': [{}],
     'tabm': [{'hidden': h, 'dropout': dr} for h in (128, 256) for dr in (0.1, 0.3)],
 }
+HGNN_MODELS = {  # inductive hypergraph network (group 'hgnn:<imputer>'; scripts/hgnn_lite.py)
+    'hgnn': [{'edges': e, 'k': k, 'hidden': h} for e in ('knn', 'knn+bin') for k in (5, 10) for h in (32, 64)],
+}
+PTK_MODELS = {m: [{}] for m in ('realmlp', 'tabm_d', 'ftt', 'realtabr', 'mlpplr', 'xrfm')}  # group 'ptk:<imputer>'
 GPU_IMPUTERS = ['none', 'miceclip', 'missforest']
 
 
 def features(L, df, feat, tr):
+    import leakfree as LF
+    if LF.enabled():  # ABIDE_LEAKFREE=1: remove measurement-process leakage (rule fit on the training rows)
+        X, y = _features(L, LF.leakfree_df(df, tr), feat, tr)
+        return X[LF.leakfree_cols(X.columns)], y
+    return _features(L, df, feat, tr)
+
+
+def _features(L, df, feat, tr):
     if feat in SUBSETS:
         X, y = L.preprocess_v2(df, **FEATURES['F3 clean+ind+derived'])
         return X[[c for c in X.columns if SUBSETS[feat](c)]], y
@@ -310,6 +325,14 @@ def main():
         imp = group.split(':', 1)[1]
         jobs = [(f, imp, s, CPU9_MODELS) for f in FEATURES for s in range(5)]
         tag = f'cpu9_{imp}'
+    elif group.startswith('hgnn:'):
+        imp = group.split(':', 1)[1]
+        jobs = [(f, imp, s, HGNN_MODELS) for f in FEATURES for s in range(5)]
+        tag = f'hgnn_{imp}'
+    elif group.startswith('ptk:'):
+        imp = group.split(':', 1)[1]
+        jobs = [(f, imp, s, PTK_MODELS) for f in FEATURES for s in range(5)]
+        tag = f'ptk_{imp}'
     elif group == 'gpu_icl':
         jobs = [(f, i, s, ICL_MODELS) for f in FEATURES for i in GPU_IMPUTERS for s in range(5)]
         tag = 'gpu_tabicl'
