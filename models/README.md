@@ -3,7 +3,46 @@
 The `.joblib` model files are **not in git** (several are ~110 MB, 1.9 GB in total; GitHub refuses files over 100 MB).
 They are attached, one zip per model, to the private GitHub Release
 [**models-stage2**](https://github.com/UOS2026/final-project/releases/tag/models-stage2). In git, this folder holds only
-three files: this README, `index.csv`, and `reproduce_models.ipynb`, which rebuilds the same files from scratch.
+this README, `index.csv`, `reproduce_models.ipynb` (which rebuilds the stage-2 files from scratch) and
+`final_rf/index.csv`.
+
+## 최종 RF (`final_rf/`)
+
+팀 최종 모델로 쓰는 랜덤 포레스트다. `results/rf_focus`의 RF 설정 288개 중 평균 val AUROC가 가장 높은 것을 골랐다.
+
+- **모델**
+  - 피처: F3에 IQ 편차 변수 7개를 더한 168개다.
+    - FIQ·VIQ·PIQ마다 |z|와 z²를 넣는다. z는 학습셋 TC의 평균과 표준편차로 만든다.
+    - VIQ×FIQ를 하나 더 넣는다.
+  - 결측값 처리: MissForest.
+  - 모델: `RandomForestClassifier(n_estimators=1000, min_samples_leaf=5, max_features='sqrt', max_samples=0.5, criterion='entropy')`.
+- **학습 방식**
+  - imputer, IQ 편차 통계, 포레스트는 모두 seed별 학습셋 222명으로만 학습했다.
+  - val은 점수만 냈다. 테스트셋은 아직 쓰지 않았다.
+- **val 점수**: AUROC **.680 ± .026**, 정확도 .631이다.
+  - seed별 AUROC: .661 / .656 / .670 / .717 / .698.
+  - 기존 RF(`01_rf_F3_miceclip`)는 .673 / .632다.
+  - 288개 중 최댓값이라 조금 낙관적이다. 기존 RF보다 높은 seed는 5개 중 3개다.
+- **파일**: `final_rf/seed{0..4}.joblib`이다.
+  - 파일 하나가 23 MB, 다섯 개 합쳐 115 MB다.
+  - git에는 `final_rf/index.csv`만 있다.
+- **만들기**: final/에서 아래 명령을 실행한다. CPU로 약 1분 걸린다.
+  ```bash
+  python -I scripts/save_final_rf.py data_option3/abide.csv models
+  ```
+  - 2026-11-27에 PC(Windows)에서 만들었다.
+  - 다섯 seed 모두 `results/rf_focus/rf_focus_val.csv`의 val 점수와 정확히 같았다.
+  - 다시 불러온 파일도 같은 예측을 냈다.
+  - UBAI(Linux)에서 같은 값이 나오는지는 확인하지 않았다.
+- **불러오기**
+  ```python
+  import sys, joblib
+  sys.path.insert(0, 'scripts')
+  import abide_lab as L, save_final_rf as F
+  b = joblib.load('models/final_rf/seed0.joblib')
+  p_asd = F.predict_bundle(b, L.load_raw('data_option3/abide.csv'), b['val_idx'])   # val의 P(ASD)
+  ```
+  테스트 행(`random_split(1112, seed)[2]`)은 최종 보고 때 한 번만 점수를 낸다.
 
 ## 모델을 얻는 두 가지 방법 (팀원용 요약)
 

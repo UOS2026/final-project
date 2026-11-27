@@ -35,19 +35,27 @@ GRID = [dict(leaf=lf, mf=mf, ms=ms, cw=cw, crit=cr)
 IQ = ('FIQ', 'VIQ', 'PIQ')
 
 
-def add_iqdev(Z, cols, tr, y):
-    """Append |z|, z^2 for each IQ column (z from training TC rows) and VIQ*FIQ. NaN stays NaN."""
+def iqdev_stats(Z, cols, tr, y):
+    """Mean and SD of each IQ column over the training TC rows: {col: (mu, sd)}."""
     tc = tr[y[tr] == 0]
+    return {c: (float(np.nanmean(Z[tc, cols.index(c)])), float(np.nanstd(Z[tc, cols.index(c)]) + 1e-9)) for c in IQ}
+
+
+def apply_iqdev(Z, cols, st):
+    """Append |z|, z^2 for each IQ column (z = (x - mu) / sd from iqdev_stats) and VIQ*FIQ. NaN stays NaN."""
     extra, names = [], []
     for c in IQ:
-        v = Z[:, cols.index(c)]
-        mu, sd = np.nanmean(v[tc]), np.nanstd(v[tc]) + 1e-9
-        z = (v - mu) / sd
+        mu, sd = st[c]
+        z = (Z[:, cols.index(c)] - mu) / sd
         extra += [np.abs(z), z * z]
         names += [f'{c}_absz', f'{c}_z2']
     extra.append(Z[:, cols.index('VIQ')] * Z[:, cols.index('FIQ')])
     names.append('VIQxFIQ')
     return np.column_stack([Z] + extra), cols + names
+
+
+def add_iqdev(Z, cols, tr, y):
+    return apply_iqdev(Z, cols, iqdev_stats(Z, cols, tr, y))
 
 
 def fit_one(hp, Ztr, ytr, Zva, yva, seed):

@@ -49,3 +49,7 @@ Each option is compared with the other options held fixed. "Better" is the share
   - None of the gains are significant on 5 seeds × 222 validation subjects.
 - The only option with a consistent direction is the IQ-deviation features: +.007, better in about two thirds of matched pairs.
 - Per-seed scores of the best new configuration: .661 / .656 / .670 / .717 / .698. Stage-2 RF: .670 / .627 / .692 / .685 / .690.
+
+## Saved as the final RF
+- The best configuration is saved as `models/final_rf/seed{0..4}.joblib` by `scripts/save_final_rf.py`. See `models/README.md`.
+- All 5 seeds reproduce the validation scores above exactly.
