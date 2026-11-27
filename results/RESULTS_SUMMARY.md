@@ -122,6 +122,11 @@ Validation only.
 - Every family loses .02–.06. The boosters lose least; MLP, LR, ExtraTrees, SVM, GRAPE and TabICL lose most.
 - Without the leak, the 7-slope GLM, which uses only IQ and head motion, is as good as any model. None of the
   leak-free rows differs significantly from the final RF (p ≥ .15).
+- **Clinical knowledge (11-28, `clinical_priors_note.md`).** Clinicians diagnose from behaviour (DSM-5,
+  ADOS-2, ADI-R), which in ABIDE is the label. The non-behavioural correlates were added as clinically scored
+  features with literature priors: sex, handedness, IQ on norms, VIQ–PIQ gap, WISC-IV PSI/WMI profile, BMI.
+  Their coefficients go in the published direction, but they add nothing. Alone they reach .57–.59; added to the
+  GLM, RF or rank average they change it by −.002 to −.006.
 - New models stay below the boosters, leak-free: TabM .653, MLP-PLR .654, FT-T .648, RealTabR .632, RealMLP .618,
   xRFM .611, HGNN .614 (best configurations).
 
