@@ -2,8 +2,32 @@
 
 The `.joblib` model files are **not in git** (several are ~110 MB, 1.9 GB in total; GitHub refuses files over 100 MB).
 They are attached, one zip per model, to the private GitHub Release
-[**models-stage2**](https://github.com/UOS2026/final-project/releases/tag/models-stage2). This folder in the repo
-holds only this README and `index.csv`.
+[**models-stage2**](https://github.com/UOS2026/final-project/releases/tag/models-stage2). In git, this folder holds only
+three files: this README, `index.csv`, and `reproduce_models.ipynb`, which rebuilds the same files from scratch.
+
+## 모델을 얻는 두 가지 방법 (팀원용 요약)
+
+1. **다시 만들기**. Release를 받을 필요가 없어서 UBAI에서 가장 쉽다.
+   - [`reproduce_models.ipynb`](reproduce_models.ipynb)를 위에서부터 실행한다. 30개 파일(6 모델 × seed 5)이 `models/stage2_inductive/`에 만들어진다.
+   - 필요한 것은 git에 있는 파일뿐이다. CPU로 약 1분, 파일은 25 MB다.
+   - Windows + `requirements.txt` 버전에서는 30개 모두 `index.csv`와 같다.
+   - UBAI(Linux)에서는 MICE imputer를 쓰는 모델이 소수점 끝자리만 다르다. XGB가 seed당 최대 .02, 평균 .661 vs .665이고 나머지는 거의 같다.
+2. **Release 파일 받기**. 아래 Download 절을 본다.
+   - 2026-11-27에 UBAI에서 확인했다. Release zip 6개는 PC 원본과 sha256이 같다.
+   - 30개 모두 열리고, 검증 AUROC도 저장된 값과 30개 모두 같았다.
+
+**UBAI에서 안 될 때**
+- UBAI의 Jupyter 기본 커널 `python3`이 다른 conda 환경을 가리킬 수 있다. scikit-learn과 joblib이 없는 `ailab` 환경이면 `No module named 'joblib'`이 난다.
+- Python 3.11 이상 환경에 `pip install -r requirements.txt`를 하고, 커널을 등록해서 고른다.
+  ```bash
+  conda create -n abide python=3.12 -y && conda activate abide
+  pip install -r requirements.txt
+  python -m ipykernel install --user --name abide --display-name "abide (py3.12)"
+  ```
+- 저장소가 private라서 UBAI에서 `wget`/`curl`로 Release를 받으면 실패한다. UBAI에는 `gh`도 없다. 두 가지 방법이 있다.
+  1. PC에서 받아 `scp`로 올린다.
+  2. 1번(다시 만들기)을 쓴다.
+- Release `.joblib`은 scikit-learn 1.9.1과 numpy 2.5로 저장했다. 오래된 환경(예: Python 3.7, scikit-learn 1.0)에서는 열리지 않는다.
 
 ## Download
 Each zip (`abide_<name>.zip`) holds `<name>/seed0.joblib` … `seed4.joblib` plus a copy of this README and `index.csv`.
