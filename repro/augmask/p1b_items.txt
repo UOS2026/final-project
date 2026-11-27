@@ -1,0 +1,17 @@
+magic:1:1:tabdiff-noaug
+magic:1:1:tabdiff-augfull
+magic:1:1:tabdiff-augmask
+magic:2:1:tabdiff-noaug
+magic:2:1:tabdiff-augfull
+magic:2:1:tabdiff-augmask
+magic:1:1:cdtd-noaug
+magic:1:1:cdtd-augfull
+magic:1:1:cdtd-augmask
+magic:2:1:cdtd-noaug
+magic:2:1:cdtd-augfull
+magic:2:1:cdtd-augmask
+magic:0:5:tabdiff-augfull
+magic:0:5:tabdiff-augmask
+magic:0:1:tabddpm-noaug
+magic:0:1:tabddpm-augfull
+magic:0:1:tabddpm-augmask

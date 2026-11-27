@@ -1,0 +1,19 @@
+{
+  "shape": 0.9668690055125385,
+  "trend": 0.974061719657442,
+  "alpha_precision": 0.9913498998835668,
+  "beta_recall": 0.45831288701951167,
+  "mle_raw": 0.9124781634110297,
+  "mle": 0.9719839393525571,
+  "seconds": 677.9,
+  "fills": 1,
+  "checks": {
+    "rows": 11412,
+    "rows_expected": 11412,
+    "columns_match": true,
+    "nan": 0,
+    "unseen_categories": 0,
+    "outside_train_range": 0,
+    "max_category_tvd": 0.015334735366281133
+  }
+}
