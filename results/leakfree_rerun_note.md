@@ -97,6 +97,22 @@ Every internal choice is made on the training rows: fractional-polynomial powers
 
 With MICE-clip in place of median imputation, every GLM-type model is .02–.04 lower, on both inputs.
 
+## 3b. Statistics and RF combined (`combine_stats_rf.py`, rank averages, weights fixed beforehand)
+
+| combination | original | leak-free | leak-free vs final RF | leak-free per seed |
+|---|---|---|---|---|
+| final RF | .680 | .659 ± .028 | — | .642 / .630 / .651 / .700 / .672 |
+| GLM average + RF (.5 / .5) | .685 | .675 ± .034 | +.016 (p = .16, 4/5) | .642 / .678 / .646 / .725 / .686 |
+| pattern submodels + RF (.5 / .5) | .690 | .680 ± .033 | +.021 (p = .13, 4/5) | .639 / .689 / .665 / .728 / .677 |
+| **GLM average + pattern submodels + RF (1/3 each)** | .688 | **.680 ± .035** | +.021 (p = .17, 4/5) | .638 / .697 / .655 / .727 / .683 |
+| statistics block (GLM average and pattern, .5 / .5) + RF (.5 / .5) | .689 | .678 ± .032 | +.019 (p = .12, 4/5) | .640 / .684 / .656 / .725 / .686 |
+| sensitivity: statistics block weight .25 / .75 | .687 / .687 | .671 / .680 | | |
+
+- Adding the pattern submodels to the GLM + RF average gains another +.004–.005 on both inputs.
+- The weight hardly matters (.671–.680), so there is nothing to tune.
+- With equal thirds, the combination is the best leak-free number without validation selection (.680). It is still not significantly above the final RF.
+- On the original inputs the same combinations give .688–.690, above the grand ensemble (.685). The earlier finding that GLM + trees beats trees alone holds on both inputs.
+
 ## 4. Reading
 
 - **Every family loses .02–.06 once the process leakage is gone.**

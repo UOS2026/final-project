@@ -115,6 +115,7 @@ Validation only.
 | quadratic-IQ GLM, average of 12 variants (no selection) | .671 | .670 |
 | **rank average: GLM average + final RF** (weight .5 fixed) | .685 | **.675 ± .034** (5/5 seeds above baseline) |
 | pattern submodels of the GLM (no imputation) | .680 | .676 |
+| **GLM average + pattern submodels + RF, rank average 1/3 each** (fixed) | .688 | **.680 ± .035** (4/5 seeds above RF, p = .17) |
 | best family average (LightGBM / XGBoost, no selection) | .684 / .683 | .663 / .663 |
 | best by validation (top-3 families + TabPFN; optimistic) | .697 | .670 |
 
