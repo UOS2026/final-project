@@ -1,6 +1,6 @@
 # Results summary: all stages so far (validation only)
 
-Updated 2026-11-27 by the session that owns `progress_report/`. It collects the results notes in `results/`. The notes stay the primary source; this file only puts them side by side.
+Updated 2026-11-28 by the session that owns `progress_report/`. It collects the results notes in `results/`. The notes stay the primary source; this file only puts them side by side.
 
 **Protocol:**
 - Splits come from `random_split` with seeds 0–4: 222 train, 222 val and 668 test subjects.
@@ -16,6 +16,7 @@ Updated 2026-11-27 by the session that owns `progress_report/`. It collects the 
 | **grand ensemble: plain average of all 2,001 stage-3 configurations** | **.685 ± .013** | .623 | none; 5/5 seeds up, paired p = .024 |
 | ensemble of the family winners, chosen by OOF on training rows | .681 ± .017 | .625 | training labels only; p = .012 |
 | **final RF** (F3 + IQ-deviation features, MissForest, leaf 5, sqrt, max_samples .5, entropy) | .680 ± .026 | .631 | best of 288 by validation, so slightly optimistic. Saved in Release `models-final-rf` (1aa187e). Without the IQ test-type columns: .655 ± .030 (sensitivity, reported alongside; `ablation_testtype_note`). |
+| leak-free RF: final RF recipe after removing measurement-process leakage (11-28) | .659 ± .028 | .616 | same recipe; the baseline under the same fix gives .564, so the gain is +.095 (5/5, p = .017); `leakage_note` |
 | CatBoost (best single model) | .687 ± .017 | .612 | chosen by validation, so optimistic; chosen by OOF instead it gives .669 |
 | top-5 family ensemble | .698 ± .018 | .631 | chosen by validation, so optimistic |
 | quadratic-IQ GLM (7 slopes) | .679 ± .056 | **.644** | best classical model; unstable across seeds |
@@ -78,7 +79,32 @@ Four 2026 papers close to our task were checked on their own benchmarks, then ap
 - None of the four methods beats the final RF (.680) or the grand ensemble (.685) on ABIDE.
 - The two reproduced papers make claims about generation or imputation quality, not about classification on a small labelled set.
 
+## Leakage review (11-28)
+
+Full write-up in `leakage_note.md` (literature, data audit, training). Rule: a column leaks if its value, or
+whether it was measured, depends on the diagnosis.
+- **Literature.** ABIDE papers drop the diagnostic instruments (ADOS, ADI-R, SRS, SCQ, Vineland) as label leakage.
+  They use age, sex, handedness, IQ and site as inputs, or control them as confounds. They treat head motion
+  and QC as confounds. No paper discusses the IQ test type.
+- **Data audit** (train + val rows only). Process leakage sits inside the notebook inputs:
+  - the IQ test type at UCLA_1/2, UM_1/2, SBL and TRINITY;
+  - IQ and BMI measured for ASD only at SBL;
+  - QC metrics and AGE_AT_MPRAGE missing for ASD only at UCLA_1.
+- **Leak-free recipe.** Per seed, a rule on the training rows blanks each site × column whose missingness or test
+  name belongs to one group only. All IQ test-type columns are also dropped.
+
+| validation AUROC | final RF recipe | notebook baseline | RF − baseline |
+|---|---|---|---|
+| all notebook inputs | .680 ± .026 | .638 ± .028 | +.042 (4/5, p = .10) |
+| leak-free | .659 ± .028 | .564 ± .033 | **+.095** (5/5, p = .017) |
+
+The baseline depends on the leak far more (−.074) than the final RF does (−.021). QC and motion are confounds,
+not leakage. Removing them changes the leak-free RF by −.003 on average, with unstable seeds.
+
 ## Open team decisions
+- **Leak-free comparison (11-28).** Should the leak-free RF become the main model? Or should it, together with
+  the leak-free baseline, be tested once on 12/7 as a compared pair next to the final RF? The leakage note
+  suggests reporting both comparisons.
 - **SRS (stage 8) and DSM-IV-TR subtype (stage 13) as training-only targets.** Neither is ever a feature, but both touch columns the team excluded. Neither changes the ensemble.
 - **Medication status (stage 15).** It is almost a label proxy: 134 of 136 medicated subjects are ASD. Use it, if at all, as a sensitivity analysis only.
 - **ABIDE II.** It is allowed only as a separate, clearly labelled experiment, and needs the user's NITRC login.
