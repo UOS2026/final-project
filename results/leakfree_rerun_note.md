@@ -113,6 +113,31 @@ With MICE-clip in place of median imputation, every GLM-type model is .02–.04 
 - With equal thirds, the combination is the best leak-free number without validation selection (.680). It is still not significantly above the final RF.
 - On the original inputs the same combinations give .688–.690, above the grand ensemble (.685). The earlier finding that GLM + trees beats trees alone holds on both inputs.
 
+## 3c. Does adding more families help? (`combine_families.py`)
+
+Each family gives one vote: the plain average of all its configurations, with no selection. The votes are
+rank-averaged with equal weights. The sets were fixed beforehand:
+- S: statistics, i.e. the GLM average and the pattern submodels
+- T: the final RF
+- B: the boosters CatBoost, LightGBM and XGBoost
+- O: TabPFN, TabICL, the RF grid and ExtraTrees
+- W: the weaker families: MLP, LR, GRAPE, the stage-9 families, pytabkit and HGNN
+
+| set | members (orig / leak-free) | original | leak-free | leak-free vs S + T |
+|---|---|---|---|---|
+| S + T | 3 | .688 | **.680** | — |
+| B | 3 | .691 | .664 | −.016 |
+| T + B | 4 | .693 | .667 | −.014 |
+| S + T + B | 6 | **.699** | **.681** | +.001 (p = .92) |
+| S + T + B + O | 10 | .697 | .664 | −.016 |
+| all families | 18 / 25 | .688 | .647 | −.033 |
+| all families minus statistics | 16 / 23 | .681 | .639 | −.041 |
+
+- **More is not better.** Leak-free, the average over all 25 families (.647) is well below the 3-member S + T (.680). Weak, correlated families dilute the strong ones.
+- **The statistics are the members that add information.** Every set is better with S than without it. With all families: +.008 leak-free, +.007 original. The quadratic-IQ GLM captures the unequal IQ spread, which the trees use only indirectly.
+- **The boosters add something only on the original inputs.** There S + T + B gives .699. Leak-free they add nothing: .681 vs .680. Part of their contribution was the leak.
+- These sets are compared on validation, so naming the best of the seven is mildly optimistic. The conclusion that adding more is not better holds on both inputs.
+
 ## 4. Reading
 
 - **Every family loses .02–.06 once the process leakage is gone.**
