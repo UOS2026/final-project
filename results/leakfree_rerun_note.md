@@ -138,6 +138,34 @@ rank-averaged with equal weights. The sets were fixed beforehand:
 - **The boosters add something only on the original inputs.** There S + T + B gives .699. Leak-free they add nothing: .681 vs .680. Part of their contribution was the leak.
 - These sets are compared on validation, so naming the best of the seven is mildly optimistic. The conclusion that adding more is not better holds on both inputs.
 
+## 3d. Weights by missingness pattern (`run_pattern_ensemble.py`, leak-free)
+
+The members are the GLM (F1 + median), the pattern submodels and the RF. Subjects fall into three IQ patterns:
+- A: VIQ and PIQ observed (about 186 of the 222 validation subjects)
+- B: VIQ or PIQ missing, FIQ observed (about 31)
+- C: no FIQ (5–11)
+
+Rank-average weights come from 5-fold OOF predictions on the training rows, either one weight vector for everybody
+or one per pattern. Validation labels are not used.
+
+| combination | val AUROC | pattern A | pattern B |
+|---|---|---|---|
+| **equal weights, 1/3 each** | **.681 ± .038** | .679 | .692 |
+| weights from training OOF, one vector | .672 ± .039 | .671 | .683 |
+| weights from training OOF, one vector per pattern | .671 ± .037 | .673 | .676 |
+| GLM / pattern submodels / RF alone | .675 / .676 / .659 | .676 / .676 / .653 | .677 / **.701** / .659 |
+
+- **Learned weights are worse than equal weights.**
+  - The chosen weights jump between seeds. For pattern B they range from "RF only" (seed 0) to "pattern submodels only" (seeds 3–4).
+  - With 22–40 training subjects per pattern, the OOF AUROC used to pick them is noise.
+- **Correction of an earlier reading.** The RF is not better when VIQ/PIQ are missing.
+  - In pattern B, FIQ is still observed, and the pattern submodels (.701) and the GLM (.677) beat the RF (.659).
+  - The gap seen earlier (GLM .604 vs RF .650 on "VIQ/PIQ missing") had three causes:
+    - the averaged GLM variants that use MICE or ComBat;
+    - subjects with no FIQ mixed into that group;
+    - about 36 subjects per seed.
+  - Only in pattern C (no IQ at all) does the GLM lose its IQ terms, and C is too small to evaluate.
+
 ## 4. Reading
 
 - **Every family loses .02–.06 once the process leakage is gone.**
