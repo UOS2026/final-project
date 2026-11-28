@@ -169,6 +169,62 @@ or one per pattern. Validation labels are not used.
     - about 36 subjects per seed.
   - Only in pattern C (no IQ at all) does the GLM lose its IQ terms, and C is too small to evaluate.
 
+## 3e. Site-hierarchical generative model (`run_hier_gen.py`, new model, 11-28)
+
+A model built for the structure found above. Variables: VIQ, FIQ, PIQ, log mean FD, standardised on the training rows.
+
+    x | group k, site s  ~  N(mu_k + b_s, Sigma_k),    b_s ~ N(0, T)
+
+- **b_s**: a site offset shared by both groups (IQ test version, scanner, recruitment).
+  - It is partially pooled: with about 11 training subjects per site, small sites are pulled towards 0.
+  - The training labels are known, so the offset is not confused with the site's ASD share. A site one-hot in a tree model mixes the two.
+- **Sigma_k**: separate group covariances (the unequal IQ spread), shrunk towards the pooled one by lam (5-fold OOF on the training rows).
+- **Missing values** are integrated out (marginal of the normal), so there is no imputation.
+- **Fit**: ECM, 40 rounds: group means and covariances, then the site posteriors, then T.
+- **Score**: log N(x_o; mu_1 + b_s, Sigma_1 + V_s) − log N(x_o; mu_0 + b_s, Sigma_0 + V_s) + log prior odds, where V_s is the posterior covariance of b_s.
+- Training rows only. Validation rows never update b_s.
+- **Development note.** A diagonal T was tried first. With the strongly correlated IQ scores, its EM pushed the IQ site variances to 0. A simulation with a known shared IQ offset showed the same collapse, so T became a full covariance, which recovers the simulated site SDs. The change came after a one-seed smoke test; the reason was the simulation, not that seed's score.
+
+| variant (validation AUROC) | original | leak-free |
+|---|---|---|
+| no site offset (the Gaussian model of §3; ablation) | .677 | .661 ± .022 |
+| a site offset per site, no pooling | .605 | .597 ± .042 |
+| **site offset with partial pooling** (main, fixed beforehand) | .685 | **.678 ± .024** |
+| … + log age and sex | .663 | .666 ± .029 |
+| … + the site's ASD share as prior (20 pseudo-subjects) | .675 | .668 ± .024 |
+| normative score: distance from the site-corrected TC distribution | .668 | .666 ± .019 |
+
+Rank averages, weights fixed beforehand (H = main variant, S + T = GLM average + pattern submodels + RF):
+
+| combination | original | leak-free | vs S + T, leak-free | per seed, leak-free |
+|---|---|---|---|---|
+| S + T, 1/3 each (reference, §3b) | .688 | .680 ± .035 | — | .638 / .697 / .655 / .727 / .683 |
+| **S + T + H, 1/4 each** | .694 | **.685 ± .034** | +.005 (p = .049, 4/5) | .644 / .707 / .658 / .726 / .691 |
+| H + pattern submodels + RF, 1/3 each | .698 | .687 ± .030 | +.007 (p = .09, 4/5) | .647 / .704 / .669 / .723 / .692 |
+| H + RF, .5 / .5 | .698 | .684 ± .026 | +.004 (p = .65, 3/5) | .651 / .682 / .669 / .712 / .706 |
+
+- **Pooling is what helps.**
+  - Without an offset, the model scores .661.
+  - With a free offset per site it scores .597: each offset rests on about 11 subjects and soaks up the group signal.
+  - With partial pooling it scores .678. That is +.017 over the same model without an offset.
+- **The largest site effect is head motion.**
+  - Mean site SD over seeds, leak-free, in training-SD units: log FD .40, then VIQ .17, FIQ .20, PIQ .22.
+  - The three IQ offsets move together (r = .6–.96 in seed 0).
+- **Alone, H is the best leak-free single model obtained without validation selection.**
+  - It scores .678, level with the pattern submodels (.676) and the GLM (.670 averaged).
+  - Like them, it is not significantly above the others.
+- **As a fourth member it adds a little.**
+  - S + T + H is +.005 over S + T, higher in 4 of 5 seeds.
+  - That is within noise:
+    - the per-seed SE is about .036;
+    - the five seeds share subjects;
+    - four combinations were compared, so naming the best one is mildly optimistic.
+  - The direction is consistent. H brings a site correction that does not use the site's ASD share, which the other members lack.
+- **The other variants do not help.**
+  - Age and sex: −.012.
+  - The site's ASD share as prior: −.010.
+  - The direction-free normative score (.666) is weaker than the two-group ratio, because ASD also differs in direction: lower IQ and more motion.
+
 ## 4. Reading
 
 - **Every family loses .02–.06 once the process leakage is gone.**
@@ -181,6 +237,7 @@ or one per pattern. Validation labels are not used.
   - Its rank average with the final RF (.675 ± .034) and the pattern submodels (.676) are the best leak-free numbers obtained without validation selection.
   - None of them is significantly above the final RF (.659).
 - **The structure agrees with the unequal-variance view.** RDA and the Gaussian generative model both choose separate class covariances, which is the quadratic log-likelihood ratio of two normals with different spreads. Neither beats the 7-slope GLM.
+- **A site-hierarchical generative model (§3e) is the best leak-free single model without selection (.678)**, and adding it to S + T gives .685 (+.005, within noise). Partial pooling of the site offsets is what makes it work.
 - **New deep tabular models and HGNN stay below the boosters.** The graph structure hurts here, as it did with GRAPE and GNNmim.
 - **Gain over the baseline, like for like:**
   - leak-free: +.095 (final RF) to +.11 (GLM + RF rank average)
@@ -192,5 +249,7 @@ Which model takes the single test run on 12/7? Some options:
 - (a) Keep the final RF as decided on 11-27, and report it next to its leak-free number.
 - (b) Make the leak-free rank average of GLM + RF the main model, with the leak-free baseline as its comparator.
 - (c) Test both as compared models, each once.
+
+- (d) Since 11-28: S + T + the site-hierarchical model (.685, §3e), the same rank average with one more member fixed beforehand.
 
 This note does not choose.

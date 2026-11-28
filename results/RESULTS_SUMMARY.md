@@ -116,6 +116,8 @@ Validation only.
 | **rank average: GLM average + final RF** (weight .5 fixed) | .685 | **.675 ± .034** (5/5 seeds above baseline) |
 | pattern submodels of the GLM (no imputation) | .680 | .676 |
 | **GLM average + pattern submodels + RF, rank average 1/3 each** (fixed) | .688 | **.680 ± .035** (4/5 seeds above RF, p = .17) |
+| site-hierarchical generative model (new, 11-28; `leakfree_rerun_note` §3e) | .685 | .678 ± .024 |
+| **S + T + site-hierarchical model, rank average 1/4 each** (fixed) | .694 | **.685 ± .034** (4/5 seeds above S + T, +.005, p = .049) |
 | best family average (LightGBM / XGBoost, no selection) | .684 / .683 | .663 / .663 |
 | best by validation (top-3 families + TabPFN; optimistic) | .697 | .670 |
 
@@ -127,6 +129,11 @@ Validation only.
   features with literature priors: sex, handedness, IQ on norms, VIQ–PIQ gap, WISC-IV PSI/WMI profile, BMI.
   Their coefficients go in the published direction, but they add nothing. Alone they reach .57–.59; added to the
   GLM, RF or rank average they change it by −.002 to −.006.
+- **Site-hierarchical generative model (11-28, `run_hier_gen.py`).** A Gaussian model of IQ and head motion with
+  separate group covariances, missing values integrated out, and a site offset shared by both groups and
+  partially pooled across sites. Leak-free it scores .678, versus .661 without the offset and .597 with an
+  unpooled offset per site. The largest site effect is head motion (.40 SD). As a fourth member of the rank
+  average it gives .685 (+.005 over .680, 4/5 seeds), which is within noise.
 - New models stay below the boosters, leak-free: TabM .653, MLP-PLR .654, FT-T .648, RealTabR .632, RealMLP .618,
   xRFM .611, HGNN .614 (best configurations).
 
@@ -134,8 +141,9 @@ Validation only.
 - **Which leak-free model takes the single test run on 12/7.** Leak-free inputs are decided. The candidates, all chosen without validation selection, are:
   - (a) rank average of the GLM average, the pattern submodels and the RF, 1/3 each: .680 ± .035
   - (b) the RF recipe alone: .659 ± .028
+  - (c) since 11-28: (a) plus the site-hierarchical generative model, 1/4 each: .685 ± .034
 
-  See `leakfree_rerun_note.md` §3b–3c.
+  See `leakfree_rerun_note.md` §3b–3c and §3e.
 - **SRS (stage 8) and DSM-IV-TR subtype (stage 13) as training-only targets.** Neither is ever a feature, but both touch columns the team excluded. Neither changes the ensemble.
 - **Medication status (stage 15).** It is almost a label proxy: 134 of 136 medicated subjects are ASD. Use it, if at all, as a sensitivity analysis only.
 - **ABIDE II.** It is allowed only as a separate, clearly labelled experiment, and needs the user's NITRC login.
