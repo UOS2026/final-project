@@ -238,6 +238,7 @@ Rank averages, weights fixed beforehand (H = main variant, S + T = GLM average +
   - None of them is significantly above the final RF (.659).
 - **The structure agrees with the unequal-variance view.** RDA and the Gaussian generative model both choose separate class covariances, which is the quadratic log-likelihood ratio of two normals with different spreads. Neither beats the 7-slope GLM.
 - **A site-hierarchical generative model (§3e) is the best leak-free single model without selection (.678)**, and adding it to S + T gives .685 (+.005, within noise). Partial pooling of the site offsets is what makes it work.
+- **An LLM teacher adds nothing either** (`llm_distill_note.md`): zero-shot .649 without labels, distilled student .671, +.001 in the rank average.
 - **New deep tabular models and HGNN stay below the boosters.** The graph structure hurts here, as it did with GRAPE and GNNmim.
 - **Gain over the baseline, like for like:**
   - leak-free: +.095 (final RF) to +.11 (GLM + RF rank average)

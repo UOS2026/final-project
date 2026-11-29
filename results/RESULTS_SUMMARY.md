@@ -134,6 +134,10 @@ Validation only.
   partially pooled across sites. Leak-free it scores .678, versus .661 without the offset and .597 with an
   unpooled offset per site. The largest site effect is head motion (.40 SD). As a fourth member of the rank
   average it gives .685 (+.005 over .680, 4/5 seeds), which is within noise.
+- **LLM teacher and distillation (11-29, `llm_distill_note.md`).** Claude rated the anonymised leak-free records
+  zero-shot (no site, no labels, no examples): val .649, driven by IQ, head motion and sex in their published
+  directions. A student distilled from it reaches .671 (GLM .675). As one more vote in the rank average it adds
+  +.001 (S + T + H + LLM .686 vs .685). No gain.
 - New models stay below the boosters, leak-free: TabM .653, MLP-PLR .654, FT-T .648, RealTabR .632, RealMLP .618,
   xRFM .611, HGNN .614 (best configurations).
 
