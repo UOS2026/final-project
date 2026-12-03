@@ -1,10 +1,18 @@
 """Build notebooks/generalization_study.ipynb (ideas 1 + 2 + 3).
 
 Run:  python build_nb_generalization.py <out.ipynb>
+
+Layout: [0] environment check (stdlib only) -> [1] one setup cell with every definition and lazy,
+memoised getters -> analysis cells that each start with a guard and call the getters they need,
+so after the setup cell any cell can be run in any order.
 """
+import os
 import sys
 
 import nbformat as nbf
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nb_common import DATA_CANDIDATES, ENV_CODE, ENV_MD, GUARD, NJOBS_CODE  # noqa: E402
 
 cells = []
 
@@ -13,8 +21,8 @@ def md(s):
     cells.append(nbf.v4.new_markdown_cell(s.strip('\n')))
 
 
-def code(s):
-    cells.append(nbf.v4.new_code_cell(s.strip('\n')))
+def code(s, guard=True):
+    cells.append(nbf.v4.new_code_cell(((GUARD + '\n') if guard else '') + s.strip('\n')))
 
 
 md(r"""
@@ -32,13 +40,40 @@ md(r"""
 
 ### 지키는 규칙 (원 노트북 `Medical_Classification.ipynb`)
 1. 분할은 `random_split(len(y), seed)`, seed 0–4만 사용하고 평균 ± 표준편차로 보고한다. 행을 고르는 처리는 **분할 후** 학습 행 안에서만 한다.
-2. 하이퍼파라미터와 모델 선택은 **검증 세트로만** 한다. 테스트 세트는 맨 끝 `RUN_TEST = True` 셀에서 최종 보고에만 쓴다 (기본값 `False`).
+2. 하이퍼파라미터와 모델 선택은 **검증 세트로만** 한다. 테스트 세트는 맨 끝 `RUN_TEST` 셀에서 최종 보고에만 쓴다 (기본값 `False`).
 3. 최종 모델은 **학습 세트로만** 학습한다 (학습+검증 재학습 없음).
 
 이 노트북의 모든 수치는 `RUN_TEST` 셀을 제외하면 **validation** 수치다.
+
+### 실행 방법
+- **[0] → [1] 셀을 먼저 실행**한다. 그 뒤로는 어떤 셀이든 어떤 순서로 실행해도 된다.
+  - 각 셀은 필요한 결과(예: 검증 예측표 `VAL`)가 아직 없으면 그 자리에서 계산하고, 한 번 계산한 결과는 다시 쓴다.
+- 처음부터 끝까지 한 번에: Kernel → Restart & Run All, 또는 `sbatch ubai/myeonghee_notebooks.sbatch`.
+- 빠른 점검: 환경변수 `NB_QUICK=1` (seed 2개, 작은 grid).
 """)
 
-md("## 0. 설정")
+md(ENV_MD)
+code(ENV_CODE, guard=False)
+
+md(r"""
+## 1. 준비: 설정, 데이터, 모델, 분석 함수 (모두 이 셀 하나에)
+
+- `preprocess`, `random_split`, `train_mlp`는 `Medical_Classification.ipynb`에서 **그대로** 가져왔다.
+- 입력 열 구성
+  - `ALL`: 노트북 입력 전체. 단 `DROP_TEST_TYPE=True`이면 IQ 검사 종류 one-hot은 뺀다. 일부 사이트에서 진단에 따라 다른 검사를 썼기 때문이다 (UCLA는 ASD에만 WISC-IV, UM_1은 ASD에만 DAS-II; 팀 `results/leakage_note.md`).
+  - `NO_IQ`: `ALL`에서 FIQ, VIQ, PIQ와 WISC-IV 하위점수를 뺀 것. 파트 1에서 "IQ 밖의 신호"를 보는 데 쓴다.
+- 모델은 계열마다 작은 grid를 두고 **검증 AUROC**로 하이퍼파라미터를 고른다. 모든 계열이 같은 방식으로 골라지므로 비교는 공정하다.
+
+| 계열 | 결측 처리 | grid |
+|---|---|---|
+| `baseline` | 0 채움 (노트북) | 노트북 MLP, 검증 정확도 early stopping |
+| `logreg` | 학습 행 중앙값 + 결측 indicator, 표준화 | C ∈ {0.01, 0.1, 1} |
+| `rf` | 학습 행 중앙값 + 결측 indicator | min_samples_leaf ∈ {3, 10} |
+| `hgb` | NaN 그대로 (native) | max_depth ∈ {2, 3}, lr 0.05, 200 iter |
+
+- 무거운 결과는 `get_VAL()`, `get_MATCH()`, `get_SUB()`, `get_CV()`, `get_DRO()`로 얻는다. 처음 부를 때 계산하고 그 뒤로는 저장된 값을 돌려준다.
+- 이 셀을 다시 실행하면 저장된 값이 지워지고 처음부터 다시 계산한다 (설정을 바꿨을 때).
+""")
 code(r"""
 import os, copy, json, time, warnings
 import numpy as np
@@ -47,7 +82,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 from joblib import Parallel, delayed
 from scipy.stats import spearmanr, ttest_rel
-from sklearn.base import clone
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -59,34 +94,36 @@ from sklearn.preprocessing import StandardScaler
 
 warnings.filterwarnings('ignore')
 os.environ.setdefault('OMP_NUM_THREADS', '1')
+try:
+    display
+except NameError:          # 일반 Python에서 실행할 때
+    display = print
 
-# ---- 실행 설정 -------------------------------------------------------------------------------
+# ======================= 실행 설정 =======================
 QUICK = os.environ.get('NB_QUICK', '0') == '1'          # True: 빠른 점검 (seed 2개, 작은 grid)
-N_JOBS = int(os.environ.get('SLURM_CPUS_PER_TASK', os.cpu_count() or 1))
+__NJOBS__
 RUN_TEST = os.environ.get('NB_RUN_TEST', '0') == '1'     # 12/7 최종 test 때만 True
 OUT_DIR = os.environ.get('NB_OUT', 'results/generalization')
 SEEDS = [0, 1] if QUICK else [0, 1, 2, 3, 4]
 TARGET_PREVALENCE = 0.032   # CDC ADDM 2025 (2022년 8세 아동): 32.2 / 1,000 = 1 in 31
-DROP_TEST_TYPE = True       # IQ 검사 종류 열 제외: 일부 사이트에서 진단에 따라 검사가 달라지는 과정 누출 (팀 leakage_note)
-D_MATCH, D_UNMATCH = 0.3, 0.5   # 사이트 IQ 표준화 차이 |d| 기준: < 0.3 매칭, >= 0.5 비매칭 (Cohen의 small / medium)
+DROP_TEST_TYPE = True       # IQ 검사 종류 열 제외 (과정 누출; 팀 leakage_note)
+D_MATCH, D_UNMATCH = 0.3, 0.5   # 사이트 IQ 표준화 차이 |d|: < 0.3 매칭, >= 0.5 비매칭 (Cohen의 small / medium)
+MIN_PER_CLASS = 4               # 하위군 AUROC를 계산할 최소 클래스별 인원
+PT = np.linspace(0.005, 0.30, 60)                       # decision curve 임계 확률
+DRO_GRID = {'logreg': [{'C': c} for c in (0.01, 0.03, 0.1)], 'hgb': [{'depth': 2}]}
+ETAS = (0.5,) if QUICK else (0.5, 1.0, 2.0)
+ROUNDS = 5 if QUICK else 10
 
-for p in [os.environ.get('ABIDE_CSV', ''), './abide.csv', 'data/abide.csv', 'data_option3/abide.csv', '../data_option3/abide.csv']:
+for p in __DATA__:
     if p and os.path.exists(p):
         DATA_PATH = p
         break
 else:
-    raise FileNotFoundError('abide.csv not found: set ABIDE_CSV')
+    raise FileNotFoundError('abide.csv를 찾지 못했습니다. ABIDE_CSV 환경변수나 위 DATA 후보 경로를 확인하세요.')
 os.makedirs(OUT_DIR, exist_ok=True)
 plt.rcParams.update({'figure.dpi': 110, 'font.size': 9})
-print(f'DATA_PATH={DATA_PATH}  QUICK={QUICK}  N_JOBS={N_JOBS}  RUN_TEST={RUN_TEST}  OUT_DIR={OUT_DIR}')
-""")
 
-md(r"""
-## 1. 데이터와 전처리 (원 노트북 코드 그대로)
-
-`preprocess`, `random_split`, `train_mlp`는 `Medical_Classification.ipynb`에서 그대로 가져왔다.
-""")
-code(r"""
+# ======================= 원 노트북 코드 그대로 =======================
 df_raw = pd.read_csv(DATA_PATH).replace(-9999, np.nan)
 
 NUMERICAL_COLS = (
@@ -140,53 +177,21 @@ def train_mlp(X_train, y_train, X_val, y_val, seed, max_epochs=1000, patience=10
 
 
 X, y = preprocess(df_raw)
-print('X', X.shape, ' ASD', int(y.sum()), ' TC', int((1 - y).sum()))
-""")
 
-md(r"""
-### 1.1 입력 열 구성
-
-- `ALL`: 노트북 입력 전체. 다만 `DROP_TEST_TYPE=True`이면 IQ 검사 종류 one-hot은 뺀다.
-  - 일부 사이트에서 진단에 따라 다른 검사를 썼기 때문이다. UCLA는 ASD에만 WISC-IV를, UM_1은 ASD에만 DAS-II를 썼다.
-  - 그래서 검사 이름 자체가 라벨을 흘린다 (팀 `results/leakage_note.md`).
-- `NO_IQ`: `ALL`에서 FIQ, VIQ, PIQ와 WISC-IV 하위점수를 뺀 것. 파트 1에서 "IQ 밖의 신호"를 보는 데 쓴다.
-""")
-code(r"""
+# ======================= 입력 열과 하위군 =======================
 TEST_TYPE = [c for c in X.columns if c.startswith(('FIQ_TEST_TYPE', 'VIQ_TEST_TYPE', 'PIQ_TEST_TYPE'))]
 IQ_COLS = [c for c in X.columns if c in ('FIQ', 'VIQ', 'PIQ') or c.startswith('WISC_IV_')]
 COLS_ALL = [c for c in X.columns if not (DROP_TEST_TYPE and c in TEST_TYPE)]
 COLS_NO_IQ = [c for c in COLS_ALL if c not in IQ_COLS]
 FEATS = {'ALL': COLS_ALL, 'NO_IQ': COLS_NO_IQ}
-print({k: len(v) for k, v in FEATS.items()}, ' dropped test-type columns:', len(TEST_TYPE) if DROP_TEST_TYPE else 0)
 
-# 하위군 정보 (원본 표에서; 결측 없음)
 SITE = df_raw['SITE_ID'].astype(str).to_numpy()
 SEX = np.where(df_raw['SEX'].to_numpy() == 2, 'F', 'M')
 AGE = df_raw['AGE_AT_SCAN'].to_numpy(float)
 AGEBAND = np.select([AGE <= 12, AGE <= 18], ['child', 'adolescent'], 'adult')
 GROUP = np.char.add(np.char.add(SEX.astype(str), '-'), AGEBAND.astype(str))
-print(pd.Series(GROUP).value_counts().to_dict())
-""")
 
-md(r"""
-## 2. 모델과 검증 기반 선택
-
-계열마다 작은 grid를 두고 **검증 AUROC**로 하이퍼파라미터를 고른다. 이렇게 고른 값의 validation 수치는 약간 낙관적이다.
-모든 계열이 같은 방식으로 골라지므로 비교는 공정하다.
-
-| 계열 | 결측 처리 | grid |
-|---|---|---|
-| `baseline` | 0 채움 (노트북) | 노트북 MLP, 검증 정확도 early stopping |
-| `logreg` | 학습 행 중앙값 + 결측 indicator, 표준화 | C ∈ {0.01, 0.1, 1} |
-| `rf` | 학습 행 중앙값 + 결측 indicator | min_samples_leaf ∈ {3, 10} |
-| `hgb` | NaN 그대로 (native) | max_depth ∈ {2, 3}, lr 0.05, 200 iter |
-
-`sample_weight`를 받는 계열(logreg, rf, hgb)은 파트 2의 Group DRO에도 그대로 쓴다.
-""")
-code(r"""
-from sklearn.base import BaseEstimator, TransformerMixin
-
-
+# ======================= 모델과 검증 기반 선택 =======================
 class DropEmptyColumns(BaseEstimator, TransformerMixin):
     # 학습 행에서 값이 하나도 없는 열을 뺀다 (HistGradientBoosting은 그런 열을 binning하지 못함)
     def fit(self, X, y=None):
@@ -240,14 +245,9 @@ def fit_select(family, Xtr, ytr, Xva, yva, seed, w=None, score=None):
             best = (s, hp, m, p)
     _, hp, m, p = best
     return hp, m, p, (lambda Z, m=m: m.predict_proba(Z)[:, 1])
-""")
 
-md(r"""
-### 2.1 기본 실행: 5 seed × 4 계열 × {ALL, NO_IQ}
 
-이후 모든 파트가 이 검증 예측표 `VAL`을 쓴다. 한 행은 (seed, 계열, 입력, 검증 피험자 1명)이다.
-""")
-code(r"""
+# ======================= 기본 실행: 5 seed × 4 계열 × {ALL, NO_IQ} =======================
 def run_main(seed, family, feat):
     tr, va, _ = random_split(len(y), seed)          # 테스트 인덱스는 쓰지 않는다
     A = X[FEATS[feat]].to_numpy(float)
@@ -256,12 +256,6 @@ def run_main(seed, family, feat):
                          'site': SITE[va], 'sex': SEX[va], 'ageband': AGEBAND[va], 'group': GROUP[va],
                          'hp': json.dumps(hp)})
 
-t0 = time.time()
-jobs = [(s, f, ft) for s in SEEDS for f in FAMILIES for ft in FEATS]
-VAL = pd.concat(Parallel(n_jobs=N_JOBS)(delayed(run_main)(*j) for j in jobs), ignore_index=True)
-VAL.to_csv(f'{OUT_DIR}/val_predictions.csv', index=False)
-print(f'{len(jobs)} fits in {time.time() - t0:.0f}s')
-
 
 def seed_metrics(df):
     rows = []
@@ -269,30 +263,8 @@ def seed_metrics(df):
         rows.append(dict(model=m, feat=ft, seed=s, auc=roc_auc_score(g.y, g.p), acc=accuracy_score(g.y, g.p > .5)))
     return pd.DataFrame(rows)
 
-SM = seed_metrics(VAL)
-summary = SM.groupby(['feat', 'model']).agg(auc=('auc', 'mean'), auc_sd=('auc', 'std'), acc=('acc', 'mean'), acc_sd=('acc', 'std'))
-summary.round(3)
-""")
 
-# ---------------------------------------------------------------- PART 1
-md(r"""
----
-## 파트 1. IQ 신호는 진짜인가, 모집 설계의 산물인가?
-
-### 배경
-- ABIDE는 사이트마다 대조군 모집 기준이 달랐다 (ABIDE 사이트별 문서; 팀 `leakage_note.md`에 정리).
-  - Pittsburgh는 대조군을 ASD와 FIQ 12점 이내로 매칭했다.
-  - Caltech는 ASD에만 FIQ < 80 제외 기준을 적용했다.
-  - KKI는 ASD에 더 느슨한 IQ 기준을 썼다.
-- IQ로 매칭한 사이트에서는 IQ가 진단을 구별할 수 없다. 매칭하지 않은 사이트에서는 IQ 차이가 모집 정책을 그대로 반영한다.
-- 일반적으로 case-control 설계는 진단 정확도를 과대추정한다 (Lijmer 1999; Rutjes 2006).
-
-### 사이트 매칭 지수 (학습 행으로만)
-- 각 seed의 **학습 행**에서 사이트별 FIQ 표준화 차이 $d = (\bar x_{TC} - \bar x_{ASD}) / s_{pooled}$를 계산한다. 두 군 모두 FIQ 관측이 3명 이상인 사이트만 계산한다.
-- $|d| <$ `D_MATCH`이면 **매칭**, $d \ge$ `D_UNMATCH`이면 **비매칭**(TC의 IQ가 더 높음), 나머지는 **중간/미상**으로 둔다.
-- 검증 라벨은 매칭 판정에 쓰지 않는다. 학습 행이 사이트당 11명 안팎이라 $d$는 seed마다 흔들린다. 그래서 아래에서 seed별 판정과 그 일치도를 함께 본다.
-""")
-code(r"""
+# ======================= 파트 1 함수 =======================
 def site_match_table(seed):
     tr, _, _ = random_split(len(y), seed)
     d = pd.DataFrame({'site': SITE[tr], 'y': y[tr], 'fiq': df_raw['FIQ'].to_numpy(float)[tr]}).dropna()
@@ -310,21 +282,7 @@ def site_match_table(seed):
     t.loc[t.d.isna(), 'design'] = 'other'
     return t
 
-MATCH = pd.concat([site_match_table(s) for s in SEEDS], ignore_index=True)
-MATCH.to_csv(f'{OUT_DIR}/site_match_index.csv', index=False)
-piv = MATCH.pivot(index='site', columns='seed', values='design')
-piv['agree'] = piv.apply(lambda r: r.value_counts().iloc[0] / len(r), axis=1)
-piv.join(MATCH.groupby('site').d.mean().rename('mean_d').round(2)).sort_values('mean_d')
-""")
 
-md(r"""
-### 1-a. 사이트별 검증 AUROC와 매칭 지수의 관계
-
-사이트마다 검증 예측을 seed 전체에서 모아 AUROC를 계산하고, 그 값이 사이트의 IQ 차이 $d$와 함께 움직이는지 본다.
-- 한 피험자가 여러 seed의 검증 세트에 들어갈 수 있으므로 이 그림은 **기술 통계**다.
-- IQ가 주 신호라면 $d$가 큰 사이트일수록 AUROC가 높을 것이다.
-""")
-code(r"""
 def site_auc(df):
     out = []
     for (m, ft, s), g in df.groupby(['model', 'feat', 'site']):
@@ -332,26 +290,7 @@ def site_auc(df):
             out.append(dict(model=m, feat=ft, site=s, auc=roc_auc_score(g.y, g.p), n=len(g)))
     return pd.DataFrame(out)
 
-SA = site_auc(VAL).merge(MATCH.groupby('site').d.mean().rename('mean_d').reset_index(), on='site', how='left')
-SA.to_csv(f'{OUT_DIR}/site_auc.csv', index=False)
-fig, axes = plt.subplots(1, len(FAMILIES), figsize=(3.2 * len(FAMILIES), 3), sharey=True)
-for ax, m in zip(axes, FAMILIES):
-    for ft, mk in (('ALL', 'o'), ('NO_IQ', 'x')):
-        g = SA[(SA.model == m) & (SA.feat == ft)].dropna(subset=['mean_d'])
-        rho = spearmanr(g.mean_d, g.auc).statistic if len(g) > 3 else np.nan
-        ax.scatter(g.mean_d, g.auc, marker=mk, s=18, label=f'{ft} (ρ={rho:.2f})')
-    ax.axhline(.5, c='grey', lw=.6); ax.set_title(m); ax.set_xlabel('site FIQ gap d (train rows)')
-    ax.legend(fontsize=7)
-axes[0].set_ylabel('site val AUROC (pooled over seeds)')
-plt.tight_layout(); plt.savefig(f'{OUT_DIR}/fig1a_site_auc_vs_d.png', dpi=200); plt.show()
-""")
 
-md(r"""
-### 1-b. 매칭 사이트 vs 비매칭 사이트의 검증 성능 (seed별)
-
-각 seed의 검증 행을, 그 seed의 학습 행으로 판정한 사이트 유형으로 나눈다. `NO_IQ`의 성능이 매칭 사이트에서 유지된다면 IQ 밖의 신호가 있다는 뜻이다.
-""")
-code(r"""
 def design_metrics(df, match):
     m = df.merge(match[['seed', 'site', 'design']], on=['seed', 'site'], how='left').fillna({'design': 'other'})
     rows = []
@@ -360,26 +299,11 @@ def design_metrics(df, match):
             rows.append(dict(model=mod, feat=ft, seed=s, design=des, n=len(g), auc=roc_auc_score(g.y, g.p)))
     return pd.DataFrame(rows)
 
-DM = design_metrics(VAL, MATCH)
-DM.to_csv(f'{OUT_DIR}/design_auc_by_seed.csv', index=False)
-tab = DM.groupby(['feat', 'model', 'design']).agg(auc=('auc', 'mean'), sd=('auc', 'std'), n=('n', 'mean'), seeds=('seed', 'nunique'))
-tab.unstack('design').round(3)
-""")
 
-md(r"""
-### 1-c. 매칭 사이트의 학습 행만으로 학습하기
-
-- **처리군**: 각 seed의 학습 행 중 매칭 사이트 피험자만 남긴다. 분할은 이미 끝난 뒤이므로 규칙 1을 지킨다.
-  - 이 모델은 "IQ 차이가 모집으로 만들어지지 않은 표본"에서 배운다.
-- **대조군**: 같은 인원을 학습 행 전체에서 무작위로 뽑아 학습한다 (3회 반복). 인원이 줄어드는 효과를 통제하기 위해서다.
-- 두 모델을 모든 검증 행, 그리고 사이트 유형별 검증 행에서 비교한다.
-  - 매칭 학습 모델이 비매칭 사이트에서도 덜 떨어진다면, 그 모델은 모집 설계에 덜 의존하는 신호를 배운 것이다.
-""")
-code(r"""
-def run_subset(seed, family, mode, rep):
+def run_subset(seed, family, mode, rep, match):
     tr, va, _ = random_split(len(y), seed)
-    match = MATCH[MATCH.seed == seed].set_index('site').design
-    is_m = np.array([match.get(s, 'other') == 'matched' for s in SITE[tr]])
+    mt = match[match.seed == seed].set_index('site').design
+    is_m = np.array([mt.get(s, 'other') == 'matched' for s in SITE[tr]])
     n = int(is_m.sum())
     if n < 30 or y[tr][is_m].sum() < 10:
         return None
@@ -392,32 +316,7 @@ def run_subset(seed, family, mode, rep):
     return pd.DataFrame({'seed': seed, 'model': family, 'feat': mode, 'rep': rep, 'n_train': n, 'row': va,
                          'y': y[va], 'p': p, 'site': SITE[va]})
 
-fams = ['logreg', 'rf', 'hgb']
-jobs = [(s, f, 'matched_only', 0) for s in SEEDS for f in fams]
-jobs += [(s, f, 'random_same_n', r) for s in SEEDS for f in fams for r in range(1 if QUICK else 3)]
-SUB = [d for d in Parallel(n_jobs=N_JOBS)(delayed(run_subset)(*j) for j in jobs) if d is not None]
-if SUB:
-    SUB = pd.concat(SUB, ignore_index=True)
-    SUB.to_csv(f'{OUT_DIR}/subset_train_val_predictions.csv', index=False)
-    allv = SUB.groupby(['model', 'feat', 'seed', 'rep']).apply(lambda g: roc_auc_score(g.y, g.p)).rename('auc').reset_index()
-    print('all validation rows:')
-    display(allv.groupby(['model', 'feat']).auc.agg(['mean', 'std']).unstack().round(3))
-    sub_dm = design_metrics(SUB.assign(feat=SUB.feat), MATCH)
-    print('by site design:')
-    display(sub_dm.groupby(['model', 'feat', 'design']).auc.mean().unstack().round(3))
-    print('training size per seed:', SUB.groupby('seed').n_train.first().to_dict())
-else:
-    print('No seed had enough matched-site training rows.')
-""")
 
-md(r"""
-### 1-d. 학습 행 안에서의 site-grouped CV vs 무작위 CV
-
-검증·테스트 행을 쓰지 않고, **학습 행 222명만으로** 두 CV를 비교한다.
-- 무작위 stratified 5-fold와 사이트 단위 GroupKFold의 AUROC를 비교한다.
-- 그 차이는 "같은 사이트가 학습과 평가에 섞여 있어서 생기는 낙관"의 추정치다 (Traut 2022의 dataset shift 문제).
-""")
-code(r"""
 def cv_gap(seed, family):
     tr, _, _ = random_split(len(y), seed)
     A, yt, g = X[COLS_ALL].to_numpy(float)[tr], y[tr], SITE[tr]
@@ -432,35 +331,8 @@ def cv_gap(seed, family):
         out[name] = roc_auc_score(yt, oof)
     return dict(seed=seed, model=family, **out)
 
-CV = pd.DataFrame(Parallel(n_jobs=N_JOBS)(delayed(cv_gap)(s, f) for s in SEEDS for f in ['logreg', 'rf', 'hgb']))
-CV['optimism'] = CV.random - CV.site
-CV.to_csv(f'{OUT_DIR}/train_cv_site_vs_random.csv', index=False)
-CV.groupby('model')[['random', 'site', 'optimism']].agg(['mean', 'std']).round(3)
-""")
 
-# ---------------------------------------------------------------- PART 2
-md(r"""
----
-## 파트 2. 성별 × 연령대 하위군 일반성과 Group DRO
-
-### 배경
-- ABIDE의 여성은 164명(15%)이다.
-- 자폐 여성은 위장(camouflaging) 때문에 핵심 특징이 덜 드러난다는 "여성 자폐 표현형" 연구가 있다. 2025년 메타분석은 진단 절차가 남성 쪽으로 편향되어 있다고 결론지었다.
-- 연령에 따라서도 IQ 프로파일이 달라진다 (Mayes & Calhoun 2003; Joseph 2002).
-- TRIPOD+AI(2024)는 공정성을 위해 쓴 접근을 보고하라고 권고한다.
-
-### 방법
-- **그룹**: 성별(M/F) × 연령대(child ≤ 12, adolescent 12–18, adult > 18) = 6개.
-- **2-a.** 기본 실행의 그룹별 검증 AUROC. seed별 값의 평균과, seed를 모은 예측의 부트스트랩 95% CI를 본다.
-- **2-b. Group DRO** (Sagawa 2020): 그룹 손실의 최댓값을 줄이도록 그룹 가중치 $q_g$를 지수 갱신한다.
-  - 갱신 식: $q_g \leftarrow q_g \exp(\eta\, \ell_g)$, 표본 가중치 $w_i = q_{g(i)} / n_{g(i)}$.
-  - 강한 정규화를 함께 쓴다(논문 권고). logreg는 C를 작게, hgb는 depth 2를 쓴다.
-  - 비교 대상은 ERM(가중치 없음)과 그룹 균형 가중치(1 / n_g)다.
-  - 선택 기준(η, C)은 **검증 worst-group AUROC**다. 그룹당 각 클래스가 4명 이상인 그룹만 센다.
-""")
-code(r"""
-MIN_PER_CLASS = 4
-
+# ======================= 파트 2 함수 =======================
 def group_aucs(yv, pv, gv):
     out = {}
     for g in np.unique(gv):
@@ -469,11 +341,6 @@ def group_aucs(yv, pv, gv):
             out[g] = roc_auc_score(yv[k], pv[k])
     return out
 
-rows = []
-for (m, ft, s), g in VAL[VAL.feat == 'ALL'].groupby(['model', 'feat', 'seed']):
-    for grp, a in group_aucs(g.y.to_numpy(), g.p.to_numpy(), g.group.to_numpy()).items():
-        rows.append(dict(model=m, seed=s, group=grp, auc=a, n=int((g.group == grp).sum())))
-GA = pd.DataFrame(rows)
 
 def boot_ci(yv, pv, B=300 if QUICK else 1000, seed=0):
     rng, vals = np.random.RandomState(seed), []
@@ -482,34 +349,6 @@ def boot_ci(yv, pv, B=300 if QUICK else 1000, seed=0):
         if yv[i].min() != yv[i].max():
             vals.append(roc_auc_score(yv[i], pv[i]))
     return np.percentile(vals, [2.5, 97.5])
-
-ci_rows = []
-for (m, grp), g in VAL[VAL.feat == 'ALL'].groupby(['model', 'group']):
-    if g.y.nunique() == 2:
-        lo, hi = boot_ci(g.y.to_numpy(), g.p.to_numpy())
-        ci_rows.append(dict(model=m, group=grp, pooled_auc=roc_auc_score(g.y, g.p), ci_lo=lo, ci_hi=hi,
-                            n_pooled=len(g), asd_rate=g.y.mean()))
-GCI = pd.DataFrame(ci_rows).merge(GA.groupby(['model', 'group']).auc.agg(seed_mean='mean', seeds='count').reset_index(),
-                                  on=['model', 'group'], how='left')
-GCI.to_csv(f'{OUT_DIR}/subgroup_auc.csv', index=False)
-GCI.pivot(index='group', columns='model', values='pooled_auc').round(3)
-""")
-code(r"""
-fig, ax = plt.subplots(figsize=(8, 3.2))
-order = sorted(GCI.group.unique())
-for k, m in enumerate(FAMILIES):
-    g = GCI[GCI.model == m].set_index('group').reindex(order)
-    xs = np.arange(len(order)) + (k - 1.5) * 0.18
-    ax.errorbar(xs, g.pooled_auc, yerr=[g.pooled_auc - g.ci_lo, g.ci_hi - g.pooled_auc], fmt='o', ms=3, capsize=2, label=m)
-ax.axhline(.5, c='grey', lw=.6); ax.set_xticks(range(len(order)))
-ax.set_xticklabels([f'{o}\n(n={int(GCI[GCI.group == o].n_pooled.iloc[0])})' for o in order], fontsize=8)
-ax.set_ylabel('val AUROC, pooled over seeds (95% bootstrap CI)'); ax.legend(ncol=4, fontsize=7)
-plt.tight_layout(); plt.savefig(f'{OUT_DIR}/fig2a_subgroup_auc.png', dpi=200); plt.show()
-""")
-code(r"""
-DRO_GRID = {'logreg': [{'C': c} for c in (0.01, 0.03, 0.1)], 'hgb': [{'depth': 2}]}
-ETAS = (0.5,) if QUICK else (0.5, 1.0, 2.0)
-ROUNDS = 5 if QUICK else 10
 
 
 def worst_group(yv, pv, gv):
@@ -562,11 +401,301 @@ def run_dro(seed, family):
                         **{f'auc_{k}': v for k, v in group_aucs(yv, p, gv).items()}))
     return out
 
-DRO = pd.DataFrame([r for rs in Parallel(n_jobs=N_JOBS)(delayed(run_dro)(s, f) for s in SEEDS for f in DRO_GRID) for r in rs])
-DRO.to_csv(f'{OUT_DIR}/group_dro.csv', index=False)
-DRO.groupby(['model', 'method'])[['auc', 'worst_group_auc', 'acc']].agg(['mean', 'std']).round(3)
+
+# ======================= 파트 3 함수 =======================
+def calib_stats(yv, pv):
+    lp = np.log(np.clip(pv, 1e-6, 1 - 1e-6) / (1 - np.clip(pv, 1e-6, 1 - 1e-6)))
+    slope = LogisticRegression(C=1e6, max_iter=1000).fit(lp[:, None], yv)
+    citl = np.log(yv.mean() / (1 - yv.mean())) - lp.mean()   # calibration-in-the-large (근사)
+    return dict(brier=brier_score_loss(yv, pv), slope=slope.coef_[0, 0], citl=citl)
+
+
+def prior_shift(p, pi_train, pi_target):
+    o = p / (1 - p) * (pi_target / (1 - pi_target)) / (pi_train / (1 - pi_train))
+    return o / (1 + o)
+
+
+def at_sensitivity(yv, pv, se_target):
+    fpr, tpr, thr = roc_curve(yv, pv)
+    k = np.argmax(tpr >= se_target)
+    return tpr[k], 1 - fpr[k], thr[k]
+
+
+def net_benefit(yv, p_shift, pi, pts):
+    nb = []
+    for pt in pts:
+        pos = p_shift >= pt
+        se = pos[yv == 1].mean() if (yv == 1).any() else 0
+        fp = pos[yv == 0].mean() if (yv == 0).any() else 0
+        nb.append(se * pi - fp * (1 - pi) * pt / (1 - pt))
+    return np.array(nb)
+
+
+# ======================= 결과 getter (처음 부를 때 계산, 이후 재사용) =======================
+_CACHE = {}
+
+
+def _cached(name, fn):
+    if name not in _CACHE:
+        t0 = time.time()
+        print(f'[{name}] 계산 중 ...', flush=True)
+        _CACHE[name] = fn()
+        print(f'[{name}] 완료 ({time.time() - t0:.0f}s)', flush=True)
+    return _CACHE[name]
+
+
+def _compute_val():
+    jobs = [(s, f, ft) for s in SEEDS for f in FAMILIES for ft in FEATS]
+    V = pd.concat(Parallel(n_jobs=N_JOBS)(delayed(run_main)(*j) for j in jobs), ignore_index=True)
+    V.to_csv(f'{OUT_DIR}/val_predictions.csv', index=False)
+    return V
+
+
+def _compute_match():
+    M = pd.concat([site_match_table(s) for s in SEEDS], ignore_index=True)
+    M.to_csv(f'{OUT_DIR}/site_match_index.csv', index=False)
+    return M
+
+
+def _compute_sub():
+    match, fams = get_MATCH(), ['logreg', 'rf', 'hgb']
+    jobs = [(s, f, 'matched_only', 0) for s in SEEDS for f in fams]
+    jobs += [(s, f, 'random_same_n', r) for s in SEEDS for f in fams for r in range(1 if QUICK else 3)]
+    parts = [d for d in Parallel(n_jobs=N_JOBS)(delayed(run_subset)(*j, match) for j in jobs) if d is not None]
+    S = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    S.to_csv(f'{OUT_DIR}/subset_train_val_predictions.csv', index=False)
+    return S
+
+
+def _compute_cv():
+    C = pd.DataFrame(Parallel(n_jobs=N_JOBS)(delayed(cv_gap)(s, f) for s in SEEDS for f in ['logreg', 'rf', 'hgb']))
+    C['optimism'] = C.random - C.site
+    C.to_csv(f'{OUT_DIR}/train_cv_site_vs_random.csv', index=False)
+    return C
+
+
+def _compute_dro():
+    D = pd.DataFrame([r for rs in Parallel(n_jobs=N_JOBS)(delayed(run_dro)(s, f) for s in SEEDS for f in DRO_GRID)
+                      for r in rs])
+    D.to_csv(f'{OUT_DIR}/group_dro.csv', index=False)
+    return D
+
+
+def get_VAL():   return _cached('VAL: 기본 검증 예측', _compute_val)
+def get_MATCH(): return _cached('MATCH: 사이트 매칭 지수', _compute_match)
+def get_SUB():   return _cached('SUB: 매칭 사이트만으로 학습', _compute_sub)
+def get_CV():    return _cached('CV: 학습 행 내부 CV', _compute_cv)
+def get_DRO():   return _cached('DRO: Group DRO', _compute_dro)
+
+
+def get_summary():
+    SM = seed_metrics(get_VAL())
+    return SM.groupby(['feat', 'model']).agg(auc=('auc', 'mean'), auc_sd=('auc', 'std'),
+                                             acc=('acc', 'mean'), acc_sd=('acc', 'std'))
+
+
+def get_DM():
+    return design_metrics(get_VAL(), get_MATCH())
+
+
+def get_CAL():
+    V = get_VAL()
+    rows = [dict(model=m, seed=s, **calib_stats(g.y.to_numpy(), g.p.to_numpy()))
+            for (m, s), g in V[V.feat == 'ALL'].groupby(['model', 'seed'])]
+    return pd.DataFrame(rows)
+
+
+def get_OP():
+    V, rows = get_VAL(), []
+    for (m, s), g in V[V.feat == 'ALL'].groupby(['model', 'seed']):
+        tr, _, _ = random_split(len(y), s)
+        for se_t in (0.8, 0.9):
+            se, sp, thr = at_sensitivity(g.y.to_numpy(), g.p.to_numpy(), se_t)
+            for pi in (y[tr].mean(), TARGET_PREVALENCE):
+                ppv = se * pi / (se * pi + (1 - sp) * (1 - pi))
+                npv = sp * (1 - pi) / (sp * (1 - pi) + (1 - se) * pi)
+                rows.append(dict(model=m, seed=s, target_sens=se_t, prevalence=round(pi, 3), sens=se, spec=sp,
+                                 ppv=ppv, npv=npv, positives_per_true_case=1 / ppv))
+    OP = pd.DataFrame(rows)
+    OP['setting'] = np.where(OP.prevalence < .1, f'population ({TARGET_PREVALENCE:.1%})', 'ABIDE sample')
+    return OP
+
+
+def get_DCA():
+    V, rows = get_VAL(), []
+    for (m, s), g in V[V.feat == 'ALL'].groupby(['model', 'seed']):
+        tr, _, _ = random_split(len(y), s)
+        ps = prior_shift(np.clip(g.p.to_numpy(), 1e-6, 1 - 1e-6), y[tr].mean(), TARGET_PREVALENCE)
+        for pt, nb in zip(PT, net_benefit(g.y.to_numpy(), ps, TARGET_PREVALENCE, PT)):
+            rows.append(dict(model=m, seed=s, pt=pt, nb=nb))
+    return pd.DataFrame(rows)
+
+
+READY = True
+print(f'DATA_PATH={DATA_PATH}  QUICK={QUICK}  N_JOBS={N_JOBS}  RUN_TEST={RUN_TEST}  OUT_DIR={OUT_DIR}')
+print('X', X.shape, ' ASD', int(y.sum()), ' TC', int((1 - y).sum()), ' | features', {k: len(v) for k, v in FEATS.items()},
+      ' | dropped test-type columns:', len(TEST_TYPE) if DROP_TEST_TYPE else 0)
+print('groups', pd.Series(GROUP).value_counts().to_dict())
+""".replace('__NJOBS__', NJOBS_CODE).replace('__DATA__', DATA_CANDIDATES), guard=False)
+
+md(r"""
+## 2. 기본 실행: 5 seed × 4 계열 × {ALL, NO_IQ}
+
+이후 모든 파트가 이 검증 예측표 `VAL`을 쓴다. 한 행은 (seed, 계열, 입력, 검증 피험자 1명)이다.
 """)
 code(r"""
+VAL = get_VAL()
+get_summary().round(3)
+""")
+
+# ---------------------------------------------------------------- PART 1
+md(r"""
+---
+## 파트 1. IQ 신호는 진짜인가, 모집 설계의 산물인가?
+
+### 배경
+- ABIDE는 사이트마다 대조군 모집 기준이 달랐다 (ABIDE 사이트별 문서; 팀 `leakage_note.md`에 정리).
+  - Pittsburgh는 대조군을 ASD와 FIQ 12점 이내로 매칭했다.
+  - Caltech는 ASD에만 FIQ < 80 제외 기준을 적용했다.
+  - KKI는 ASD에 더 느슨한 IQ 기준을 썼다.
+- IQ로 매칭한 사이트에서는 IQ가 진단을 구별할 수 없다. 매칭하지 않은 사이트에서는 IQ 차이가 모집 정책을 그대로 반영한다.
+- 일반적으로 case-control 설계는 진단 정확도를 과대추정한다 (Lijmer 1999; Rutjes 2006).
+
+### 사이트 매칭 지수 (학습 행으로만)
+- 각 seed의 **학습 행**에서 사이트별 FIQ 표준화 차이 $d = (\bar x_{TC} - \bar x_{ASD}) / s_{pooled}$를 계산한다. 두 군 모두 FIQ 관측이 3명 이상인 사이트만 계산한다.
+- $|d| <$ `D_MATCH`이면 **매칭**, $d \ge$ `D_UNMATCH`이면 **비매칭**(TC의 IQ가 더 높음), 나머지는 **중간/미상**으로 둔다.
+- 검증 라벨은 매칭 판정에 쓰지 않는다. 학습 행이 사이트당 11명 안팎이라 $d$는 seed마다 흔들린다. 그래서 아래에서 seed별 판정과 그 일치도를 함께 본다.
+""")
+code(r"""
+MATCH = get_MATCH()
+piv = MATCH.pivot(index='site', columns='seed', values='design')
+piv['agree'] = piv.apply(lambda r: r.value_counts().iloc[0] / len(r), axis=1)
+piv.join(MATCH.groupby('site').d.mean().rename('mean_d').round(2)).sort_values('mean_d')
+""")
+
+md(r"""
+### 1-a. 사이트별 검증 AUROC와 매칭 지수의 관계
+
+사이트마다 검증 예측을 seed 전체에서 모아 AUROC를 계산하고, 그 값이 사이트의 IQ 차이 $d$와 함께 움직이는지 본다.
+- 한 피험자가 여러 seed의 검증 세트에 들어갈 수 있으므로 이 그림은 **기술 통계**다.
+- IQ가 주 신호라면 $d$가 큰 사이트일수록 AUROC가 높을 것이다.
+""")
+code(r"""
+SA = site_auc(get_VAL()).merge(get_MATCH().groupby('site').d.mean().rename('mean_d').reset_index(), on='site', how='left')
+SA.to_csv(f'{OUT_DIR}/site_auc.csv', index=False)
+fig, axes = plt.subplots(1, len(FAMILIES), figsize=(3.2 * len(FAMILIES), 3), sharey=True)
+for ax, m in zip(axes, FAMILIES):
+    for ft, mk in (('ALL', 'o'), ('NO_IQ', 'x')):
+        g = SA[(SA.model == m) & (SA.feat == ft)].dropna(subset=['mean_d'])
+        rho = spearmanr(g.mean_d, g.auc).statistic if len(g) > 3 else np.nan
+        ax.scatter(g.mean_d, g.auc, marker=mk, s=18, label=f'{ft} (ρ={rho:.2f})')
+    ax.axhline(.5, c='grey', lw=.6); ax.set_title(m); ax.set_xlabel('site FIQ gap d (train rows)')
+    ax.legend(fontsize=7)
+axes[0].set_ylabel('site val AUROC (pooled over seeds)')
+plt.tight_layout(); plt.savefig(f'{OUT_DIR}/fig1a_site_auc_vs_d.png', dpi=200); plt.show()
+""")
+
+md(r"""
+### 1-b. 매칭 사이트 vs 비매칭 사이트의 검증 성능 (seed별)
+
+각 seed의 검증 행을, 그 seed의 학습 행으로 판정한 사이트 유형으로 나눈다. `NO_IQ`의 성능이 매칭 사이트에서 유지된다면 IQ 밖의 신호가 있다는 뜻이다.
+""")
+code(r"""
+DM = get_DM()
+DM.to_csv(f'{OUT_DIR}/design_auc_by_seed.csv', index=False)
+tab = DM.groupby(['feat', 'model', 'design']).agg(auc=('auc', 'mean'), sd=('auc', 'std'), n=('n', 'mean'), seeds=('seed', 'nunique'))
+tab.unstack('design').round(3)
+""")
+
+md(r"""
+### 1-c. 매칭 사이트의 학습 행만으로 학습하기
+
+- **처리군**: 각 seed의 학습 행 중 매칭 사이트 피험자만 남긴다. 분할은 이미 끝난 뒤이므로 규칙 1을 지킨다.
+  - 이 모델은 "IQ 차이가 모집으로 만들어지지 않은 표본"에서 배운다.
+- **대조군**: 같은 인원을 학습 행 전체에서 무작위로 뽑아 학습한다 (3회 반복). 인원이 줄어드는 효과를 통제하기 위해서다.
+- 두 모델을 모든 검증 행, 그리고 사이트 유형별 검증 행에서 비교한다.
+  - 매칭 학습 모델이 비매칭 사이트에서도 덜 떨어진다면, 그 모델은 모집 설계에 덜 의존하는 신호를 배운 것이다.
+- 매칭 사이트 학습 행이 30명 미만이거나 ASD가 10명 미만인 seed는 건너뛴다.
+""")
+code(r"""
+SUB = get_SUB()
+if len(SUB):
+    allv = SUB.groupby(['model', 'feat', 'seed', 'rep']).apply(lambda g: roc_auc_score(g.y, g.p)).rename('auc').reset_index()
+    print('all validation rows:')
+    display(allv.groupby(['model', 'feat']).auc.agg(['mean', 'std']).unstack().round(3))
+    print('by site design:')
+    display(design_metrics(SUB, get_MATCH()).groupby(['model', 'feat', 'design']).auc.mean().unstack().round(3))
+    print('training size per seed:', SUB.groupby('seed').n_train.first().to_dict())
+else:
+    print('매칭 사이트 학습 행이 충분한 seed가 없습니다.')
+""")
+
+md(r"""
+### 1-d. 학습 행 안에서의 site-grouped CV vs 무작위 CV
+
+검증·테스트 행을 쓰지 않고, **학습 행 222명만으로** 두 CV를 비교한다.
+- 무작위 stratified 5-fold와 사이트 단위 GroupKFold의 AUROC를 비교한다.
+- 그 차이는 "같은 사이트가 학습과 평가에 섞여 있어서 생기는 낙관"의 추정치다 (Traut 2022의 dataset shift 문제).
+""")
+code(r"""
+get_CV().groupby('model')[['random', 'site', 'optimism']].agg(['mean', 'std']).round(3)
+""")
+
+# ---------------------------------------------------------------- PART 2
+md(r"""
+---
+## 파트 2. 성별 × 연령대 하위군 일반성과 Group DRO
+
+### 배경
+- ABIDE의 여성은 164명(15%)이다.
+- 자폐 여성은 위장(camouflaging) 때문에 핵심 특징이 덜 드러난다는 "여성 자폐 표현형" 연구가 있다. 2025년 메타분석은 진단 절차가 남성 쪽으로 편향되어 있다고 결론지었다.
+- 연령에 따라서도 IQ 프로파일이 달라진다 (Mayes & Calhoun 2003; Joseph 2002).
+- TRIPOD+AI(2024)는 공정성을 위해 쓴 접근을 보고하라고 권고한다.
+
+### 방법
+- **그룹**: 성별(M/F) × 연령대(child ≤ 12, adolescent 12–18, adult > 18) = 6개.
+- **2-a.** 기본 실행의 그룹별 검증 AUROC. seed별 값의 평균과, seed를 모은 예측의 부트스트랩 95% CI를 본다.
+- **2-b. Group DRO** (Sagawa 2020): 그룹 손실의 최댓값을 줄이도록 그룹 가중치 $q_g$를 지수 갱신한다.
+  - 갱신 식: $q_g \leftarrow q_g \exp(\eta\, \ell_g)$, 표본 가중치 $w_i = q_{g(i)} / n_{g(i)}$.
+  - 강한 정규화를 함께 쓴다(논문 권고). logreg는 C를 작게, hgb는 depth 2를 쓴다.
+  - 비교 대상은 ERM(가중치 없음)과 그룹 균형 가중치(1 / n_g)다.
+  - 선택 기준(η, C)은 **검증 worst-group AUROC**다. 그룹당 각 클래스가 `MIN_PER_CLASS`(4)명 이상인 그룹만 센다.
+""")
+code(r"""
+V = get_VAL()
+V = V[V.feat == 'ALL']
+rows = []
+for (m, s), g in V.groupby(['model', 'seed']):
+    for grp, a in group_aucs(g.y.to_numpy(), g.p.to_numpy(), g.group.to_numpy()).items():
+        rows.append(dict(model=m, seed=s, group=grp, auc=a, n=int((g.group == grp).sum())))
+GA = pd.DataFrame(rows)
+
+ci_rows = []
+for (m, grp), g in V.groupby(['model', 'group']):
+    if g.y.nunique() == 2:
+        lo, hi = boot_ci(g.y.to_numpy(), g.p.to_numpy())
+        ci_rows.append(dict(model=m, group=grp, pooled_auc=roc_auc_score(g.y, g.p), ci_lo=lo, ci_hi=hi,
+                            n_pooled=len(g), asd_rate=g.y.mean()))
+GCI = pd.DataFrame(ci_rows).merge(GA.groupby(['model', 'group']).auc.agg(seed_mean='mean', seeds='count').reset_index(),
+                                  on=['model', 'group'], how='left')
+GCI.to_csv(f'{OUT_DIR}/subgroup_auc.csv', index=False)
+display(GCI.pivot(index='group', columns='model', values='pooled_auc').round(3))
+
+fig, ax = plt.subplots(figsize=(8, 3.2))
+order = sorted(GCI.group.unique())
+for k, m in enumerate(FAMILIES):
+    g = GCI[GCI.model == m].set_index('group').reindex(order)
+    xs = np.arange(len(order)) + (k - 1.5) * 0.18
+    ax.errorbar(xs, g.pooled_auc, yerr=[g.pooled_auc - g.ci_lo, g.ci_hi - g.pooled_auc], fmt='o', ms=3, capsize=2, label=m)
+ax.axhline(.5, c='grey', lw=.6); ax.set_xticks(range(len(order)))
+ax.set_xticklabels([f'{o}\n(n={int(GCI[GCI.group == o].n_pooled.iloc[0])})' for o in order], fontsize=8)
+ax.set_ylabel('val AUROC, pooled over seeds (95% bootstrap CI)'); ax.legend(ncol=4, fontsize=7)
+plt.tight_layout(); plt.savefig(f'{OUT_DIR}/fig2a_subgroup_auc.png', dpi=200); plt.show()
+""")
+code(r"""
+DRO = get_DRO()
+display(DRO.groupby(['model', 'method'])[['auc', 'worst_group_auc', 'acc']].agg(['mean', 'std']).round(3))
+
 # ERM 대비 차이 (seed 짝지음)
 rows = []
 for m in DRO.model.unique():
@@ -601,23 +730,14 @@ md(r"""
   - 유병률을 바꿔도 Se와 Sp는 그대로라고 가정한다(spectrum이 같다는 가정). 이 가정 자체가 파트 1의 질문이다.
 """)
 code(r"""
-def calib_stats(yv, pv):
-    lp = np.log(np.clip(pv, 1e-6, 1 - 1e-6) / (1 - np.clip(pv, 1e-6, 1 - 1e-6)))
-    slope = LogisticRegression(C=1e6, max_iter=1000).fit(lp[:, None], yv)
-    # calibration-in-the-large: logit(mean y) - mean logit p (근사)
-    citl = np.log(yv.mean() / (1 - yv.mean())) - lp.mean()
-    return dict(brier=brier_score_loss(yv, pv), slope=slope.coef_[0, 0], citl=citl)
-
-rows = []
-for (m, s), g in VAL[VAL.feat == 'ALL'].groupby(['model', 'seed']):
-    rows.append(dict(model=m, seed=s, **calib_stats(g.y.to_numpy(), g.p.to_numpy())))
-CAL = pd.DataFrame(rows)
+CAL = get_CAL()
 CAL.to_csv(f'{OUT_DIR}/calibration.csv', index=False)
 display(CAL.groupby('model')[['brier', 'slope', 'citl']].agg(['mean', 'std']).round(3))
 
+V = get_VAL()
 fig, axes = plt.subplots(1, len(FAMILIES), figsize=(3 * len(FAMILIES), 2.9), sharey=True)
 for ax, m in zip(axes, FAMILIES):
-    g = VAL[(VAL.feat == 'ALL') & (VAL.model == m)]
+    g = V[(V.feat == 'ALL') & (V.model == m)]
     bins = np.quantile(g.p, np.linspace(0, 1, 11)); idx = np.clip(np.digitize(g.p, bins[1:-1]), 0, 9)
     t = g.assign(b=idx).groupby('b').agg(pm=('p', 'mean'), ym=('y', 'mean'))
     ax.plot([0, 1], [0, 1], c='grey', lw=.6); ax.plot(t.pm, t.ym, 'o-', ms=3); ax.set_title(m)
@@ -626,31 +746,10 @@ axes[0].set_ylabel('observed ASD rate (val, pooled)')
 plt.tight_layout(); plt.savefig(f'{OUT_DIR}/fig3a_calibration.png', dpi=200); plt.show()
 """)
 code(r"""
-def prior_shift(p, pi_train, pi_target):
-    o = p / (1 - p) * (pi_target / (1 - pi_target)) / (pi_train / (1 - pi_train))
-    return o / (1 + o)
-
-def at_sensitivity(yv, pv, se_target):
-    fpr, tpr, thr = roc_curve(yv, pv)
-    k = np.argmax(tpr >= se_target)
-    return tpr[k], 1 - fpr[k], thr[k]
-
-rows = []
-for (m, s), g in VAL[VAL.feat == 'ALL'].groupby(['model', 'seed']):
-    tr, _, _ = random_split(len(y), s)
-    for se_t in (0.8, 0.9):
-        se, sp, thr = at_sensitivity(g.y.to_numpy(), g.p.to_numpy(), se_t)
-        for pi in (y[tr].mean(), TARGET_PREVALENCE):
-            ppv = se * pi / (se * pi + (1 - sp) * (1 - pi))
-            npv = sp * (1 - pi) / (sp * (1 - pi) + (1 - se) * pi)
-            rows.append(dict(model=m, seed=s, target_sens=se_t, prevalence=round(pi, 3), sens=se, spec=sp,
-                             ppv=ppv, npv=npv, positives_per_true_case=1 / ppv))
-OP = pd.DataFrame(rows)
-OP['setting'] = np.where(OP.prevalence < .1, f'population ({TARGET_PREVALENCE:.1%})', 'ABIDE sample')
+OP = get_OP()
 OP.to_csv(f'{OUT_DIR}/operating_points.csv', index=False)
-OP.groupby(['setting', 'target_sens', 'model'])[['sens', 'spec', 'ppv', 'npv', 'positives_per_true_case']].mean().round(3)
-""")
-code(r"""
+display(OP.groupby(['setting', 'target_sens', 'model'])[['sens', 'spec', 'ppv', 'npv', 'positives_per_true_case']].mean().round(3))
+
 # PPV를 유병률의 함수로 (민감도 0.8 운영점, seed 평균 Se/Sp)
 prev = np.linspace(0.005, 0.5, 200)
 fig, ax = plt.subplots(figsize=(5, 3.2))
@@ -663,24 +762,7 @@ ax.set_xscale('log'); ax.set_xlabel('prevalence'); ax.set_ylabel('PPV at sensiti
 plt.tight_layout(); plt.savefig(f'{OUT_DIR}/fig3b_ppv_vs_prevalence.png', dpi=200); plt.show()
 """)
 code(r"""
-PT = np.linspace(0.005, 0.30, 60)
-
-def net_benefit(yv, p_shift, pi, pts):
-    nb = []
-    for pt in pts:
-        pos = p_shift >= pt
-        se = pos[yv == 1].mean() if (yv == 1).any() else 0
-        fp = pos[yv == 0].mean() if (yv == 0).any() else 0
-        nb.append(se * pi - fp * (1 - pi) * pt / (1 - pt))
-    return np.array(nb)
-
-rows = []
-for (m, s), g in VAL[VAL.feat == 'ALL'].groupby(['model', 'seed']):
-    tr, _, _ = random_split(len(y), s)
-    ps = prior_shift(np.clip(g.p.to_numpy(), 1e-6, 1 - 1e-6), y[tr].mean(), TARGET_PREVALENCE)
-    for pt, nb in zip(PT, net_benefit(g.y.to_numpy(), ps, TARGET_PREVALENCE, PT)):
-        rows.append(dict(model=m, seed=s, pt=pt, nb=nb))
-DCA = pd.DataFrame(rows)
+DCA = get_DCA()
 DCA.to_csv(f'{OUT_DIR}/decision_curve.csv', index=False)
 
 fig, ax = plt.subplots(figsize=(5.5, 3.4))
@@ -692,6 +774,7 @@ ax.plot(PT, treat_all * 1000, 'k--', lw=.8, label='refer all'); ax.axhline(0, c=
 ax.set_ylim(-5, TARGET_PREVALENCE * 1000 * 1.1); ax.set_xlabel('threshold probability $p_t$')
 ax.set_ylabel(f'net benefit per 1,000 (prevalence {TARGET_PREVALENCE:.1%})'); ax.legend(fontsize=7)
 plt.tight_layout(); plt.savefig(f'{OUT_DIR}/fig3c_decision_curve.png', dpi=200); plt.show()
+
 best = DCA.groupby(['model', 'pt']).nb.mean().reset_index()
 default = np.maximum(0, TARGET_PREVALENCE - (1 - TARGET_PREVALENCE) * best.pt / (1 - best.pt))
 best['gain'] = best.nb - default          # 두 기본 전략 중 나은 쪽 대비 추가 순이익
@@ -709,11 +792,12 @@ md(r"""
 ## 요약 표 저장
 """)
 code(r"""
+CAL = get_CAL()
 summary_out = {
-    'main_val': summary.reset_index().to_dict('records'),
-    'design_auc': DM.groupby(['feat', 'model', 'design']).auc.mean().reset_index().to_dict('records'),
-    'train_cv_optimism': CV.groupby('model').optimism.mean().to_dict(),
-    'group_dro': DRO.groupby(['model', 'method'])[['auc', 'worst_group_auc']].mean().reset_index().to_dict('records'),
+    'main_val': get_summary().reset_index().to_dict('records'),
+    'design_auc': get_DM().groupby(['feat', 'model', 'design']).auc.mean().reset_index().to_dict('records'),
+    'train_cv_optimism': get_CV().groupby('model').optimism.mean().to_dict(),
+    'group_dro': get_DRO().groupby(['model', 'method'])[['auc', 'worst_group_auc']].mean().reset_index().to_dict('records'),
     'calibration': CAL.groupby('model')[['brier', 'slope', 'citl']].mean().reset_index().to_dict('records'),
     'settings': dict(QUICK=QUICK, SEEDS=SEEDS, DROP_TEST_TYPE=DROP_TEST_TYPE, D_MATCH=D_MATCH, D_UNMATCH=D_UNMATCH,
                      TARGET_PREVALENCE=TARGET_PREVALENCE),
@@ -727,17 +811,17 @@ md(r"""
 ---
 ## (최종 보고 전용) 테스트 세트 평가
 
-**12/7 최종 평가 때 한 번만** 환경변수 `NB_RUN_TEST=1`로 실행한다.
-- 하이퍼파라미터는 위에서 검증 세트로 고른 값을 그대로 쓴다.
-- 모델은 학습 세트로만 학습한 것을 그대로 쓴다.
+**12/7 최종 평가 때 한 번만** 환경변수 `NB_RUN_TEST=1`로 실행한다 (또는 [1] 셀에서 `RUN_TEST = True`로 바꾼 뒤 [1]부터 다시 실행).
+- 하이퍼파라미터는 검증 세트로 고른 값을 그대로 쓴다.
+- 모델은 학습 세트로만 학습한다.
 - 테스트 결과를 보고 무언가를 다시 고르는 일은 하지 않는다.
 """)
 code(r"""
 if RUN_TEST:
     rows = []
+    A = X[COLS_ALL].to_numpy(float)
     for s in SEEDS:
         tr, va, te = random_split(len(y), s)
-        A = X[COLS_ALL].to_numpy(float)
         for fam in FAMILIES:
             hp, m, _, predict = fit_select(fam, A[tr], y[tr], A[va], y[va], s)
             p = predict(A[te])
