@@ -12,6 +12,10 @@ Written 2026-12-03 on branch `myeonghee` (조명희). Every number is **validati
 - Inputs: the notebook table with the IQ test-type one-hots removed (`DROP_TEST_TYPE=True`, see `leakage_note.md`).
   - Exception: the baseline in notebook B (5) is the original notebook baseline on all 118 columns, test types included.
 
+> **2026-12-05 업데이트:** 강한 모델(소연 방식 S+T+H, leak-free 입력)로 다시 분석한 결과는 `results/sth_v2_note.md`에 있습니다.
+> 특히 아래 Part 1의 결론("IQ를 빼면 사이트 의존이 사라진다")은 v2에서 재현되지 않았습니다. IQ를 뺀 RF도 ρ = .56 (p = .024)이었고, 1-c의 +.031도 재현되지 않았습니다(+.001).
+> 최종 보고서에는 v2 노트의 해석을 쓰세요. 참고문헌은 `references/`에 있습니다.
+
 ## One-paragraph summary
 
 - **Where the signal comes from.** The phenotype signal is mostly IQ, and the IQ signal depends on how each site
