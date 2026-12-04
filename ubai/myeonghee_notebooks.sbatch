@@ -10,6 +10,9 @@
 #   sbatch ubai/myeonghee_notebooks.sbatch            # both notebooks
 #   sbatch ubai/myeonghee_notebooks.sbatch gen        # generalization_study only
 #   sbatch ubai/myeonghee_notebooks.sbatch fw         # phenotype_fightin_words only
+#   sbatch ubai/myeonghee_notebooks.sbatch sth        # v2 notebooks with soyeon's S+T+H (both, slower: ~10-20 min)
+#   sbatch ubai/myeonghee_notebooks.sbatch gen_sth    # generalization_study_sth only
+#   sbatch ubai/myeonghee_notebooks.sbatch fw_sth     # phenotype_fightin_words_sth only
 #   NB_QUICK=1 sbatch ubai/myeonghee_notebooks.sbatch # 2 seeds, small grids (smoke test, ~1 min)
 set -e
 cd ~/ailab_final && source venv/bin/activate
@@ -32,4 +35,6 @@ run() {  # $1 notebook name, $2 results subfolder
 }
 [ "$WHICH" = all ] || [ "$WHICH" = gen ] && run generalization_study generalization
 [ "$WHICH" = all ] || [ "$WHICH" = fw ] && run phenotype_fightin_words fightin_words
+[ "$WHICH" = sth ] || [ "$WHICH" = gen_sth ] && run generalization_study_sth generalization_sth
+[ "$WHICH" = sth ] || [ "$WHICH" = fw_sth ] && run phenotype_fightin_words_sth fightin_words_sth
 exit 0
