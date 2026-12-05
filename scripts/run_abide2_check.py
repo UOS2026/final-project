@@ -52,6 +52,9 @@ METHODS = {                        # name -> (inputs, mu, corrected, centre labe
     # added after the first run, to see whether the transfer loss comes with the IQ interval inputs (post hoc)
     'penalty 4, raw inputs': ((), 4.0, False, False),
     'corrected 16, raw inputs': ((), 16.0, True, False),
+    # site one-hot columns removed from the inputs (asked afterwards: is dropping the site column enough?)
+    'plain forest, no site columns': (('gap', 'dev_iq', 'nosite'), 0.0, False, False),
+    'plain forest, raw inputs, no site columns': (('nosite',), 0.0, False, False),
 }
 BASE = 'plain forest'
 _C = {}
@@ -112,6 +115,12 @@ def inputs_of(method):
     return () if method == 'xgb' else METHODS[method][0]
 
 
+def drop_site(X, names, method):
+    if 'nosite' not in inputs_of(method):
+        return X
+    return X[:, [i for i, n in enumerate(names) if not n.startswith('SITE_ID=')]]
+
+
 # ----------------------------------------------------------------------------- A. ABIDE I -> ABIDE II
 def job_transfer(job):
     seed, method = job
@@ -127,6 +136,7 @@ def job_transfer(job):
         n1 = len(X1)
         Xall, nm = kp.augment(np.vstack([X1, X2]), names, tr, np.concatenate([y, np.zeros(len(X2), int)]),
                               np.concatenate([site, a2['site']]), d['n_num'], inputs_of(method))
+        Xall = drop_site(Xall, nm, method)
         ev = np.concatenate([va, np.arange(n1, len(Xall))])                 # ABIDE I val rows, then ABIDE II
         yev = np.concatenate([y[va], a2['y']])
         s, mu = fit_predict(method, Xall[tr], y[tr].astype(float), site[tr], Xall[ev], yev, seed)
@@ -151,6 +161,7 @@ def job_within(job):
     X, names = pn.features(pn.harmonise(df, cells), 'leakfree')
     n_num = len(pn.num_cols(df))
     X, names = kp.augment(X, names, tr, y, site, n_num, inputs_of(method))
+    X = drop_site(X, names, method)
     ytr = y[tr].astype(float)
     s, mu = fit_predict(method, X[tr], ytr, site[tr], X[ev], y[ev], seed)
     S = len(np.unique(site[tr]))
