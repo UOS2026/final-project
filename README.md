@@ -12,7 +12,7 @@
 |---|---|
 | `main` | 교수님 자료 원본만 (슬라이드 PDF, `Option_3.zip`, 압축 푼 `data_option3/`) |
 | `soyeon` | 분석 코드·결과·그림·노트북·보고서 초안 전부 |
-| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가, 3단계 트리아지, 반사실 매개 분석 |
+| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가, 3단계 트리아지, 반사실 매개 분석, 예측 다중성, 정수 점수표 |
 
 ## 규칙 (Medical_Classification.ipynb §4)
 1. 분할은 `random_split(len(y), seed)`, seed 0–4 (학습 20 / 검증 20 / 테스트 60). 결과는 5 seed 평균 ± sd로 보고합니다.
@@ -93,6 +93,21 @@ Baseline 테스트 값: acc .585 ± .027, AUROC .632 ± .035.
   - IQ는 평균 3–5점만 바뀌는데 ASD의 31%가 판정이 뒤집힙니다. (c)는 사실상 "같은 사이트 TC보다 IQ가 몇 점 낮은가"를 읽습니다.
 - ASD 안에서 FD는 ADOS 증상 심각도와 상관이 없습니다(ρ ≈ .02, 반복행동만 .13). FD를 자폐의 일부로 보고 남길 근거는 약합니다.
 - 재현 (UBAI 4코어 약 7분): `.venv/bin/python -I scripts/dongyun_mediation.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun 4`
+
+**예측 다중성: 성능이 거의 같은 모델들은 같은 아이에게 같은 판정을 내리나** (노트 `results/dongyun_multiplicity_note.md`, 그림 `figures/dongyun/fig_dy_multiplicity.png`)
+- 모델 28개(같은 (c)를 모델 seed만 바꿔 20번, 팀 후보와 구성원, 단순 모델)에서 판정(학습 OOF 민감도 .80 기준값)이 갈리는 validation 아이의 비율을 셌습니다(Marx et al. 2020).
+- **seed만 바꿔도 11%**의 판정이 갈립니다. (c) AUROC는 seed만 바꿔도 .007–.021 움직여, 후보 간 차이((c) − (a) = .005)보다 큽니다.
+- 성능이 (c)와 .02 이내인 모델로 넓히면 **25%**, 팀 후보와 구성원끼리만 봐도 36%가 갈립니다.
+- 흔들리는 아이는 IQ가 같은 사이트 TC와 비슷하거나 높고 덜 움직이는, 즉 (c)가 기대는 신호가 없는 아이들입니다(P ≈ .3–.5).
+- FIQ + 사이트 로지스틱은 .545에 그칩니다. (c)의 IQ 신호는 직선 하나가 아니라 VIQ·PIQ와 비선형 모양까지 씁니다.
+- 재현 (UBAI 4코어 약 37분): `.venv/bin/python -I scripts/dongyun_multiplicity.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun 4 20`
+
+**정수 점수표: 다섯 줄로 (c)를 얼마나 흉내 낼 수 있나** (노트 `results/dongyun_pointscore_note.md`, 그림 `figures/dongyun/fig_dy_pointscore.png`)
+- 예/아니오 문항에 −3 ~ +3점을 붙여 더하는 점수표를 학습 행 안 CV로만 만들었습니다(Ustun & Rudin 2019의 greedy 근사).
+- 임상 변수 + 머리 움직임 다섯 줄: validation **.642** ((c) .683의 판별력 중 78%, 차이 p = .099). MRI 정보 없는 임상 변수만: .618. 정수로 반올림해도 거의 잃지 않습니다.
+- 5개 seed 모두 첫 문항으로 **사이트 상대 FIQ**(FIQ − 같은 사이트 TC 중앙값)를 골랐습니다. IQ가 사이트 TC보다 훨씬 높을 때도 점수를 주는 U자 모양이 나타납니다.
+- 후보 문항이 많으면(218개) 과적합합니다(학습 CV .724 → validation .598). 문항 구성은 seed마다 달라 점수표 자체는 불안정합니다. test 후보가 아니라 해석용입니다.
+- 재현 (약 1분): `.venv/bin/python -I scripts/dongyun_pointscore.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun 4`
 
 참고: soyeon의 `RESULTS_SUMMARY`에서 "stage 14"는 특성 선택 실험을 가리킵니다. 위 ①의 stage 14와는 다른 내용입니다.
 

@@ -1,0 +1,4 @@
+pool,n_items,train_cv_auc,val_auc,val_auc_sd,val_auc_unrounded,val_acc,val_auc_c,c_minus_card,seeds_c_better,p
+all,4.8,0.7242,0.5981,0.0443,0.6019,0.5712,0.6829,0.0848,4,0.0427
+clinical+FD,5.0,0.7125,0.6418,0.0297,0.6423,0.6027,0.6829,0.0411,4,0.0991
+clinical,5.0,0.7002,0.6177,0.0281,0.6209,0.591,0.6829,0.0652,5,0.0069

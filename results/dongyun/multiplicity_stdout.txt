@@ -1,0 +1,215 @@
+done seed 2 card 0 27s
+done seed 0 card 0 27s
+done seed 1 card 0 27s
+done seed 3 card 0 28s
+done seed 4 card 0 27s
+done seed 0 nofd 1 38s
+done seed 0 nofd 0 38s
+done seed 0 nofd 2 38s
+done seed 0 nofd 3 23s
+done seed 0 nofd 4 38s
+done seed 1 nofd 0 37s
+done seed 1 nofd 1 38s
+done seed 1 nofd 2 38s
+done seed 1 nofd 4 42s
+done seed 1 nofd 3 43s
+done seed 2 nofd 0 42s
+done seed 2 nofd 1 43s
+done seed 2 nofd 2 42s
+done seed 2 nofd 3 43s
+done seed 2 nofd 4 42s
+done seed 3 nofd 0 41s
+done seed 3 nofd 1 38s
+done seed 3 nofd 2 37s
+done seed 3 nofd 3 38s
+done seed 3 nofd 4 38s
+done seed 4 nofd 0 37s
+done seed 4 nofd 1 37s
+done seed 4 nofd 2 38s
+done seed 4 nofd 3 38s
+done seed 4 nofd 4 37s
+done seed 0 rep 1 74s
+done seed 0 rep 2 74s
+done seed 0 rep 3 74s
+done seed 0 rep 4 74s
+done seed 0 rep 5 74s
+done seed 0 rep 6 74s
+done seed 0 rep 7 76s
+done seed 0 rep 8 79s
+done seed 0 rep 9 81s
+done seed 0 rep 10 81s
+done seed 0 rep 11 80s
+done seed 0 rep 12 76s
+done seed 0 rep 13 74s
+done seed 0 rep 14 74s
+done seed 0 rep 15 74s
+done seed 0 rep 16 74s
+done seed 0 rep 17 74s
+done seed 0 rep 18 74s
+done seed 0 rep 19 74s
+done seed 1 rep 1 79s
+done seed 1 rep 2 80s
+done seed 1 rep 3 80s
+done seed 1 rep 4 82s
+done seed 1 rep 5 86s
+done seed 1 rep 6 86s
+done seed 1 rep 7 85s
+done seed 1 rep 8 84s
+done seed 1 rep 9 80s
+done seed 1 rep 10 79s
+done seed 1 rep 11 79s
+done seed 1 rep 12 79s
+done seed 1 rep 13 79s
+done seed 1 rep 14 79s
+done seed 1 rep 15 79s
+done seed 1 rep 16 79s
+done seed 1 rep 17 79s
+done seed 1 rep 18 83s
+done seed 1 rep 19 85s
+done seed 2 rep 1 84s
+done seed 2 rep 2 87s
+done seed 2 rep 3 82s
+done seed 2 rep 4 81s
+done seed 2 rep 5 81s
+done seed 2 rep 6 79s
+done seed 2 rep 7 78s
+done seed 2 rep 8 79s
+done seed 2 rep 9 79s
+done seed 2 rep 10 79s
+done seed 2 rep 11 79s
+done seed 2 rep 12 79s
+done seed 2 rep 13 79s
+done seed 2 rep 14 84s
+done seed 2 rep 15 86s
+done seed 2 rep 16 87s
+done seed 2 rep 17 86s
+done seed 2 rep 18 81s
+done seed 2 rep 19 78s
+done seed 3 rep 1 79s
+done seed 3 rep 2 79s
+done seed 3 rep 3 79s
+done seed 3 rep 4 79s
+done seed 3 rep 5 79s
+done seed 3 rep 6 79s
+done seed 3 rep 7 85s
+done seed 3 rep 8 87s
+done seed 3 rep 9 87s
+done seed 3 rep 10 87s
+done seed 3 rep 11 82s
+done seed 3 rep 12 79s
+done seed 3 rep 13 79s
+done seed 3 rep 14 79s
+done seed 3 rep 15 79s
+done seed 3 rep 16 79s
+done seed 3 rep 17 79s
+done seed 3 rep 18 79s
+done seed 3 rep 19 85s
+done seed 4 rep 1 86s
+done seed 4 rep 2 87s
+done seed 4 rep 3 86s
+done seed 4 rep 4 81s
+done seed 4 rep 5 78s
+done seed 4 rep 6 78s
+done seed 4 rep 7 78s
+done seed 4 rep 8 78s
+done seed 4 rep 9 78s
+done seed 4 rep 10 78s
+done seed 4 rep 11 78s
+done seed 4 rep 12 81s
+done seed 4 rep 13 85s
+done seed 4 rep 14 86s
+done seed 4 rep 15 86s
+done seed 4 rep 16 83s
+done seed 4 rep 17 79s
+done seed 4 rep 18 78s
+done seed 4 rep 19 78s
+125 jobs, 1 s
+                                      layer    auc  auc_sd   sens   spec  p50_acc  flip_vs_c  flip_vs_reruns
+model                                                                                                       
+(c) S+T+H                                 1  0.683   0.034  0.856  0.327    0.627        NaN             NaN
+(c) rerun 1                               1  0.687   0.034  0.857  0.354    0.631        NaN             NaN
+(c) rerun 2                               1  0.688   0.035  0.867  0.339    0.626        NaN             NaN
+(c) rerun 3                               1  0.687   0.035  0.857  0.349    0.629        NaN             NaN
+(c) rerun 4                               1  0.689   0.034  0.861  0.331    0.628        NaN             NaN
+(c) rerun 5                               1  0.687   0.035  0.857  0.350    0.630        NaN             NaN
+(c) rerun 6                               1  0.683   0.031  0.864  0.312    0.623        NaN             NaN
+(c) rerun 7                               1  0.686   0.033  0.858  0.349    0.630        NaN             NaN
+(c) rerun 8                               1  0.687   0.034  0.856  0.356    0.632        NaN             NaN
+(c) rerun 9                               1  0.687   0.035  0.859  0.349    0.628        NaN             NaN
+(c) rerun 10                              1  0.682   0.030  0.859  0.329    0.628        NaN             NaN
+(c) rerun 11                              1  0.687   0.035  0.854  0.353    0.631        NaN             NaN
+(c) rerun 12                              1  0.689   0.034  0.857  0.336    0.632        NaN             NaN
+(c) rerun 13                              1  0.686   0.033  0.852  0.347    0.630        NaN             NaN
+(c) rerun 14                              1  0.683   0.029  0.854  0.329    0.626        NaN             NaN
+(c) rerun 15                              1  0.684   0.030  0.861  0.335    0.629        NaN             NaN
+(c) rerun 16                              1  0.684   0.030  0.855  0.332    0.630        NaN             NaN
+(c) rerun 17                              1  0.687   0.035  0.863  0.336    0.635        NaN             NaN
+(c) rerun 18                              1  0.683   0.033  0.865  0.314    0.624        NaN             NaN
+(c) rerun 19                              1  0.687   0.035  0.845  0.359    0.632        NaN             NaN
+(a) S+T                                   2  0.678   0.036  0.850  0.332    0.625        NaN             NaN
+(b) RF                                    2  0.659   0.028  0.832  0.326    0.586        NaN             NaN
+(c) without FD                            2  0.673   0.054  0.818  0.341    0.625        NaN             NaN
+member glm                                2  0.670   0.042  0.846  0.315    0.621        NaN             NaN
+member pat                                2  0.676   0.043  0.866  0.300    0.623        NaN             NaN
+member H                                  2  0.678   0.023  0.869  0.291    0.635        NaN             NaN
+FIQ + site logistic                       3  0.545   0.059  0.772  0.234    0.517        NaN             NaN
+point card (clinical)                     3  0.618   0.028  0.751  0.423    0.598        NaN             NaN
+(c) average of 20 runs (not in pool)      4  0.687   0.033  0.863  0.342    0.628      0.029           0.024
+AUROC spread over reruns of (c), per seed (max - min): [0.007, 0.01, 0.019, 0.021, 0.008]
+                             size_mean  size_std  ambiguity_mean  ambiguity_std  discrepancy_mean  discrepancy_std  pairwise_mean  pairwise_std  p_range_mean  p_range_std  amb_ASD_mean  amb_ASD_std  amb_TC_mean  amb_TC_std
+cut    set                                                                                                                                                                                                                    
+sens80 reruns of (c)              20.0     0.000           0.110          0.032             0.076            0.022          0.035         0.015         0.033        0.009         0.085        0.022        0.136       0.046
+       candidates + members        7.0     0.000           0.358          0.028             0.152            0.015          0.140         0.008         0.138        0.034         0.264        0.040        0.452       0.035
+       Rashomon eps=0.01          14.2     9.203           0.189          0.101             0.109            0.031          0.065         0.045         0.071        0.049         0.136        0.094        0.243       0.114
+       Rashomon eps=0.02          21.8     3.493           0.248          0.076             0.131            0.033          0.047         0.009         0.095        0.046         0.181        0.076        0.317       0.086
+       Rashomon eps=0.03          23.4     3.130           0.316          0.040             0.150            0.015          0.057         0.005         0.120        0.038         0.222        0.060        0.412       0.038
+       Rashomon eps=0.05          26.0     1.225           0.386          0.113             0.186            0.074          0.071         0.016         0.152        0.067         0.293        0.110        0.479       0.120
+       all models                 28.0     0.000           0.583          0.025             0.342            0.017          0.101         0.011         0.197        0.053         0.479        0.040        0.689       0.067
+p50    reruns of (c)              20.0     0.000           0.098          0.010             0.074            0.019          0.033         0.007         0.033        0.009         0.093        0.016        0.104       0.011
+       candidates + members        7.0     0.000           0.469          0.109             0.239            0.129          0.181         0.037         0.138        0.034         0.460        0.188        0.481       0.035
+       Rashomon eps=0.01          14.2     9.203           0.202          0.090             0.145            0.049          0.070         0.048         0.071        0.049         0.199        0.088        0.205       0.098
+       Rashomon eps=0.02          21.8     3.493           0.279          0.076             0.173            0.036          0.051         0.010         0.095        0.046         0.270        0.073        0.290       0.091
+       Rashomon eps=0.03          23.4     3.130           0.399          0.134             0.224            0.140          0.066         0.012         0.120        0.038         0.409        0.209        0.391       0.076
+       Rashomon eps=0.05          26.0     1.225           0.500          0.152             0.264            0.138          0.083         0.017         0.152        0.067         0.501        0.207        0.502       0.121
+       all models                 28.0     0.000           0.712          0.082             0.425            0.089          0.119         0.013         0.197        0.053         0.666        0.148        0.758       0.046
+members of Rashomon eps=0.02 per seed:
+  seed 0: (a) S+T;(b) RF;(c) S+T+H;(c) rerun 1;(c) rerun 10;(c) rerun 11;(c) rerun 12;(c) rerun 13;(c) rerun 14;(c) rerun 15;(c) rerun 16;(c) rerun 17;(c) rerun 18;(c) rerun 19;(c) rerun 2;(c) rerun 3;(c) rerun 4;(c) rerun 5;(c) rerun 6;(c) rerun 7;(c) rerun 8;(c) rerun 9;(c) without FD;member H;member glm
+  seed 1: (c) S+T+H;(c) rerun 1;(c) rerun 10;(c) rerun 11;(c) rerun 12;(c) rerun 13;(c) rerun 14;(c) rerun 15;(c) rerun 16;(c) rerun 17;(c) rerun 18;(c) rerun 19;(c) rerun 2;(c) rerun 3;(c) rerun 4;(c) rerun 5;(c) rerun 6;(c) rerun 7;(c) rerun 8;(c) rerun 9;member glm;member pat
+  seed 2: (c) S+T+H;(c) rerun 1;(c) rerun 10;(c) rerun 11;(c) rerun 12;(c) rerun 13;(c) rerun 14;(c) rerun 15;(c) rerun 16;(c) rerun 17;(c) rerun 18;(c) rerun 19;(c) rerun 2;(c) rerun 3;(c) rerun 4;(c) rerun 5;(c) rerun 6;(c) rerun 7;(c) rerun 8;(c) rerun 9;member H;member pat
+  seed 3: (a) S+T;(c) S+T+H;(c) rerun 1;(c) rerun 11;(c) rerun 12;(c) rerun 13;(c) rerun 17;(c) rerun 19;(c) rerun 2;(c) rerun 3;(c) rerun 4;(c) rerun 5;(c) rerun 7;(c) rerun 8;(c) rerun 9;(c) without FD
+  seed 4: (a) S+T;(c) S+T+H;(c) rerun 1;(c) rerun 10;(c) rerun 11;(c) rerun 12;(c) rerun 13;(c) rerun 14;(c) rerun 15;(c) rerun 16;(c) rerun 17;(c) rerun 18;(c) rerun 19;(c) rerun 2;(c) rerun 3;(c) rerun 4;(c) rerun 5;(c) rerun 6;(c) rerun 7;(c) rerun 8;(c) rerun 9;(c) without FD;member H;member glm
+validation subjects, Rashomon eps = .02, sens80 (pooled over seeds):
+             n    ASD    p_c      FIQ  FIQ_missing  FIQ_site_gap  log_mean_fd     age   male
+ambiguous                                                                                   
+False      835  0.549  0.538  106.209        0.077        -4.944       -2.266  16.236  0.859
+True       275  0.367  0.417  113.892        0.058         2.368       -2.624  18.292  0.876
+              n  ambiguous  rerun_ambiguous
+p_bin                                      
+(0.0, 0.3]   61      0.082            0.000
+(0.3, 0.4]  152      0.651            0.289
+(0.4, 0.5]  338      0.444            0.231
+(0.5, 0.6]  311      0.051            0.000
+(0.6, 0.7]  147      0.027            0.000
+(0.7, 1.0]  101      0.010            0.000
+            n  ambiguous
+site                    
+OLIN       40      0.125
+USM       108      0.130
+UM_1      114      0.167
+STANFORD   41      0.171
+YALE       61      0.180
+SBL        31      0.194
+UCLA_1     89      0.213
+KKI        42      0.214
+UCLA_2     31      0.226
+LEUVEN_1   21      0.238
+TRINITY    61      0.262
+LEUVEN_2   37      0.270
+PITT       54      0.278
+MAX_MUN    46      0.283
+SDSU       30      0.300
+NYU       182      0.335
+CMU        23      0.348
+OHSU       30      0.367
+UM_2       35      0.429
+CALTECH    34      0.441
