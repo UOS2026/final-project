@@ -1,0 +1,921 @@
+block,share,seed,inputs,variant,mu
+IQ instrument,0.02724936305254486,0,raw,xgb,0.0
+IQ score,0.18481097532086296,0,raw,xgb,0.0
+QC rater,0.020440559385045385,0,raw,xgb,0.0
+WISC-IV,0.006414346024307592,0,raw,xgb,0.0
+anat QC,0.220708891462302,0,raw,xgb,0.0
+basic,0.07002202527473463,0,raw,xgb,0.0
+motion/func QC,0.4692399682516158,0,raw,xgb,0.0
+site,0.0011138712285865742,0,raw,xgb,0.0
+IQ instrument,0.02007759006812016,0,raw,stay,0.0
+IQ score,0.1579648966021826,0,raw,stay,0.0
+QC rater,0.028353338327537808,0,raw,stay,0.0
+WISC-IV,0.005300975801387249,0,raw,stay,0.0
+anat QC,0.2282198438651974,0,raw,stay,0.0
+basic,0.07172571052098081,0,raw,stay,0.0
+motion/func QC,0.4874681528836885,0,raw,stay,0.0
+site,0.0008894919309055288,0,raw,stay,0.0
+IQ instrument,0.019097335094440667,0,raw,neutral,0.0
+IQ score,0.16392687179012316,0,raw,neutral,0.0
+QC rater,0.024927246288325756,0,raw,neutral,0.0
+WISC-IV,0.004999190415927576,0,raw,neutral,0.0
+anat QC,0.22033799361718515,0,raw,neutral,0.0
+basic,0.06709469455226884,0,raw,neutral,0.0
+motion/func QC,0.4988623109272699,0,raw,neutral,0.0
+site,0.0007543573144588954,0,raw,neutral,0.0
+IQ instrument,0.0013659941884120357,0,raw,pn,1.0
+IQ score,0.2714849739071002,0,raw,pn,1.0
+QC rater,0.023215706404528552,0,raw,pn,1.0
+WISC-IV,0.0754862179779367,0,raw,pn,1.0
+anat QC,0.06880714790510561,0,raw,pn,1.0
+basic,0.10653856134260939,0,raw,pn,1.0
+motion/func QC,0.4531013982743076,0,raw,pn,1.0
+site,0.0,0,raw,pn,1.0
+IQ instrument,0.0008028812680213601,0,raw,pn,4.0
+IQ score,0.284585926215276,0,raw,pn,4.0
+QC rater,0.025953039640336933,0,raw,pn,4.0
+WISC-IV,0.16096812957312095,0,raw,pn,4.0
+anat QC,0.0477588227546996,0,raw,pn,4.0
+basic,0.1282283847197001,0,raw,pn,4.0
+motion/func QC,0.3517028158288451,0,raw,pn,4.0
+site,0.0,0,raw,pn,4.0
+IQ instrument,0.0003585102491143185,0,raw,pn,16.0
+IQ score,0.23664551698985295,0,raw,pn,16.0
+QC rater,0.016144326261085046,0,raw,pn,16.0
+WISC-IV,0.3254536050854219,0,raw,pn,16.0
+anat QC,0.031110086632262796,0,raw,pn,16.0
+basic,0.14256777537581097,0,raw,pn,16.0
+motion/func QC,0.247720179406452,0,raw,pn,16.0
+site,0.0,0,raw,pn,16.0
+IQ instrument,6.706120482233955e-05,0,raw,pn,64.0
+IQ score,0.15104717060225473,0,raw,pn,64.0
+QC rater,0.0061338026259546395,0,raw,pn,64.0
+WISC-IV,0.5481681420690191,0,raw,pn,64.0
+anat QC,0.009798802457318142,0,raw,pn,64.0
+basic,0.16640637931637664,0,raw,pn,64.0
+motion/func QC,0.11837864172425445,0,raw,pn,64.0
+site,0.0,0,raw,pn,64.0
+IQ instrument,0.0,0,raw,hard,0.0
+IQ score,0.164390726740339,0,raw,hard,0.0
+QC rater,0.020721295178288662,0,raw,hard,0.0
+WISC-IV,0.0038337971052416256,0,raw,hard,0.0
+anat QC,0.23522010994352702,0,raw,hard,0.0
+basic,0.04676516014885324,0,raw,hard,0.0
+motion/func QC,0.5290689108837505,0,raw,hard,0.0
+site,0.0,0,raw,hard,0.0
+IQ score,0.186105590100553,0,leakfree,xgb,0.0
+QC rater,0.02291731699377399,0,leakfree,xgb,0.0
+WISC-IV,0.0017535455869484692,0,leakfree,xgb,0.0
+anat QC,0.2375135259977586,0,leakfree,xgb,0.0
+basic,0.07501977656800778,0,leakfree,xgb,0.0
+motion/func QC,0.476188168042902,0,leakfree,xgb,0.0
+site,0.0005020767100561562,0,leakfree,xgb,0.0
+IQ score,0.15749827954219384,0,leakfree,stay,0.0
+QC rater,0.018086012575424,0,leakfree,stay,0.0
+WISC-IV,0.007893938249202228,0,leakfree,stay,0.0
+anat QC,0.2536626319239901,0,leakfree,stay,0.0
+basic,0.06306145283826972,0,leakfree,stay,0.0
+motion/func QC,0.49945491833287736,0,leakfree,stay,0.0
+site,0.0003427665380427667,0,leakfree,stay,0.0
+IQ score,0.1586708035151153,0,leakfree,neutral,0.0
+QC rater,0.017335869671013703,0,leakfree,neutral,0.0
+WISC-IV,0.005811837809570749,0,leakfree,neutral,0.0
+anat QC,0.25138803406093624,0,leakfree,neutral,0.0
+basic,0.05429618532638741,0,leakfree,neutral,0.0
+motion/func QC,0.5123985104402192,0,leakfree,neutral,0.0
+site,9.875917675756869e-05,0,leakfree,neutral,0.0
+IQ score,0.28077110407075967,0,leakfree,pn,1.0
+QC rater,0.019674022150859026,0,leakfree,pn,1.0
+WISC-IV,0.0778528360263052,0,leakfree,pn,1.0
+anat QC,0.06310180858707445,0,leakfree,pn,1.0
+basic,0.11148397220335247,0,leakfree,pn,1.0
+motion/func QC,0.44711625696164925,0,leakfree,pn,1.0
+site,0.0,0,leakfree,pn,1.0
+IQ score,0.2798193031790294,0,leakfree,pn,4.0
+QC rater,0.017830970375270153,0,leakfree,pn,4.0
+WISC-IV,0.15958908246650552,0,leakfree,pn,4.0
+anat QC,0.04768526511954737,0,leakfree,pn,4.0
+basic,0.1348731888308133,0,leakfree,pn,4.0
+motion/func QC,0.36020219002883436,0,leakfree,pn,4.0
+site,0.0,0,leakfree,pn,4.0
+IQ score,0.2259652962471671,0,leakfree,pn,16.0
+QC rater,0.010766225105880598,0,leakfree,pn,16.0
+WISC-IV,0.3197709206209638,0,leakfree,pn,16.0
+anat QC,0.038922203805801414,0,leakfree,pn,16.0
+basic,0.18239213699127668,0,leakfree,pn,16.0
+motion/func QC,0.22218321722891046,0,leakfree,pn,16.0
+site,0.0,0,leakfree,pn,16.0
+IQ score,0.13135982791053355,0,leakfree,pn,64.0
+QC rater,0.0044616912434614275,0,leakfree,pn,64.0
+WISC-IV,0.5065591452778978,0,leakfree,pn,64.0
+anat QC,0.027927110288875075,0,leakfree,pn,64.0
+basic,0.20546273717486482,0,leakfree,pn,64.0
+motion/func QC,0.12422948810436739,0,leakfree,pn,64.0
+site,0.0,0,leakfree,pn,64.0
+IQ score,0.15837339807170608,0,leakfree,hard,0.0
+QC rater,0.01734629127841749,0,leakfree,hard,0.0
+WISC-IV,0.0034361158917119543,0,leakfree,hard,0.0
+anat QC,0.23718296857549875,0,leakfree,hard,0.0
+basic,0.04543608138338685,0,leakfree,hard,0.0
+motion/func QC,0.538225144799279,0,leakfree,hard,0.0
+site,0.0,0,leakfree,hard,0.0
+IQ instrument,0.6054330901394228,0,process,xgb,0.0
+IQ score,0.043737355916432186,0,process,xgb,0.0
+QC rater,0.0,0,process,xgb,0.0
+WISC-IV,0.019385499454838293,0,process,xgb,0.0
+anat QC,0.0,0,process,xgb,0.0
+basic,0.08081303743273238,0,process,xgb,0.0
+motion/func QC,0.0,0,process,xgb,0.0
+site,0.25063101705657437,0,process,xgb,0.0
+IQ instrument,0.586970622520703,0,process,stay,0.0
+IQ score,0.0,0,process,stay,0.0
+QC rater,0.0,0,process,stay,0.0
+WISC-IV,0.0,0,process,stay,0.0
+anat QC,0.0,0,process,stay,0.0
+basic,0.0,0,process,stay,0.0
+motion/func QC,0.0,0,process,stay,0.0
+site,0.4130293774792971,0,process,stay,0.0
+IQ instrument,0.5672302381201364,0,process,neutral,0.0
+IQ score,0.0,0,process,neutral,0.0
+QC rater,0.0,0,process,neutral,0.0
+WISC-IV,0.0,0,process,neutral,0.0
+anat QC,0.0,0,process,neutral,0.0
+basic,0.0,0,process,neutral,0.0
+motion/func QC,0.0,0,process,neutral,0.0
+site,0.4327697618798635,0,process,neutral,0.0
+IQ instrument,0.7567192095795362,0,process,pn,1.0
+IQ score,0.0,0,process,pn,1.0
+QC rater,0.0,0,process,pn,1.0
+WISC-IV,0.0,0,process,pn,1.0
+anat QC,0.0,0,process,pn,1.0
+basic,0.0,0,process,pn,1.0
+motion/func QC,0.0,0,process,pn,1.0
+site,0.24328079042046374,0,process,pn,1.0
+IQ instrument,0.7955493183745949,0,process,pn,4.0
+IQ score,0.0,0,process,pn,4.0
+QC rater,0.0,0,process,pn,4.0
+WISC-IV,0.0,0,process,pn,4.0
+anat QC,0.0,0,process,pn,4.0
+basic,0.0,0,process,pn,4.0
+motion/func QC,0.0,0,process,pn,4.0
+site,0.2044506816254052,0,process,pn,4.0
+IQ instrument,0.8033205293490268,0,process,pn,16.0
+IQ score,0.0,0,process,pn,16.0
+QC rater,0.0,0,process,pn,16.0
+WISC-IV,0.0,0,process,pn,16.0
+anat QC,0.0,0,process,pn,16.0
+basic,0.0,0,process,pn,16.0
+motion/func QC,0.0,0,process,pn,16.0
+site,0.19667947065097321,0,process,pn,16.0
+IQ instrument,0.8076590565543339,0,process,pn,64.0
+IQ score,0.0,0,process,pn,64.0
+QC rater,0.0,0,process,pn,64.0
+WISC-IV,0.0,0,process,pn,64.0
+anat QC,0.0,0,process,pn,64.0
+basic,0.0,0,process,pn,64.0
+motion/func QC,0.0,0,process,pn,64.0
+site,0.192340943445666,0,process,pn,64.0
+IQ instrument,,0,process,hard,0.0
+IQ score,,0,process,hard,0.0
+QC rater,,0,process,hard,0.0
+WISC-IV,,0,process,hard,0.0
+anat QC,,0,process,hard,0.0
+basic,,0,process,hard,0.0
+motion/func QC,,0,process,hard,0.0
+site,,0,process,hard,0.0
+IQ instrument,0.04462790268286463,1,raw,xgb,0.0
+IQ score,0.21058693155521446,1,raw,xgb,0.0
+QC rater,0.03786785206520772,1,raw,xgb,0.0
+WISC-IV,0.0003766290211990811,1,raw,xgb,0.0
+anat QC,0.26131535758467095,1,raw,xgb,0.0
+basic,0.08541036319524731,1,raw,xgb,0.0
+motion/func QC,0.3595047271811786,1,raw,xgb,0.0
+site,0.00031023671441711724,1,raw,xgb,0.0
+IQ instrument,0.03129201269371023,1,raw,stay,0.0
+IQ score,0.18005291707394555,1,raw,stay,0.0
+QC rater,0.038958139294310655,1,raw,stay,0.0
+WISC-IV,0.0,1,raw,stay,0.0
+anat QC,0.2658545321809,1,raw,stay,0.0
+basic,0.08382508821425944,1,raw,stay,0.0
+motion/func QC,0.39864806808219716,1,raw,stay,0.0
+site,0.0013692424606769745,1,raw,stay,0.0
+IQ instrument,0.030555728133118507,1,raw,neutral,0.0
+IQ score,0.18307706062457088,1,raw,neutral,0.0
+QC rater,0.03825257553413173,1,raw,neutral,0.0
+WISC-IV,0.0,1,raw,neutral,0.0
+anat QC,0.2769503329580493,1,raw,neutral,0.0
+basic,0.07724980879056487,1,raw,neutral,0.0
+motion/func QC,0.3921134302186239,1,raw,neutral,0.0
+site,0.001801063740940823,1,raw,neutral,0.0
+IQ instrument,0.002619191915003833,1,raw,pn,1.0
+IQ score,0.349823751547612,1,raw,pn,1.0
+QC rater,0.037731073836140355,1,raw,pn,1.0
+WISC-IV,0.0013742693058692828,1,raw,pn,1.0
+anat QC,0.1274239592571104,1,raw,pn,1.0
+basic,0.1565381501257535,1,raw,pn,1.0
+motion/func QC,0.32434956898133294,1,raw,pn,1.0
+site,0.00014003503117773793,1,raw,pn,1.0
+IQ instrument,0.002994327581625756,1,raw,pn,4.0
+IQ score,0.38023802399148027,1,raw,pn,4.0
+QC rater,0.03132643398861271,1,raw,pn,4.0
+WISC-IV,0.017019450925005977,1,raw,pn,4.0
+anat QC,0.08759082922116852,1,raw,pn,4.0
+basic,0.22299288356138433,1,raw,pn,4.0
+motion/func QC,0.25783805073072247,1,raw,pn,4.0
+site,0.0,1,raw,pn,4.0
+IQ instrument,0.0021096594605290037,1,raw,pn,16.0
+IQ score,0.31565265473833354,1,raw,pn,16.0
+QC rater,0.027013934194640574,1,raw,pn,16.0
+WISC-IV,0.058248269920137485,1,raw,pn,16.0
+anat QC,0.05879059543401332,1,raw,pn,16.0
+basic,0.3712591101006812,1,raw,pn,16.0
+motion/func QC,0.16692577615166487,1,raw,pn,16.0
+site,0.0,1,raw,pn,16.0
+IQ instrument,0.0010049430311189745,1,raw,pn,64.0
+IQ score,0.16761923632924397,1,raw,pn,64.0
+QC rater,0.013316379227447736,1,raw,pn,64.0
+WISC-IV,0.10916525165761277,1,raw,pn,64.0
+anat QC,0.05814751013413587,1,raw,pn,64.0
+basic,0.5330590378998219,1,raw,pn,64.0
+motion/func QC,0.11768764172061896,1,raw,pn,64.0
+site,0.0,1,raw,pn,64.0
+IQ instrument,0.0,1,raw,hard,0.0
+IQ score,0.20432881708217493,1,raw,hard,0.0
+QC rater,0.03268237899144056,1,raw,hard,0.0
+WISC-IV,0.0,1,raw,hard,0.0
+anat QC,0.2647284221248053,1,raw,hard,0.0
+basic,0.08057204619486943,1,raw,hard,0.0
+motion/func QC,0.4176883356067098,1,raw,hard,0.0
+site,0.0,1,raw,hard,0.0
+IQ score,0.21800782901781193,1,leakfree,xgb,0.0
+QC rater,0.035814899045101295,1,leakfree,xgb,0.0
+WISC-IV,0.0,1,leakfree,xgb,0.0
+anat QC,0.25169066046851996,1,leakfree,xgb,0.0
+basic,0.08566957748445335,1,leakfree,xgb,0.0
+motion/func QC,0.4067801322892413,1,leakfree,xgb,0.0
+site,0.0020369016948721865,1,leakfree,xgb,0.0
+IQ score,0.19523272535646852,1,leakfree,stay,0.0
+QC rater,0.03619463305264416,1,leakfree,stay,0.0
+WISC-IV,0.0,1,leakfree,stay,0.0
+anat QC,0.2566100500587484,1,leakfree,stay,0.0
+basic,0.0873021178156847,1,leakfree,stay,0.0
+motion/func QC,0.4206817692785885,1,leakfree,stay,0.0
+site,0.003978704437865807,1,leakfree,stay,0.0
+IQ score,0.19500435632678992,1,leakfree,neutral,0.0
+QC rater,0.037972935510766664,1,leakfree,neutral,0.0
+WISC-IV,0.0,1,leakfree,neutral,0.0
+anat QC,0.27035605482832253,1,leakfree,neutral,0.0
+basic,0.07445724421482532,1,leakfree,neutral,0.0
+motion/func QC,0.4202890168712929,1,leakfree,neutral,0.0
+site,0.0019203922480027372,1,leakfree,neutral,0.0
+IQ score,0.3573375766594991,1,leakfree,pn,1.0
+QC rater,0.031473453377556054,1,leakfree,pn,1.0
+WISC-IV,0.0003837861421379767,1,leakfree,pn,1.0
+anat QC,0.12307364182124615,1,leakfree,pn,1.0
+basic,0.16894188285598458,1,leakfree,pn,1.0
+motion/func QC,0.31878965914357604,1,leakfree,pn,1.0
+site,0.0,1,leakfree,pn,1.0
+IQ score,0.4024683988917321,1,leakfree,pn,4.0
+QC rater,0.030597072217485085,1,leakfree,pn,4.0
+WISC-IV,0.012659673729262542,1,leakfree,pn,4.0
+anat QC,0.08229273822868113,1,leakfree,pn,4.0
+basic,0.22769455986293136,1,leakfree,pn,4.0
+motion/func QC,0.2442430375163874,1,leakfree,pn,4.0
+site,4.45195535205313e-05,1,leakfree,pn,4.0
+IQ score,0.346220125393126,1,leakfree,pn,16.0
+QC rater,0.01794885643895279,1,leakfree,pn,16.0
+WISC-IV,0.05336331198556803,1,leakfree,pn,16.0
+anat QC,0.061656495197577516,1,leakfree,pn,16.0
+basic,0.3580967539694562,1,leakfree,pn,16.0
+motion/func QC,0.16271445701531956,1,leakfree,pn,16.0
+site,0.0,1,leakfree,pn,16.0
+IQ score,0.20917155034035181,1,leakfree,pn,64.0
+QC rater,0.008359359627470978,1,leakfree,pn,64.0
+WISC-IV,0.1005950537054566,1,leakfree,pn,64.0
+anat QC,0.053989938502578896,1,leakfree,pn,64.0
+basic,0.5350027074319957,1,leakfree,pn,64.0
+motion/func QC,0.09288139039214595,1,leakfree,pn,64.0
+site,0.0,1,leakfree,pn,64.0
+IQ score,0.1938204282576197,1,leakfree,hard,0.0
+QC rater,0.03983821324572572,1,leakfree,hard,0.0
+WISC-IV,0.0,1,leakfree,hard,0.0
+anat QC,0.25363705835060396,1,leakfree,hard,0.0
+basic,0.09186670221580805,1,leakfree,hard,0.0
+motion/func QC,0.4208375979302428,1,leakfree,hard,0.0
+site,0.0,1,leakfree,hard,0.0
+IQ instrument,0.4853844355679642,1,process,xgb,0.0
+IQ score,0.04864323947059979,1,process,xgb,0.0
+QC rater,0.0,1,process,xgb,0.0
+WISC-IV,0.02906283083366262,1,process,xgb,0.0
+anat QC,0.0,1,process,xgb,0.0
+basic,0.1558624863205761,1,process,xgb,0.0
+motion/func QC,0.0,1,process,xgb,0.0
+site,0.2810470078071974,1,process,xgb,0.0
+IQ instrument,0.48593930742859526,1,process,stay,0.0
+IQ score,0.0,1,process,stay,0.0
+QC rater,0.0,1,process,stay,0.0
+WISC-IV,0.0,1,process,stay,0.0
+anat QC,0.0,1,process,stay,0.0
+basic,0.0,1,process,stay,0.0
+motion/func QC,0.0,1,process,stay,0.0
+site,0.5140606925714047,1,process,stay,0.0
+IQ instrument,0.47552551735945453,1,process,neutral,0.0
+IQ score,0.0,1,process,neutral,0.0
+QC rater,0.0,1,process,neutral,0.0
+WISC-IV,0.0,1,process,neutral,0.0
+anat QC,0.0,1,process,neutral,0.0
+basic,0.0,1,process,neutral,0.0
+motion/func QC,0.0,1,process,neutral,0.0
+site,0.5244744826405455,1,process,neutral,0.0
+IQ instrument,0.5570710277472246,1,process,pn,1.0
+IQ score,0.0,1,process,pn,1.0
+QC rater,0.0,1,process,pn,1.0
+WISC-IV,0.0,1,process,pn,1.0
+anat QC,0.0,1,process,pn,1.0
+basic,0.0,1,process,pn,1.0
+motion/func QC,0.0,1,process,pn,1.0
+site,0.44292897225277544,1,process,pn,1.0
+IQ instrument,0.6006081181544486,1,process,pn,4.0
+IQ score,0.0,1,process,pn,4.0
+QC rater,0.0,1,process,pn,4.0
+WISC-IV,0.0,1,process,pn,4.0
+anat QC,0.0,1,process,pn,4.0
+basic,0.0,1,process,pn,4.0
+motion/func QC,0.0,1,process,pn,4.0
+site,0.39939188184555136,1,process,pn,4.0
+IQ instrument,0.619107162868879,1,process,pn,16.0
+IQ score,0.0,1,process,pn,16.0
+QC rater,0.0,1,process,pn,16.0
+WISC-IV,0.0,1,process,pn,16.0
+anat QC,0.0,1,process,pn,16.0
+basic,0.0,1,process,pn,16.0
+motion/func QC,0.0,1,process,pn,16.0
+site,0.38089283713112104,1,process,pn,16.0
+IQ instrument,0.6243988512094021,1,process,pn,64.0
+IQ score,0.0,1,process,pn,64.0
+QC rater,0.0,1,process,pn,64.0
+WISC-IV,0.0,1,process,pn,64.0
+anat QC,0.0,1,process,pn,64.0
+basic,0.0,1,process,pn,64.0
+motion/func QC,0.0,1,process,pn,64.0
+site,0.375601148790598,1,process,pn,64.0
+IQ instrument,,1,process,hard,0.0
+IQ score,,1,process,hard,0.0
+QC rater,,1,process,hard,0.0
+WISC-IV,,1,process,hard,0.0
+anat QC,,1,process,hard,0.0
+basic,,1,process,hard,0.0
+motion/func QC,,1,process,hard,0.0
+site,,1,process,hard,0.0
+IQ instrument,0.031590721008228774,2,raw,xgb,0.0
+IQ score,0.22518655778098046,2,raw,xgb,0.0
+QC rater,0.010003113106924309,2,raw,xgb,0.0
+WISC-IV,0.0,2,raw,xgb,0.0
+anat QC,0.22474410997841301,2,raw,xgb,0.0
+basic,0.06689316533107752,2,raw,xgb,0.0
+motion/func QC,0.4358635333138324,2,raw,xgb,0.0
+site,0.005718799480543473,2,raw,xgb,0.0
+IQ instrument,0.029970541359890236,2,raw,stay,0.0
+IQ score,0.1887149261641149,2,raw,stay,0.0
+QC rater,0.013321553014152684,2,raw,stay,0.0
+WISC-IV,0.0,2,raw,stay,0.0
+anat QC,0.2594654304919933,2,raw,stay,0.0
+basic,0.06245316682547886,2,raw,stay,0.0
+motion/func QC,0.44330118467215707,2,raw,stay,0.0
+site,0.0027731974722131868,2,raw,stay,0.0
+IQ instrument,0.024801858541870773,2,raw,neutral,0.0
+IQ score,0.19638619751989636,2,raw,neutral,0.0
+QC rater,0.010272263105872214,2,raw,neutral,0.0
+WISC-IV,0.0,2,raw,neutral,0.0
+anat QC,0.2560078576028936,2,raw,neutral,0.0
+basic,0.0680870258229947,2,raw,neutral,0.0
+motion/func QC,0.4410610043176548,2,raw,neutral,0.0
+site,0.003383793088817591,2,raw,neutral,0.0
+IQ instrument,0.0008556798438755569,2,raw,pn,1.0
+IQ score,0.40356903221009377,2,raw,pn,1.0
+QC rater,0.01300469547512387,2,raw,pn,1.0
+WISC-IV,0.0,2,raw,pn,1.0
+anat QC,0.13085369369747926,2,raw,pn,1.0
+basic,0.12158054024430731,2,raw,pn,1.0
+motion/func QC,0.32998745427509385,2,raw,pn,1.0
+site,0.00014890425402637561,2,raw,pn,1.0
+IQ instrument,0.0008586525844832021,2,raw,pn,4.0
+IQ score,0.4453112194658319,2,raw,pn,4.0
+QC rater,0.014340484758121688,2,raw,pn,4.0
+WISC-IV,0.0,2,raw,pn,4.0
+anat QC,0.09906380928306514,2,raw,pn,4.0
+basic,0.18019089320490703,2,raw,pn,4.0
+motion/func QC,0.260234940703591,2,raw,pn,4.0
+site,0.0,2,raw,pn,4.0
+IQ instrument,0.0003808379219762869,2,raw,pn,16.0
+IQ score,0.42827559781881125,2,raw,pn,16.0
+QC rater,0.011270280733656636,2,raw,pn,16.0
+WISC-IV,0.0,2,raw,pn,16.0
+anat QC,0.07524805344221293,2,raw,pn,16.0
+basic,0.2716481217204515,2,raw,pn,16.0
+motion/func QC,0.2131755115560616,2,raw,pn,16.0
+site,1.5968068296674368e-06,2,raw,pn,16.0
+IQ instrument,0.00011088621120458227,2,raw,pn,64.0
+IQ score,0.37858636047144145,2,raw,pn,64.0
+QC rater,0.005422144883783569,2,raw,pn,64.0
+WISC-IV,0.0,2,raw,pn,64.0
+anat QC,0.06414838784019523,2,raw,pn,64.0
+basic,0.34990183826547605,2,raw,pn,64.0
+motion/func QC,0.20183038232789907,2,raw,pn,64.0
+site,0.0,2,raw,pn,64.0
+IQ instrument,0.0,2,raw,hard,0.0
+IQ score,0.19941409037250338,2,raw,hard,0.0
+QC rater,0.005848986494918628,2,raw,hard,0.0
+WISC-IV,0.0,2,raw,hard,0.0
+anat QC,0.27670900592968667,2,raw,hard,0.0
+basic,0.06367854854318321,2,raw,hard,0.0
+motion/func QC,0.454349368659708,2,raw,hard,0.0
+site,0.0,2,raw,hard,0.0
+IQ score,0.21805750050109146,2,leakfree,xgb,0.0
+QC rater,0.00902051500831076,2,leakfree,xgb,0.0
+WISC-IV,0.0,2,leakfree,xgb,0.0
+anat QC,0.2564595866037976,2,leakfree,xgb,0.0
+basic,0.05689026097636842,2,leakfree,xgb,0.0
+motion/func QC,0.4526252309023051,2,leakfree,xgb,0.0
+site,0.006946906008126726,2,leakfree,xgb,0.0
+IQ score,0.1826889298297372,2,leakfree,stay,0.0
+QC rater,0.009125460147575187,2,leakfree,stay,0.0
+WISC-IV,0.0,2,leakfree,stay,0.0
+anat QC,0.2732408960383261,2,leakfree,stay,0.0
+basic,0.05740689697720447,2,leakfree,stay,0.0
+motion/func QC,0.4754562226730835,2,leakfree,stay,0.0
+site,0.002081594334073705,2,leakfree,stay,0.0
+IQ score,0.19716023468772115,2,leakfree,neutral,0.0
+QC rater,0.01074543643786579,2,leakfree,neutral,0.0
+WISC-IV,0.0,2,leakfree,neutral,0.0
+anat QC,0.26770928088910334,2,leakfree,neutral,0.0
+basic,0.062357969461238436,2,leakfree,neutral,0.0
+motion/func QC,0.45957552556206066,2,leakfree,neutral,0.0
+site,0.0024515529620105355,2,leakfree,neutral,0.0
+IQ score,0.4057965169242759,2,leakfree,pn,1.0
+QC rater,0.010807171348502289,2,leakfree,pn,1.0
+WISC-IV,0.0,2,leakfree,pn,1.0
+anat QC,0.12200000059632458,2,leakfree,pn,1.0
+basic,0.08212126216125554,2,leakfree,pn,1.0
+motion/func QC,0.37927504896964176,2,leakfree,pn,1.0
+site,0.0,2,leakfree,pn,1.0
+IQ score,0.4701275514643601,2,leakfree,pn,4.0
+QC rater,0.008225295195857607,2,leakfree,pn,4.0
+WISC-IV,0.0,2,leakfree,pn,4.0
+anat QC,0.0950912167088617,2,leakfree,pn,4.0
+basic,0.12623764847418484,2,leakfree,pn,4.0
+motion/func QC,0.3003182881567358,2,leakfree,pn,4.0
+site,0.0,2,leakfree,pn,4.0
+IQ score,0.3813560355273831,2,leakfree,pn,16.0
+QC rater,0.007162341459754413,2,leakfree,pn,16.0
+WISC-IV,0.0,2,leakfree,pn,16.0
+anat QC,0.0897379741339862,2,leakfree,pn,16.0
+basic,0.26747867628832844,2,leakfree,pn,16.0
+motion/func QC,0.2542649725905478,2,leakfree,pn,16.0
+site,0.0,2,leakfree,pn,16.0
+IQ score,0.21678185731170535,2,leakfree,pn,64.0
+QC rater,0.004236811040298765,2,leakfree,pn,64.0
+WISC-IV,0.0,2,leakfree,pn,64.0
+anat QC,0.09557566037452878,2,leakfree,pn,64.0
+basic,0.4724786206798102,2,leakfree,pn,64.0
+motion/func QC,0.21092705059365693,2,leakfree,pn,64.0
+site,0.0,2,leakfree,pn,64.0
+IQ score,0.2021369465007605,2,leakfree,hard,0.0
+QC rater,0.010202204227941176,2,leakfree,hard,0.0
+WISC-IV,0.0,2,leakfree,hard,0.0
+anat QC,0.2567971727840606,2,leakfree,hard,0.0
+basic,0.06087446574715819,2,leakfree,hard,0.0
+motion/func QC,0.4699892107400795,2,leakfree,hard,0.0
+site,0.0,2,leakfree,hard,0.0
+IQ instrument,0.5019058310572289,2,process,xgb,0.0
+IQ score,0.03176685391234089,2,process,xgb,0.0
+QC rater,0.0,2,process,xgb,0.0
+WISC-IV,0.017872360066522756,2,process,xgb,0.0
+anat QC,0.0,2,process,xgb,0.0
+basic,0.10120234424462807,2,process,xgb,0.0
+motion/func QC,0.0,2,process,xgb,0.0
+site,0.34725261071927943,2,process,xgb,0.0
+IQ instrument,0.4775607719292231,2,process,stay,0.0
+IQ score,0.0,2,process,stay,0.0
+QC rater,0.0,2,process,stay,0.0
+WISC-IV,0.0,2,process,stay,0.0
+anat QC,0.0,2,process,stay,0.0
+basic,0.0,2,process,stay,0.0
+motion/func QC,0.0,2,process,stay,0.0
+site,0.5224392280707769,2,process,stay,0.0
+IQ instrument,0.44520406374623966,2,process,neutral,0.0
+IQ score,0.0,2,process,neutral,0.0
+QC rater,0.0,2,process,neutral,0.0
+WISC-IV,0.0,2,process,neutral,0.0
+anat QC,0.0,2,process,neutral,0.0
+basic,0.0,2,process,neutral,0.0
+motion/func QC,0.0,2,process,neutral,0.0
+site,0.5547959362537603,2,process,neutral,0.0
+IQ instrument,0.5301553577234642,2,process,pn,1.0
+IQ score,0.0,2,process,pn,1.0
+QC rater,0.0,2,process,pn,1.0
+WISC-IV,0.0,2,process,pn,1.0
+anat QC,0.0,2,process,pn,1.0
+basic,0.0,2,process,pn,1.0
+motion/func QC,0.0,2,process,pn,1.0
+site,0.46984464227653583,2,process,pn,1.0
+IQ instrument,0.5732262866731027,2,process,pn,4.0
+IQ score,0.0,2,process,pn,4.0
+QC rater,0.0,2,process,pn,4.0
+WISC-IV,0.0,2,process,pn,4.0
+anat QC,0.0,2,process,pn,4.0
+basic,0.0,2,process,pn,4.0
+motion/func QC,0.0,2,process,pn,4.0
+site,0.4267737133268973,2,process,pn,4.0
+IQ instrument,0.5895438736014045,2,process,pn,16.0
+IQ score,0.0,2,process,pn,16.0
+QC rater,0.0,2,process,pn,16.0
+WISC-IV,0.0,2,process,pn,16.0
+anat QC,0.0,2,process,pn,16.0
+basic,0.0,2,process,pn,16.0
+motion/func QC,0.0,2,process,pn,16.0
+site,0.41045612639859547,2,process,pn,16.0
+IQ instrument,0.5945783265551697,2,process,pn,64.0
+IQ score,0.0,2,process,pn,64.0
+QC rater,0.0,2,process,pn,64.0
+WISC-IV,0.0,2,process,pn,64.0
+anat QC,0.0,2,process,pn,64.0
+basic,0.0,2,process,pn,64.0
+motion/func QC,0.0,2,process,pn,64.0
+site,0.4054216734448303,2,process,pn,64.0
+IQ instrument,,2,process,hard,0.0
+IQ score,,2,process,hard,0.0
+QC rater,,2,process,hard,0.0
+WISC-IV,,2,process,hard,0.0
+anat QC,,2,process,hard,0.0
+basic,,2,process,hard,0.0
+motion/func QC,,2,process,hard,0.0
+site,,2,process,hard,0.0
+IQ instrument,0.05502696636522638,3,raw,xgb,0.0
+IQ score,0.1843750802430878,3,raw,xgb,0.0
+QC rater,0.02737569550422572,3,raw,xgb,0.0
+WISC-IV,0.0004147971039961395,3,raw,xgb,0.0
+anat QC,0.26758722477446495,3,raw,xgb,0.0
+basic,0.10156704573223767,3,raw,xgb,0.0
+motion/func QC,0.3621516734915733,3,raw,xgb,0.0
+site,0.0015015167851880696,3,raw,xgb,0.0
+IQ instrument,0.03731419364648296,3,raw,stay,0.0
+IQ score,0.17257861046799466,3,raw,stay,0.0
+QC rater,0.024988011354093384,3,raw,stay,0.0
+WISC-IV,0.0001363443414276634,3,raw,stay,0.0
+anat QC,0.289451104589486,3,raw,stay,0.0
+basic,0.08981437271016805,3,raw,stay,0.0
+motion/func QC,0.3852956944056154,3,raw,stay,0.0
+site,0.00042166848473181457,3,raw,stay,0.0
+IQ instrument,0.03171473205383094,3,raw,neutral,0.0
+IQ score,0.17126564190764118,3,raw,neutral,0.0
+QC rater,0.02287025264630177,3,raw,neutral,0.0
+WISC-IV,0.0002246546143261175,3,raw,neutral,0.0
+anat QC,0.2952265114357332,3,raw,neutral,0.0
+basic,0.07611446073002338,3,raw,neutral,0.0
+motion/func QC,0.4000449852099147,3,raw,neutral,0.0
+site,0.0025387614022285747,3,raw,neutral,0.0
+IQ instrument,0.00454984570969027,3,raw,pn,1.0
+IQ score,0.36028019413661266,3,raw,pn,1.0
+QC rater,0.03936333344299301,3,raw,pn,1.0
+WISC-IV,0.012693603450900724,3,raw,pn,1.0
+anat QC,0.12204208418476482,3,raw,pn,1.0
+basic,0.15252685468630273,3,raw,pn,1.0
+motion/func QC,0.30854408438873565,3,raw,pn,1.0
+site,0.0,3,raw,pn,1.0
+IQ instrument,0.0005989805585677492,3,raw,pn,4.0
+IQ score,0.392853725335857,3,raw,pn,4.0
+QC rater,0.03711441445253798,3,raw,pn,4.0
+WISC-IV,0.03511376953985458,3,raw,pn,4.0
+anat QC,0.09197044230931777,3,raw,pn,4.0
+basic,0.2138561889091696,3,raw,pn,4.0
+motion/func QC,0.22833614870205945,3,raw,pn,4.0
+site,0.00015633019263583628,3,raw,pn,4.0
+IQ instrument,0.0005605875861427721,3,raw,pn,16.0
+IQ score,0.33040195205511447,3,raw,pn,16.0
+QC rater,0.027418231280596745,3,raw,pn,16.0
+WISC-IV,0.08957697635879203,3,raw,pn,16.0
+anat QC,0.07750472006374118,3,raw,pn,16.0
+basic,0.30161794831992433,3,raw,pn,16.0
+motion/func QC,0.17282862632367185,3,raw,pn,16.0
+site,9.095801201656102e-05,3,raw,pn,16.0
+IQ instrument,0.00017567316993787564,3,raw,pn,64.0
+IQ score,0.19084805546647549,3,raw,pn,64.0
+QC rater,0.012928737895532236,3,raw,pn,64.0
+WISC-IV,0.1716834255906879,3,raw,pn,64.0
+anat QC,0.12833968298536766,3,raw,pn,64.0
+basic,0.37256558005038,3,raw,pn,64.0
+motion/func QC,0.12337905502949165,3,raw,pn,64.0
+site,7.978981212719488e-05,3,raw,pn,64.0
+IQ instrument,0.0,3,raw,hard,0.0
+IQ score,0.18997886890242643,3,raw,hard,0.0
+QC rater,0.009687200629136581,3,raw,hard,0.0
+WISC-IV,0.00021008176915358643,3,raw,hard,0.0
+anat QC,0.2617075718241194,3,raw,hard,0.0
+basic,0.079211287222069,3,raw,hard,0.0
+motion/func QC,0.4592049896530949,3,raw,hard,0.0
+site,0.0,3,raw,hard,0.0
+IQ score,0.2253291106454123,3,leakfree,xgb,0.0
+QC rater,0.02880894689998726,3,leakfree,xgb,0.0
+WISC-IV,0.0003779157814362148,3,leakfree,xgb,0.0
+anat QC,0.2291756608069211,3,leakfree,xgb,0.0
+basic,0.09075526728803747,3,leakfree,xgb,0.0
+motion/func QC,0.42464644130697426,3,leakfree,xgb,0.0
+site,0.0009066572712313754,3,leakfree,xgb,0.0
+IQ score,0.20047689622058706,3,leakfree,stay,0.0
+QC rater,0.0286560199005585,3,leakfree,stay,0.0
+WISC-IV,0.00016668295862827588,3,leakfree,stay,0.0
+anat QC,0.24648949245951934,3,leakfree,stay,0.0
+basic,0.1012359592258584,3,leakfree,stay,0.0
+motion/func QC,0.42179118269591914,3,leakfree,stay,0.0
+site,0.0011837665389292818,3,leakfree,stay,0.0
+IQ score,0.20155401085115007,3,leakfree,neutral,0.0
+QC rater,0.021759967957574115,3,leakfree,neutral,0.0
+WISC-IV,0.0,3,leakfree,neutral,0.0
+anat QC,0.24666169566683238,3,leakfree,neutral,0.0
+basic,0.10052649804886478,3,leakfree,neutral,0.0
+motion/func QC,0.42853147616086323,3,leakfree,neutral,0.0
+site,0.0009663513147153696,3,leakfree,neutral,0.0
+IQ score,0.35822683143225564,3,leakfree,pn,1.0
+QC rater,0.03989644832586186,3,leakfree,pn,1.0
+WISC-IV,0.007913845222438449,3,leakfree,pn,1.0
+anat QC,0.13275326558938025,3,leakfree,pn,1.0
+basic,0.17499524139330694,3,leakfree,pn,1.0
+motion/func QC,0.2862143680367569,3,leakfree,pn,1.0
+site,0.0,3,leakfree,pn,1.0
+IQ score,0.36367670987374257,3,leakfree,pn,4.0
+QC rater,0.032706283667948054,3,leakfree,pn,4.0
+WISC-IV,0.029212270748115613,3,leakfree,pn,4.0
+anat QC,0.11227750894419954,3,leakfree,pn,4.0
+basic,0.22535920929056638,3,leakfree,pn,4.0
+motion/func QC,0.2367680174754279,3,leakfree,pn,4.0
+site,0.0,3,leakfree,pn,4.0
+IQ score,0.3203229432447474,3,leakfree,pn,16.0
+QC rater,0.02032093964618934,3,leakfree,pn,16.0
+WISC-IV,0.07129126531738633,3,leakfree,pn,16.0
+anat QC,0.11361444468991887,3,leakfree,pn,16.0
+basic,0.3028819633240974,3,leakfree,pn,16.0
+motion/func QC,0.17150180817074523,3,leakfree,pn,16.0
+site,6.663560691528283e-05,3,leakfree,pn,16.0
+IQ score,0.20222256853557607,3,leakfree,pn,64.0
+QC rater,0.009139709616955687,3,leakfree,pn,64.0
+WISC-IV,0.1439603393462322,3,leakfree,pn,64.0
+anat QC,0.13325581949387283,3,leakfree,pn,64.0
+basic,0.37455979303662257,3,leakfree,pn,64.0
+motion/func QC,0.13682787987073222,3,leakfree,pn,64.0
+site,3.389010000832248e-05,3,leakfree,pn,64.0
+IQ score,0.20820112914442213,3,leakfree,hard,0.0
+QC rater,0.00614329393155056,3,leakfree,hard,0.0
+WISC-IV,0.0,3,leakfree,hard,0.0
+anat QC,0.2092477462684986,3,leakfree,hard,0.0
+basic,0.08931790227056192,3,leakfree,hard,0.0
+motion/func QC,0.4870899283849668,3,leakfree,hard,0.0
+site,0.0,3,leakfree,hard,0.0
+IQ instrument,0.57871950675003,3,process,xgb,0.0
+IQ score,0.05325986736399422,3,process,xgb,0.0
+QC rater,0.0,3,process,xgb,0.0
+WISC-IV,0.012321600730644481,3,process,xgb,0.0
+anat QC,0.0,3,process,xgb,0.0
+basic,0.11824570843547443,3,process,xgb,0.0
+motion/func QC,0.0,3,process,xgb,0.0
+site,0.2374533167198569,3,process,xgb,0.0
+IQ instrument,0.573114975875906,3,process,stay,0.0
+IQ score,0.0,3,process,stay,0.0
+QC rater,0.0,3,process,stay,0.0
+WISC-IV,0.0,3,process,stay,0.0
+anat QC,0.0,3,process,stay,0.0
+basic,0.0,3,process,stay,0.0
+motion/func QC,0.0,3,process,stay,0.0
+site,0.42688502412409396,3,process,stay,0.0
+IQ instrument,0.5476634669303262,3,process,neutral,0.0
+IQ score,0.0,3,process,neutral,0.0
+QC rater,0.0,3,process,neutral,0.0
+WISC-IV,0.0,3,process,neutral,0.0
+anat QC,0.0,3,process,neutral,0.0
+basic,0.0,3,process,neutral,0.0
+motion/func QC,0.0,3,process,neutral,0.0
+site,0.45233653306967386,3,process,neutral,0.0
+IQ instrument,0.6612145036184136,3,process,pn,1.0
+IQ score,0.0,3,process,pn,1.0
+QC rater,0.0,3,process,pn,1.0
+WISC-IV,0.0,3,process,pn,1.0
+anat QC,0.0,3,process,pn,1.0
+basic,0.0,3,process,pn,1.0
+motion/func QC,0.0,3,process,pn,1.0
+site,0.33878549638158634,3,process,pn,1.0
+IQ instrument,0.6998660033394192,3,process,pn,4.0
+IQ score,0.0,3,process,pn,4.0
+QC rater,0.0,3,process,pn,4.0
+WISC-IV,0.0,3,process,pn,4.0
+anat QC,0.0,3,process,pn,4.0
+basic,0.0,3,process,pn,4.0
+motion/func QC,0.0,3,process,pn,4.0
+site,0.30013399666058094,3,process,pn,4.0
+IQ instrument,0.7162593605288073,3,process,pn,16.0
+IQ score,0.0,3,process,pn,16.0
+QC rater,0.0,3,process,pn,16.0
+WISC-IV,0.0,3,process,pn,16.0
+anat QC,0.0,3,process,pn,16.0
+basic,0.0,3,process,pn,16.0
+motion/func QC,0.0,3,process,pn,16.0
+site,0.28374063947119266,3,process,pn,16.0
+IQ instrument,0.7193045064157519,3,process,pn,64.0
+IQ score,0.0,3,process,pn,64.0
+QC rater,0.0,3,process,pn,64.0
+WISC-IV,0.0,3,process,pn,64.0
+anat QC,0.0,3,process,pn,64.0
+basic,0.0,3,process,pn,64.0
+motion/func QC,0.0,3,process,pn,64.0
+site,0.28069549358424806,3,process,pn,64.0
+IQ instrument,,3,process,hard,0.0
+IQ score,,3,process,hard,0.0
+QC rater,,3,process,hard,0.0
+WISC-IV,,3,process,hard,0.0
+anat QC,,3,process,hard,0.0
+basic,,3,process,hard,0.0
+motion/func QC,,3,process,hard,0.0
+site,,3,process,hard,0.0
+IQ instrument,0.02682778385657944,4,raw,xgb,0.0
+IQ score,0.1447067428793999,4,raw,xgb,0.0
+QC rater,0.035899816725650534,4,raw,xgb,0.0
+WISC-IV,0.0,4,raw,xgb,0.0
+anat QC,0.24174518614756296,4,raw,xgb,0.0
+basic,0.11871269544280723,4,raw,xgb,0.0
+motion/func QC,0.4314950906931293,4,raw,xgb,0.0
+site,0.0006126842548705129,4,raw,xgb,0.0
+IQ instrument,0.03433951833514012,4,raw,stay,0.0
+IQ score,0.12381343712239648,4,raw,stay,0.0
+QC rater,0.03560805205148901,4,raw,stay,0.0
+WISC-IV,0.0,4,raw,stay,0.0
+anat QC,0.25142821371163837,4,raw,stay,0.0
+basic,0.11410928963047119,4,raw,stay,0.0
+motion/func QC,0.4379721188840888,4,raw,stay,0.0
+site,0.002729370264775835,4,raw,stay,0.0
+IQ instrument,0.033277764983750076,4,raw,neutral,0.0
+IQ score,0.13444879836194432,4,raw,neutral,0.0
+QC rater,0.03278936342445003,4,raw,neutral,0.0
+WISC-IV,0.0,4,raw,neutral,0.0
+anat QC,0.23722215877817115,4,raw,neutral,0.0
+basic,0.11680088608674039,4,raw,neutral,0.0
+motion/func QC,0.4447801378930417,4,raw,neutral,0.0
+site,0.0006808904719022022,4,raw,neutral,0.0
+IQ instrument,0.00893367215568107,4,raw,pn,1.0
+IQ score,0.24732366857900517,4,raw,pn,1.0
+QC rater,0.06821368231147797,4,raw,pn,1.0
+WISC-IV,0.019702065855343773,4,raw,pn,1.0
+anat QC,0.09313894230958836,4,raw,pn,1.0
+basic,0.1946308341208833,4,raw,pn,1.0
+motion/func QC,0.3680571346680204,4,raw,pn,1.0
+site,0.0,4,raw,pn,1.0
+IQ instrument,6.354599651186374e-05,4,raw,pn,4.0
+IQ score,0.26468687870791746,4,raw,pn,4.0
+QC rater,0.05894993085822156,4,raw,pn,4.0
+WISC-IV,0.04920767158397994,4,raw,pn,4.0
+anat QC,0.0668153893600396,4,raw,pn,4.0
+basic,0.24078630821867625,4,raw,pn,4.0
+motion/func QC,0.31949027527465335,4,raw,pn,4.0
+site,0.0,4,raw,pn,4.0
+IQ instrument,2.3178926900426022e-05,4,raw,pn,16.0
+IQ score,0.2571236379274252,4,raw,pn,16.0
+QC rater,0.033519662953590205,4,raw,pn,16.0
+WISC-IV,0.10771212249711487,4,raw,pn,16.0
+anat QC,0.07069299238678738,4,raw,pn,16.0
+basic,0.27062823307778383,4,raw,pn,16.0
+motion/func QC,0.2603001722303981,4,raw,pn,16.0
+site,0.0,4,raw,pn,16.0
+IQ instrument,1.0308264315421523e-05,4,raw,pn,64.0
+IQ score,0.211544989167859,4,raw,pn,64.0
+QC rater,0.016063213116901964,4,raw,pn,64.0
+WISC-IV,0.21417859320244126,4,raw,pn,64.0
+anat QC,0.054952308813160745,4,raw,pn,64.0
+basic,0.2621131725809609,4,raw,pn,64.0
+motion/func QC,0.24113741485436085,4,raw,pn,64.0
+site,0.0,4,raw,pn,64.0
+IQ instrument,0.0,4,raw,hard,0.0
+IQ score,0.1475939198502496,4,raw,hard,0.0
+QC rater,0.03670488980050534,4,raw,hard,0.0
+WISC-IV,0.0008422429457871829,4,raw,hard,0.0
+anat QC,0.24535357602198038,4,raw,hard,0.0
+basic,0.07695949788626281,4,raw,hard,0.0
+motion/func QC,0.49254587349521467,4,raw,hard,0.0
+site,0.0,4,raw,hard,0.0
+IQ score,0.19090450512302812,4,leakfree,xgb,0.0
+QC rater,0.0457307614064646,4,leakfree,xgb,0.0
+WISC-IV,0.0,4,leakfree,xgb,0.0
+anat QC,0.22665414580771023,4,leakfree,xgb,0.0
+basic,0.10345445712846293,4,leakfree,xgb,0.0
+motion/func QC,0.4323846727771421,4,leakfree,xgb,0.0
+site,0.0008714577571919509,4,leakfree,xgb,0.0
+IQ score,0.1906919364622762,4,leakfree,stay,0.0
+QC rater,0.03904238367695554,4,leakfree,stay,0.0
+WISC-IV,0.0,4,leakfree,stay,0.0
+anat QC,0.24019595832825255,4,leakfree,stay,0.0
+basic,0.11264002822036982,4,leakfree,stay,0.0
+motion/func QC,0.4150320238484004,4,leakfree,stay,0.0
+site,0.0023976694637454265,4,leakfree,stay,0.0
+IQ score,0.18410273302911515,4,leakfree,neutral,0.0
+QC rater,0.03975429220618905,4,leakfree,neutral,0.0
+WISC-IV,0.0,4,leakfree,neutral,0.0
+anat QC,0.23027721571633253,4,leakfree,neutral,0.0
+basic,0.11339300044965733,4,leakfree,neutral,0.0
+motion/func QC,0.42925931847142973,4,leakfree,neutral,0.0
+site,0.0032134401272763875,4,leakfree,neutral,0.0
+IQ score,0.32380157375755825,4,leakfree,pn,1.0
+QC rater,0.06550110352775315,4,leakfree,pn,1.0
+WISC-IV,0.015186717159924385,4,leakfree,pn,1.0
+anat QC,0.07112270044210021,4,leakfree,pn,1.0
+basic,0.18037106940164016,4,leakfree,pn,1.0
+motion/func QC,0.3439508602225741,4,leakfree,pn,1.0
+site,6.59754884495898e-05,4,leakfree,pn,1.0
+IQ score,0.3057073566276264,4,leakfree,pn,4.0
+QC rater,0.055421748778798824,4,leakfree,pn,4.0
+WISC-IV,0.04031570480105305,4,leakfree,pn,4.0
+anat QC,0.06676837730061402,4,leakfree,pn,4.0
+basic,0.2424381386922552,4,leakfree,pn,4.0
+motion/func QC,0.28925242388661015,4,leakfree,pn,4.0
+site,9.624991304248991e-05,4,leakfree,pn,4.0
+IQ score,0.2993702916850531,4,leakfree,pn,16.0
+QC rater,0.030786517011135522,4,leakfree,pn,16.0
+WISC-IV,0.09054922655873737,4,leakfree,pn,16.0
+anat QC,0.07947928126738496,4,leakfree,pn,16.0
+basic,0.28222490474621464,4,leakfree,pn,16.0
+motion/func QC,0.21758361664388853,4,leakfree,pn,16.0
+site,6.162087585980206e-06,4,leakfree,pn,16.0
+IQ score,0.27188033688338065,4,leakfree,pn,64.0
+QC rater,0.014955117921582488,4,leakfree,pn,64.0
+WISC-IV,0.19529701152398363,4,leakfree,pn,64.0
+anat QC,0.06512196908274322,4,leakfree,pn,64.0
+basic,0.28968280460385976,4,leakfree,pn,64.0
+motion/func QC,0.16306275998445038,4,leakfree,pn,64.0
+site,0.0,4,leakfree,pn,64.0
+IQ score,0.19412563022771992,4,leakfree,hard,0.0
+QC rater,0.031701182993965515,4,leakfree,hard,0.0
+WISC-IV,0.0,4,leakfree,hard,0.0
+anat QC,0.2271965872881924,4,leakfree,hard,0.0
+basic,0.08599765050046683,4,leakfree,hard,0.0
+motion/func QC,0.4609789489896553,4,leakfree,hard,0.0
+site,0.0,4,leakfree,hard,0.0
+IQ instrument,0.4766686831722935,4,process,xgb,0.0
+IQ score,0.044500146662034785,4,process,xgb,0.0
+QC rater,0.0,4,process,xgb,0.0
+WISC-IV,0.011608610885431917,4,process,xgb,0.0
+anat QC,0.0,4,process,xgb,0.0
+basic,0.13974551582454284,4,process,xgb,0.0
+motion/func QC,0.0,4,process,xgb,0.0
+site,0.32747704345569706,4,process,xgb,0.0
+IQ instrument,0.49352746309510387,4,process,stay,0.0
+IQ score,0.0,4,process,stay,0.0
+QC rater,0.0,4,process,stay,0.0
+WISC-IV,0.0,4,process,stay,0.0
+anat QC,0.0,4,process,stay,0.0
+basic,0.0,4,process,stay,0.0
+motion/func QC,0.0,4,process,stay,0.0
+site,0.5064725369048961,4,process,stay,0.0
+IQ instrument,0.4791597750343368,4,process,neutral,0.0
+IQ score,0.0,4,process,neutral,0.0
+QC rater,0.0,4,process,neutral,0.0
+WISC-IV,0.0,4,process,neutral,0.0
+anat QC,0.0,4,process,neutral,0.0
+basic,0.0,4,process,neutral,0.0
+motion/func QC,0.0,4,process,neutral,0.0
+site,0.5208402249656632,4,process,neutral,0.0
+IQ instrument,0.5928774225354098,4,process,pn,1.0
+IQ score,0.0,4,process,pn,1.0
+QC rater,0.0,4,process,pn,1.0
+WISC-IV,0.0,4,process,pn,1.0
+anat QC,0.0,4,process,pn,1.0
+basic,0.0,4,process,pn,1.0
+motion/func QC,0.0,4,process,pn,1.0
+site,0.40712257746459024,4,process,pn,1.0
+IQ instrument,0.6373119321092187,4,process,pn,4.0
+IQ score,0.0,4,process,pn,4.0
+QC rater,0.0,4,process,pn,4.0
+WISC-IV,0.0,4,process,pn,4.0
+anat QC,0.0,4,process,pn,4.0
+basic,0.0,4,process,pn,4.0
+motion/func QC,0.0,4,process,pn,4.0
+site,0.3626880678907814,4,process,pn,4.0
+IQ instrument,0.6572053977362258,4,process,pn,16.0
+IQ score,0.0,4,process,pn,16.0
+QC rater,0.0,4,process,pn,16.0
+WISC-IV,0.0,4,process,pn,16.0
+anat QC,0.0,4,process,pn,16.0
+basic,0.0,4,process,pn,16.0
+motion/func QC,0.0,4,process,pn,16.0
+site,0.34279460226377406,4,process,pn,16.0
+IQ instrument,0.6629092975124226,4,process,pn,64.0
+IQ score,0.0,4,process,pn,64.0
+QC rater,0.0,4,process,pn,64.0
+WISC-IV,0.0,4,process,pn,64.0
+anat QC,0.0,4,process,pn,64.0
+basic,0.0,4,process,pn,64.0
+motion/func QC,0.0,4,process,pn,64.0
+site,0.3370907024875775,4,process,pn,64.0
+IQ instrument,,4,process,hard,0.0
+IQ score,,4,process,hard,0.0
+QC rater,,4,process,hard,0.0
+WISC-IV,,4,process,hard,0.0
+anat QC,,4,process,hard,0.0
+basic,,4,process,hard,0.0
+motion/func QC,,4,process,hard,0.0
+site,,4,process,hard,0.0

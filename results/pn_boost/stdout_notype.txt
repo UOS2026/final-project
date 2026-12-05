@@ -1,0 +1,21 @@
+50 fits in 11 s; hyperparameters {'depth': 3, 'eta': 0.05, 'n_trees': 300, 'lam': 1.0, 'min_child': 5, 'subsample': 0.8, 'colsample': 0.5}; main T = 200
+leak-free cells per seed: {}
+
+val AUROC, mean over seeds (sd), T = 200 unless named
+                              val     sd  within_site  train   T100   T200   T300
+inputs         variant mu                                                        
+notype         hard    0.0  0.603  0.039        0.630  1.000  0.608  0.603  0.597
+               neutral 0.0  0.611  0.021        0.643  1.000  0.620  0.611  0.611
+               pn      1.0  0.619  0.032        0.632  0.999  0.637  0.619  0.614
+               stay    0.0  0.617  0.021        0.647  1.000  0.621  0.617  0.614
+               xgb     0.0  0.604  0.026        0.621  1.000  0.613  0.604  0.605
+process_notype hard    0.0  0.500  0.000        0.500  0.500  0.500  0.500  0.500
+               neutral 0.0  0.502  0.034        0.500  0.641  0.503  0.502  0.504
+               pn      1.0  0.502  0.031        0.500  0.638  0.501  0.502  0.508
+               stay    0.0  0.503  0.031        0.500  0.641  0.503  0.503  0.505
+               xgb     0.0  0.519  0.047        0.513  0.677  0.514  0.519  0.517
+
+share of total split gain by input block, raw inputs, mean over seeds
+Empty DataFrame
+Columns: []
+Index: []

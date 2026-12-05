@@ -1,0 +1,13 @@
+10 fits in 10 s; hyperparameters {'depth': 3, 'eta': 0.05, 'n_trees': 300, 'lam': 1.0, 'min_child': 5, 'subsample': 0.8, 'colsample': 0.5}; main T = 200
+leak-free cells per seed: {}
+
+val AUROC, mean over seeds (sd), T = 200 unless named
+                              val     sd  within_site  train   T100   T200   T300
+inputs         variant mu                                                        
+notype         hard    0.0  0.585  0.056        0.598  0.989  0.583  0.585  0.586
+process_notype hard    0.0  0.500  0.000        0.500  0.500  0.500  0.500  0.500
+
+share of total split gain by input block, raw inputs, mean over seeds
+Empty DataFrame
+Columns: []
+Index: []

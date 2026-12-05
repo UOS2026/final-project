@@ -1,0 +1,24 @@
+30 fits in 19 s; hyperparameters {'depth': 3, 'eta': 0.05, 'n_trees': 300, 'lam': 1.0, 'min_child': 5, 'subsample': 0.8, 'colsample': 0.5}; main T = 200
+leak-free cells per seed: {0: 13, 1: 11, 2: 12, 3: 35, 4: 31}
+
+val AUROC, mean over seeds (sd), T = 200 unless named
+                        val     sd  within_site  train   T100   T200   T300
+inputs   variant mu                                                        
+leakfree hard    0.0  0.606  0.061        0.635  1.000  0.609  0.606  0.603
+         pn      1.0  0.625  0.039        0.636  0.998  0.639  0.625  0.619
+process  hard    0.0  0.619  0.047        0.582  0.650  0.625  0.619  0.616
+         pn      1.0  0.595  0.035        0.578  0.721  0.591  0.595  0.601
+raw      hard    0.0  0.633  0.056        0.657  1.000  0.638  0.633  0.626
+         pn      1.0  0.640  0.028        0.660  0.998  0.650  0.640  0.635
+
+leak reliance: raw minus leak-free val AUROC, mean (sd) over seeds
+              mean    std
+variant mu               
+hard    0.0  0.026  0.006
+pn      1.0  0.015  0.017
+
+share of total split gain by input block, raw inputs, mean over seeds
+block        IQ instrument  IQ score  QC rater  WISC-IV  anat QC  basic  motion/func QC  site
+variant mu                                                                                   
+hard    0.0          0.027     0.172     0.025    0.001    0.245  0.074           0.454   0.0
+pn      1.0          0.024     0.271     0.031    0.007    0.137  0.117           0.411   0.0

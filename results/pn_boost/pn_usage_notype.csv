@@ -1,0 +1,351 @@
+block,share,seed,inputs,variant,mu
+IQ score,0.18137109489792705,0,notype,xgb,0.0
+QC rater,0.018898629063583465,0,notype,xgb,0.0
+WISC-IV,0.0035489475778741415,0,notype,xgb,0.0
+anat QC,0.23024474063129052,0,notype,xgb,0.0
+basic,0.07490697053598368,0,notype,xgb,0.0
+motion/func QC,0.489917440144942,0,notype,xgb,0.0
+site,0.0011121771483993163,0,notype,xgb,0.0
+IQ score,0.16312144260042813,0,notype,stay,0.0
+QC rater,0.02194525041562202,0,notype,stay,0.0
+WISC-IV,0.008486625338841352,0,notype,stay,0.0
+anat QC,0.23197562870890417,0,notype,stay,0.0
+basic,0.06512567357579899,0,notype,stay,0.0
+motion/func QC,0.5089662449863221,0,notype,stay,0.0
+site,0.000379134374083169,0,notype,stay,0.0
+IQ score,0.15404928265072185,0,notype,neutral,0.0
+QC rater,0.021176699515029106,0,notype,neutral,0.0
+WISC-IV,0.00836741289336672,0,notype,neutral,0.0
+anat QC,0.2513424344911212,0,notype,neutral,0.0
+basic,0.059779946767517175,0,notype,neutral,0.0
+motion/func QC,0.5051830685969657,0,notype,neutral,0.0
+site,0.00010115508527829036,0,notype,neutral,0.0
+IQ score,0.23706333680951774,0,notype,pn,1.0
+QC rater,0.023723565554114055,0,notype,pn,1.0
+WISC-IV,0.029662115896400273,0,notype,pn,1.0
+anat QC,0.10588750561535147,0,notype,pn,1.0
+basic,0.08777843959210328,0,notype,pn,1.0
+motion/func QC,0.5158850365325132,0,notype,pn,1.0
+site,0.0,0,notype,pn,1.0
+IQ score,0.1509908768673957,0,notype,hard,0.0
+QC rater,0.014155353122800422,0,notype,hard,0.0
+WISC-IV,0.005729648165542518,0,notype,hard,0.0
+anat QC,0.24172031091324903,0,notype,hard,0.0
+basic,0.05353060544039016,0,notype,hard,0.0
+motion/func QC,0.5338732054906221,0,notype,hard,0.0
+site,0.0,0,notype,hard,0.0
+IQ score,0.16080095160812988,0,process_notype,xgb,0.0
+QC rater,0.0,0,process_notype,xgb,0.0
+WISC-IV,0.0358807712852939,0,process_notype,xgb,0.0
+anat QC,0.0,0,process_notype,xgb,0.0
+basic,0.19983741176285108,0,process_notype,xgb,0.0
+motion/func QC,0.0,0,process_notype,xgb,0.0
+site,0.6034808653437251,0,process_notype,xgb,0.0
+IQ score,0.0,0,process_notype,stay,0.0
+QC rater,0.0,0,process_notype,stay,0.0
+WISC-IV,0.0,0,process_notype,stay,0.0
+anat QC,0.0,0,process_notype,stay,0.0
+basic,0.0,0,process_notype,stay,0.0
+motion/func QC,0.0,0,process_notype,stay,0.0
+site,1.0,0,process_notype,stay,0.0
+IQ score,0.0,0,process_notype,neutral,0.0
+QC rater,0.0,0,process_notype,neutral,0.0
+WISC-IV,0.0,0,process_notype,neutral,0.0
+anat QC,0.0,0,process_notype,neutral,0.0
+basic,0.0,0,process_notype,neutral,0.0
+motion/func QC,0.0,0,process_notype,neutral,0.0
+site,1.0,0,process_notype,neutral,0.0
+IQ score,0.0,0,process_notype,pn,1.0
+QC rater,0.0,0,process_notype,pn,1.0
+WISC-IV,0.0,0,process_notype,pn,1.0
+anat QC,0.0,0,process_notype,pn,1.0
+basic,0.0,0,process_notype,pn,1.0
+motion/func QC,0.0,0,process_notype,pn,1.0
+site,1.0,0,process_notype,pn,1.0
+IQ score,,0,process_notype,hard,0.0
+QC rater,,0,process_notype,hard,0.0
+WISC-IV,,0,process_notype,hard,0.0
+anat QC,,0,process_notype,hard,0.0
+basic,,0,process_notype,hard,0.0
+motion/func QC,,0,process_notype,hard,0.0
+site,,0,process_notype,hard,0.0
+IQ score,0.21800782901781193,1,notype,xgb,0.0
+QC rater,0.035814899045101295,1,notype,xgb,0.0
+WISC-IV,0.0,1,notype,xgb,0.0
+anat QC,0.25169066046851996,1,notype,xgb,0.0
+basic,0.08566957748445335,1,notype,xgb,0.0
+motion/func QC,0.4067801322892413,1,notype,xgb,0.0
+site,0.0020369016948721865,1,notype,xgb,0.0
+IQ score,0.19523272535646852,1,notype,stay,0.0
+QC rater,0.03619463305264416,1,notype,stay,0.0
+WISC-IV,0.0,1,notype,stay,0.0
+anat QC,0.2566100500587484,1,notype,stay,0.0
+basic,0.0873021178156847,1,notype,stay,0.0
+motion/func QC,0.4206817692785885,1,notype,stay,0.0
+site,0.003978704437865807,1,notype,stay,0.0
+IQ score,0.19500435632678992,1,notype,neutral,0.0
+QC rater,0.037972935510766664,1,notype,neutral,0.0
+WISC-IV,0.0,1,notype,neutral,0.0
+anat QC,0.27035605482832253,1,notype,neutral,0.0
+basic,0.07445724421482532,1,notype,neutral,0.0
+motion/func QC,0.4202890168712929,1,notype,neutral,0.0
+site,0.0019203922480027372,1,notype,neutral,0.0
+IQ score,0.29815058880610634,1,notype,pn,1.0
+QC rater,0.03705413919317808,1,notype,pn,1.0
+WISC-IV,0.0,1,notype,pn,1.0
+anat QC,0.16373017874168608,1,notype,pn,1.0
+basic,0.13758820559429186,1,notype,pn,1.0
+motion/func QC,0.36330271772958506,1,notype,pn,1.0
+site,0.00017416993515261412,1,notype,pn,1.0
+IQ score,0.18368570942198267,1,notype,hard,0.0
+QC rater,0.05942985370031854,1,notype,hard,0.0
+WISC-IV,0.0,1,notype,hard,0.0
+anat QC,0.25256057356866063,1,notype,hard,0.0
+basic,0.07256177331834629,1,notype,hard,0.0
+motion/func QC,0.4317620899906918,1,notype,hard,0.0
+site,0.0,1,notype,hard,0.0
+IQ score,0.15998258664494808,1,process_notype,xgb,0.0
+QC rater,0.0,1,process_notype,xgb,0.0
+WISC-IV,0.059345080395298726,1,process_notype,xgb,0.0
+anat QC,0.0,1,process_notype,xgb,0.0
+basic,0.19422600285400224,1,process_notype,xgb,0.0
+motion/func QC,0.0,1,process_notype,xgb,0.0
+site,0.5864463301057509,1,process_notype,xgb,0.0
+IQ score,0.0,1,process_notype,stay,0.0
+QC rater,0.0,1,process_notype,stay,0.0
+WISC-IV,0.0,1,process_notype,stay,0.0
+anat QC,0.0,1,process_notype,stay,0.0
+basic,0.0,1,process_notype,stay,0.0
+motion/func QC,0.0,1,process_notype,stay,0.0
+site,1.0,1,process_notype,stay,0.0
+IQ score,0.0,1,process_notype,neutral,0.0
+QC rater,0.0,1,process_notype,neutral,0.0
+WISC-IV,0.0,1,process_notype,neutral,0.0
+anat QC,0.0,1,process_notype,neutral,0.0
+basic,0.0,1,process_notype,neutral,0.0
+motion/func QC,0.0,1,process_notype,neutral,0.0
+site,1.0,1,process_notype,neutral,0.0
+IQ score,0.0,1,process_notype,pn,1.0
+QC rater,0.0,1,process_notype,pn,1.0
+WISC-IV,0.0,1,process_notype,pn,1.0
+anat QC,0.0,1,process_notype,pn,1.0
+basic,0.0,1,process_notype,pn,1.0
+motion/func QC,0.0,1,process_notype,pn,1.0
+site,1.0,1,process_notype,pn,1.0
+IQ score,,1,process_notype,hard,0.0
+QC rater,,1,process_notype,hard,0.0
+WISC-IV,,1,process_notype,hard,0.0
+anat QC,,1,process_notype,hard,0.0
+basic,,1,process_notype,hard,0.0
+motion/func QC,,1,process_notype,hard,0.0
+site,,1,process_notype,hard,0.0
+IQ score,0.22094664205558595,2,notype,xgb,0.0
+QC rater,0.009339560892071335,2,notype,xgb,0.0
+WISC-IV,0.0,2,notype,xgb,0.0
+anat QC,0.2427673668733917,2,notype,xgb,0.0
+basic,0.06137721428404861,2,notype,xgb,0.0
+motion/func QC,0.45582041523586764,2,notype,xgb,0.0
+site,0.00974880065903471,2,notype,xgb,0.0
+IQ score,0.17955276099113937,2,notype,stay,0.0
+QC rater,0.011469595270094264,2,notype,stay,0.0
+WISC-IV,0.0,2,notype,stay,0.0
+anat QC,0.2687891008127376,2,notype,stay,0.0
+basic,0.07114332058141923,2,notype,stay,0.0
+motion/func QC,0.46730701486086523,2,notype,stay,0.0
+site,0.0017382074837442537,2,notype,stay,0.0
+IQ score,0.19773518053231437,2,notype,neutral,0.0
+QC rater,0.011446876479924942,2,notype,neutral,0.0
+WISC-IV,0.0,2,notype,neutral,0.0
+anat QC,0.26257031851090634,2,notype,neutral,0.0
+basic,0.07171737086574,2,notype,neutral,0.0
+motion/func QC,0.4534093804519702,2,notype,neutral,0.0
+site,0.003120873159144098,2,notype,neutral,0.0
+IQ score,0.32786178932212584,2,notype,pn,1.0
+QC rater,0.01256326677646953,2,notype,pn,1.0
+WISC-IV,0.0,2,notype,pn,1.0
+anat QC,0.16121454933326929,2,notype,pn,1.0
+basic,0.09178510498928691,2,notype,pn,1.0
+motion/func QC,0.40559008084008374,2,notype,pn,1.0
+site,0.0009852087387646844,2,notype,pn,1.0
+IQ score,0.2133143157668082,2,notype,hard,0.0
+QC rater,0.005318496046569214,2,notype,hard,0.0
+WISC-IV,0.0,2,notype,hard,0.0
+anat QC,0.2729394683263808,2,notype,hard,0.0
+basic,0.06765246982168453,2,notype,hard,0.0
+motion/func QC,0.4407752500385573,2,notype,hard,0.0
+site,0.0,2,notype,hard,0.0
+IQ score,0.16080174878735784,2,process_notype,xgb,0.0
+QC rater,0.0,2,process_notype,xgb,0.0
+WISC-IV,0.027218173680749882,2,process_notype,xgb,0.0
+anat QC,0.0,2,process_notype,xgb,0.0
+basic,0.12081303605387851,2,process_notype,xgb,0.0
+motion/func QC,0.0,2,process_notype,xgb,0.0
+site,0.6911670414780138,2,process_notype,xgb,0.0
+IQ score,0.0,2,process_notype,stay,0.0
+QC rater,0.0,2,process_notype,stay,0.0
+WISC-IV,0.0,2,process_notype,stay,0.0
+anat QC,0.0,2,process_notype,stay,0.0
+basic,0.0,2,process_notype,stay,0.0
+motion/func QC,0.0,2,process_notype,stay,0.0
+site,1.0,2,process_notype,stay,0.0
+IQ score,0.0,2,process_notype,neutral,0.0
+QC rater,0.0,2,process_notype,neutral,0.0
+WISC-IV,0.0,2,process_notype,neutral,0.0
+anat QC,0.0,2,process_notype,neutral,0.0
+basic,0.0,2,process_notype,neutral,0.0
+motion/func QC,0.0,2,process_notype,neutral,0.0
+site,1.0,2,process_notype,neutral,0.0
+IQ score,0.0,2,process_notype,pn,1.0
+QC rater,0.0,2,process_notype,pn,1.0
+WISC-IV,0.0,2,process_notype,pn,1.0
+anat QC,0.0,2,process_notype,pn,1.0
+basic,0.0,2,process_notype,pn,1.0
+motion/func QC,0.0,2,process_notype,pn,1.0
+site,1.0,2,process_notype,pn,1.0
+IQ score,,2,process_notype,hard,0.0
+QC rater,,2,process_notype,hard,0.0
+WISC-IV,,2,process_notype,hard,0.0
+anat QC,,2,process_notype,hard,0.0
+basic,,2,process_notype,hard,0.0
+motion/func QC,,2,process_notype,hard,0.0
+site,,2,process_notype,hard,0.0
+IQ score,0.2151332710732768,3,notype,xgb,0.0
+QC rater,0.017273464605983453,3,notype,xgb,0.0
+WISC-IV,0.0,3,notype,xgb,0.0
+anat QC,0.2751550469294199,3,notype,xgb,0.0
+basic,0.09365215704979492,3,notype,xgb,0.0
+motion/func QC,0.39505110144891137,3,notype,xgb,0.0
+site,0.0037349588926134402,3,notype,xgb,0.0
+IQ score,0.17656647788925772,3,notype,stay,0.0
+QC rater,0.018815093430568947,3,notype,stay,0.0
+WISC-IV,0.0,3,notype,stay,0.0
+anat QC,0.28841321706745837,3,notype,stay,0.0
+basic,0.08451008382948832,3,notype,stay,0.0
+motion/func QC,0.4283559324565607,3,notype,stay,0.0
+site,0.003339195326666063,3,notype,stay,0.0
+IQ score,0.179528630212497,3,notype,neutral,0.0
+QC rater,0.015592946587030806,3,notype,neutral,0.0
+WISC-IV,0.0,3,notype,neutral,0.0
+anat QC,0.298866666992618,3,notype,neutral,0.0
+basic,0.08059093884687832,3,notype,neutral,0.0
+motion/func QC,0.42324878000777444,3,notype,neutral,0.0
+site,0.002172037353201434,3,notype,neutral,0.0
+IQ score,0.3035284472229264,3,notype,pn,1.0
+QC rater,0.030943585150675156,3,notype,pn,1.0
+WISC-IV,0.0029282961527568115,3,notype,pn,1.0
+anat QC,0.15883738432332112,3,notype,pn,1.0
+basic,0.1166400511826062,3,notype,pn,1.0
+motion/func QC,0.38628042080730823,3,notype,pn,1.0
+site,0.0008418151604060932,3,notype,pn,1.0
+IQ score,0.18461601107748138,3,notype,hard,0.0
+QC rater,0.007794675604396278,3,notype,hard,0.0
+WISC-IV,0.0,3,notype,hard,0.0
+anat QC,0.2696201541533092,3,notype,hard,0.0
+basic,0.0715685362700679,3,notype,hard,0.0
+motion/func QC,0.46640062289474526,3,notype,hard,0.0
+site,0.0,3,notype,hard,0.0
+IQ score,0.19614077778120742,3,process_notype,xgb,0.0
+QC rater,0.0,3,process_notype,xgb,0.0
+WISC-IV,0.02862882986574706,3,process_notype,xgb,0.0
+anat QC,0.0,3,process_notype,xgb,0.0
+basic,0.1488967462100651,3,process_notype,xgb,0.0
+motion/func QC,0.0,3,process_notype,xgb,0.0
+site,0.6263336461429805,3,process_notype,xgb,0.0
+IQ score,0.0,3,process_notype,stay,0.0
+QC rater,0.0,3,process_notype,stay,0.0
+WISC-IV,0.0,3,process_notype,stay,0.0
+anat QC,0.0,3,process_notype,stay,0.0
+basic,0.0,3,process_notype,stay,0.0
+motion/func QC,0.0,3,process_notype,stay,0.0
+site,1.0,3,process_notype,stay,0.0
+IQ score,0.0,3,process_notype,neutral,0.0
+QC rater,0.0,3,process_notype,neutral,0.0
+WISC-IV,0.0,3,process_notype,neutral,0.0
+anat QC,0.0,3,process_notype,neutral,0.0
+basic,0.0,3,process_notype,neutral,0.0
+motion/func QC,0.0,3,process_notype,neutral,0.0
+site,1.0,3,process_notype,neutral,0.0
+IQ score,0.0,3,process_notype,pn,1.0
+QC rater,0.0,3,process_notype,pn,1.0
+WISC-IV,0.0,3,process_notype,pn,1.0
+anat QC,0.0,3,process_notype,pn,1.0
+basic,0.0,3,process_notype,pn,1.0
+motion/func QC,0.0,3,process_notype,pn,1.0
+site,1.0,3,process_notype,pn,1.0
+IQ score,,3,process_notype,hard,0.0
+QC rater,,3,process_notype,hard,0.0
+WISC-IV,,3,process_notype,hard,0.0
+anat QC,,3,process_notype,hard,0.0
+basic,,3,process_notype,hard,0.0
+motion/func QC,,3,process_notype,hard,0.0
+site,,3,process_notype,hard,0.0
+IQ score,0.14778265128375867,4,notype,xgb,0.0
+QC rater,0.03629024931424702,4,notype,xgb,0.0
+WISC-IV,0.0,4,notype,xgb,0.0
+anat QC,0.2436041753985917,4,notype,xgb,0.0
+basic,0.10070548613888805,4,notype,xgb,0.0
+motion/func QC,0.4685768068397125,4,notype,xgb,0.0
+site,0.003040631024802041,4,notype,xgb,0.0
+IQ score,0.12817847274923694,4,notype,stay,0.0
+QC rater,0.04303904144162397,4,notype,stay,0.0
+WISC-IV,0.0,4,notype,stay,0.0
+anat QC,0.25376645677803084,4,notype,stay,0.0
+basic,0.10489611950769027,4,notype,stay,0.0
+motion/func QC,0.4678053291350143,4,notype,stay,0.0
+site,0.002314580388403594,4,notype,stay,0.0
+IQ score,0.13039559801045295,4,notype,neutral,0.0
+QC rater,0.04242734316324756,4,notype,neutral,0.0
+WISC-IV,0.0,4,notype,neutral,0.0
+anat QC,0.247442786642196,4,notype,neutral,0.0
+basic,0.1081176949577398,4,notype,neutral,0.0
+motion/func QC,0.47051624331757164,4,notype,neutral,0.0
+site,0.0011003339087920436,4,notype,neutral,0.0
+IQ score,0.21697327931196428,4,notype,pn,1.0
+QC rater,0.06446218928571888,4,notype,pn,1.0
+WISC-IV,0.003235569246137967,4,notype,pn,1.0
+anat QC,0.12058412374273299,4,notype,pn,1.0
+basic,0.16306403593198868,4,notype,pn,1.0
+motion/func QC,0.43163772964706026,4,notype,pn,1.0
+site,4.307283439696395e-05,4,notype,pn,1.0
+IQ score,0.1453783341691343,4,notype,hard,0.0
+QC rater,0.033733871225924285,4,notype,hard,0.0
+WISC-IV,0.0,4,notype,hard,0.0
+anat QC,0.23326981022477017,4,notype,hard,0.0
+basic,0.08151071783883752,4,notype,hard,0.0
+motion/func QC,0.5061072665413338,4,notype,hard,0.0
+site,0.0,4,notype,hard,0.0
+IQ score,0.15369349734652832,4,process_notype,xgb,0.0
+QC rater,0.0,4,process_notype,xgb,0.0
+WISC-IV,0.027142901724491717,4,process_notype,xgb,0.0
+anat QC,0.0,4,process_notype,xgb,0.0
+basic,0.24102074523161413,4,process_notype,xgb,0.0
+motion/func QC,0.0,4,process_notype,xgb,0.0
+site,0.5781428556973659,4,process_notype,xgb,0.0
+IQ score,0.0,4,process_notype,stay,0.0
+QC rater,0.0,4,process_notype,stay,0.0
+WISC-IV,0.0,4,process_notype,stay,0.0
+anat QC,0.0,4,process_notype,stay,0.0
+basic,0.0,4,process_notype,stay,0.0
+motion/func QC,0.0,4,process_notype,stay,0.0
+site,1.0,4,process_notype,stay,0.0
+IQ score,0.0,4,process_notype,neutral,0.0
+QC rater,0.0,4,process_notype,neutral,0.0
+WISC-IV,0.0,4,process_notype,neutral,0.0
+anat QC,0.0,4,process_notype,neutral,0.0
+basic,0.0,4,process_notype,neutral,0.0
+motion/func QC,0.0,4,process_notype,neutral,0.0
+site,1.0,4,process_notype,neutral,0.0
+IQ score,0.0,4,process_notype,pn,1.0
+QC rater,0.0,4,process_notype,pn,1.0
+WISC-IV,0.0,4,process_notype,pn,1.0
+anat QC,0.0,4,process_notype,pn,1.0
+basic,0.0,4,process_notype,pn,1.0
+motion/func QC,0.0,4,process_notype,pn,1.0
+site,1.0,4,process_notype,pn,1.0
+IQ score,,4,process_notype,hard,0.0
+QC rater,,4,process_notype,hard,0.0
+WISC-IV,,4,process_notype,hard,0.0
+anat QC,,4,process_notype,hard,0.0
+basic,,4,process_notype,hard,0.0
+motion/func QC,,4,process_notype,hard,0.0
+site,,4,process_notype,hard,0.0
