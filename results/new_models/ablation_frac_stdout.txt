@@ -1,0 +1,29 @@
+[clean]
+                          val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                     
+var | frac | zerosum        0.646       0.668           0.224       0.643          0.644              0.105  0.620 0.640 0.662 0.677 0.631
+cmh | frac | zerosum        0.651       0.675           0.203       0.652          0.656              0.107  0.614 0.633 0.664 0.704 0.642
+cmh | frac | conditional    0.657       0.684           0.183       0.649          0.658              0.104  0.617 0.636 0.669 0.711 0.650
+[planted A]
+                          val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                     
+var | frac | zerosum        0.631       0.655           0.242       0.648          0.652              0.120  0.602 0.610 0.671 0.666 0.605
+cmh | frac | zerosum        0.643       0.656           0.200       0.655          0.661              0.115  0.615 0.620 0.665 0.697 0.616
+cmh | frac | conditional    0.651       0.667           0.179       0.652          0.664              0.116  0.625 0.623 0.672 0.708 0.626
+[planted B]
+                          val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                     
+var | frac | zerosum        0.636       0.658           0.270       0.641          0.636              0.186  0.620 0.603 0.663 0.683 0.613
+cmh | frac | zerosum        0.648       0.663           0.219       0.646          0.653              0.128  0.609 0.597 0.685 0.700 0.651
+cmh | frac | conditional    0.653       0.674           0.196       0.640          0.655              0.119  0.614 0.604 0.690 0.704 0.654
+
+val AUROC, mean over seeds: split | missing rule | values
+table                     clean  planted A  A - clean  planted B  B - clean  ABIDE II (clean)
+model                                                                                        
+var | frac | zerosum      0.646      0.631     -0.016      0.636     -0.010             0.643
+cmh | frac | zerosum      0.651      0.643     -0.009      0.648     -0.003             0.652
+cmh | frac | conditional  0.657      0.651     -0.006      0.653     -0.004             0.649
+
+real	1m1.658s
+user	0m0.015s
+sys	0m0.015s

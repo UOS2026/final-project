@@ -6,3 +6,6 @@ __pycache__/
 # trained model files are kept on a separate server, not in git
 models/**/*.joblib
 models/zips/
+
+# regenerable caches of the new-model harness
+results/new_models/cache/
