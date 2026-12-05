@@ -93,5 +93,5 @@ ABIDE I 표에서 진단 라벨은 병원과 우연 수준으로만 얽혀 있�
 ## 6. 하지 않은 것
 
 - 테스트 실행. 모델 하나를 정한 뒤 한 번만 한다.
-- 공개 구현과의 비교 (ComBat·neuroHarmonize 뒤 RF, MERF, GPBoost, 앵커 부스팅, FairGBM, Gottard 외). 이 PC에 scikit-learn이 없다.
+- 공개 구현과의 비교 가운데 ComBat 뒤 RF, MERF, GPBoost는 12-06에 했다(site_baselines_note.md). neuroHarmonize, 앵커 부스팅, FairGBM, Gottard 외는 하지 않았다. (앞서 "이 PC에 scikit-learn이 없다"고 쓴 것은 틀렸다. 프로젝트 가상환경 final/.venv에 있다.)
 - 팀 RF, S+T+H와 같은 val 행에서의 짝지은 비교.

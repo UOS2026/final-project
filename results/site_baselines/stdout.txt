@@ -1,0 +1,52 @@
+leak-free seed 0 done
+leak-free seed 1 done
+leak-free seed 2 done
+leak-free seed 3 done
+leak-free seed 4 done
+leak-free + gap + dev_iq seed 0 done
+leak-free + gap + dev_iq seed 1 done
+leak-free + gap + dev_iq seed 2 done
+leak-free + gap + dev_iq seed 3 done
+leak-free + gap + dev_iq seed 4 done
+
+[leak-free] mean over seeds 0-4, trained on the 222 ABIDE I training rows
+                                  auc           site_share          within_site                            per_seed_val
+target                    ABIDE I val ABIDE II ABIDE I val ABIDE II ABIDE I val ABIDE II                               
+model                                                                                                                  
+RF                              0.623    0.660       0.325    0.278       0.659    0.665  0.600 0.611 0.681 0.621 0.602
+ComBat -> RF                    0.614      NaN       0.199      NaN       0.648      NaN  0.606 0.600 0.650 0.612 0.602
+MERF, with site effect          0.618    0.658       0.348    0.265       0.659    0.663  0.593 0.598 0.669 0.625 0.603
+MERF, fixed part                0.624    0.658       0.312    0.264       0.659    0.663  0.591 0.599 0.695 0.629 0.606
+boosting                        0.596    0.606       0.203    0.265       0.627    0.590  0.609 0.601 0.577 0.630 0.562
+GPBoost, with site effect       0.617    0.596       0.217    0.265       0.633    0.583  0.613 0.615 0.638 0.643 0.575
+GPBoost, fixed part             0.617    0.596       0.217    0.265       0.633    0.583  0.613 0.615 0.638 0.643 0.575
+estimated site sd: MERF 0.043 (label scale), GPBoost 0.000 (logit scale); ComBat harmonised 18 columns
+val AUROC difference, subject-level bootstrap 95% interval (2,000 draws, mean over seeds)
+  ComBat -> RF                 - RF        : -0.009 [-0.033, +0.016]
+  MERF, fixed part             - RF        : +0.001 [-0.006, +0.008]
+  MERF, with site effect       - RF        : -0.005 [-0.012, +0.002]
+  GPBoost, fixed part          - boosting  : +0.021 [+0.002, +0.041]
+  GPBoost, with site effect    - boosting  : +0.021 [+0.002, +0.041]
+  boosting                     - RF        : -0.027 [-0.055, +0.001]
+
+[leak-free + gap + dev_iq] mean over seeds 0-4, trained on the 222 ABIDE I training rows
+                                  auc           site_share          within_site                            per_seed_val
+target                    ABIDE I val ABIDE II ABIDE I val ABIDE II ABIDE I val ABIDE II                               
+model                                                                                                                  
+RF                              0.650    0.640       0.271    0.192       0.679    0.642  0.616 0.632 0.661 0.685 0.653
+ComBat -> RF                    0.643      NaN       0.171      NaN       0.667      NaN  0.633 0.617 0.636 0.693 0.637
+MERF, with site effect          0.646    0.636       0.280    0.189       0.670    0.645  0.613 0.633 0.639 0.691 0.654
+MERF, fixed part                0.652    0.636       0.246    0.187       0.670    0.645  0.612 0.635 0.659 0.694 0.659
+boosting                        0.603    0.610       0.202    0.209       0.612    0.604  0.609 0.605 0.561 0.622 0.616
+GPBoost, with site effect       0.609    0.587       0.194    0.212       0.619    0.581  0.610 0.590 0.594 0.633 0.620
+GPBoost, fixed part             0.609    0.587       0.194    0.212       0.619    0.581  0.610 0.590 0.594 0.633 0.620
+estimated site sd: MERF 0.044 (label scale), GPBoost 0.000 (logit scale); ComBat harmonised 18 columns
+val AUROC difference, subject-level bootstrap 95% interval (2,000 draws, mean over seeds)
+  ComBat -> RF                 - RF        : -0.006 [-0.025, +0.012]
+  MERF, fixed part             - RF        : +0.002 [-0.004, +0.008]
+  MERF, with site effect       - RF        : -0.003 [-0.010, +0.003]
+  GPBoost, fixed part          - boosting  : +0.007 [-0.012, +0.026]
+  GPBoost, with site effect    - boosting  : +0.007 [-0.012, +0.026]
+  boosting                     - RF        : -0.047 [-0.072, -0.021]
+
+reference, same leak-free + gap + dev_iq inputs, own forest code (results/cc_check): plain forest .644, centred labels .659, penalty 4 .662, corrected 4 .669; ABIDE II (results/abide2_check): plain .643, centred .642, penalty 4 .638, corrected 16 .627
