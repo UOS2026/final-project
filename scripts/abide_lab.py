@@ -214,6 +214,12 @@ def fit_model(model, Xtr, ytr, Xva, yva, seed, hp):
     return lambda Z: m.predict_proba(Z if sc is None else sc.transform(Z))[:, 1]
 
 
+PTK = {  # pytabkit class per model name: RealMLP (NeurIPS 2024), TabM (ICLR 2025), FT-Transformer, RealTabR,
+    'realmlp': 'RealMLP_TD_Classifier', 'tabm_d': 'TabM_D_Classifier', 'ftt': 'FTT_D_Classifier',  # MLP-PLR, xRFM
+    'realtabr': 'RealTabR_D_Classifier', 'mlpplr': 'MLP_PLR_D_Classifier', 'xrfm': 'XRFM_D_Classifier',
+}
+
+
 def fit_estimator(model, Xtr, ytr, Xva, yva, seed, hp):
     """Fit on the training rows (validation rows only as the early-stopping set where the model has one).
 
@@ -300,6 +306,24 @@ def fit_estimator(model, Xtr, ytr, Xva, yva, seed, hp):
         from tabm_lite import TabMLite
         m = TabMLite(hidden=hp.get('hidden', 256), dropout=hp.get('dropout', 0.1), k=hp.get('k', 32), seed=seed)
         m.fit(np.asarray(Xtr, float), np.asarray(ytr), np.asarray(Xva, float), np.asarray(yva))
+        return m, None
+    if model == 'hgnn':  # inductive hypergraph network after HGNN (Feng et al., AAAI 2019); scripts/hgnn_lite.py
+        from hgnn_lite import HGNNLite
+        m = HGNNLite(edges=hp.get('edges', 'knn+bin'), k=hp.get('k', 10), hidden=hp.get('hidden', 64),
+                     dropout=hp.get('dropout', 0.5), seed=seed)
+        m.fit(np.asarray(Xtr, float), np.asarray(ytr), np.asarray(Xva, float), np.asarray(yva))
+        return m, None
+    if model in PTK:  # recent deep tabular models from pytabkit (Holzmueller et al.), tuned defaults
+        import tempfile
+        import pytabkit
+        cwd, tmp = os.getcwd(), tempfile.mkdtemp(prefix=f'ptk{os.getpid()}_')
+        os.chdir(tmp)  # some of them write checkpoints to ./ ; keep parallel workers apart
+        try:
+            m = getattr(pytabkit, PTK[model])(random_state=seed, device=hp.get('device', 'cpu'), n_threads=1,
+                                              verbosity=0, val_metric_name='cross_entropy')
+            m.fit(np.asarray(Xtr, float), np.asarray(ytr), X_val=np.asarray(Xva, float), y_val=np.asarray(yva))
+        finally:
+            os.chdir(cwd)
         return m, None
     if model == 'tabicl':  # TabICL v2 (pretrained in-context tabular model, Qu et al.); handles NaN itself
         from tabicl import TabICLClassifier

@@ -1,0 +1,107 @@
+group,column,notebook,miss_all,miss_asd,miss_tc,verdict,reason
+2 ID·행번호·표본표시,Unnamed: 0.1,False,0.0,0.0,0.0,"leak: artefact (IDs, row order); SUB_IN_SMP selection flag",IDs assigned in site/group blocks; SUB_ID alone gives val AUROC .959
+2 ID·행번호·표본표시,Unnamed: 0,False,0.0,0.0,0.0,"leak: artefact (IDs, row order); SUB_IN_SMP selection flag",IDs assigned in site/group blocks; SUB_ID alone gives val AUROC .959
+2 ID·행번호·표본표시,SUB_ID,False,0.0,0.0,0.0,"leak: artefact (IDs, row order); SUB_IN_SMP selection flag",IDs assigned in site/group blocks; SUB_ID alone gives val AUROC .959
+2 ID·행번호·표본표시,X,False,0.0,0.0,0.0,"leak: artefact (IDs, row order); SUB_IN_SMP selection flag",IDs assigned in site/group blocks; SUB_ID alone gives val AUROC .959
+2 ID·행번호·표본표시,subject,False,0.0,0.0,0.0,"leak: artefact (IDs, row order); SUB_IN_SMP selection flag",IDs assigned in site/group blocks; SUB_ID alone gives val AUROC .959
+3 인구통계·촬영조건,SITE_ID,True,0.0,0.0,0.0,signal / confound; process leak in some site cells,site and eye status are confounds; SBL BMI and UCLA_1 AGE_AT_MPRAGE missing for ASD only (blanked)
+2 ID·행번호·표본표시,FILE_ID,False,0.0,0.0,0.0,"leak: artefact (IDs, row order); SUB_IN_SMP selection flag",IDs assigned in site/group blocks; SUB_ID alone gives val AUROC .959
+0 라벨,DX_GROUP,False,0.0,0.0,0.0,label,"DX_GROUP: 1 = ASD, 2 = TC"
+1 진단명,DSM_IV_TR,False,0.06474820143884892,0.06726457399103139,0.05429864253393665,leak: label,"diagnosis subtype, the label itself"
+3 인구통계·촬영조건,AGE_AT_SCAN,True,0.0,0.0,0.0,signal / confound; process leak in some site cells,site and eye status are confounds; SBL BMI and UCLA_1 AGE_AT_MPRAGE missing for ASD only (blanked)
+3 인구통계·촬영조건,SEX,True,0.0,0.0,0.0,signal / confound; process leak in some site cells,site and eye status are confounds; SBL BMI and UCLA_1 AGE_AT_MPRAGE missing for ASD only (blanked)
+3 인구통계·촬영조건,HANDEDNESS_CATEGORY,True,0.2931654676258993,0.29596412556053814,0.2669683257918552,signal / confound; process leak in some site cells,site and eye status are confounds; SBL BMI and UCLA_1 AGE_AT_MPRAGE missing for ASD only (blanked)
+3 인구통계·촬영조건,HANDEDNESS_SCORES,True,0.6726618705035972,0.6771300448430493,0.6923076923076923,signal / confound; process leak in some site cells,site and eye status are confounds; SBL BMI and UCLA_1 AGE_AT_MPRAGE missing for ASD only (blanked)
+4 IQ 점수,FIQ,True,0.06474820143884892,0.04932735426008968,0.06334841628959276,signal (recruitment bias); process leak at SBL,scores measured the same way; SBL measured IQ for ASD only (blanked)
+4 IQ 점수,VIQ,True,0.17535971223021582,0.15246636771300448,0.1493212669683258,signal (recruitment bias); process leak at SBL,scores measured the same way; SBL measured IQ for ASD only (blanked)
+4 IQ 점수,PIQ,True,0.16276978417266186,0.15695067264573992,0.14027149321266968,signal (recruitment bias); process leak at SBL,scores measured the same way; SBL measured IQ for ASD only (blanked)
+5 IQ 검사 종류,FIQ_TEST_TYPE,True,0.15197841726618705,0.13452914798206278,0.15384615384615385,leak: measurement process,"test chosen by diagnosis at UCLA_1/2, UM_1/2, SBL, TRINITY (dropped)"
+5 IQ 검사 종류,VIQ_TEST_TYPE,True,0.25,0.21524663677130046,0.24434389140271492,leak: measurement process,"test chosen by diagnosis at UCLA_1/2, UM_1/2, SBL, TRINITY (dropped)"
+5 IQ 검사 종류,PIQ_TEST_TYPE,True,0.2329136690647482,0.21524663677130046,0.22624434389140272,leak: measurement process,"test chosen by diagnosis at UCLA_1/2, UM_1/2, SBL, TRINITY (dropped)"
+8 ADI-R,ADI_R_SOCIAL_TOTAL_A,False,0.6600719424460432,0.3094170403587444,1.0,leak: diagnostic instrument,defines the diagnosis; TC missing 100 %
+8 ADI-R,ADI_R_VERBAL_TOTAL_BV,False,0.6591726618705036,0.30493273542600896,1.0,leak: diagnostic instrument,defines the diagnosis; TC missing 100 %
+8 ADI-R,ADI_RRB_TOTAL_C,False,0.6600719424460432,0.3094170403587444,1.0,leak: diagnostic instrument,defines the diagnosis; TC missing 100 %
+8 ADI-R,ADI_R_ONSET_TOTAL_D,False,0.7329136690647482,0.452914798206278,1.0,leak: diagnostic instrument,defines the diagnosis; TC missing 100 %
+8 ADI-R,ADI_R_RSRCH_RELIABLE,False,0.6483812949640287,0.28699551569506726,1.0,leak: diagnostic instrument,defines the diagnosis; TC missing 100 %
+7 ADOS,ADOS_MODULE,False,0.5440647482014388,0.1210762331838565,0.9411764705882353,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_TOTAL,False,0.6267985611510791,0.3183856502242152,0.9457013574660633,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_COMM,False,0.6492805755395683,0.34977578475336324,0.9457013574660633,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_SOCIAL,False,0.6483812949640287,0.34977578475336324,0.9457013574660633,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_STEREO_BEHAV,False,0.7023381294964028,0.4798206278026906,0.9457013574660633,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_RSRCH_RELIABLE,False,0.6618705035971223,0.28699551569506726,1.0,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_GOTHAM_SOCAFFECT,False,0.7616906474820144,0.5112107623318386,0.9683257918552036,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_GOTHAM_RRB,False,0.7571942446043165,0.4977578475336323,0.9683257918552036,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_GOTHAM_TOTAL,False,0.7544964028776978,0.5022421524663677,0.9683257918552036,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+7 ADOS,ADOS_GOTHAM_SEVERITY,False,0.7544964028776978,0.5022421524663677,0.9683257918552036,leak: diagnostic instrument,defines the diagnosis; TC missing 94-100 %
+9 SRS,SRS_VERSION,False,0.7922661870503597,0.7399103139013453,0.8416289592760181,leak: diagnostic instrument,autism trait scale; controls screened by SRS cut-offs
+9 SRS,SRS_RAW_TOTAL,False,0.6717625899280576,0.6098654708520179,0.7375565610859729,leak: diagnostic instrument,autism trait scale; controls screened by SRS cut-offs
+9 SRS,SRS_AWARENESS,False,0.9424460431654677,0.9417040358744395,0.9547511312217195,leak: diagnostic instrument,autism trait scale; controls screened by SRS cut-offs
+9 SRS,SRS_COGNITION,False,0.9424460431654677,0.9417040358744395,0.9547511312217195,leak: diagnostic instrument,autism trait scale; controls screened by SRS cut-offs
+9 SRS,SRS_COMMUNICATION,False,0.9424460431654677,0.9417040358744395,0.9547511312217195,leak: diagnostic instrument,autism trait scale; controls screened by SRS cut-offs
+9 SRS,SRS_MOTIVATION,False,0.9424460431654677,0.9417040358744395,0.9547511312217195,leak: diagnostic instrument,autism trait scale; controls screened by SRS cut-offs
+9 SRS,SRS_MANNERISMS,False,0.9424460431654677,0.9417040358744395,0.9547511312217195,leak: diagnostic instrument,autism trait scale; controls screened by SRS cut-offs
+10 SCQ·AQ,SCQ_TOTAL,False,0.8884892086330936,0.852017937219731,0.9049773755656109,leak: diagnostic instrument,screening questionnaires used for group assignment
+10 SCQ·AQ,AQ_TOTAL,False,0.9496402877697842,0.9461883408071748,0.9638009049773756,leak: diagnostic instrument,screening questionnaires used for group assignment
+12 동반질환·약,COMORBIDITY,False,0.947841726618705,0.8789237668161435,0.995475113122172,leak: consequence of diagnosis,134 of 136 medicated subjects are ASD
+12 동반질환·약,CURRENT_MED_STATUS,False,0.2715827338129496,0.2914798206278027,0.27149321266968324,leak: consequence of diagnosis,134 of 136 medicated subjects are ASD
+12 동반질환·약,MEDICATION_NAME,False,0.8588129496402878,0.7757847533632287,0.9819004524886877,leak: consequence of diagnosis,134 of 136 medicated subjects are ASD
+12 동반질환·약,OFF_STIMULANTS_AT_SCAN,False,0.935251798561151,0.9192825112107623,0.9592760180995475,leak: consequence of diagnosis,134 of 136 medicated subjects are ASD
+11 Vineland,VINELAND_RECEPTIVE_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_EXPRESSIVE_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_WRITTEN_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_COMMUNICATION_STANDARD,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_PERSONAL_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_DOMESTIC_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_COMMUNITY_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_DAILYLVNG_STANDARD,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_INTERPERSONAL_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_PLAY_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_COPING_V_SCALED,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_SOCIAL_STANDARD,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_SUM_SCORES,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_ABC_STANDARD,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+11 Vineland,VINELAND_INFORMANT,False,0.8992805755395683,0.852017937219731,0.9276018099547512,leak: measured mostly for ASD,"adaptive behaviour, collected at a few sites mainly for ASD"
+6 WISC-IV 하위점수,WISC_IV_VCI,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_PRI,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_WMI,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_PSI,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_SIM_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_VOCAB_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_INFO_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_BLK_DSN_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_PIC_CON_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_MATRIX_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_DIGIT_SPAN_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_LET_NUM_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_CODING_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+6 WISC-IV 하위점수,WISC_IV_SYM_SCALED,True,0.9505395683453237,0.9641255605381166,0.9592760180995475,signal,"95 % missing, presence set by site, not by diagnosis"
+3 인구통계·촬영조건,EYE_STATUS_AT_SCAN,True,0.0,0.0,0.0,signal / confound; process leak in some site cells,site and eye status are confounds; SBL BMI and UCLA_1 AGE_AT_MPRAGE missing for ASD only (blanked)
+3 인구통계·촬영조건,AGE_AT_MPRAGE,True,0.9100719424460432,0.8968609865470852,0.9095022624434389,signal / confound; process leak in some site cells,site and eye status are confounds; SBL BMI and UCLA_1 AGE_AT_MPRAGE missing for ASD only (blanked)
+3 인구통계·촬영조건,BMI,True,0.9154676258992805,0.9013452914798207,0.9276018099547512,signal / confound; process leak in some site cells,site and eye status are confounds; SBL BMI and UCLA_1 AGE_AT_MPRAGE missing for ASD only (blanked)
+13 구조 MRI 품질,anat_cnr,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,signal / confound; process leak at UCLA_1,scan quality; UCLA_1 QC missing for ASD only (blanked)
+13 구조 MRI 품질,anat_efc,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,signal / confound; process leak at UCLA_1,scan quality; UCLA_1 QC missing for ASD only (blanked)
+13 구조 MRI 품질,anat_fber,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,signal / confound; process leak at UCLA_1,scan quality; UCLA_1 QC missing for ASD only (blanked)
+13 구조 MRI 품질,anat_fwhm,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,signal / confound; process leak at UCLA_1,scan quality; UCLA_1 QC missing for ASD only (blanked)
+13 구조 MRI 품질,anat_qi1,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,signal / confound; process leak at UCLA_1,scan quality; UCLA_1 QC missing for ASD only (blanked)
+13 구조 MRI 품질,anat_snr,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,signal / confound; process leak at UCLA_1,scan quality; UCLA_1 QC missing for ASD only (blanked)
+14 기능 MRI 품질·움직임,func_efc,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_fber,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_fwhm,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_dvars,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_outlier,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_quality,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_mean_fd,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_num_fd,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_perc_fd,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+14 기능 MRI 품질·움직임,func_gsr,True,0.011690647482014389,0.008968609865470852,0.004524886877828055,confound (head motion),ASD participants move more; measured the same way for everyone
+15 QC 판정,qc_rater_1,True,0.0,0.0,0.0,weak selection variable,manual pass/fail; single-column AUROC .48-.52
+16 QC 메모(자유 텍스트),qc_notes_rater_1,False,0.9649280575539568,0.9417040358744395,0.9864253393665159,not a notebook input,"free-text QC notes; flags tried in stage 10, +.001"
+15 QC 판정,qc_anat_rater_2,True,0.01079136690647482,0.004484304932735426,0.004524886877828055,weak selection variable,manual pass/fail; single-column AUROC .48-.52
+16 QC 메모(자유 텍스트),qc_anat_notes_rater_2,False,0.7526978417266187,0.7309417040358744,0.746606334841629,not a notebook input,"free-text QC notes; flags tried in stage 10, +.001"
+15 QC 판정,qc_func_rater_2,True,0.01079136690647482,0.004484304932735426,0.004524886877828055,weak selection variable,manual pass/fail; single-column AUROC .48-.52
+16 QC 메모(자유 텍스트),qc_func_notes_rater_2,False,0.7670863309352518,0.7757847533632287,0.7330316742081447,not a notebook input,"free-text QC notes; flags tried in stage 10, +.001"
+15 QC 판정,qc_anat_rater_3,True,0.0008992805755395684,0.0,0.0,weak selection variable,manual pass/fail; single-column AUROC .48-.52
+16 QC 메모(자유 텍스트),qc_anat_notes_rater_3,False,0.9028776978417267,0.8430493273542601,0.9411764705882353,not a notebook input,"free-text QC notes; flags tried in stage 10, +.001"
+15 QC 판정,qc_func_rater_3,True,0.0008992805755395684,0.0,0.0,weak selection variable,manual pass/fail; single-column AUROC .48-.52
+16 QC 메모(자유 텍스트),qc_func_notes_rater_3,False,0.9316546762589928,0.9461883408071748,0.918552036199095,not a notebook input,"free-text QC notes; flags tried in stage 10, +.001"
+2 ID·행번호·표본표시,SUB_IN_SMP,False,0.0,0.0,0.0,"leak: artefact (IDs, row order); SUB_IN_SMP selection flag",IDs assigned in site/group blocks; SUB_ID alone gives val AUROC .959
