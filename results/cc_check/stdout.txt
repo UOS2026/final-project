@@ -1,0 +1,49 @@
+[std] official split, val AUROC, mean over seeds 0-4
+                                  val    oob  within_site  site_share                       per_seed
+variant                                                                                             
+plain forest                    0.644  0.625        0.673       0.253  0.629 0.626 0.622 0.694 0.650
+penalty 4                       0.662  0.641        0.675       0.153  0.639 0.662 0.630 0.718 0.661
+corrected 4                     0.669  0.641        0.685       0.160  0.652 0.675 0.641 0.721 0.655
+corrected 16                    0.666  0.632        0.675       0.153  0.648 0.685 0.642 0.718 0.639
+centred labels                  0.659  0.579        0.679       0.155  0.629 0.619 0.661 0.718 0.667
+corrected 16 + centred labels   0.665  0.618        0.671       0.134  0.646 0.667 0.644 0.715 0.651
+penalty 4, shuffled sites       0.639  0.615        0.674       0.267  0.618 0.622 0.636 0.677 0.643
+corrected 16, shuffled sites    0.643  0.613        0.684       0.260  0.630 0.630 0.639 0.679 0.636
+centred labels, shuffled sites  0.642  0.616        0.676       0.268  0.625 0.619 0.639 0.694 0.632
+
+[newsite] held-out site groups: plain mean over the 5 groups, size-weighted mean, all held-out rows of a seed pooled, and the between-site share of the pooled scores (mean over seeds)
+                                fold_mean  fold_mean_weighted  pooled  pooled_site_share  within_site
+variant                                                                                              
+plain forest                        0.639               0.628   0.627              0.223        0.665
+penalty 4                           0.650               0.644   0.634              0.355        0.663
+corrected 4                         0.651               0.647   0.646              0.193        0.677
+corrected 16                        0.656               0.651   0.648              0.186        0.670
+centred labels                      0.639               0.634   0.635              0.222        0.657
+corrected 16 + centred labels       0.661               0.656   0.653              0.197        0.671
+penalty 4, shuffled sites           0.635               0.627   0.621              0.396        0.659
+corrected 16, shuffled sites        0.640               0.631   0.629              0.234        0.663
+centred labels, shuffled sites      0.625               0.617   0.619              0.251        0.649
+
+[std] mean val AUROC difference, subject-level bootstrap 95% interval (2,000 draws), share above 0
+corrected 4                      - penalty 4                   : +0.007 [-0.001, +0.014]  P(>0) 0.951
+corrected 16                     - penalty 4                   : +0.004 [-0.003, +0.012]  P(>0) 0.839
+corrected 4                      - plain forest                : +0.025 [+0.010, +0.039]  P(>0) 1.000
+corrected 16                     - plain forest                : +0.022 [+0.006, +0.038]  P(>0) 0.997
+corrected 4                      - centred labels              : +0.010 [-0.004, +0.025]  P(>0) 0.913
+corrected 16                     - centred labels              : +0.007 [-0.008, +0.024]  P(>0) 0.840
+corrected 16 + centred labels    - corrected 16                : -0.002 [-0.010, +0.007]  P(>0) 0.336
+corrected 16 + centred labels    - centred labels              : +0.006 [-0.009, +0.021]  P(>0) 0.784
+penalty 4, shuffled sites        - plain forest                : -0.005 [-0.012, +0.003]  P(>0) 0.109
+corrected 16, shuffled sites     - plain forest                : -0.001 [-0.009, +0.006]  P(>0) 0.368
+centred labels, shuffled sites   - plain forest                : -0.002 [-0.013, +0.008]  P(>0) 0.330
+penalty 4                        - penalty 4, shuffled sites   : +0.023 [+0.008, +0.038]  P(>0) 1.000
+
+[newsite] pooled val AUROC difference, same bootstrap
+penalty 4                        - plain forest                : +0.007 [-0.014, +0.028]  P(>0) 0.742
+corrected 16                     - plain forest                : +0.021 [+0.004, +0.038]  P(>0) 0.994
+corrected 16                     - penalty 4                   : +0.014 [-0.002, +0.030]  P(>0) 0.952
+centred labels                   - plain forest                : +0.007 [-0.009, +0.022]  P(>0) 0.813
+corrected 16                     - centred labels              : +0.014 [-0.002, +0.031]  P(>0) 0.961
+corrected 16 + centred labels    - plain forest                : +0.026 [+0.008, +0.045]  P(>0) 0.995
+corrected 16 + centred labels    - corrected 16                : +0.005 [-0.004, +0.014]  P(>0) 0.864
+corrected 16, shuffled sites     - plain forest                : +0.001 [-0.007, +0.009]  P(>0) 0.632
