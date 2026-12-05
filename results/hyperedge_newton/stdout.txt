@@ -1,0 +1,38 @@
+[identity checks] largest absolute error
+  1. disjoint hyperedges, lam=0: weight 1.1e-16, objective 0.0e+00
+  1. disjoint hyperedges, lam=1: weight 4.3e-19, objective 0.0e+00
+  2. overlapping family, lam=0: growth formula vs brute force 1.3e-14
+  2. overlapping family, lam=1: growth formula vs brute force 1.2e-14
+  3. parent plus one child, lam=0, XGBoost gain: 0.0e+00
+  3. parent plus one child, lam=0, RF variance decrease (h = 1): 0.0e+00
+     with lam=1 the two differ (ridge on overlapping weights is not ridge on leaf weights): 0.4823 vs XGBoost 0.4697
+seed 0 done, 2 s
+seed 1 done, 4 s
+seed 2 done, 6 s
+seed 3 done, 8 s
+seed 4 done, 10 s
+
+[112 first-order hyperedges] mean over seeds 0-4, trained on the 222 ABIDE I training rows
+                                               auc           site_share          within_site                            per_seed_val
+target                                 ABIDE I val ABIDE II ABIDE I val ABIDE II ABIDE I val ABIDE II                               
+model                                                                                                                               
+table, all bins, ridge 1                     0.593    0.603       0.198    0.286       0.597    0.586  0.656 0.543 0.630 0.564 0.570
+table, all bins, ridge 4                     0.605    0.618       0.218    0.241       0.608    0.604  0.656 0.559 0.643 0.584 0.583
+table, all bins, ridge 16                    0.618    0.635       0.250    0.201       0.632    0.627  0.651 0.587 0.662 0.592 0.599
+hyperedge boosting, bins only                0.597    0.608       0.204    0.235       0.603    0.596  0.639 0.577 0.635 0.581 0.553
+hyperedge boosting, with intersections       0.592    0.594       0.194    0.123       0.596    0.586  0.610 0.581 0.631 0.597 0.541
+hyperedge forest, bins only                  0.627    0.653       0.300    0.207       0.646    0.651  0.646 0.602 0.693 0.586 0.611
+hyperedge forest, with intersections         0.626    0.651       0.302    0.181       0.642    0.652  0.632 0.589 0.680 0.603 0.624
+
+structure: hyperedges per round, mean number of conditions per hyperedge, hyperedges a row belongs to
+                                        edges  order  edges_per_row
+model                                                              
+table, all bins, ridge 1                  NaN    NaN            NaN
+table, all bins, ridge 4                  NaN    NaN            NaN
+table, all bins, ridge 16                 NaN    NaN            NaN
+hyperedge boosting, bins only             8.0   1.00            NaN
+hyperedge boosting, with intersections    8.0   1.69            NaN
+hyperedge forest, bins only               NaN   1.00           3.79
+hyperedge forest, with intersections      NaN   1.72           2.49
+
+reference forests (results/abide2_check): plain forest raw inputs val .616 / ABIDE II .668; plain forest .644 / .643; corrected 16 .666 / .627; xgb-style ABIDE II .619
