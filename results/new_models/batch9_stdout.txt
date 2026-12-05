@@ -1,0 +1,38 @@
+[clean]
+                                  val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                             
+RF (scikit-learn)                   0.650       0.679           0.271       0.640          0.642              0.192  0.616 0.632 0.661 0.685 0.653
+quadratic-IQ GLM                    0.675       0.676           0.164       0.631          0.647              0.010  0.621 0.729 0.644 0.728 0.651
+PCF, site strata                    0.660       0.676           0.205       0.642          0.659              0.089  0.625 0.626 0.678 0.718 0.654
+PC-GLM, site strata                 0.673       0.671           0.155       0.626          0.643              0.009  0.626 0.707 0.656 0.738 0.636
+PCF, site x instrument strata       0.653       0.674           0.206       0.643          0.663              0.097  0.612 0.610 0.683 0.720 0.642
+PC-GLM, site x instrument strata    0.674       0.674           0.153       0.626          0.641              0.009  0.649 0.705 0.653 0.726 0.636
+[planted C]
+                                  val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                             
+RF (scikit-learn)                   0.679       0.717           0.309       0.628          0.632              0.205  0.639 0.680 0.698 0.687 0.691
+quadratic-IQ GLM                    0.690       0.688           0.167       0.621          0.636              0.007  0.654 0.719 0.679 0.723 0.675
+PCF, site strata                    0.708       0.737           0.204       0.628          0.646              0.125  0.684 0.678 0.697 0.779 0.703
+PC-GLM, site strata                 0.697       0.711           0.165       0.592          0.613              0.012  0.678 0.705 0.678 0.752 0.674
+PCF, site x instrument strata       0.642       0.672           0.201       0.639          0.655              0.099  0.598 0.605 0.676 0.707 0.626
+PC-GLM, site x instrument strata    0.676       0.680           0.140       0.621          0.639              0.010  0.650 0.716 0.663 0.717 0.637
+
+val_auc, mean over seeds
+table                             clean  planted C  C - clean
+model                                                        
+RF (scikit-learn)                 0.650      0.679      0.029
+quadratic-IQ GLM                  0.675      0.690      0.015
+PCF, site strata                  0.660      0.708      0.048
+PC-GLM, site strata               0.673      0.697      0.025
+PCF, site x instrument strata     0.653      0.642     -0.011
+PC-GLM, site x instrument strata  0.674      0.676      0.003
+
+val_within, mean over seeds
+table                             clean  planted C  C - clean
+model                                                        
+RF (scikit-learn)                 0.679      0.717      0.038
+quadratic-IQ GLM                  0.676      0.688      0.012
+PCF, site strata                  0.676      0.737      0.061
+PC-GLM, site strata               0.671      0.711      0.040
+PCF, site x instrument strata     0.674      0.672     -0.002
+PC-GLM, site x instrument strata  0.674      0.680      0.006

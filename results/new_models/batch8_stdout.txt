@@ -1,0 +1,31 @@
+                                    val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                               
+SUB (subtype-anchored log-sum-exp)    0.657       0.652           0.120       0.658          0.673              0.068  0.623 0.724 0.660 0.643 0.635
+PROP (shift + inflation Gaussian)     0.618       0.618           0.151       0.632          0.641              0.070  0.624 0.719 0.660 0.576 0.513
+HINGE (sign-constrained flat-core)    0.656       0.661           0.163       0.623          0.636              0.079  0.615 0.678 0.672 0.683 0.629
+  SUB (subtype-anchored log-sum-exp) - RF (scikit-learn): +0.007 [-0.026, +0.038] | ABIDE II +0.018 [+0.002, +0.033]
+  SUB (subtype-anchored log-sum-exp) - quadratic-IQ GLM: -0.018 [-0.045, +0.009] | ABIDE II +0.027 [+0.012, +0.041]
+  PROP (shift + inflation Gaussian) - RF (scikit-learn): -0.031 [-0.067, +0.002] | ABIDE II -0.008 [-0.026, +0.009]
+  PROP (shift + inflation Gaussian) - quadratic-IQ GLM: -0.056 [-0.091, -0.023] | ABIDE II +0.001 [-0.018, +0.018]
+  HINGE (sign-constrained flat-core) - RF (scikit-learn): +0.006 [-0.019, +0.033] | ABIDE II -0.016 [-0.027, -0.005]
+  HINGE (sign-constrained flat-core) - quadratic-IQ GLM: -0.019 [-0.039, +0.002] | ABIDE II -0.007 [-0.017, +0.003]
+rho^2 of PROP per seed: [nan, nan, nan, nan, nan]
+inside ABIDE II (PROP and HINGE; SUB needs the ABIDE I subtype column)
+                                    val_auc  val_within  val_site_share                   per_seed_val
+model                                                                                                 
+quadratic-IQ GLM                      0.646       0.658           0.011  0.650 0.645 0.662 0.631 0.642
+PROP (shift + inflation Gaussian)     0.658       0.672           0.071  0.656 0.625 0.675 0.670 0.666
+HINGE (sign-constrained flat-core)    0.671       0.697           0.064  0.670 0.680 0.672 0.669 0.666
+                                          val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                     
+linear logistic, log motion (no subtype)    0.653       0.650           0.120       0.655          0.668              0.070  0.617 0.723 0.658 0.634 0.634
+linear logistic, raw motion                 0.647       0.643           0.103       0.653          0.664              0.011  0.628 0.705 0.637 0.633 0.634
+quadratic GLM, log motion                   0.678       0.678           0.169       0.632          0.650              0.046  0.618 0.741 0.655 0.724 0.652
+SUB                                         0.657       0.652           0.120       0.658          0.673              0.068  0.623 0.724 0.660 0.643 0.635
+rank average SUB + quadratic-IQ GLM         0.679       0.671           0.135       0.656          0.675              0.059  0.627 0.751 0.659 0.694 0.665
+  linear logistic, log motion (no subtype) - quadratic-IQ GLM: -0.022 [-0.050, +0.007] | ABIDE II +0.024 [+0.009, +0.039]
+  linear logistic, raw motion - quadratic-IQ GLM: -0.027 [-0.054, +0.000] | ABIDE II +0.022 [+0.008, +0.036]
+  quadratic GLM, log motion - quadratic-IQ GLM: +0.003 [-0.003, +0.009] | ABIDE II +0.001 [-0.002, +0.004]
+  SUB - quadratic-IQ GLM: -0.018 [-0.045, +0.009] | ABIDE II +0.027 [+0.012, +0.041]
+  rank average SUB + quadratic-IQ GLM - quadratic-IQ GLM: +0.005 [-0.010, +0.019] | ABIDE II +0.025 [+0.018, +0.033]
+  SUB - linear logistic, log motion (no subtype): +0.004 [+0.001, +0.007] | ABIDE II +0.002 [+0.001, +0.004]

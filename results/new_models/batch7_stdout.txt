@@ -1,0 +1,74 @@
+[clean]
+                                           val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                      
+quadratic-IQ GLM (median imputation)         0.675       0.676           0.164       0.631          0.647              0.010  0.621 0.729 0.644 0.728 0.651
+within-site pairs GLM (median imputation)    0.677       0.673           0.168       0.634          0.649              0.006  0.625 0.721 0.656 0.736 0.645
+PC-GLM, zero rule only                       0.674       0.673           0.153       0.628          0.644              0.009  0.629 0.708 0.654 0.739 0.639
+PC-GLM (strict pairs)                        0.673       0.671           0.155       0.626          0.643              0.009  0.626 0.707 0.656 0.738 0.636
+PCF (fractional)                             0.657       0.684           0.183       0.649          0.658              0.104  0.617 0.636 0.669 0.711 0.650
+PC ensemble: rank average PC-GLM + PCF       0.673       0.675           0.175       0.646          0.658              0.075  0.627 0.683 0.668 0.732 0.656
+  PC-GLM, zero rule only - RF (scikit-learn): +0.024 [-0.003, +0.051] | ABIDE II -0.012 [-0.025, +0.001]
+  PC-GLM, zero rule only - quadratic-IQ GLM: -0.001 [-0.015, +0.012] | ABIDE II -0.003 [-0.011, +0.004]
+  PC-GLM, zero rule only - rank average GLM + RF: +0.002 [-0.017, +0.021] | ABIDE II -0.016 [-0.026, -0.007]
+  PC-GLM (strict pairs) - RF (scikit-learn): +0.023 [-0.005, +0.051] | ABIDE II -0.014 [-0.027, -0.001]
+  PC-GLM (strict pairs) - quadratic-IQ GLM: -0.002 [-0.016, +0.012] | ABIDE II -0.005 [-0.013, +0.003]
+  PC-GLM (strict pairs) - rank average GLM + RF: +0.002 [-0.018, +0.020] | ABIDE II -0.018 [-0.027, -0.008]
+  PCF (fractional) - RF (scikit-learn): +0.007 [-0.012, +0.026] | ABIDE II +0.009 [+0.001, +0.018]
+  PCF (fractional) - quadratic-IQ GLM: -0.018 [-0.041, +0.003] | ABIDE II +0.018 [+0.007, +0.029]
+  PCF (fractional) - rank average GLM + RF: -0.015 [-0.031, +0.001] | ABIDE II +0.005 [-0.003, +0.013]
+  PC ensemble: rank average PC-GLM + PCF - RF (scikit-learn): +0.023 [+0.002, +0.045] | ABIDE II rank average PC-GLM + PCF - RF (scikit-learn)
+  PC ensemble: rank average PC-GLM + PCF - quadratic-IQ GLM: -0.001 [-0.017, +0.013] | ABIDE II rank average PC-GLM + PCF - quadratic-IQ GLM
+  PC ensemble: rank average PC-GLM + PCF - rank average GLM + RF: +0.002 [-0.013, +0.016] | ABIDE II rank average PC-GLM + PCF - rank average GLM + RF
+[planted A]
+                                           val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                      
+quadratic-IQ GLM (median imputation)         0.685       0.674           0.132       0.670          0.679              0.014  0.608 0.762 0.715 0.712 0.627
+within-site pairs GLM (median imputation)    0.699       0.698           0.127       0.661          0.675              0.012  0.621 0.765 0.732 0.734 0.644
+PC-GLM, zero rule only                       0.661       0.659           0.116       0.641          0.663              0.010  0.635 0.731 0.646 0.713 0.580
+PC-GLM (strict pairs)                        0.661       0.664           0.124       0.641          0.665              0.010  0.645 0.723 0.644 0.706 0.589
+PCF (fractional)                             0.651       0.667           0.179       0.652          0.664              0.116  0.625 0.623 0.672 0.708 0.626
+PC ensemble: rank average PC-GLM + PCF       0.666       0.672           0.169       0.657          0.674              0.083  0.642 0.684 0.665 0.715 0.623
+[planted B]
+                                           val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                      
+quadratic-IQ GLM (median imputation)         0.745       0.770           0.162       0.607          0.613              0.020  0.733 0.767 0.709 0.763 0.753
+within-site pairs GLM (median imputation)    0.743       0.772           0.171       0.599          0.604              0.022  0.737 0.750 0.712 0.762 0.752
+PC-GLM, zero rule only                       0.697       0.694           0.144       0.617          0.636              0.009  0.641 0.756 0.687 0.738 0.663
+PC-GLM (strict pairs)                        0.682       0.692           0.154       0.619          0.634              0.009  0.647 0.707 0.674 0.722 0.660
+PCF (fractional)                             0.653       0.674           0.196       0.640          0.655              0.119  0.614 0.604 0.690 0.704 0.654
+PC ensemble: rank average PC-GLM + PCF       0.677       0.690           0.184       0.638          0.650              0.077  0.637 0.662 0.694 0.719 0.671
+
+val AUROC, mean over seeds
+table                                      clean  planted A  A - clean  planted B  B - clean  ABIDE II (clean)
+model                                                                                                         
+quadratic-IQ GLM (median imputation)       0.675      0.685      0.010      0.745      0.070             0.631
+within-site pairs GLM (median imputation)  0.677      0.699      0.022      0.743      0.066             0.634
+PC-GLM, zero rule only                     0.674      0.661     -0.013      0.697      0.023             0.628
+PC-GLM (strict pairs)                      0.673      0.661     -0.012      0.682      0.009             0.626
+PCF (fractional)                           0.657      0.651     -0.006      0.653     -0.004             0.649
+PC ensemble: rank average PC-GLM + PCF     0.673      0.666     -0.008      0.677      0.004             0.646
+
+[raw table, no cell blanking]
+                                           val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                      
+quadratic-IQ GLM (median imputation)         0.679       0.672           0.168       0.630          0.646              0.006  0.617 0.729 0.644 0.745 0.660
+within-site pairs GLM (median imputation)    0.679       0.674           0.169       0.632          0.647              0.007  0.622 0.721 0.659 0.739 0.655
+PC-GLM, zero rule only                       0.676       0.676           0.155       0.626          0.641              0.009  0.635 0.708 0.656 0.732 0.647
+PC-GLM (strict pairs)                        0.674       0.674           0.158       0.625          0.641              0.009  0.625 0.707 0.656 0.736 0.646
+PCF (fractional)                             0.666       0.680           0.181       0.651          0.660              0.099  0.627 0.636 0.675 0.726 0.666
+PC ensemble: rank average PC-GLM + PCF       0.678       0.681           0.176       0.647          0.658              0.072  0.630 0.683 0.670 0.737 0.670
+  PC-GLM, zero rule only - quadratic-IQ GLM: +0.001 [-0.014, +0.016] (GLM on the leak-free table) | ABIDE II -0.005 [-0.014, +0.004]
+  PC-GLM (strict pairs) - quadratic-IQ GLM: -0.001 [-0.016, +0.014] (GLM on the leak-free table) | ABIDE II -0.006 [-0.015, +0.003]
+  PCF (fractional) - quadratic-IQ GLM: -0.009 [-0.031, +0.012] (GLM on the leak-free table) | ABIDE II +0.020 [+0.009, +0.031]
+  PC ensemble: rank average PC-GLM + PCF - quadratic-IQ GLM: +0.003 [-0.013, +0.018] (GLM on the leak-free table) | ABIDE II rank average PC-GLM + PCF - quadratic-IQ GLM
+
+[inside ABIDE II]
+                                           val_auc  val_within  val_site_share                   per_seed_val
+model                                                                                                        
+RF (scikit-learn)                            0.729       0.709           0.341  0.715 0.736 0.731 0.743 0.720
+quadratic-IQ GLM (median imputation)         0.646       0.658           0.011  0.650 0.645 0.662 0.631 0.642
+within-site pairs GLM (median imputation)    0.645       0.660           0.009  0.647 0.639 0.644 0.644 0.651
+PC-GLM, zero rule only                       0.640       0.653           0.010  0.646 0.638 0.633 0.644 0.641
+PC-GLM (strict pairs)                        0.647       0.661           0.010  0.646 0.642 0.638 0.659 0.649
+PCF (fractional)                             0.682       0.702           0.114  0.677 0.664 0.706 0.699 0.665
+PC ensemble: rank average PC-GLM + PCF       0.678       0.696           0.108  0.673 0.661 0.688 0.701 0.667

@@ -1,0 +1,19 @@
+[1] held-out sites
+                                  fold_mean  within_site
+model                                                   
+RF (scikit-learn)                     0.638        0.648
+quadratic-IQ GLM                      0.661        0.655
+within-site pairs GLM                 0.665        0.660
+CMH forest, centred leaf              0.646        0.651
+CMH forest, raw leaf                  0.646        0.652
+PCF (third branch)                    0.637        0.653
+PCF (fractional)                      0.640        0.652
+PCF (fractional), raw increments      0.636        0.646
+  quadratic-IQ GLM - RF (scikit-learn): +0.023 [-0.009, +0.052]
+  within-site pairs GLM - RF (scikit-learn): +0.028 [-0.000, +0.052]
+  CMH forest, centred leaf - RF (scikit-learn): +0.009 [-0.014, +0.029]
+  CMH forest, raw leaf - RF (scikit-learn): +0.009 [-0.006, +0.024]
+  PCF (third branch) - RF (scikit-learn): -0.001 [-0.027, +0.022]
+  PCF (fractional) - RF (scikit-learn): +0.003 [-0.024, +0.028]
+  PCF (fractional), raw increments - RF (scikit-learn): -0.002 [-0.024, +0.018]
+04:47
