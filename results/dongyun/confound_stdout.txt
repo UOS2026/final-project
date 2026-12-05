@@ -1,0 +1,31 @@
+design                     random       FD      FIQ  FD x FIQ     site  full validation
+score                                                                                  
+RF (b)                      0.659    0.617    0.585     0.566    0.656            0.659
+S+T (a)                     0.678    0.624    0.605     0.579    0.677            0.678
+S+T+H (c)                   0.683    0.628    0.612     0.582    0.680            0.683
+S+T+H (c), team val-rank    0.685    0.630    0.614     0.585    0.683            0.685
+S+T+H (c) without FD        0.673    0.654    0.597     0.599    0.663            0.673
+baseline (leak-free)        0.563    0.535    0.539     0.519    0.559            0.564
+conf_FD                     0.620    0.503    0.605     0.515    0.626            0.620
+conf_FIQ                    0.599    0.587    0.501     0.503    0.591            0.599
+n                         172.400  172.400  173.600   158.000  165.200          222.000
+S+T+H (c) | change vs full: random +0.000 (p=0.76); FD -0.055 (p=0.04); FIQ -0.071 (p=0.00); FD x FIQ -0.101 (p=0.00); site -0.002 (p=0.40)
+S+T+H (c) without FD | change vs full: random -0.000 (p=0.82); FD -0.019 (p=0.06); FIQ -0.076 (p=0.00); FD x FIQ -0.074 (p=0.00); site -0.010 (p=0.10)
+RF (b) | change vs full: random +0.000 (p=0.50); FD -0.042 (p=0.05); FIQ -0.073 (p=0.00); FD x FIQ -0.093 (p=0.00); site -0.003 (p=0.64)
+baseline (leak-free) | change vs full: random -0.001 (p=0.53); FD -0.029 (p=0.03); FIQ -0.025 (p=0.10); FD x FIQ -0.045 (p=0.03); site -0.004 (p=0.83)
+                            auc  rho_FD_TC  rho_FD_ASD  rho_FIQ_TC  rho_FIQ_ASD  auc_nofd
+model                                                                                    
+S+T+H (c), team val-rank  0.685      0.495       0.439      -0.301       -0.573       NaN
+S+T+H (c) without FD      0.673      0.137       0.131      -0.361       -0.600       NaN
+member glm                0.670        NaN         NaN         NaN          NaN     0.656
+member pat                0.676        NaN         NaN         NaN          NaN     0.652
+member rf                 0.659        NaN         NaN         NaN          NaN     0.644
+member H                  0.678        NaN         NaN         NaN          NaN     0.673
+without FD - with FD: -0.012, 2/5 seeds higher, p = 0.401
+                   drop  drop_glm  drop_pat  drop_rf  drop_H
+group                                                       
+IQ                0.133     0.128     0.124    0.121   0.121
+demographics      0.001    -0.001     0.000    0.003   0.000
+head motion (FD)  0.052     0.054     0.056    0.028   0.059
+other MRI QC      0.004     0.001     0.000    0.016   0.000
+site              0.001     0.001     0.001    0.005   0.001

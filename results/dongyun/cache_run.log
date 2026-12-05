@@ -1,0 +1,113 @@
+nohup: ignoring input
+done seed 2 baseline None 1s
+done seed 0 baseline None 2s
+done seed 1 baseline None 2s
+done seed 3 baseline None 1s
+done seed 4 baseline None 1s
+done seed 0 oof 1 50s
+done seed 0 oof 2 50s
+done seed 4 val None 54s
+done seed 0 oof 0 54s
+done seed 0 oof 3 23s
+done seed 0 oof 4 41s
+done seed 1 oof 0 41s
+done seed 1 oof 1 41s
+done seed 1 oof 2 42s
+done seed 1 oof 4 41s
+done seed 1 oof 3 42s
+done seed 2 oof 0 41s
+done seed 2 oof 1 41s
+done seed 2 oof 2 41s
+done seed 2 oof 3 41s
+done seed 2 oof 4 41s
+done seed 3 oof 0 42s
+done seed 3 oof 1 41s
+done seed 3 oof 2 42s
+done seed 3 oof 3 42s
+done seed 3 oof 4 43s
+done seed 4 oof 0 44s
+done seed 4 oof 1 46s
+done seed 4 oof 2 45s
+done seed 4 oof 3 49s
+done seed 4 oof 4 46s
+done seed 0 nofd None 46s
+done seed 1 nofd None 46s
+done seed 2 nofd None 42s
+done seed 3 nofd None 40s
+done seed 4 nofd None 41s
+done seed 0 perm ('IQ', 0) 46s
+done seed 0 perm ('IQ', 1) 45s
+done seed 0 perm ('IQ', 2) 44s
+done seed 0 perm ('head motion (FD)', 0) 45s
+done seed 0 perm ('head motion (FD)', 1) 44s
+done seed 0 perm ('head motion (FD)', 2) 45s
+done seed 0 perm ('other MRI QC', 0) 44s
+done seed 0 perm ('other MRI QC', 1) 44s
+done seed 0 perm ('other MRI QC', 2) 44s
+done seed 0 perm ('demographics', 0) 45s
+done seed 0 perm ('demographics', 1) 44s
+done seed 0 perm ('demographics', 2) 44s
+done seed 0 perm ('site', 0) 44s
+done seed 0 perm ('site', 1) 54s
+done seed 0 perm ('site', 2) 53s
+done seed 1 perm ('IQ', 0) 57s
+done seed 1 perm ('IQ', 1) 59s
+done seed 1 perm ('IQ', 2) 49s
+done seed 1 perm ('head motion (FD)', 0) 47s
+done seed 1 perm ('head motion (FD)', 1) 46s
+done seed 1 perm ('head motion (FD)', 2) 44s
+done seed 1 perm ('other MRI QC', 0) 44s
+done seed 1 perm ('other MRI QC', 1) 44s
+done seed 1 perm ('other MRI QC', 2) 45s
+done seed 1 perm ('demographics', 0) 44s
+done seed 1 perm ('demographics', 1) 44s
+done seed 1 perm ('demographics', 2) 44s
+done seed 1 perm ('site', 0) 45s
+done seed 1 perm ('site', 1) 44s
+done seed 1 perm ('site', 2) 44s
+done seed 2 perm ('IQ', 0) 43s
+done seed 2 perm ('IQ', 1) 44s
+done seed 2 perm ('IQ', 2) 44s
+done seed 2 perm ('head motion (FD)', 0) 45s
+done seed 2 perm ('head motion (FD)', 1) 46s
+done seed 2 perm ('head motion (FD)', 2) 48s
+done seed 2 perm ('other MRI QC', 0) 50s
+done seed 2 perm ('other MRI QC', 1) 50s
+done seed 2 perm ('other MRI QC', 2) 49s
+done seed 2 perm ('demographics', 0) 49s
+done seed 2 perm ('demographics', 1) 47s
+done seed 2 perm ('demographics', 2) 44s
+done seed 2 perm ('site', 0) 43s
+done seed 2 perm ('site', 1) 44s
+done seed 2 perm ('site', 2) 44s
+done seed 3 perm ('IQ', 0) 44s
+done seed 3 perm ('IQ', 1) 44s
+done seed 3 perm ('IQ', 2) 44s
+done seed 3 perm ('head motion (FD)', 0) 44s
+done seed 3 perm ('head motion (FD)', 1) 44s
+done seed 3 perm ('head motion (FD)', 2) 44s
+done seed 3 perm ('other MRI QC', 0) 44s
+done seed 3 perm ('other MRI QC', 1) 44s
+done seed 3 perm ('other MRI QC', 2) 44s
+done seed 3 perm ('demographics', 0) 44s
+done seed 3 perm ('demographics', 1) 46s
+done seed 3 perm ('demographics', 2) 46s
+done seed 3 perm ('site', 0) 49s
+done seed 3 perm ('site', 1) 50s
+done seed 3 perm ('site', 2) 50s
+done seed 4 perm ('IQ', 0) 51s
+done seed 4 perm ('IQ', 1) 47s
+done seed 4 perm ('IQ', 2) 47s
+done seed 4 perm ('head motion (FD)', 0) 46s
+done seed 4 perm ('head motion (FD)', 1) 44s
+done seed 4 perm ('head motion (FD)', 2) 44s
+done seed 4 perm ('other MRI QC', 0) 43s
+done seed 4 perm ('other MRI QC', 1) 44s
+done seed 4 perm ('other MRI QC', 2) 44s
+done seed 4 perm ('demographics', 0) 44s
+done seed 4 perm ('demographics', 1) 43s
+done seed 4 perm ('demographics', 2) 44s
+done seed 4 perm ('site', 0) 44s
+done seed 4 perm ('site', 1) 44s
+done seed 4 perm ('site', 2) 43s
+cache written; 115 jobs, 1211 s

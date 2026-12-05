@@ -12,7 +12,7 @@
 |---|---|
 | `main` | 교수님 자료 원본만 (슬라이드 PDF, `Option_3.zip`, 압축 푼 `data_option3/`) |
 | `soyeon` | 분석 코드·결과·그림·노트북·보고서 초안 전부 |
-| `dongyun` | `soyeon` + 거부 옵션(selective prediction) 분석 (stage 14) |
+| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가 |
 
 ## 규칙 (Medical_Classification.ipynb §4)
 1. 분할은 `random_split(len(y), seed)`, seed 0–4 (학습 20 / 검증 20 / 테스트 60). 결과는 5 seed 평균 ± sd로 보고합니다.
@@ -38,7 +38,8 @@ Baseline 테스트 값: acc .585 ± .027, AUROC .632 ± .035.
 - **MICE의 성격:** MICE는 정확하지만(IQ 중앙값 오차 ~4점) 가끔 극단적으로 외삽합니다. 그래서 트리 모델에는 좋고 MLP·LR에는 나쁩니다.
 - **신호의 출처:** 신호는 대부분 IQ에서 옵니다(IQ만 .646). 머리 움직임(FD) 같은 MRI 품질 지표도 교란변수로 작용합니다(이것만 .564).
 
-## dongyun 브랜치: 거부 옵션 (stage 14, validation only)
+## dongyun 브랜치 ① 거부 옵션 (stage 14, 원래 입력, validation only)
+> leak-free 기준으로 다시 계산한 결과는 아래 ②에 있습니다. ②가 이 절을 대체합니다.
 모델이 확신하는 피험자만 판정하고 나머지는 보류(정밀 평가로 의뢰)했을 때의 정확도를 봤습니다. 새로 학습한 모델은 없고, stage 3에서 저장한 예측(`results/{improve,subsets,improve3c}/*_preds.pkl`)을 그대로 씁니다. baseline만 다시 학습합니다.
 
 | 커버리지 (판정 비율) | Baseline (zero-fill + MLP) | Grand ensemble (2,001 configs) |
@@ -53,6 +54,31 @@ Baseline 테스트 값: acc .585 ± .027, AUROC .632 ± .035.
 - 선택적 정확도는 전체 정확도와 직접 비교하면 안 됩니다. 항상 커버리지와 함께 보고합니다.
 - 코드 `scripts/run_selective.py` · 결과 `results/selective/` · 노트 `results/stage14_selective_note.md` · 그림 `figures/fig9_selective.png`
 - 재현 (UBAI, 약 5초): `.venv/bin/python -I scripts/run_selective.py data_option3/abide.csv results results/selective figures`
+
+## dongyun 브랜치 ② leak-free test 후보의 등각 예측 · 교란변수 분석 (validation only)
+`myeonghee` 브랜치의 leak-free test 후보 (a) S+T, (b) RF, (c) S+T+H를 `scripts/nb_builders/sth_lib.py` 그대로 다시 학습해 예측을 캐시했습니다. 아래는 그 캐시로 계산했습니다. 재현 확인: (c) validation AUROC .683 ± .034 (v2 노트와 같음).
+
+**등각 예측과 거부 옵션** (노트 `results/dongyun_conformal_note.md`, 그림 `figures/dongyun/fig_dy_conformal.png`)
+- 학습 행 OOF 확률을 보정 집합으로 쓰는 split conformal입니다. 기준값이 학습 행으로만 정해지므로 test 전에 규칙을 고정할 수 있습니다.
+- (c), 클래스별(Mondrian) 방식, α = .10: 커버리지 .930 (ASD .945, TC .915). 피험자의 28.5%를 판정하고, 판정한 사람의 정확도는 .755입니다. 나머지는 "판정 보류"입니다.
+- 클래스를 나누지 않는 방식은 여성 ASD를 덜 보장합니다(α = .20에서 .736 < .80). 그래서 클래스별 방식을 제안합니다.
+- leak-free 거부 옵션: 커버리지 50%에서 (c) .714 vs leak-free baseline .555 (+.159, 5/5 seed, p = .012).
+
+**교란변수 분리 평가 · FD 제거 · 순열 중요도** (노트 `results/dongyun_confound_note.md`, 그림 `figures/dongyun/fig_dy_confound.png`)
+- 교란변수 구간마다 ASD와 TC를 같은 수로 뽑아 평가했습니다(Chyzhyk et al. 2022).
+  - (c) AUROC: 전체 .683 → FD 매칭 .628 → FIQ 매칭 .612 → FD × FIQ 매칭 .582 → 사이트 매칭 .680
+  - 머리 움직임과 IQ 분포 차이를 없애도 우연보다 높습니다. 사이트 지름길은 없습니다.
+- FD 열을 빼고 다시 학습한 (c): 전체 −.012 (유의하지 않음). FD 매칭 평가에서는 .654로 오히려 낫습니다. 점수와 FD의 진단 그룹 내 상관이 .44–.50에서 .13으로 줄었습니다.
+- 묶음 순열 중요도 (AUROC 감소): IQ .133, 머리 움직임 .052, 나머지 묶음 ≤ .004.
+- 제안: test에서 (c)의 매칭 AUROC를 보조 결과로 보고합니다(같은 test 예측으로 계산하므로 test 추가 사용 없음). "(c) FD 제거"를 후보로 추가할지는 팀 결정이 필요합니다.
+
+코드 `scripts/dongyun_*.py` · 결과 `results/dongyun/` · 재현 (UBAI 4코어):
+```bash
+.venv/bin/python -I scripts/dongyun_sth_cache.py data_option3/abide.csv results/dongyun 4 3   # 예측 캐시, 약 20분
+.venv/bin/python -I scripts/dongyun_conformal.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun
+.venv/bin/python -I scripts/dongyun_confound.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun 500
+```
+참고: soyeon의 `RESULTS_SUMMARY`에서 "stage 14"는 특성 선택 실험을 가리킵니다. 위 ①의 stage 14와는 다른 내용입니다.
 
 ## 폴더
 | 경로 | 내용 |

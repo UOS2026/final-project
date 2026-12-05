@@ -1,0 +1,55 @@
+design,score,mean,std
+random,RF (b),0.659,0.0273
+random,S+T (a),0.6783,0.0358
+random,S+T+H (c),0.683,0.0339
+random,"S+T+H (c), team val-rank",0.6852,0.034
+random,S+T+H (c) without FD,0.673,0.0538
+random,baseline (leak-free),0.5634,0.033
+random,conf_FD,0.6201,0.068
+random,conf_FIQ,0.5988,0.0389
+random,n,172.4,22.6009
+FD,RF (b),0.6167,0.0524
+FD,S+T (a),0.6239,0.056
+FD,S+T+H (c),0.6276,0.0589
+FD,"S+T+H (c), team val-rank",0.6299,0.0584
+FD,S+T+H (c) without FD,0.6543,0.0644
+FD,baseline (leak-free),0.5351,0.0433
+FD,conf_FD,0.5028,0.0073
+FD,conf_FIQ,0.5874,0.033
+FD,n,172.4,22.6009
+FIQ,RF (b),0.5853,0.0406
+FIQ,S+T (a),0.605,0.0395
+FIQ,S+T+H (c),0.6121,0.0357
+FIQ,"S+T+H (c), team val-rank",0.6141,0.0365
+FIQ,S+T+H (c) without FD,0.5967,0.0465
+FIQ,baseline (leak-free),0.539,0.0277
+FIQ,conf_FD,0.6045,0.0676
+FIQ,conf_FIQ,0.501,0.0046
+FIQ,n,173.6,12.6807
+FD x FIQ,RF (b),0.5655,0.0526
+FD x FIQ,S+T (a),0.5786,0.0488
+FD x FIQ,S+T+H (c),0.5822,0.0504
+FD x FIQ,"S+T+H (c), team val-rank",0.5846,0.0501
+FD x FIQ,S+T+H (c) without FD,0.5994,0.0607
+FD x FIQ,baseline (leak-free),0.5191,0.0374
+FD x FIQ,conf_FD,0.5147,0.0072
+FD x FIQ,conf_FIQ,0.5032,0.0153
+FD x FIQ,n,158.0,17.0294
+site,RF (b),0.6555,0.0249
+site,S+T (a),0.6771,0.0411
+site,S+T+H (c),0.6804,0.0385
+site,"S+T+H (c), team val-rank",0.6829,0.0382
+site,S+T+H (c) without FD,0.6633,0.0612
+site,baseline (leak-free),0.5595,0.0377
+site,conf_FD,0.6259,0.0641
+site,conf_FIQ,0.5909,0.0413
+site,n,165.2,9.859
+full validation,RF (b),0.6588,0.0276
+full validation,S+T (a),0.6783,0.0357
+full validation,S+T+H (c),0.6829,0.0338
+full validation,"S+T+H (c), team val-rank",0.6852,0.0339
+full validation,S+T+H (c) without FD,0.6731,0.0539
+full validation,baseline (leak-free),0.564,0.0335
+full validation,conf_FD,0.62,0.0686
+full validation,conf_FIQ,0.599,0.0382
+full validation,n,222.0,0.0
