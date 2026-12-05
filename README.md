@@ -12,7 +12,7 @@
 |---|---|
 | `main` | 교수님 자료 원본만 (슬라이드 PDF, `Option_3.zip`, 압축 푼 `data_option3/`) |
 | `soyeon` | 분석 코드·결과·그림·노트북·보고서 초안 전부 |
-| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가, 3단계 트리아지 |
+| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가, 3단계 트리아지, 반사실 매개 분석 |
 
 ## 규칙 (Medical_Classification.ipynb §4)
 1. 분할은 `random_split(len(y), seed)`, seed 0–4 (학습 20 / 검증 20 / 테스트 60). 결과는 5 seed 평균 ± sd로 보고합니다.
@@ -67,7 +67,7 @@ Baseline 테스트 값: acc .585 ± .027, AUROC .632 ± .035.
 **교란변수 분리 평가 · FD 제거 · 순열 중요도** (노트 `results/dongyun_confound_note.md`, 그림 `figures/dongyun/fig_dy_confound.png`)
 - 교란변수 구간마다 ASD와 TC를 같은 수로 뽑아 평가했습니다(Chyzhyk et al. 2022).
   - (c) AUROC: 전체 .683 → FD 매칭 .628 → FIQ 매칭 .612 → FD × FIQ 매칭 .582 → 사이트 매칭 .680
-  - 머리 움직임과 IQ 분포 차이를 없애도 우연보다 높습니다. 사이트 지름길은 없습니다.
+  - 머리 움직임과 FIQ 구간을 맞춰도 우연보다 높습니다. 사이트 지름길은 없습니다. (갱신: 아래 반사실 분석처럼 IQ를 더 정밀하게 맞추면 거의 남지 않습니다.)
 - FD 열을 빼고 다시 학습한 (c): 전체 −.012 (유의하지 않음). FD 매칭 평가에서는 .654로 오히려 낫습니다. 점수와 FD의 진단 그룹 내 상관이 .44–.50에서 .13으로 줄었습니다.
 - 묶음 순열 중요도 (AUROC 감소): IQ .133, 머리 움직임 .052, 나머지 묶음 ≤ .004.
 - 제안: test에서 (c)의 매칭 AUROC를 보조 결과로 보고합니다(같은 test 예측으로 계산하므로 test 추가 사용 없음). "(c) FD 제거"를 후보로 추가할지는 팀 결정이 필요합니다.
@@ -86,6 +86,13 @@ Baseline 테스트 값: acc .585 ± .027, AUROC .632 ± .035.
   - 나머지 76%는 의뢰입니다. 정밀 평가 부담은 15% 정도만 줄어듭니다.
 - ABIDE는 선별 대상 집단이 아니므로(진단받은 ASD vs 건강한 자원자) 낙관적인 상한입니다.
 - 재현: `.venv/bin/python -I scripts/dongyun_triage.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun`
+
+**반사실 매개 분석: 머리 움직임은 교란인가, 자폐의 일부인가** (노트 `results/dongyun_mediation_note.md`, 그림 `figures/dongyun/fig_dy_mediation.png`)
+- 학습된 (c)는 그대로 두고, validation ASD의 FD나 IQ를 "같은 사이트·나이·성별의 TC였다면 같은 순위에서 가졌을 값"으로 바꿔 다시 예측했습니다(순위 보존 분위수 매핑).
+- (c) AUROC: 실제 .683 → FD만 바꾸면 .650 (판별력의 약 20%) → IQ만 바꾸면 **.513** (94%) → 둘 다 .465. 위약 매핑은 .681, .678로 그대로입니다.
+  - IQ는 평균 3–5점만 바뀌는데 ASD의 31%가 판정이 뒤집힙니다. (c)는 사실상 "같은 사이트 TC보다 IQ가 몇 점 낮은가"를 읽습니다.
+- ASD 안에서 FD는 ADOS 증상 심각도와 상관이 없습니다(ρ ≈ .02, 반복행동만 .13). FD를 자폐의 일부로 보고 남길 근거는 약합니다.
+- 재현 (UBAI 4코어 약 7분): `.venv/bin/python -I scripts/dongyun_mediation.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun 4`
 
 참고: soyeon의 `RESULTS_SUMMARY`에서 "stage 14"는 특성 선택 실험을 가리킵니다. 위 ①의 stage 14와는 다른 내용입니다.
 

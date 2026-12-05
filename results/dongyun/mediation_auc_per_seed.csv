@@ -1,0 +1,246 @@
+seed,model,input,auc
+0,S+T+H (c),actual,0.643291940589238
+0,"S+T+H (c), team val-rank",actual,0.6438194951708466
+0,member glm,actual,0.6291697102507914
+0,member pat,actual,0.6289262235208182
+0,member rf,actual,0.641506371236101
+0,member H,actual,0.6476747017287559
+0,S+T+H (c) without FD,actual,0.6421556691826962
+0,S+T+H (c),FD: ASD -> TC,0.5930119308497687
+0,"S+T+H (c), team val-rank",FD: ASD -> TC,0.5926872818764711
+0,member glm,FD: ASD -> TC,0.5741417092768444
+0,member pat,FD: ASD -> TC,0.5863972080188296
+0,member rf,FD: ASD -> TC,0.6081486892297704
+0,member H,FD: ASD -> TC,0.5833942050158266
+0,S+T+H (c),FD: TC -> ASD,0.5555149744338935
+0,"S+T+H (c), team val-rank",FD: TC -> ASD,0.5505234964694423
+0,member glm,FD: TC -> ASD,0.5171658144631118
+0,member pat,FD: TC -> ASD,0.5557990422855288
+0,member rf,FD: TC -> ASD,0.5975975975975977
+0,member H,FD: TC -> ASD,0.52081811541271
+0,S+T+H (c),IQ: ASD -> TC,0.5045450856261667
+0,"S+T+H (c), team val-rank",IQ: ASD -> TC,0.5033682330979627
+0,member glm,IQ: ASD -> TC,0.49849849849849853
+0,member pat,IQ: ASD -> TC,0.48632416199983763
+0,member rf,IQ: ASD -> TC,0.5042610177745313
+0,member H,IQ: ASD -> TC,0.5255255255255256
+0,S+T+H (c),IQ: TC -> ASD,0.4562941319698076
+0,"S+T+H (c), team val-rank",IQ: TC -> ASD,0.4526418310202094
+0,member glm,IQ: TC -> ASD,0.4910315721126532
+0,member pat,IQ: TC -> ASD,0.4695235776316858
+0,member rf,IQ: TC -> ASD,0.48226604983361737
+0,member H,IQ: TC -> ASD,0.3795146497849201
+0,S+T+H (c),FD + IQ: ASD -> TC,0.4180667153640127
+0,"S+T+H (c), team val-rank",FD + IQ: ASD -> TC,0.41835078321564806
+0,member glm,FD + IQ: ASD -> TC,0.4134404674945216
+0,member pat,FD + IQ: ASD -> TC,0.42447853258664064
+0,member rf,FD + IQ: ASD -> TC,0.45442740037334634
+0,member H,FD + IQ: ASD -> TC,0.41968996023050076
+0,S+T+H (c),FD: ASD -> ASD (placebo),0.6445499553607662
+0,"S+T+H (c), team val-rank",FD: ASD -> ASD (placebo),0.6458485512539567
+0,member glm,FD: ASD -> ASD (placebo),0.6303059816573331
+0,member pat,FD: ASD -> ASD (placebo),0.6314422530638747
+0,member rf,FD: ASD -> ASD (placebo),0.6439412385358331
+0,member H,FD: ASD -> ASD (placebo),0.647106566025485
+0,S+T+H (c),IQ: ASD -> ASD (placebo),0.6388685983280578
+0,"S+T+H (c), team val-rank",IQ: ASD -> ASD (placebo),0.63890917944972
+0,member glm,IQ: ASD -> ASD (placebo),0.6240564889213538
+0,member pat,IQ: ASD -> ASD (placebo),0.6242188134080027
+0,member rf,IQ: ASD -> ASD (placebo),0.6428049671292915
+0,member H,IQ: ASD -> ASD (placebo),0.6374482590698807
+1,S+T+H (c),actual,0.7085633116883117
+1,"S+T+H (c), team val-rank",actual,0.7066558441558441
+1,member glm,actual,0.7034090909090909
+1,member pat,actual,0.7222402597402597
+1,member rf,actual,0.6302759740259741
+1,member H,actual,0.6974025974025974
+1,S+T+H (c) without FD,actual,0.6870535714285714
+1,S+T+H (c),FD: ASD -> TC,0.6898538961038961
+1,"S+T+H (c), team val-rank",FD: ASD -> TC,0.6880275974025973
+1,member glm,FD: ASD -> TC,0.6810064935064934
+1,member pat,FD: ASD -> TC,0.7046266233766234
+1,member rf,FD: ASD -> TC,0.607711038961039
+1,member H,FD: ASD -> TC,0.6832792207792208
+1,S+T+H (c),FD: TC -> ASD,0.6839285714285716
+1,"S+T+H (c), team val-rank",FD: TC -> ASD,0.684172077922078
+1,member glm,FD: TC -> ASD,0.6760551948051947
+1,member pat,FD: TC -> ASD,0.7123376623376624
+1,member rf,FD: TC -> ASD,0.6171266233766234
+1,member H,FD: TC -> ASD,0.6640422077922077
+1,S+T+H (c),IQ: ASD -> TC,0.5044237012987013
+1,"S+T+H (c), team val-rank",IQ: ASD -> TC,0.494724025974026
+1,member glm,IQ: ASD -> TC,0.44310064935064936
+1,member pat,IQ: ASD -> TC,0.4999188311688311
+1,member rf,IQ: ASD -> TC,0.4118506493506493
+1,member H,IQ: ASD -> TC,0.633198051948052
+1,S+T+H (c),IQ: TC -> ASD,0.41838474025974026
+1,"S+T+H (c), team val-rank",IQ: TC -> ASD,0.413676948051948
+1,member glm,IQ: TC -> ASD,0.4477272727272727
+1,member pat,IQ: TC -> ASD,0.4908279220779221
+1,member rf,IQ: TC -> ASD,0.4266233766233766
+1,member H,IQ: TC -> ASD,0.32232142857142854
+1,S+T+H (c),FD + IQ: ASD -> TC,0.466112012987013
+1,"S+T+H (c), team val-rank",FD + IQ: ASD -> TC,0.452150974025974
+1,member glm,FD + IQ: ASD -> TC,0.3996753246753247
+1,member pat,FD + IQ: ASD -> TC,0.470211038961039
+1,member rf,FD + IQ: ASD -> TC,0.380762987012987
+1,member H,FD + IQ: ASD -> TC,0.6021103896103897
+1,S+T+H (c),FD: ASD -> ASD (placebo),0.7101461038961039
+1,"S+T+H (c), team val-rank",FD: ASD -> ASD (placebo),0.7088879870129869
+1,member glm,FD: ASD -> ASD (placebo),0.7050324675324676
+1,member pat,FD: ASD -> ASD (placebo),0.7248376623376623
+1,member rf,FD: ASD -> ASD (placebo),0.631818181818182
+1,member H,FD: ASD -> ASD (placebo),0.6969967532467533
+1,S+T+H (c),IQ: ASD -> ASD (placebo),0.7045454545454545
+1,"S+T+H (c), team val-rank",IQ: ASD -> ASD (placebo),0.7032467532467535
+1,member glm,IQ: ASD -> ASD (placebo),0.6951298701298702
+1,member pat,IQ: ASD -> ASD (placebo),0.7161525974025975
+1,member rf,IQ: ASD -> ASD (placebo),0.6107142857142857
+1,member H,IQ: ASD -> ASD (placebo),0.7100649350649351
+2,S+T+H (c),actual,0.6536764705882353
+2,"S+T+H (c), team val-rank",actual,0.6584150326797386
+2,member glm,actual,0.6261437908496732
+2,member pat,actual,0.6612745098039216
+2,member rf,actual,0.6509803921568628
+2,member H,actual,0.6562091503267974
+2,S+T+H (c) without FD,actual,0.600204248366013
+2,S+T+H (c),FD: ASD -> TC,0.5819444444444444
+2,"S+T+H (c), team val-rank",FD: ASD -> TC,0.5846405228758169
+2,member glm,FD: ASD -> TC,0.5505718954248365
+2,member pat,FD: ASD -> TC,0.6031045751633988
+2,member rf,FD: ASD -> TC,0.5803921568627451
+2,member H,FD: ASD -> TC,0.5856209150326797
+2,S+T+H (c),FD: TC -> ASD,0.5824346405228757
+2,"S+T+H (c), team val-rank",FD: TC -> ASD,0.5862745098039216
+2,member glm,FD: TC -> ASD,0.5482843137254901
+2,member pat,FD: TC -> ASD,0.5979575163398693
+2,member rf,FD: TC -> ASD,0.6131535947712419
+2,member H,FD: TC -> ASD,0.5681372549019609
+2,S+T+H (c),IQ: ASD -> TC,0.4905228758169935
+2,"S+T+H (c), team val-rank",IQ: ASD -> TC,0.4986111111111111
+2,member glm,IQ: ASD -> TC,0.4495915032679738
+2,member pat,IQ: ASD -> TC,0.48521241830065365
+2,member rf,IQ: ASD -> TC,0.5128267973856209
+2,member H,IQ: ASD -> TC,0.5499183006535948
+2,S+T+H (c),IQ: TC -> ASD,0.48786764705882346
+2,"S+T+H (c), team val-rank",IQ: TC -> ASD,0.48525326797385626
+2,member glm,IQ: TC -> ASD,0.4439542483660131
+2,member pat,IQ: TC -> ASD,0.4630718954248366
+2,member rf,IQ: TC -> ASD,0.510375816993464
+2,member H,IQ: TC -> ASD,0.5308823529411765
+2,S+T+H (c),FD + IQ: ASD -> TC,0.40469771241830066
+2,"S+T+H (c), team val-rank",FD + IQ: ASD -> TC,0.4110294117647059
+2,member glm,FD + IQ: ASD -> TC,0.35049019607843135
+2,member pat,FD + IQ: ASD -> TC,0.41756535947712425
+2,member rf,FD + IQ: ASD -> TC,0.43586601307189543
+2,member H,FD + IQ: ASD -> TC,0.46691176470588236
+2,S+T+H (c),FD: ASD -> ASD (placebo),0.6508578431372549
+2,"S+T+H (c), team val-rank",FD: ASD -> ASD (placebo),0.6541666666666666
+2,member glm,FD: ASD -> ASD (placebo),0.6250000000000001
+2,member pat,FD: ASD -> ASD (placebo),0.6607843137254902
+2,member rf,FD: ASD -> ASD (placebo),0.6298202614379085
+2,member H,FD: ASD -> ASD (placebo),0.6580065359477124
+2,S+T+H (c),IQ: ASD -> ASD (placebo),0.6564133986928105
+2,"S+T+H (c), team val-rank",IQ: ASD -> ASD (placebo),0.6594362745098039
+2,member glm,IQ: ASD -> ASD (placebo),0.6202614379084967
+2,member pat,IQ: ASD -> ASD (placebo),0.6616013071895426
+2,member rf,IQ: ASD -> ASD (placebo),0.6468137254901961
+2,member H,IQ: ASD -> ASD (placebo),0.6668300653594772
+3,S+T+H (c),actual,0.7212888564239915
+3,"S+T+H (c), team val-rank",actual,0.7261991721451181
+3,member glm,actual,0.7150393636880124
+3,member pat,actual,0.7203149095040987
+3,member rf,actual,0.7001866731596462
+3,member H,actual,0.6934502069637205
+3,S+T+H (c) without FD,actual,0.7414170927684441
+3,S+T+H (c),FD: ASD -> TC,0.7024997970943916
+3,"S+T+H (c), team val-rank",FD: ASD -> TC,0.7075318561805048
+3,member glm,FD: ASD -> TC,0.7042447853258665
+3,member pat,FD: ASD -> TC,0.7147958769580391
+3,member rf,FD: ASD -> TC,0.6641506371236101
+3,member H,FD: ASD -> TC,0.6754321889457024
+3,S+T+H (c),FD: TC -> ASD,0.7034737440142845
+3,"S+T+H (c), team val-rank",FD: TC -> ASD,0.7046911776641507
+3,member glm,FD: TC -> ASD,0.6902848794740687
+3,member pat,FD: TC -> ASD,0.7104131158185213
+3,member rf,FD: TC -> ASD,0.6865514162811461
+3,member H,FD: TC -> ASD,0.6701566431296162
+3,S+T+H (c),IQ: ASD -> TC,0.5503611719827936
+3,"S+T+H (c), team val-rank",IQ: ASD -> TC,0.5485350215079945
+3,member glm,IQ: ASD -> TC,0.5441116792468144
+3,member pat,IQ: ASD -> TC,0.5786056326596868
+3,member rf,IQ: ASD -> TC,0.5297459621783945
+3,member H,IQ: ASD -> TC,0.5150555961366772
+3,S+T+H (c),IQ: TC -> ASD,0.57166626085545
+3,"S+T+H (c), team val-rank",IQ: TC -> ASD,0.5691502313123935
+3,member glm,IQ: TC -> ASD,0.5207369531693856
+3,member pat,IQ: TC -> ASD,0.5652950247544842
+3,member rf,IQ: TC -> ASD,0.5509293076860645
+3,member H,IQ: TC -> ASD,0.6084733382030679
+3,S+T+H (c),FD + IQ: ASD -> TC,0.5242675107539971
+3,"S+T+H (c), team val-rank",FD + IQ: ASD -> TC,0.5226848470091714
+3,member glm,FD + IQ: ASD -> TC,0.5176527879230581
+3,member pat,FD + IQ: ASD -> TC,0.5649703757811866
+3,member rf,FD + IQ: ASD -> TC,0.5053161269377486
+3,member H,FD + IQ: ASD -> TC,0.48437626816005197
+3,S+T+H (c),FD: ASD -> ASD (placebo),0.7142277412547682
+3,"S+T+H (c), team val-rank",FD: ASD -> ASD (placebo),0.718772826880935
+3,member glm,FD: ASD -> ASD (placebo),0.7171495820144468
+3,member pat,FD: ASD -> ASD (placebo),0.7207207207207208
+3,member rf,FD: ASD -> ASD (placebo),0.6780293807320834
+3,member H,FD: ASD -> ASD (placebo),0.6906906906906907
+3,S+T+H (c),IQ: ASD -> ASD (placebo),0.7134972810648487
+3,"S+T+H (c), team val-rank",IQ: ASD -> ASD (placebo),0.7143089034980927
+3,member glm,IQ: ASD -> ASD (placebo),0.7079782485187891
+3,member pat,IQ: ASD -> ASD (placebo),0.7165002840678516
+3,member rf,IQ: ASD -> ASD (placebo),0.6820874928983037
+3,member H,IQ: ASD -> ASD (placebo),0.6834672510348186
+4,S+T+H (c),actual,0.6875253961804145
+4,"S+T+H (c), team val-rank",actual,0.6907761072734662
+4,member glm,actual,0.6758228362454287
+4,member pat,actual,0.647379114181227
+4,member rf,actual,0.6721657862657455
+4,member H,actual,0.6930516050386021
+4,S+T+H (c) without FD,actual,0.6947582283624543
+4,S+T+H (c),FD: ASD -> TC,0.6830963023161317
+4,"S+T+H (c), team val-rank",FD: ASD -> TC,0.6850467289719626
+4,member glm,FD: ASD -> TC,0.6711905729378301
+4,member pat,FD: ASD -> TC,0.644534741974807
+4,member rf,FD: ASD -> TC,0.6765542462413653
+4,member H,FD: ASD -> TC,0.6824055262088582
+4,S+T+H (c),FD: TC -> ASD,0.6883380739536774
+4,"S+T+H (c), team val-rank",FD: TC -> ASD,0.6889882161722876
+4,member glm,FD: TC -> ASD,0.6660707029662738
+4,member pat,FD: TC -> ASD,0.6461600975213327
+4,member rf,FD: TC -> ASD,0.6804550995530272
+4,member H,FD: TC -> ASD,0.6873628606257619
+4,S+T+H (c),IQ: ASD -> TC,0.5173506704591629
+4,"S+T+H (c), team val-rank",IQ: ASD -> TC,0.5233238520926453
+4,member glm,IQ: ASD -> TC,0.48565623730190965
+4,member pat,IQ: ASD -> TC,0.4455912230800487
+4,member rf,IQ: ASD -> TC,0.5296221048354327
+4,member H,IQ: ASD -> TC,0.6465664364079643
+4,S+T+H (c),IQ: TC -> ASD,0.471149939049167
+4,"S+T+H (c), team val-rank",IQ: TC -> ASD,0.4663551401869158
+4,member glm,IQ: TC -> ASD,0.495245835026412
+4,member pat,IQ: TC -> ASD,0.47232832182039813
+4,member rf,IQ: TC -> ASD,0.5056481105241772
+4,member H,IQ: TC -> ASD,0.40414465664364074
+4,S+T+H (c),FD + IQ: ASD -> TC,0.5138561560341325
+4,"S+T+H (c), team val-rank",FD + IQ: ASD -> TC,0.5181227143437627
+4,member glm,FD + IQ: ASD -> TC,0.47370987403494513
+4,member pat,FD + IQ: ASD -> TC,0.44169036976838677
+4,member rf,FD + IQ: ASD -> TC,0.5368549370174726
+4,member H,FD + IQ: ASD -> TC,0.6382771231206826
+4,S+T+H (c),FD: ASD -> ASD (placebo),0.6874034945144251
+4,"S+T+H (c), team val-rank",FD: ASD -> ASD (placebo),0.6908980089394555
+4,member glm,FD: ASD -> ASD (placebo),0.6752539618041448
+4,member pat,FD: ASD -> ASD (placebo),0.6474603819585534
+4,member rf,FD: ASD -> ASD (placebo),0.6755790329134498
+4,member H,FD: ASD -> ASD (placebo),0.6899634295002032
+4,S+T+H (c),IQ: ASD -> ASD (placebo),0.67842340511987
+4,"S+T+H (c), team val-rank",IQ: ASD -> ASD (placebo),0.6805363673303535
+4,member glm,IQ: ASD -> ASD (placebo),0.6596505485574969
+4,member pat,IQ: ASD -> ASD (placebo),0.6290125965054855
+4,member rf,IQ: ASD -> ASD (placebo),0.6679398618447786
+4,member H,IQ: ASD -> ASD (placebo),0.6937017472572125
