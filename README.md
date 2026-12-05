@@ -12,7 +12,7 @@
 |---|---|
 | `main` | 교수님 자료 원본만 (슬라이드 PDF, `Option_3.zip`, 압축 푼 `data_option3/`) |
 | `soyeon` | 분석 코드·결과·그림·노트북·보고서 초안 전부 |
-| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가 |
+| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가, 3단계 트리아지 |
 
 ## 규칙 (Medical_Classification.ipynb §4)
 1. 분할은 `random_split(len(y), seed)`, seed 0–4 (학습 20 / 검증 20 / 테스트 60). 결과는 5 seed 평균 ± sd로 보고합니다.
@@ -78,6 +78,15 @@ Baseline 테스트 값: acc .585 ± .027, AUROC .632 ± .035.
 .venv/bin/python -I scripts/dongyun_conformal.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun
 .venv/bin/python -I scripts/dongyun_confound.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun 500
 ```
+**3단계 트리아지: 배제 / 정밀 평가 의뢰 / 고위험** (노트 `results/dongyun_triage_note.md`, 그림 `figures/dongyun/fig_dy_triage.png`)
+- 실제 유병률 3.2%에서 기준값 하나 대신 세 구간으로 나눴습니다. 두 기준값은 학습 행 OOF로만 정합니다(클래스별 등각 예측 기준값).
+- (c), 보통 설정(ASD 배제 ≤ 10%, TC 고위험 ≤ 10%), 아동 1,000명당:
+  - 배제 147명, 그중 ASD 1.8명. 무작위로 147명을 고르면 4.7명이므로 위험비 .38 (5/5 seed).
+  - 고위험 91명, PPV .100 (엄격 설정에서는 .165). v2의 단일 기준값 PPV .044보다 높습니다.
+  - 나머지 76%는 의뢰입니다. 정밀 평가 부담은 15% 정도만 줄어듭니다.
+- ABIDE는 선별 대상 집단이 아니므로(진단받은 ASD vs 건강한 자원자) 낙관적인 상한입니다.
+- 재현: `.venv/bin/python -I scripts/dongyun_triage.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun`
+
 참고: soyeon의 `RESULTS_SUMMARY`에서 "stage 14"는 특성 선택 실험을 가리킵니다. 위 ①의 stage 14와는 다른 내용입니다.
 
 ## 폴더
