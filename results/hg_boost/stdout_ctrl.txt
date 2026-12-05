@@ -1,0 +1,43 @@
+480 fits in 315 s; modes {'boost': {'rounds': 200, 'per_round': 1, 'eta': 0.05, 'depth': 3, 'lam': 1.0, 'min_child': 5, 'subsample': 0.8, 'colsample': 0.5, 'mtry': 0}, 'forest': {'rounds': 1, 'per_round': 300, 'eta': 1.0, 'depth': 10, 'lam': 0.0, 'min_child': 3, 'subsample': 0.632, 'colsample': 1.0, 'mtry': -1}, 'merge': {'rounds': 30, 'per_round': 10, 'eta': 0.2, 'depth': 5, 'lam': 1.0, 'min_child': 5, 'subsample': 0.632, 'colsample': 1.0, 'mtry': -1}}; knn k = 10
+inputs: leak-free, cells per seed {0: 13, 1: 11, 2: 12, 3: 35, 4: 31}, 79 columns
+site share of the label itself on the validation rows of seed 0: 0.093
+
+[std] official split, val AUROC mean over seeds 0-4 (d_vs_none: paired difference to the same mode without hyperedges)
+                                          val     sd  within_site  val_site_share  train_site_share  train    oob     sec  d_vs_none  seeds_up
+variant                                                                                                                                       
+boost|none                              0.615  0.033        0.651           0.237             0.145  1.000    NaN   0.673      0.000         0
+forest|none                             0.609  0.034        0.650           0.272             0.181  0.998  0.592   1.989      0.000         0
+merge|none                              0.619  0.045        0.655           0.243             0.162  0.999    NaN   1.248      0.000         0
+boost|no site column                    0.609  0.036        0.638           0.227             0.138  1.000    NaN   0.568     -0.006         1
+forest|no site column                   0.607  0.042        0.650           0.249             0.173  0.998  0.595   1.950     -0.002         2
+merge|no site column                    0.613  0.043        0.652           0.248             0.157  1.000    NaN   1.233     -0.007         2
+boost|no site column + site-between 1   0.627  0.035        0.647           0.113             0.009  0.999    NaN  24.225      0.012         4
+forest|no site column + site-between 1  0.645  0.043        0.671           0.110             0.026  0.999  0.616   5.776      0.035         5
+boost|site-between 16                   0.641  0.037        0.656           0.066             0.001  0.965    NaN  31.932      0.026         4
+boost|site-between 64                   0.609  0.052        0.631           0.041             0.000  0.927    NaN  33.124     -0.006         1
+boost|site-residual 1                   0.614  0.028        0.647           0.247             0.166  1.000    NaN  30.053     -0.001         3
+boost|site-residual 4                   0.622  0.028        0.649           0.259             0.211  0.999    NaN  30.572      0.007         4
+forest|site-between 16                  0.628  0.043        0.652           0.075             0.005  0.989  0.613   6.798      0.019         5
+forest|site-between 64                  0.606  0.047        0.630           0.078             0.003  0.969  0.578   6.897     -0.004         2
+forest|site-residual 1                  0.601  0.030        0.648           0.311             0.236  0.996  0.585   6.436     -0.008         1
+forest|site-residual 4                  0.603  0.033        0.650           0.359             0.314  0.989  0.582   6.548     -0.006         2
+
+[newsite] held-out site groups, val AUROC (fold_mean: size-weighted mean over the 5 site groups; pooled: all held-out validation rows of a seed together)
+                                        fold_mean     sd  pooled  pooled_sd  val_site_share  folds_used  d_vs_none  seeds_up  d_pooled
+variant                                                                                                                               
+boost|none                                  0.562  0.023   0.564      0.016           0.299         5.0      0.000         0     0.000
+forest|none                                 0.592  0.030   0.595      0.031           0.274         5.0      0.000         0     0.000
+merge|none                                  0.586  0.013   0.585      0.021           0.324         5.0      0.000         0     0.000
+boost|no site column                        0.560  0.025   0.559      0.020           0.304         5.0     -0.003         4    -0.004
+forest|no site column                       0.584  0.020   0.584      0.017           0.296         5.0     -0.008         2    -0.011
+merge|no site column                        0.578  0.017   0.582      0.019           0.324         5.0     -0.007         0    -0.003
+boost|no site column + site-between 1       0.581  0.019   0.587      0.010           0.236         5.0      0.018         3     0.024
+forest|no site column + site-between 1      0.599  0.039   0.604      0.027           0.228         5.0      0.007         3     0.009
+boost|site-between 16                       0.587  0.035   0.587      0.023           0.255         5.0      0.024         4     0.023
+boost|site-between 64                       0.566  0.041   0.569      0.019           0.318         5.0      0.003         3     0.006
+boost|site-residual 1                       0.581  0.012   0.572      0.015           0.310         5.0      0.019         5     0.009
+boost|site-residual 4                       0.580  0.015   0.575      0.021           0.283         5.0      0.018         4     0.011
+forest|site-between 16                      0.605  0.039   0.589      0.027           0.466         5.0      0.013         4    -0.006
+forest|site-between 64                      0.619  0.019   0.572      0.024           0.642         5.0      0.027         5    -0.023
+forest|site-residual 1                      0.584  0.042   0.586      0.030           0.311         5.0     -0.007         2    -0.009
+forest|site-residual 4                      0.584  0.027   0.582      0.024           0.306         5.0     -0.007         2    -0.013

@@ -1,0 +1,37 @@
+label site share on the validation rows per seed: [0.093, 0.14, 0.13, 0.053, 0.085]
+
+[std] per-seed val AUROC difference with bootstrap 95% interval over validation rows
+forest|site-between 1        - forest|none : +0.034 [-0.000,+0.070]  +0.031 [-0.003,+0.068]  +0.022 [-0.013,+0.060]  +0.062 [+0.017,+0.107]  +0.017 [-0.017,+0.053]
+forest|site-between 4        - forest|none : +0.022 [-0.020,+0.064]  +0.027 [-0.027,+0.079]  +0.047 [+0.000,+0.091]  +0.053 [-0.003,+0.110]  +0.044 [-0.004,+0.092]
+boost|site-between 4         - boost|none  : +0.021 [-0.026,+0.070]  -0.020 [-0.076,+0.033]  +0.021 [-0.034,+0.075]  +0.034 [-0.022,+0.093]  +0.039 [-0.020,+0.093]
+merge|site-between 1         - merge|none  : +0.024 [-0.012,+0.060]  +0.022 [-0.017,+0.061]  +0.015 [-0.024,+0.055]  +0.023 [-0.021,+0.067]  +0.029 [-0.014,+0.071]
+forest|knn-within 1          - forest|none : -0.002 [-0.028,+0.025]  +0.009 [-0.018,+0.037]  -0.004 [-0.037,+0.026]  -0.022 [-0.056,+0.010]  -0.050 [-0.086,-0.016]
+boost|site-within 0.25       - boost|none  : -0.029 [-0.060,+0.004]  -0.034 [-0.072,+0.004]  -0.050 [-0.089,-0.010]  -0.038 [-0.076,-0.001]  -0.040 [-0.080,-0.002]
+
+[std] per-seed val AUROC
+xgb                          0.591 0.597 0.636 0.664 0.564
+boost|none                   0.596 0.603 0.633 0.662 0.579
+forest|none                  0.592 0.584 0.627 0.661 0.583
+merge|none                   0.597 0.580 0.650 0.683 0.587
+boost|site-between 4         0.617 0.583 0.654 0.697 0.618
+forest|site-between 1        0.626 0.615 0.649 0.723 0.600
+forest|site-between 4        0.613 0.611 0.674 0.714 0.627
+merge|site-between 1         0.620 0.602 0.666 0.706 0.616
+
+[std] AUROC over ASD-TC pairs from the same site / from different sites, mean over seeds
+boost|none                   same-site 0.648  different-site 0.612  pairs at seed 0 (996, 11325)
+boost|site-between 1         same-site 0.644  different-site 0.621  pairs at seed 0 (996, 11325)
+boost|site-between 4         same-site 0.658  different-site 0.632  pairs at seed 0 (996, 11325)
+forest|none                  same-site 0.646  different-site 0.607  pairs at seed 0 (996, 11325)
+forest|site-between 1        same-site 0.662  different-site 0.641  pairs at seed 0 (996, 11325)
+forest|site-between 4        same-site 0.663  different-site 0.647  pairs at seed 0 (996, 11325)
+merge|none                   same-site 0.654  different-site 0.617  pairs at seed 0 (996, 11325)
+merge|site-between 1         same-site 0.658  different-site 0.641  pairs at seed 0 (996, 11325)
+boost|site-within 0.25       same-site 0.628  different-site 0.573  pairs at seed 0 (996, 11325)
+forest|knn-within 1          same-site 0.647  different-site 0.592  pairs at seed 0 (996, 11325)
+
+[newsite] per-seed pooled val AUROC difference with bootstrap 95% interval
+forest|site-between 1        - forest|none : +0.042 [+0.012,+0.074]  +0.044 [+0.003,+0.083]  +0.007 [-0.023,+0.034]  +0.011 [-0.047,+0.066]  -0.002 [-0.043,+0.039]
+forest|site-between 4        - forest|none : +0.038 [-0.005,+0.079]  +0.040 [-0.022,+0.106]  +0.009 [-0.033,+0.052]  -0.019 [-0.097,+0.063]  +0.026 [-0.026,+0.076]
+boost|site-between 4         - boost|none  : +0.063 [+0.020,+0.112]  +0.013 [-0.042,+0.070]  +0.013 [-0.032,+0.058]  +0.023 [-0.044,+0.087]  +0.002 [-0.068,+0.067]
+merge|site-between 1         - merge|none  : +0.039 [+0.001,+0.075]  +0.017 [-0.023,+0.057]  +0.034 [-0.006,+0.072]  +0.040 [-0.003,+0.088]  +0.002 [-0.043,+0.047]

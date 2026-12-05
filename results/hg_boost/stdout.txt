@@ -1,0 +1,65 @@
+810 fits in 726 s; modes {'boost': {'rounds': 200, 'per_round': 1, 'eta': 0.05, 'depth': 3, 'lam': 1.0, 'min_child': 5, 'subsample': 0.8, 'colsample': 0.5, 'mtry': 0}, 'forest': {'rounds': 1, 'per_round': 300, 'eta': 1.0, 'depth': 10, 'lam': 0.0, 'min_child': 3, 'subsample': 0.632, 'colsample': 1.0, 'mtry': -1}, 'merge': {'rounds': 30, 'per_round': 10, 'eta': 0.2, 'depth': 5, 'lam': 1.0, 'min_child': 5, 'subsample': 0.632, 'colsample': 1.0, 'mtry': -1}}; knn k = 10
+inputs: leak-free, cells per seed {0: 13, 1: 11, 2: 12, 3: 35, 4: 31}, 79 columns
+site share of the label itself on the validation rows of seed 0: 0.093
+
+[std] official split, val AUROC mean over seeds 0-4 (d_vs_none: paired difference to the same mode without hyperedges)
+                                        val     sd  within_site  val_site_share  train_site_share  train    oob     sec  d_vs_none  seeds_up
+variant                                                                                                                                     
+xgb                                   0.610  0.039        0.639           0.228               NaN  0.999    NaN   0.855      0.000         0
+boost|none                            0.615  0.033        0.651           0.237             0.145  1.000    NaN   0.815      0.000         0
+forest|none                           0.609  0.034        0.650           0.272             0.181  0.998  0.592   2.886      0.000         0
+merge|none                            0.619  0.045        0.655           0.243             0.162  0.999    NaN   1.515      0.000         0
+boost|site-between 0.25               0.623  0.041        0.648           0.133             0.037  1.000    NaN  30.384      0.008         3
+boost|knn-within 0.25                 0.621  0.028        0.655           0.235             0.163  0.999    NaN  28.174      0.006         3
+forest|site-between 0.25              0.632  0.047        0.661           0.165             0.078  0.999  0.611  12.097      0.023         4
+forest|knn-within 0.25                0.609  0.033        0.661           0.283             0.216  0.993  0.599   6.821     -0.000         3
+boost|knng-within 0.25                0.611  0.035        0.645           0.242             0.177  0.999    NaN  27.765     -0.004         1
+boost|site-between 1                  0.623  0.039        0.640           0.110             0.009  0.998    NaN  30.985      0.008         4
+boost|knn-within 1                    0.612  0.035        0.640           0.245             0.194  0.991    NaN  29.276     -0.003         2
+forest|site-between 1                 0.642  0.048        0.664           0.102             0.027  0.998  0.621  12.611      0.033         5
+forest|knn-within 1                   0.595  0.041        0.651           0.304             0.238  0.981  0.585   6.854     -0.014         1
+boost|knng-within 1                   0.597  0.029        0.637           0.302             0.239  0.990    NaN  28.489     -0.018         0
+boost|site-between 4                  0.634  0.043        0.652           0.089             0.002  0.989    NaN  31.470      0.019         4
+boost|knn-within 4                    0.606  0.034        0.644           0.253             0.215  0.971    NaN  29.878     -0.009         1
+forest|site-between 4                 0.648  0.045        0.661           0.089             0.010  0.997  0.617  12.757      0.039         5
+forest|knn-within 4                   0.600  0.038        0.653           0.281             0.231  0.970  0.579   7.001     -0.010         1
+boost|knng-within 4                   0.590  0.036        0.639           0.362             0.312  0.962    NaN  28.166     -0.025         0
+forest|knng-within 1                  0.600  0.033        0.647           0.327             0.266  0.980  0.585   6.617     -0.009         2
+boost|site-within 0.25                0.577  0.031        0.626           0.472             0.350  0.998    NaN  30.988     -0.038         0
+boost|site-within 1                   0.538  0.024        0.611           0.838             0.746  0.908    NaN  32.795     -0.076         0
+boost|site-between 1 + knn-within 1   0.624  0.037        0.646           0.116             0.044  0.994    NaN  29.648      0.009         4
+forest|site-between 1 + knn-within 1  0.622  0.047        0.666           0.148             0.086  0.989  0.609   6.945      0.012         4
+merge|site-between 1 + knn-within 1   0.636  0.035        0.662           0.120             0.060  0.993    NaN   9.096      0.017         4
+merge|site-between 1                  0.642  0.043        0.663           0.101             0.016  0.998    NaN   9.715      0.022         5
+merge|knn-within 1                    0.608  0.031        0.647           0.282             0.226  0.989    NaN   8.994     -0.012         1
+
+[newsite] held-out site groups, val AUROC (fold_mean: size-weighted mean over the 5 site groups; pooled: all held-out validation rows of a seed together)
+                                      fold_mean     sd  pooled  pooled_sd  val_site_share  folds_used  d_vs_none  seeds_up  d_pooled
+variant                                                                                                                             
+xgb                                       0.560  0.017   0.557      0.011           0.332         5.0      0.000         0     0.000
+boost|none                                0.562  0.023   0.564      0.016           0.299         5.0      0.000         0     0.000
+forest|none                               0.592  0.030   0.595      0.031           0.274         5.0      0.000         0     0.000
+merge|none                                0.586  0.013   0.585      0.021           0.324         5.0      0.000         0     0.000
+boost|site-between 0.25                   0.570  0.022   0.571      0.017           0.244         5.0      0.007         3     0.008
+boost|knn-within 0.25                     0.560  0.027   0.568      0.025           0.290         5.0     -0.002         2     0.004
+forest|site-between 0.25                  0.599  0.023   0.598      0.022           0.242         5.0      0.007         2     0.004
+forest|knn-within 0.25                    0.584  0.024   0.587      0.027           0.271         5.0     -0.008         2    -0.008
+boost|knng-within 0.25                    0.566  0.024   0.566      0.022           0.311         5.0      0.004         2     0.003
+boost|site-between 1                      0.579  0.024   0.579      0.021           0.238         5.0      0.017         4     0.015
+boost|knn-within 1                        0.554  0.027   0.561      0.032           0.324         5.0     -0.008         1    -0.002
+forest|site-between 1                     0.612  0.028   0.615      0.020           0.253         5.0      0.021         5     0.020
+forest|knn-within 1                       0.587  0.026   0.586      0.031           0.367         5.0     -0.004         2    -0.009
+boost|knng-within 1                       0.573  0.028   0.575      0.032           0.320         5.0      0.011         5     0.011
+boost|site-between 4                      0.585  0.028   0.586      0.019           0.229         5.0      0.023         3     0.023
+boost|knn-within 4                        0.558  0.036   0.567      0.038           0.440         5.0     -0.004         2     0.003
+forest|site-between 4                     0.607  0.027   0.614      0.021           0.319         5.0      0.016         3     0.019
+forest|knn-within 4                       0.578  0.036   0.571      0.041           0.658         5.0     -0.014         2    -0.024
+boost|knng-within 4                       0.561  0.036   0.565      0.043           0.505         5.0     -0.001         3     0.001
+forest|knng-within 1                      0.587  0.031   0.589      0.033           0.414         5.0     -0.005         2    -0.006
+boost|site-within 0.25                    0.542  0.012   0.541      0.013           0.426         5.0     -0.021         1    -0.022
+boost|site-within 1                       0.515  0.026   0.512      0.027           0.590         5.0     -0.048         0    -0.051
+boost|site-between 1 + knn-within 1       0.566  0.039   0.576      0.020           0.273         5.0      0.003         3     0.012
+forest|site-between 1 + knn-within 1      0.592  0.030   0.589      0.034           0.403         5.0      0.001         2    -0.006
+merge|site-between 1 + knn-within 1       0.590  0.016   0.593      0.022           0.296         5.0      0.005         4     0.008
+merge|site-between 1                      0.608  0.025   0.612      0.021           0.248         5.0      0.022         4     0.026
+merge|knn-within 1                        0.565  0.032   0.573      0.032           0.324         5.0     -0.021         1    -0.013
