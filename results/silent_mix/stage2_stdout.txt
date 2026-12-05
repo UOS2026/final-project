@@ -1,0 +1,65 @@
+﻿ seed  t_lo  t_hi  floor  ctrl_share  ctrl_asd_rate  ctrl_train_n  und_share  und_asd_rate  und_train_n  asd_share  asd_asd_rate  asd_train_n  und_train_asd
+    0 0.303 0.734  0.227       0.104          0.435            35      0.635         0.454          137      0.261         0.638           50             61
+    1 0.298 0.770  0.245       0.023          0.400            34      0.851         0.450          141      0.126         0.821           47             64
+    2 0.291 0.761  0.170       0.158          0.400            35      0.689         0.510          144      0.153         0.824           43             65
+    3 0.359 0.745  0.001       0.203          0.200            34      0.599         0.504          152      0.198         0.795           36             76
+    4 0.342 0.707  0.103       0.090          0.200            24      0.689         0.471          163      0.221         0.633           35             74
+       t_lo   t_hi  floor  ctrl_share  ctrl_asd_rate  ctrl_train_n  und_share  und_asd_rate  und_train_n  asd_share  asd_asd_rate  asd_train_n  und_train_asd
+mean  0.318  0.743  0.149       0.115          0.327        32.400      0.693         0.478       147.40      0.192         0.742       42.200         68.000
+std   0.030  0.025  0.100       0.069          0.117         4.722      0.097         0.028        10.31      0.054         0.098        6.611          6.595
+block                      other               all         
+learner                       rf    logit       rf    logit
+und_n              mean  153.800  153.800  153.800  153.800
+                   std    21.429   21.429   21.429   21.429
+und_auc_stage1     mean    0.609    0.609    0.609    0.609
+                   std     0.027    0.027    0.027    0.027
+und_auc_specialist mean    0.496    0.489    0.523    0.502
+                   std     0.043    0.052    0.045    0.051
+und_auc_generalist mean    0.528    0.516    0.573    0.538
+                   std     0.032    0.037    0.033    0.025
+und_acc_stage1     mean    0.597    0.597    0.597    0.597
+                   std     0.024    0.024    0.024    0.024
+und_acc_specialist mean    0.512    0.502    0.529    0.530
+                   std     0.046    0.050    0.051    0.030
+all_auc_stage1     mean    0.669    0.669    0.669    0.669
+                   std     0.046    0.046    0.046    0.046
+all_auc_generalist mean    0.553    0.548    0.622    0.590
+                   std     0.037    0.030    0.030    0.017
+all_auc_cascade    mean    0.611    0.604    0.623    0.611
+                   std     0.060    0.071    0.059    0.065
+all_acc_stage1     mean    0.633    0.633    0.633    0.633
+                   std     0.033    0.033    0.033    0.033
+all_acc_cascade    mean    0.572    0.564    0.584    0.585
+                   std     0.059    0.060    0.055    0.045
+all_acc_generalist mean    0.541    0.536    0.582    0.576
+                   std     0.037    0.030    0.038    0.012
+other rf    und_auc_specialist - und_auc_generalist: -0.032  seeds up 0/5  p=0.004  [-0.050 / -0.034 / -0.016 / -0.032 / -0.029]
+other rf    und_auc_specialist - und_auc_stage1: -0.113  seeds up 0/5  p=0.013  [-0.168 / -0.179 / -0.038 / -0.100 / -0.081]
+other rf    all_auc_cascade - all_auc_stage1: -0.058  seeds up 0/5  p=0.041  [-0.067 / -0.128 / -0.018 / -0.036 / -0.038]
+other rf    all_acc_cascade - all_acc_stage1: -0.061  seeds up 0/5  p=0.047  [-0.099 / -0.126 / -0.018 / -0.027 / -0.036]
+other logit und_auc_specialist - und_auc_generalist: -0.027  seeds up 0/5  p=0.029  [-0.028 / -0.058 / -0.024 / -0.015 / -0.012]
+other logit und_auc_specialist - und_auc_stage1: -0.120  seeds up 0/5  p=0.019  [-0.136 / -0.237 / -0.074 / -0.062 / -0.093]
+other logit all_auc_cascade - all_auc_stage1: -0.065  seeds up 0/5  p=0.071  [-0.054 / -0.170 / -0.035 / -0.022 / -0.044]
+other logit all_acc_cascade - all_acc_stage1: -0.069  seeds up 0/5  p=0.067  [-0.077 / -0.171 / -0.009 / -0.054 / -0.036]
+all   rf    und_auc_specialist - und_auc_generalist: -0.050  seeds up 0/5  p=0.020  [-0.028 / -0.100 / -0.031 / -0.055 / -0.036]
+all   rf    und_auc_specialist - und_auc_stage1: -0.086  seeds up 0/5  p=0.048  [-0.106 / -0.186 / -0.001 / -0.084 / -0.052]
+all   rf    all_auc_cascade - all_auc_stage1: -0.046  seeds up 0/5  p=0.113  [-0.042 / -0.134 / -0.001 / -0.030 / -0.025]
+all   rf    all_acc_cascade - all_acc_stage1: -0.050  seeds up 1/5  p=0.129  [-0.081 / -0.131 / +0.009 / -0.045 / +0.000]
+all   logit und_auc_specialist - und_auc_generalist: -0.036  seeds up 1/5  p=0.088  [-0.044 / -0.085 / +0.009 / -0.012 / -0.048]
+all   logit und_auc_specialist - und_auc_stage1: -0.107  seeds up 0/5  p=0.023  [-0.096 / -0.206 / -0.036 / -0.060 / -0.140]
+all   logit all_auc_cascade - all_auc_stage1: -0.058  seeds up 0/5  p=0.072  [-0.038 / -0.148 / -0.017 / -0.022 / -0.066]
+all   logit all_acc_cascade - all_acc_stage1: -0.049  seeds up 0/5  p=0.049  [-0.050 / -0.108 / +0.000 / -0.036 / -0.050]
+                          smd_mean  smd_sd  seeds_same_sign
+column                                                     
+BMI                          0.780     NaN                1
+HANDEDNESS_SCORES           -0.406   0.509                4
+HANDEDNESS_CATEGORY_ambi     0.186   0.159                4
+func_efc                     0.141   0.184                4
+SEX_1                        0.139   0.169                4
+SEX_2                       -0.139   0.169                4
+anat_fwhm                    0.127   0.057                5
+anat_fber                   -0.113   0.191                3
+func_outlier                -0.096   0.249                3
+func_fber                   -0.095   0.240                4
+EYE_STATUS_AT_SCAN_2         0.093   0.280                2
+EYE_STATUS_AT_SCAN_1        -0.093   0.280                2

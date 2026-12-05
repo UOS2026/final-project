@@ -1,0 +1,98 @@
+READ THIS FIRST
+- 15 web searches used. Everything else came from Europe PMC REST (title lookups, full-text XML) and PMC HTML. No PDFs fetched, no files saved, no sign-ins.
+- Blocked: one PMC page returned a reCAPTCHA (not bypassed; re-read through Europe PMC XML). Springer/BMC pages redirected to an identity-provider URL (not followed).
+- All pages came through a summarising reader that would not quote verbatim, so every number needs a spot-check. "(calc)" means arithmetic by me or the reader, not a printed figure.
+- Packheiser 2025 autism-specific OR is still unconfirmed: it is only in the PDF/supplement. Esprit 2026 original article is now located (abstract only).
+
+MAIN PAPERS (most relevant first)
+
+1. Nader, Jelenic & Soulieres 2015, PLoS One, "Discrepancy between WISC-III and WISC-IV cognitive profile in autism spectrum". ebi.ac.uk/europepmc/webservices/rest/PMC4686055/fullTextXML [R]
+- Findings: 51 autistic, 15 Asperger, 42 typical children, each matched on age and FSIQ to a WISC-III child. Autistic FSIQ was identical across versions (90.6 vs 90.7), but the nonverbal-minus-verbal gap was +6.0 on WISC-III (PIQ-VIQ) and +20.2 on WISC-IV (PRI-VCI) (calc from table means). PRI exceeded PIQ by 11 points (d = .86). Typical: -3.5 vs +1.9. Asperger: -9.2 on both.
+- Relevance: the Wechsler version alone moves the imbalance axis by about 14 points in autistic children while level stays fixed. This is a direct candidate explanation for why between-site SD of imbalance is not smaller than that of level.
+
+2. Hong et al. 2022, Cerebral Cortex, "A convergent structure-function substrate of cognitive imbalances in autism". pmc.ncbi.nlm.nih.gov/articles/PMC9977381 [R, first 100k characters]
+- Findings: ABIDE I+II. Dataset-1 (NYU, USM, PITT, TCD): 155 ASD / 151 TC. Dataset-2: 270 / 490. Verbal/nonverbal ratio: d = 0.27 and 0.18. Difference metric (Dataset-2): d = 0.30. Variance of VIQ, NVIQ and the ratio is larger in ASD (bootstrap, P < .0001; values not given). Site is only a covariate; WASI/WAIS-III/WISC-III are not harmonised. Ratio not linked to symptom severity. TC FIQ 115 +/- 13 and 113 +/- 13.
+- Relevance: the only ABIDE study of the imbalance axis found. d = 0.30 corresponds to AUC about 0.58 (calc, equal-variance normal), matching the team's 0.58.
+
+3. Parikh, Li & He 2019, Front Comput Neurosci, "Enhancing diagnosis of autism with optimized machine learning models and personal characteristic data". europepmc PMC6384273 XML [R]
+- Findings: ABIDE I, 421 ASD / 430 TC. Features: age, sex, handedness, FIQ, VIQ, PIQ, plus site as a feature. Random 25-fold CV, no site hold-out. Best AUC 0.646 (neural net); logistic 0.635; IQ-only 0.641. FIQ 105.2 +/- 16.8 vs 110.9 +/- 12.6; VIQ 104.4 +/- 17.8 vs 111.3 +/- 13.3; PIQ 105.0 +/- 17.2 vs 108.2 +/- 13.3. Handedness: left 13% vs 6%, right 85% vs 92%, ambidextrous 2% vs 1% (p = .018). IQ-test mix and leakage are not discussed.
+- Relevance: the direct phenotype-only benchmark. Mean VIQ-PIQ is -0.6 in ASD vs +3.1 in TC (calc). Control SDs of 12.6-13.3 are below the norm of 15.
+
+4. Nielsen et al. 2014, Molecular Autism, "Abnormal lateralization of functional connectivity between language and default mode regions in autism". europepmc PMC3922424 XML [R, read twice]
+- Findings: ABIDE I, 447 ASD / 517 TC. Categorical handedness: TC 472 R / 34 L / 3 A; ASD 378 R / 58 L / 4 A; non-right OR about 2.1 (calc). Quantitative score (-100 to +100): TC n = 184, 67.4 +/- 39.0; ASD n = 164, 51.8 +/- 54.5; d about -0.33, SD ratio 1.4 (calc). No group test reported. Handedness unrelated to lateralization. "Six different testing batteries" for VIQ/PIQ, not named. TC VIQ 112 +/- 13.3, PIQ 108 +/- 13.3.
+- Relevance: published ABIDE confirmation that the continuous handedness score is shifted toward the centre and more spread in ASD, close to the team's -0.4.
+
+5. Raven vs Wechsler set
+- Dawson et al. 2007, Psychol Sci. pmc.ncbi.nlm.nih.gov/articles/PMC4287210 [R]. Autistic children (n = 38): Wechsler 26th vs Raven 56th percentile (+30). Non-autistic children (n = 24): 70th vs 72nd. Autistic adults (n = 13): 50.4 vs 83.3. Non-autistic adults (n = 19): 74.8 vs 81.6. WISC-III/WAIS-III, Canadian norms.
+- Soulieres et al. 2011, PLoS One. europepmc PMC3182210 XML [R]. Asperger adults (n = 32): FSIQ 47th vs RPM 74th in the text, but Table 1 gives 67.67 (spot-check); controls 69th vs 81st. Asperger children (n = 25): 52nd vs 59th, not different from controls (p = .58). VIQ > PIQ in Asperger (55th vs 39th adults; 64th vs 41st children).
+- Bodner, Williams, Engelhardt & Minshew 2014, Res Autism Spectr Disord. pmc.ncbi.nlm.nih.gov/articles/PMC4148695 [R]. Partial replication failure. ASD children (n = 37): RPM minus FSIQ +6.2 percentile points, CI [-4.1, 16.5]. ASD adults (n = 31): -14.8. TD adults: -17.1. WISC-III/WAIS-R, all FSIQ >= 70.
+- Bolte et al. 2009, JADD [A]. Raven advantage only when Wechsler IQ < 85, and much smaller than Dawson; size unconfirmed.
+- Nader et al. 2016, JADD [A]. 25 autistic / 22 typical; RPM > WISC-IV FSIQ in autistic only; size unconfirmed.
+- Relevance: the gap is large at lower IQ and in classic autism, and small or absent in IQ > 70 adults, which is most of ABIDE. Sites using Raven-type tests are not comparable with Wechsler sites on the level axis.
+
+6. Clements et al. 2020, Autism Research, "DAS-II cognitive profiles are not diagnostically meaningful for autism: a ROC analysis". Europe PMC record PMID 32696622 [A]
+- Findings: 1,228 ASD (Simons Simplex) vs 2,200 norms. Nonverbal > verbal profile AUC 0.54 [0.52-0.56]; females 0.46, males 0.55; all profiles < 0.56.
+- Relevance: the literature ceiling for the imbalance axis as a marker, about the same as the team's result.
+
+7. Discrepancy base rates
+- Joseph, Tager-Flusberg & Lord 2002, JCPP. pmc.ncbi.nlm.nih.gov/articles/PMC1201493 [R]. DAS, n = 120. Any V-NV discrepancy in 56% (preschool) and 62% (school age) vs about 30% in norms. Direction shifts with age: V<NV 48% -> 34%, V>NV 8% -> 28%. Verbal-spatial correlation .28 vs .50 in norms.
+- Black et al. 2009, JADD. pmc.ncbi.nlm.nih.gov/articles/PMC3042799 [R]. n = 78, mixed WISC-III/WISC-IV/WASI, two-subtest estimates. Split >= 11 points: VIQ>NVIQ 23%, NVIQ>VIQ 31%, even 46% (calc). Mean split -0.3, SD 17.5.
+- Elgin, Ankenman, Vincent & Bernier 2012, IMFAR abstract. insar.confex.com/imfar/2012/webprogram/Paper10629.html [R, abstract page]. Simons Simplex, n = 1,949: no split 58.9%, NV>V 27.4%, V>NV 13.8%. Ankenman 2014 journal version [A] gives no numbers.
+- Nowell et al. 2015, JADD [A]. n = 2,110; more discrepancies than norms; percentages unconfirmed.
+- Relevance: the mean discrepancy is near zero while both tails are heavier, so the axis works as a variance signal more than a mean signal.
+
+8. Wechsler profile meta-analyses
+- Wilson 2024, Arch Clin Neuropsychol. europepmc PMC11110614 XML [R, first 100k]. Autistic adults (n = 437): VCI 97.3, PRI 96.9, WMI 92.9, PSI 86.7. Children (n = 630): VCI 95.7, FRI 96.5, WMI 89.1, PSI 86.6. VCI vs PRI not different (p = .69). I2 92-98%. Stated as not sensitive or specific enough for diagnosis.
+- Mortari Ferreira et al. 2026, Eur J Investig Health Psychol Educ. europepmc PMC12839676 XML [R, first 100k]. k = 28 ASD samples: VCI 98.7, PRI 100.2, PSI 88.1, WMI 92.3; no Wechsler-version moderator. The reader flagged internally inconsistent statistics; treat as weak.
+- Relevance: on WAIS-IV/WISC-V the scatter sits in processing speed and working memory, which ABIDE lacks; the verbal-perceptual gap is about zero on average.
+
+9. Cross-battery comparability in autistic samples (all [A], Europe PMC records)
+- Baum et al. 2015, Autism: WISC-IV vs SB-5 within-subject, n = 40. FSIQ higher on SB-5 (d = -0.16; 14% more than 1 SD higher); verbal higher on WISC-IV (d = 0.19). Verbal-nonverbal discrepancy classification agreed in only 60%.
+- Grondhuis & Mulick 2013: Leiter-R exceeds SB5 by 20.9 points (n = 47).
+- Giofre et al. 2019: WISC-IV lower than Leiter-3.
+- Twomey et al. 2018: abbreviated SB5 overestimates FSIQ in 17.5% of cases.
+- Stephenson et al. 2023 (n = 1,679): more subtest scatter gives more short-form overestimation.
+- Minshew et al. 2005: Wechsler short forms explain .8-.9 of full-test IQ variance.
+- Kuehnel et al. 2019: WISC-IV to WISC-V VCI shift (size not given).
+- Clements et al. 2020 (factor structure): DAS-II scalar invariance fails for the spatial scale.
+- Ostrolenk & Courchesne 2023 (n = 16,751): ratio IQ deviates from FSIQ at the extremes and by age.
+
+10. Handedness
+- Markou, Ahtam & Papadatou-Pastou 2017, Neuropsychol Rev [A]. 723 ASD / 476 TD. OR 3.48 non-right, 2.49 left, 2.34 mixed. ASD prevalence 45.4% non-right, 18.3% left, 36.1% mixed. Trend toward weaker handedness on continuous scores.
+- Packheiser et al. 2025, Psychol Bull [A]. Overall OR 1.46 non-right, 1.34 left, 1.63 mixed. Autism-specific OR unconfirmed.
+- Rolison et al. 2022, Cereb Cortex. europepmc PMC8924430 XML [R]. ABIDE I+II school-age: ASD 219 R / 32 L / 41 mixed; TD 375 / 20 / 33; i.e. 75% vs 88% right, mixed 14% vs 8% (calc).
+- Fewster, Hadad & Freud 2026, Autism Research. europepmc PMC12996850 XML [R]. 27 + 27 right-handed adults. Edinburgh 72.3 +/- 21.4 vs 93.7 +/- 7.8 (d = 1.32). Right-hand grasps 0.66 vs 0.76 (d = 0.72). No link to IQ reported.
+- Knaus et al. 2016 [A]: 110 ASD / 45 TD; lower handedness scores in ASD; right-handers have slightly better language.
+
+11. Di Martino et al. 2014, Mol Psychiatry (ABIDE I paper). europepmc PMC4162310 XML [R, first 100k]
+- Findings: TC mean FIQ > 100 at every site; minimum TC FIQ 73-101 across sites; overall 108 +/- 15. Right-handedness more frequent in TC (p < .002). For the paper's own analyses, missing FIQ was estimated from VIQ and PIQ, and other missing values were mean/mode-imputed per diagnostic group and site. IQ instruments are not named in the main text.
+- Relevance: unconfirmed whether any group-wise imputed values are in the public table; worth checking as a leak source.
+
+12. Johnson et al. 2021, Autism Research, "Cognitive correlates of autism spectrum disorder symptoms". pmc.ncbi.nlm.nih.gov/articles/PMC8578389 [R]
+- Findings: ABIDE I+II, ASD only (n = 691; 527 with ADOS). VIQ 105.4 +/- 17.4, PIQ 106.2 +/- 16.7. Discrepancy predicts ADOS alone (beta = -.17) but not once VIQ is in the model. Discrepancy groups do not differ by age or sex. Mixed Wechsler versions listed but not modelled.
+
+13. Esprit et al. 2026, JADD, "In search of subtypes of children with developmental disabilities using the WISC-V: a latent profile analysis", DOI 10.1007/s10803-026-07506-x. Europe PMC record PMID 42730826 [A]
+- Findings: n = 727, ages 6-16. No distinct index profiles, only a continuum of g. Partial strong invariance vs the standardisation sample. Only processing speed adds variance beyond FSIQ.
+
+ALSO OPENED (all [A])
+- Charman et al. 2011 (SNAP): some PIQ/VIQ discrepancy; "limited evidence for a distinctive IQ profile". Soulieres 2011 cites it as finding RPM > Wechsler (second-hand).
+- Takayanagi et al. 2022: profile shape depends on IQ level; Block Design high and Coding low throughout.
+- Mayes & Calhoun 2008: WISC-IV VCI/PRI above, WMI/PSI below norm.
+- Barbeau et al. 2013: inspection-time advantage vanishes under Raven matching.
+- Courchesne et al. 2015: 0/30 minimally verbal children completed WISC-IV; 26 completed Raven's Coloured.
+- Torres & Denisova 2016: ABIDE head-motion noise is higher in ASD and linked to lower VIQ and PIQ.
+- Guler et al. 2026: verbal subtest range in fathers, sensitivity 58.3%, specificity 71.4% (n = 24 / 28).
+- Escalante-Mead 2003, Tsai 1983, Hauck & Dewey 2001, Soper 1986, Oslejskova 2007: weak or ambiguous hand preference goes with poorer language and lower IQ in autism.
+- Rysstad & Pedersen 2016; Lindell & Hudry 2013; Pearson & Hodgetts 2020; Akyurek 2026; Samadi 2024.
+- psypost.org page on Packheiser: no autism number.
+
+ANSWERS
+1. The Raven-Wechsler gap is about 30 percentile points in classic autism (Dawson) vs 2-7 in controls. It shrinks to a non-significant 6-7 points in Asperger or IQ > 70 children and reverses in adults in Bodner 2014; Bolte 2009 limits it to IQ < 85. Cross-battery differences are real (version changes the gap by about 14 points; discrepancy classification agrees in only 60% between WISC-IV and SB-5; Leiter exceeds SB5 by 21 points). No paper found treats ABIDE's test mix as a measurement problem: they covary site or ignore it.
+2. The mean discrepancy is near zero in IQ > 70 samples (ABIDE d about 0.2-0.3 toward lower verbal). Large discrepancies are about twice as frequent as in norms (56-62% vs 30%; 41% vs norm in Simons Simplex). Direction depends on age (NV > V in young children), subtype (Asperger VIQ > PIQ; autism PRI > VCI) and test version. Variance is larger in ASD (Hong 2022). Hong 2022 and Johnson 2021 are the ABIDE studies.
+3. Markou: OR 3.48 / 2.49 / 2.34 (non-right / left / mixed). Packheiser autism-specific OR unconfirmed. In ABIDE: right-handed 85-86% vs 92-93%; continuous score 51.8 +/- 54.5 vs 67.4 +/- 39.0 (more central, more spread). Older small studies tie weak dominance to poorer language and IQ. No ABIDE analysis of handedness against VIQ was found, and no Floris ABIDE handedness analysis was located.
+4. (a) Yes: Clements 2020 gives AUC 0.54 (all profiles < 0.56), and Wilson 2024 concludes profiles are not diagnostic. Parikh's 0.646 is for level plus handedness, not scatter. (b) No dedicated "super-normal controls" paper found. ABIDE-wide control FIQ is about 111-115 with SD 12.6-13.3 and above 100 at every site. Per-site means and SDs are in Di Martino 2014 supplementary tables, not read.
+
+GAPS
+- Not opened (unverified leads): Packheiser PDF (medpsych.ruhr-uni-bochum.de) and supplement; full texts of Charman 2011, Bolte 2009, Nader 2016, Ankenman 2014, Nowell 2015, Markou 2017, Knaus 2016; Dale et al. 2021 (WISC-V classification trees); WISC-IV GAI>CPI diagnostic-utility paper (DOI 10.1007/s40688-018-0172-3); Kuriakose 2014 (WISC-IV vs DAS-II); IMFAR 2017 Raven sex-difference abstract; Belacchi 2020; Ghiassian 2016 (59.6% on the same ABIDE features, cited by Parikh).
+- Searches that returned nothing usable: "super-normal / screened controls" in autism imaging (two queries); IQ crosswalk or harmonisation across ABIDE / SPARK / NDAR; WASI vs full WISC in autistic samples.
+- Not run: variance-ratio meta-analysis of IQ in autism; ABIDE II-specific IQ instrument documentation.

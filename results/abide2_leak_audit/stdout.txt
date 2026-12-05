@@ -1,0 +1,159 @@
+ABIDE II: 1114 subjects, 521 ASD / 593 TC, 19 sites
+
+[site] single-group sites: {'KUL_3': 28, 'NYU_2': 27}
+[site] site alone AUROC 0.626; without the single-group sites 0.580; ASD share at two-group sites [0.265, 0.615]
+AGE_AT_SCAN            miss 0.00/0.00 excl   0 auc 0.626 within 0.595 miss_auc nan | state within-site nan vs null nan (p nan)
+HANDEDNESS_SCORES      miss 0.47/0.39 excl   0 auc 0.554 within 0.485 miss_auc 0.525 | state within-site 0.509 vs null 0.505 (p 0.022)
+FIQ                    miss 0.08/0.10 excl   0 auc 0.620 within 0.630 miss_auc 0.500 | state within-site 0.517 vs null 0.508 (p 0.001)
+VIQ                    miss 0.25/0.31 excl   0 auc 0.602 within 0.583 miss_auc 0.511 | state within-site 0.516 vs null 0.506 (p 0.001)
+PIQ                    miss 0.21/0.22 excl   0 auc 0.587 within 0.549 miss_auc 0.481 | state within-site 0.520 vs null 0.507 (p 0.001)
+AGE_AT_MPRAGE          miss 1.00/1.00 excl   0 auc nan within nan miss_auc nan | state within-site nan vs null nan (p nan)
+BMI                    miss 0.82/0.91 excl   0 auc 0.525 within 0.499 miss_auc 0.534 | state within-site 0.502 vs null 0.502 (p 0.764)
+anat_cnr               miss 0.07/0.06 excl   0 auc 0.546 within 0.517 miss_auc 0.492 | state within-site 0.500 vs null 0.500 (p 1.000)
+anat_efc               miss 0.07/0.06 excl   0 auc 0.540 within 0.499 miss_auc 0.492 | state within-site 0.500 vs null 0.500 (p 1.000)
+anat_fber              miss 0.07/0.06 excl   0 auc 0.545 within 0.528 miss_auc 0.492 | state within-site 0.500 vs null 0.500 (p 1.000)
+anat_fwhm              miss 0.07/0.06 excl   0 auc 0.549 within 0.483 miss_auc 0.492 | state within-site 0.500 vs null 0.500 (p 1.000)
+anat_qi1               miss 0.07/0.06 excl   0 auc 0.510 within 0.534 miss_auc 0.492 | state within-site 0.500 vs null 0.500 (p 1.000)
+anat_snr               miss 0.07/0.06 excl   0 auc 0.574 within 0.532 miss_auc 0.492 | state within-site 0.500 vs null 0.500 (p 1.000)
+func_efc               miss 0.07/0.06 excl   0 auc 0.593 within 0.519 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_fber              miss 0.07/0.06 excl   0 auc 0.545 within 0.527 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_fwhm              miss 0.07/0.06 excl   0 auc 0.525 within 0.457 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_dvars             miss 0.07/0.06 excl   0 auc 0.454 within 0.431 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_outlier           miss 0.07/0.06 excl   0 auc 0.522 within 0.542 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_quality           miss 0.07/0.06 excl   0 auc 0.587 within 0.477 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_mean_fd           miss 0.07/0.06 excl   0 auc 0.524 within 0.549 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_num_fd            miss 0.07/0.06 excl   0 auc 0.580 within 0.601 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_perc_fd           miss 0.07/0.06 excl   0 auc 0.548 within 0.570 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+func_gsr               miss 0.07/0.06 excl   0 auc 0.599 within 0.550 miss_auc 0.488 | state within-site 0.501 vs null 0.501 (p 1.000)
+SEX                    miss 0.00/0.00 excl   0 auc 0.567 within 0.560 miss_auc nan | state within-site 0.573 vs null 0.533 (p 0.002)
+HANDEDNESS_CATEGORY    miss 0.03/0.01 excl   7 auc 0.523 within 0.521 miss_auc 0.502 | state within-site 0.556 vs null 0.537 (p 0.014)
+FIQ_TEST_TYPE          miss 0.08/0.10 excl  22 auc 0.600 within 0.439 miss_auc 0.500 | state within-site 0.549 vs null 0.524 (p 0.001)
+VIQ_TEST_TYPE          miss 0.25/0.31 excl  22 auc 0.605 within 0.429 miss_auc 0.511 | state within-site 0.546 vs null 0.521 (p 0.001)
+PIQ_TEST_TYPE          miss 0.21/0.22 excl   9 auc 0.621 within 0.447 miss_auc 0.481 | state within-site 0.546 vs null 0.521 (p 0.001)
+EYE_STATUS_AT_SCAN     miss 0.00/0.00 excl   0 auc 0.492 within 0.491 miss_auc 0.498 | state within-site 0.501 vs null 0.502 (p 1.000)
+anat_n_series          (scans per subject) auc 0.487 within 0.479
+func_n_series          (scans per subject) auc 0.502 within 0.471
+
+[process] cells tested 195; exclusive (>= 3) 10; exclusive (>= 2) 17; Fisher q < .05: 23; p < .01: 23
+             column   site             state  asd  tc  n_asd  n_tc  exclusive            p        q
+                FIQ   IP_1           MISSING    5  26     22    34      False 1.055962e-04 0.001728
+      FIQ_TEST_TYPE   GU_1              wasi   37  54     51    55      False 1.329317e-04 0.001728
+      FIQ_TEST_TYPE   GU_1           wisc-iv   13   0     51    55       True 2.992827e-05 0.000730
+      FIQ_TEST_TYPE   IP_1           MISSING    5  26     22    34      False 1.055962e-04 0.001728
+      FIQ_TEST_TYPE   IP_1           wisc-iv   13   1     22    34      False 2.968621e-06 0.000116
+      FIQ_TEST_TYPE  NYU_1 das-ii school age    5   0     48    30       True 1.501699e-01 0.552512
+      FIQ_TEST_TYPE UCLA_1           wisc-iv    4   0     16    16       True 1.012236e-01 0.509331
+      FIQ_TEST_TYPE  USM_1          wais-iii    2  10     17    16      False 3.859361e-03 0.032721
+HANDEDNESS_CATEGORY  NYU_1                 1   27  28     48    30      False 3.532656e-04 0.004029
+HANDEDNESS_CATEGORY OILH_2                 2    4   0     24    35       True 2.334738e-02 0.178141
+HANDEDNESS_CATEGORY   SU_2                 3    0   3     21    21       True 2.317073e-01 0.695122
+                PIQ   GU_1           MISSING   14   1     51    55      False 1.329317e-04 0.001728
+      PIQ_TEST_TYPE   GU_1           MISSING   14   1     51    55      False 1.329317e-04 0.001728
+      PIQ_TEST_TYPE   GU_1              wasi   37  54     51    55      False 1.329317e-04 0.001728
+      PIQ_TEST_TYPE   IP_1             raven    4  26     22    34      False 2.601040e-05 0.000730
+      PIQ_TEST_TYPE   IP_1           wisc-iv   13   1     22    34      False 2.968621e-06 0.000116
+      PIQ_TEST_TYPE  NYU_1 das-ii school age    5   0     48    30       True 1.501699e-01 0.552512
+      PIQ_TEST_TYPE UCLA_1           wisc-iv    4   0     16    16       True 1.012236e-01 0.509331
+      PIQ_TEST_TYPE  USM_1          wais-iii    2  10     17    16      False 3.859361e-03 0.032721
+                SEX   GU_1                 1   43  28     51    55      False 3.719129e-04 0.004029
+                SEX   GU_1                 2    8  27     51    55      False 3.719129e-04 0.004029
+                SEX OHSU_1                 1   30  27     37    56      False 2.116799e-03 0.020639
+                SEX OHSU_1                 2    7  29     37    56      False 2.116799e-03 0.020639
+                VIQ   IP_1           MISSING    5  32     22    34      False 3.537834e-08 0.000003
+      VIQ_TEST_TYPE   GU_1              wasi   37  54     51    55      False 1.329317e-04 0.001728
+      VIQ_TEST_TYPE   GU_1           wisc-iv   13   0     51    55       True 2.992827e-05 0.000730
+      VIQ_TEST_TYPE   IP_1           MISSING    5  32     22    34      False 3.537834e-08 0.000003
+      VIQ_TEST_TYPE   IP_1           wisc-iv   13   1     22    34      False 2.968621e-06 0.000116
+      VIQ_TEST_TYPE  NYU_1 das-ii school age    5   0     48    30       True 1.501699e-01 0.552512
+      VIQ_TEST_TYPE UCLA_1           wisc-iv    4   0     16    16       True 1.012236e-01 0.509331
+      VIQ_TEST_TYPE  USM_1          wais-iii    2  10     17    16      False 3.859361e-03 0.032721
+
+[process] cells with p < .01 that are not flagged above
+Empty DataFrame
+Columns: [column, site, state, asd, tc, n_asd, n_tc, p, q]
+Index: []
+
+[process-only models] overall out-of-fold AUROC: all sites / two-group sites only
+  missing flags                0.611 / 0.576
+  IQ test types                0.632 / 0.598
+  flags + test types           0.663 / 0.627
+  site                         0.626 / 0.580
+  flags + test types + site    0.666 / 0.628
+[process, within site] in-sample AUROC of the site x state ASD rate vs within-site permutation null
+  missing pattern              0.548 vs 0.523 (p 0.001), 21 distinct states
+  IQ test types (joint)        0.551 vs 0.526 (p 0.001), 29 distinct states
+  pattern + test types         0.559 vs 0.535 (p 0.001), 50 distinct states
+
+[label / outcome] instruments that are not inputs
+    instrument  n_cols  measured  measured_asd  measured_tc  auc_measured_flag  sites_collecting  sites_one_group_only  best_value_auc                  best_value_col  best_value_n
+ PDD_DSM_IV_TR       1       595         0.522        0.545              0.511                 9                     0           1.000                   PDD_DSM_IV_TR           595
+     ASD_DSM_5       1       205         0.211        0.160              0.525                 7                     1           1.000                       ASD_DSM_5           205
+         ADI-R      63       302         0.580        0.000              0.790                10                     9             NaN                                             0
+          ADOS      11       535         0.935        0.081              0.927                18                    13           0.993                   ADOS_G_SOCIAL           347
+           SRS      15       785         0.726        0.686              0.520                13                     0           0.980                   SRS_TOTAL_RAW           785
+           SCQ       2       294         0.298        0.234              0.532                 7                     0           0.974                       SCQ_TOTAL           293
+            AQ       1        44         0.044        0.035              0.504                 2                     0           0.928                        AQ_TOTAL            44
+      Vineland      18       103         0.144        0.047              0.548                 2                     0           0.931 VINELAND_INTERPERSONAL_V_SCALED           103
+         RBS-R      13       452         0.440        0.376              0.532                10                     2           0.959            RBSR_6SUBSCALE_TOTAL           451
+         CSI-4      42        18         0.012        0.020              0.504                 1                     0             NaN                                             0
+       CASI-4R      29        90         0.086        0.076              0.505                 1                     0           0.656     CASI_SPECIFIC_PHOBIA_CUTOFF            90
+     CBCL 6-18      24       401         0.338        0.379              0.521                 5                     0           0.985      CBCL_6-18_POST_TRAUMATIC_T           138
+    CBCL 1.5-5      16        17         0.027        0.005              0.511                 2                     0             NaN                                             0
+         BRIEF      15       487         0.417        0.455              0.519                 6                     0           0.944                     BRIEF_GEC_T           484
+          MASC      14       217         0.188        0.201              0.506                 4                     0           0.647                      MASC_T/R_T           216
+        BASC-2      30       150         0.113        0.153              0.520                 3                     0           0.990          BASC2_PRS_RESILIENCY_T            32
+          CPRS      16       100         0.136        0.049              0.544                 2                     0           0.938                CPRS_SOCIAL_PROB           100
+           BDI       2       135         0.125        0.118              0.503                 3                     0           0.720                       BDI_TOTAL           135
+          CELF       7        56         0.060        0.042              0.509                 1                     0           0.679          CELF_9-21_EXPRESSIVE_S            52
+     WIAT-II-A       4        91         0.117        0.051              0.533                 2                     0           0.675           WIAT-II-A_NUMERICAL_T            91
+           VMI       2        58         0.063        0.042              0.511                 1                     0           0.610                       VMI_VMI_S            58
+   comorbidity       2       647         0.580        0.582              0.501                10                     1           0.687           NONASD_PSYDX_ICD9CODE           567
+    medication       2       991         0.900        0.880              0.510                16                     0           0.636              CURRENT_MED_STATUS           991
+off stimulants       1        71         0.131        0.005              0.563                11                     7             NaN                                             0
+     NDAR_GUID       1       310         0.319        0.243              0.538                 9                     1             NaN                                             0
+
+[artefact] file order: rows grouped by site True; sites whose rows are one ASD block and one TC block: 16/17; runs / expected (median) 0.07
+
+[artefact] model on SUB_ID alone: AUROC 0.836; on row order alone: 0.972
+[artefact] SUB_ID within-site AUROC (folded) 0.689 vs permutation null 0.550 (p 0.001); sites >= .90: 7/17; label runs / expected (median) 0.57
+   site   n  runs  expected   auc  runs_file_order  ratio  ratio_file_order
+  BNI_1  58    27    30.000 0.568                2  0.900             0.067
+  EMC_1  54     2    28.000 1.000                2  0.071             0.071
+  ETH_1  37     2    17.865 1.000                2  0.112             0.112
+   GU_1 106    43    53.925 0.641                2  0.797             0.037
+   IP_1  56    27    27.714 0.611                2  0.974             0.072
+   IU_1  40    23    21.000 0.610                2  1.095             0.095
+  KKI_1 211    40    83.275 0.570                2  0.480             0.024
+  NYU_1  78     2    37.923 1.000                2  0.053             0.053
+ OHSU_1  93    26    45.559 0.785                2  0.571             0.044
+ OILH_2  59     4    29.475 0.976                2  0.136             0.068
+ SDSU_1  58    28    29.448 0.504                2  0.951             0.068
+   SU_2  42     2    22.000 1.000                2  0.091             0.091
+  TCD_1  42     2    22.000 1.000                2  0.091             0.091
+  UCD_1  32    15    16.750 0.508                2  0.896             0.119
+ UCLA_1  32     2    17.000 1.000                2  0.118             0.118
+  USM_1  33    14    17.485 0.695                2  0.801             0.114
+U_MIA_1  28    16    14.929 0.626               16  1.072             1.072
+
+[values] non-integer IQ scores and repeated values
+  FIQ: non-integer 0 {}
+  VIQ: non-integer 0 {}
+  PIQ: non-integer 0 {}
+  FIQ == (VIQ+PIQ)/2: 37 of 783 with all three; repeated values (>= 4 and >= 25 % of a site x group): []
+[values] EYE_STATUS_AT_SCAN == 0 by site (ASD/TC): {'SU_2': (21, 21), 'U_MIA_1': (13, 15)}
+
+[confound context] single value: overall AUROC (ASD higher > .5) / within-site
+  FIQ            0.354 / 0.341  (n 1015)
+  VIQ            0.349 / 0.365  (n 799)
+  PIQ            0.387 / 0.400  (n 872)
+  func_mean_fd   0.588 / 0.664  (n 1043)
+  func_perc_fd   0.590 / 0.661  (n 1043)
+  AGE_AT_SCAN    0.506 / 0.496  (n 1114)
+[confound context] within-site AUROC with the direction free per site (folded) vs permutation null
+  AGE_AT_SCAN    0.572 vs 0.550 (p 0.053)
+  FIQ            0.665 vs 0.549 (p 0.001)
+  func_mean_fd   0.666 vs 0.548 (p 0.001)
+  female share: ASD 0.148, TC 0.305
+  largest within-site median age gaps (ASD - TC, years): {'USM_1': -7.5, 'IP_1': -6.9, 'ETH_1': -3.8, 'OILH_2': -3.0, 'UCLA_1': 2.8}
+
+done

@@ -1,0 +1,184 @@
+LITERATURE SEARCH: ASD machine learning, 2025-2026 (searched 2026-12-05)
+
+Read this first
+- The shared web-search budget ran out after about 55 queries. Two planned queries never ran (harmonization critiques 2025-26; ABIDE I to II phenotypic baselines), so those two areas are less covered.
+- Blocked pages: nature.com, SAGE, MDPI, bioRxiv/medRxiv full text and some PMC pages. I read those papers through Europe PMC records, Sciety, arXiv or institutional repository pages instead; the URL I actually opened is listed for each.
+- Page contents came to me through WebFetch's summarizer model. Re-check every number against the original before it goes into a report.
+- One fetch of a PDF URL (PSB proceedings, ko.pdf) made the harness save a binary copy automatically, despite the no-download rule. I did not open it and did not delete it. Path: C:\Users\UOS\.claude\projects\C--Users-UOS-school-AILab\04fb8a4f-2052-4ca6-8c08-54c80a99a478\tool-results\webfetch-1796463592969-b1w0j7.pdf. I fetched no further PDFs.
+- [R] = full text read (sometimes only the first ~100k characters, noted). [A] = abstract or landing page only.
+
+================================================================
+PAPERS (most relevant first)
+================================================================
+
+1. Akar B, Elik C, Altintas T. bioRxiv preprint, posted 2 Nov 2026, not peer reviewed. "How Well Does Structural MRI Classify Autism? A Leakage-Free, Site-Aware and Externally Validated Machine-Learning Evaluation in Two ABIDE Cohorts"
+- Opened: https://sciety.org/articles/activity/10.64898/2026.10.31.763319 (DOI 10.64898/2026.10.31.763319). bioRxiv full text returned 403.
+- [A]
+- Data and modality: structural MRI, 280 FreeSurfer features. ABIDE II, 804 participants (341 ASD, 12 sites), for training and CV; ABIDE I, 917 participants (20 sites), as external test.
+- Findings: the best model (regularised logistic regression) reached AUC 0.60 [0.56, 0.64]. A confound-only baseline (age, sex, brain volume, site) reached 0.63, higher than any imaging model. Pooled LOSO AUC was 0.54-0.61 and external ABIDE I 0.52-0.58; across 300 random 80/20 splits, test AUC ranged from 0.21 to 0.90.
+- New in method: no new model; the contribution is the protocol (fold-internal confound regression and site standardisation, nested CV, LOSO, external test, full-pipeline permutation, confound-only baseline).
+- Relevance: the confound-only baseline is effectively a tiny phenotype-only model, so 0.63 from age/sex/brain volume/site shows how much of a phenotype score can be site and demographic composition; the split-variance result supports reporting split distributions at about 220 subjects.
+
+2. Fuentes M, Patterson VB. arXiv preprint 2609.27882 (stat.ME), 2026. "A Hybrid Spatial Statistical Learning Framework for Individualized Probability Estimation: Application to Multisite Autism Neuroimaging"
+- Opened: https://arxiv.org/abs/2609.27882 and https://arxiv.org/html/2609.27882. The page summary gave a 21 Aug 2026 submission date, which does not match the 2609 id; month unconfirmed.
+- [R]
+- Data and modality: rs-fMRI connectivity (AAL-116) plus participant characteristics (age, sex, framewise displacement). ABIDE I, 860 participants (397 ASD / 463 controls), 20 sites.
+- Findings: with whole sites held out (5 grouped folds), the hybrid model had ROC AUC 0.647 against 0.646 for the edge model, with Brier 0.243 vs 0.256 and log loss 0.684 vs 0.733. Brier error fell at 18 of 20 held-out sites. The gain is in probability quality, not ranking.
+- New in method: a fixed convex combination of three ridge-logistic models, 0.80 edge + 0.10 graph + 0.10 participant, with weights set before evaluation and scored by proper scoring rules.
+- Relevance: closest precedent for an interpretable, site-held-out, calibration-first ABIDE model; it has no abstention, and phenotype enters only as a 0.10-weight component.
+
+3. Ko A, Kline A, Dunlap K, Surabhi S, Azizian P, Washington PY, Wall DP. Pacific Symposium on Biocomputing 2026, vol 31, pp 114-129. "Abstention and Threshold Identification for Uncertainty Management in Clinical Decision Tools: A Case Study using Human-In-The-Loop Pediatric Autism Classifiers"
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC13363080/ (DOI 10.1142/9789819824755_0009); also the F1000 poster page https://f1000research.com/posters/14-1241.
+- [R]
+- Data and modality: human-rated home/YouTube/clinic videos, 30 behavioural features on a 4-point scale. 1,031 children (588 autism / 443 non-autism), 8,144 rating sets, 106 raters. Four frozen logistic-regression classifiers (5 to 10 features).
+- Findings: baseline LR6 had sensitivity 66.5%, specificity 71.3%, Youden's J .378. With two thresholds and a 30% abstention ceiling it reached 74.5% / 78.8% (J .532); at 50%, 86.4% / 74.9% (J .613). About 80/80 needs 20-30% abstention; 90/90 needs over 40% or is infeasible.
+- New in method: a post-hoc grid search over lower/upper threshold pairs on frozen classifiers, optimising J under abstention ceilings.
+- Relevance: the only 2025-26 paper found that is explicitly about an ASD "abstain" output, and it is post-hoc, with thresholds chosen and evaluated on the same data (authors admit optimistic bias), no calibration step and no analysis of who is abstained on. All three are open.
+
+4. Salomon C, Heinz K, Aronson-Ramos J, Wall DP. Scientific Reports 15:29503, Aug 2025. "An analysis of the real world performance of an artificial intelligence based autism diagnostic"
+- Opened: Europe PMC record (DOI 10.1038/s41598-025-15575-8).
+- [A]
+- Data and modality: Canvas Dx (FDA-authorised; caregiver questionnaire, video analyst and clinician inputs). First 254 real-world prescriptions, children 18-72 months, 54.7% autism prevalence.
+- Findings: 63.0% of cases received a determinate output; the rest were "indeterminate". For determinate cases, PPV was 92.4%, NPV 97.6%, sensitivity 99.1%, specificity 81.6%. A search snippet (not a page I opened) put the earlier trial's determinate rate at 31.8%.
+- New in method: none; real-world audit of a deployed three-output classifier.
+- Relevance: the deployed reference point for an undetermined class. Report coverage alongside accuracy on covered cases; a 37-68% indeterminate rate is clinically accepted.
+
+5. Masrur MH, Deligianni F. arXiv preprint 2611.03349, 2 Nov 2026. "NormMoX: A Normative Mixture of Experts for Explainable Autism Classification from Structural and Functional MRI"
+- Opened: https://arxiv.org/abs/2611.03349 and https://arxiv.org/html/2611.03349
+- [R]
+- Data and modality: sMRI (185 FreeSurfer measures) and rs-fMRI (136 network correlations). ABIDE I, 1,035 participants (505 ASD / 530 controls), 20 sites.
+- Findings: AUROC 0.728 ± 0.004 under 10x10-fold CV stratified by diagnosis and site, against 0.682 for logistic regression on raw features and 0.711 for deep fusion; 0.711 under leave-one-site-out. 28.9% of autistic participants were flagged as deviating versus 9.4% of controls.
+- New in method: inputs are z-deviations from external normative models, re-centred on each site's training controls. Per-modality experts are fused by a four-term mixture (no evidence / fMRI only / sMRI only / both), so a missing modality contributes zero evidence without imputation.
+- Relevance: structurally the nearest prior work to a block-missing-aware interpretable model. A phenotype version would need to state what it adds (learned abstention, phenotype blocks, missingness tied to site protocol).
+
+6. Litman A, Sauerwald N, Green Snyder L, ..., Troyanskaya OG. Nature Genetics 57(7):1611-1619, 9 Jul 2025. "Decomposition of phenotypic heterogeneity in autism reveals underlying genetic programs"
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC12283356/ (DOI 10.1038/s41588-025-02224-z). nature.com redirected to a login page.
+- [R] (first ~100k characters)
+- Data and modality: phenotype-only tabular data (239 item-level and composite features from SCQ, RBS-R, CBCL and developmental history). SPARK, 5,392 autistic probands; replication in SSC, n = 861 with 108 shared features.
+- Findings: four classes, Social/behavioural 37%, Moderate challenges 34%, Mixed ASD with developmental delay 19%, Broadly affected 10%. SSC class-profile correlation was 0.927. Classes map to distinct genetic signals.
+- New in method: a general finite mixture model (StepMix) with Gaussian, binomial or multinomial densities per feature type and sex/age covariates; class count chosen by BIC and related indices plus clinical interpretability.
+- Relevance: flagship mixed-type mixture model on phenotypic tables, but it subtypes within ASD rather than classifying, and it sidesteps missingness (features under 90% complete dropped, then complete cases). Block-wise missing data and case-control use are not addressed.
+
+7. Dong Y, Batalle D, Deprez M. Human Brain Mapping 46(5):e70190, 17 Mar 2025. "A Framework for Comparison and Interpretation of Machine Learning Classifiers to Predict Autism on the ABIDE Dataset"
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC11912182/ (DOI 10.1002/hbm.70190)
+- [R] (first ~100k characters)
+- Data and modality: sMRI, rs-fMRI and non-imaging features (age, sex, site, FIQ, motion/QC). ABIDE I, 870 participants (403 ASD / 467 TD).
+- Findings: SVM, FCN, AE-FCN, GCN and EV-GCN did not differ significantly; test accuracy was 58-72% and AUC 0.64-0.78. Feature set mattered more than architecture, and adding non-imaging features gave no significant gain. Validation accuracy was consistently above test accuracy.
+- New in method: a unified evaluation with a leakage fix for EV-GCN and SmoothGrad stability used to pick the model for interpretation.
+- Relevance: peer-reviewed support that architecture is not the lever on ABIDE and that population-graph GCNs do not transfer to new sites; also a benchmark range for a phenotype-only model.
+
+8. Wang Y-C, Cheng C-Y, Wu C-S, Lee C-C, Gau SS-F. Autism 29(12):3083-3099, online 5 Aug 2025. "Clinical correlates of errors in machine-learning diagnostic model of autism spectrum disorder: Impact of sample cohorts"
+- Opened: Europe PMC record for PMID 40762098 (DOI 10.1177/13623613251360271). SAGE and PubMed pages were blocked.
+- [A]
+- Data and modality: questionnaire (Social Responsiveness Scale). Taiwanese clinical cohort (1,203 autistic / 1,182 non-autistic) and community cohort (35 / 3,297).
+- Findings: within-cohort sensitivity was 0.91-0.95 and specificity 0.93-0.94 (clinical). The community-trained model applied to the clinical cohort dropped to sensitivity 0.65 at specificity 0.95. False positives had more behavioural symptoms and ADHD; false negatives had fewer symptoms and, in the community model, higher IQ.
+- New in method: systematic error-correlate analysis across recruitment cohorts.
+- Relevance: evidence that tabular ASD models fail across recruitment types and that errors cluster in a describable region, which is exactly where an undetermined output should fire.
+
+9. Malik W, Fahiem MA, Farhat T, Alghazo R, Mahmood A, Alhajlah M. Diagnostics 15(17):2232, 3 Sep 2025. "An Explainable Deep Learning Framework for Multimodal Autism Diagnosis Using XAI GAMI-Net and Hypernetworks"
+- Opened: Europe PMC record and full-text XML for PMC12427627 (DOI 10.3390/diagnostics15172232). The MDPI page returned 403.
+- [R] (first ~100k characters)
+- Data and modality: ABIDE I phenotypic file (about 65-70 behavioural and clinical variables) plus sMRI; 1,112 subjects.
+- Findings: 99.40% accuracy and 99.99% ROC-AUC on a random held-out split; 98.56% in 5-fold CV. Inputs include ADOS and ADI-R subdomains, SRS, FIQ and "DSM-based labels"; missing values were median-imputed; there was no site-held-out test, and split sizes are reported inconsistently.
+- New in method: GAMI-Net (additive model with interactions) for phenotypes, fused with a CNN-GNN image embedding, classified by a hypernetwork-generated per-subject MLP.
+- Relevance: the one 2025 paper found that models the ABIDE phenotypic table with an interpretable additive model. Its score almost certainly reflects diagnostic-instrument inputs, so it is a ready contrast case for a leak-audited phenotype model.
+
+10. Rahbar S. arXiv preprint 2608.10295, v1 10 Aug 2026, v2 3 Oct 2026. "Site Is Decodable Before Pretraining: Negative Controls for Probing Frozen Brain-MRI Foundation Models"
+- Opened: https://arxiv.org/abs/2608.10295 and https://arxiv.org/html/2608.10295v2
+- [R]
+- Data and modality: T1 MRI and rs-fMRI. ABIDE I, 546 people at 6 sites; ABIDE II, 989 people at 15 sites (matched 6-site subset); fMRI, 534 people.
+- Findings: site decoding (chance-corrected balanced accuracy) was about 0.95 from pretrained models, from an untrained model, and from the raw 12x12x12 image; the best clinical target was 0.41. A single-split diagnosis advantage of 0.241 vs 0.084 shrank to a 0.023 gap over 50 splits. Adjusting for age, sex and diagnosis kept 95-99.8% of the site score.
+- New in method: two negative controls for every probe (untrained network, raw input).
+- Relevance: the negative-control logic carries over to tabular work: show how well site is predicted from the phenotype table and from its missingness mask alone before interpreting any diagnosis score.
+
+11. Tao Y, Baker BT, Wu Y, Sarwate AD, Panta S, Plis S, Calhoun VD. arXiv preprint 2604.14441, 15 Apr 2026 (v2 8 Jun 2026). "Batch Effects In Brain Foundation Model Embeddings"
+- Opened: https://arxiv.org/abs/2604.14441 and https://arxiv.org/html/2604.14441v1
+- [R]
+- Data and modality: rs-fMRI embeddings from frozen BrainLM and SwiFT. ABIDE I (17 sites, about 1,029 subjects), ADHD-200 (760), FBIRN (321).
+- Findings: on ABIDE I, site was decodable at 61-89% while diagnosis was 48-53% (chance). PERMANOVA pseudo-F was 441.6 for site vs 0.38 for diagnosis (BrainLM). Handcrafted connectivity reached 65.4% diagnosis. ComBat cut linear site decoding to 13-19% without clearly improving diagnosis.
+- New in method: a systematic site-versus-diagnosis audit of foundation-model embeddings.
+- Relevance: supports choosing a small interpretable model over foundation models, and shows that harmonisation alone does not recover diagnostic signal.
+
+12. Han K, Su Y, He L, Zhan L, Plis S, Calhoun V, Yang C. npj Artificial Intelligence, 2026 (DOI 10.1038/s44387-025-00067-x; arXiv 2501.17207, v1 28 Jan 2025). "Rethinking Functional Brain Connectome Analysis: Do Graph Deep Learning Models Help"
+- Opened: https://arxiv.org/abs/2501.17207 and https://arxiv.org/html/2501.17207v2
+- [R] (first ~100k characters)
+- Data and modality: functional connectomes. ABIDE (1,009 subjects, 516 ASD), PNC, HCP, ABCD.
+- Findings: message aggregation "consistently degrades" performance; logistic regression and MLPs match or beat most graph models. On ABIDE the proposed dual-pathway model scored AUROC 0.732 ± 0.037 against 0.737 ± 0.044 for the best baseline (random 70/10/20 splits, 10 runs).
+- New in method: a linear pathway plus a GAT pathway, motivated by the negative result.
+- Relevance: peer-reviewed support for choosing a simple, parameter-interpretable model over a GNN, including population-graph designs.
+
+13. Bazay FE, Jennane R, Barry M, Maliani AD. NeurIPS 2026 "Muslims in ML" affinity poster; the page says it was first accepted at the MWM Workshop, MICCAI 2026. "Adversarial-Contrastive Domain Generalization for Cross-Site Autism Spectrum Disorder Classification from Resting-State fMRI"
+- Opened: https://neurips.cc/virtual/2026/166632
+- [A]
+- Data and modality: rs-fMRI connectivity. ABIDE I, 7 source sites for training and 11 fully unseen sites for testing; sample size not on the page.
+- Findings: graph transformers fall from intra-site AUC above 0.82 to 0.73 on unseen sites. DANN-ALTER-Con reaches 0.75 ± 0.08, and cross-site SD falls from 0.09 to 0.08.
+- New in method: domain-adversarial training plus supervised contrastive loss on a graph-transformer backbone.
+- Relevance: a current number for the price of unseen sites (about 0.09 AUC) and for how little domain-adversarial training recovers (about 0.02).
+
+14. Mohammadpour Y, Shaeri P, Middel A. arXiv preprint 2611.30050, 23 Nov 2026; extended version of a WACV 2027 CVPath-Vision4Neuro workshop paper. "PsyDrift: Healthy-Reference Latent Diffusion for Anomaly Scoring in Autism Spectrum Disorder"
+- Opened: https://arxiv.org/abs/2611.30050
+- [A]
+- Data and modality: rs-fMRI connectivity. ABIDE I, 1,102 subjects, 20 sites, 5-seed leave-one-site-out; frozen transfer to ABIDE II and ADHD-200.
+- Findings: the supervised classifier had mean-site AUROC 0.798; the healthy-reference diffusion deviation score had 0.718, against 0.68-0.71 for simpler healthy-reference scorers. Frozen transfer gave 0.69 on ABIDE II. Correlations with ADOS total (rho 0.108) and FIQ (rho -0.138) were weak and unadjusted.
+- New in method: a diffusion model trained only on controls' latents, with deviation scored as reconstruction distance.
+- Relevance: an example of the "model the controls, score the deviation" framing; the authors state its incremental value is unproven.
+
+15. Ilioska I, Oldehinkel M, Llera A, ..., Marquand A, Buitelaar J, Fornito A. Nature Mental Health 4(6):1010-1020, 1 Jun 2026. "Multiscale heterogeneity of atypical functional connectivity in autism"
+- Opened: https://ora.ox.ac.uk/objects/uuid:1235e517-6ccc-45a4-96de-c5148abbe267 (DOI 10.1038/s44220-026-00656-y)
+- [A]
+- Data and modality: rs-fMRI. 1,824 participants (796 autistic / 1,028 neurotypical), 32 sites.
+- Findings: no single connection deviated extremely in more than 4% of people in either group, yet deviations converged at region and network level with up to double the overlap seen in controls. Deviation patterns predicted social and cognitive abilities.
+- New in method: normative modelling evaluated at three spatial scales.
+- Relevance: supports a model in which individuals deviate on different features but share higher-level structure, which argues for group-level or block-level evidence terms.
+
+Also opened, one line each
+- Quigley H, Gardiner B, McDaid L, O'Donnell C. medRxiv, 31 Aug 2026 (DOI 10.64898/2026.08.27.26361561), "Machine learning analysis of Autism phenotype data supports a four-dimensional continuum with three overlapping subtypes". [A] SPARK phenotype surveys, n = 36,710. A VAE reconstructed held-out data about 4x better than factor analysis and 8x better than a GMM, giving 4 stable dimensions and 3 overlapping clusters. A continuum-versus-classes counterpoint to Litman.
+- Singh S, Shaikh H, Raghuwanshi K, Bulia K. arXiv 2605.11091, 11 May 2026, "ASD-Bench". [A] 4,068 AQ-10 records, 17 tabular models including TabPFN v2, scored on performance, calibration, interpretability and robustness. 10 of 17 models reach perfect F1/AUC on adults, yet AdaBoost at F1 1.000 has ECE 0.302. Labels are questionnaire-derived.
+- Dick K, Kaczmarek E, Ducharme R, ..., Armour CM. Scientific Reports 15:11816, 7 Apr 2025 (DOI 10.1038/s41598-025-90216-8). [A] Ontario birth registry and administrative data, 707,274 mother-child pairs, 10,956 ASD. The best transformer ensemble had AUROC 69.6%, sensitivity 70.9%, specificity 56.9%.
+- Stanley J, Rabot E, Reddy S, Belilovsky E, Mottron L, Bzdok D. Cell 188(8):2235-2248, 26 Mar 2025 (DOI 10.1016/j.cell.2025.02.025). [A] LLMs fine-tuned on over 4,000 clinical reports; sentence-level attribution puts repetitive behaviours, special interests and perception-based behaviours ahead of social criteria.
+- Rahimian K, Mahmanzar M, ..., Deng Y. bioRxiv, 10 Nov 2026 (DOI 10.64898/2026.11.07.765076), "ASD Neuro Agentic (ANA)". [A] LLM agents searched 71 pipelines on ABIDE I (1,028 participants, 17 centres); the ComBat-harmonised tangent-space ensemble had leave-one-centre-out AUC 0.814 (0.773-0.841). Selection-on-test risk is not assessable from the abstract.
+- Madani SH et al. arXiv 2603.02518, Mar 2026 (v2 25 Nov 2026), "Beyond Anatomy: Interpreting Graph-Based ASD Classification Across ABIDE Settings". [A] 95.0% from a GAT ensemble on a single 60-subject site-stratified test split, which the authors themselves say is not evidence of generalisation; on 1,035 subjects BrainGAT scored 58.26% against 69.37% for an SVM.
+- Deshpande G, Lu B, Huynh N, Rangaprakash D. Frontiers in Neuroinformatics 19, 11 Sep 2025 (DOI 10.3389/fninf.2025.1553035). [R, first ~100k characters] VAE with MMD, ComBat and added healthy controls; ABIDE I to ABIDE II target accuracy 75.4% against 49.3% for an SVM. Unsupervised adaptation, not site-held-out.
+- Rahman A, Shojaee-Mend H, Hatamikia S. arXiv 2603.15168, 16 Mar 2026. [A] Population graph with phenotypic-similarity edges plus cross-attention fusion; 84.4% accuracy in 10-fold CV and 82.0% LOSO on ABIDE I. Much higher than the strict-protocol papers above; treat with caution.
+- Wen X et al. arXiv 2504.09179, CogSci 2025, MSalNET. [A] Adversarial site regression; 75.56 on ABIDE; protocol not in the abstract.
+- Aglinskas A, Bergeron A, Anzellotti S. Psychiatry and Clinical Neurosciences 79(7):406-414, 2025 (DOI 10.1111/pcn.13829). [R] Synthetic MRI only. Contrastive VAEs recover disorder-specific subtypes far better than plain VAEs; performance falls with more subtypes, smaller n and mislabelled controls.
+- Fan XR, He Y, Wang YS, et al. Communications Biology 8:1157, 2025 (DOI 10.1038/s42003-025-08573-z; the record I opened says 1 Dec 2025, a search snippet said Aug 2025, month unconfirmed). [A] Normative modelling on ABIDE and CABIC yields two morphological subgroups.
+- Mumenin N et al. Frontiers in AI 8, 30 May 2025 (DOI 10.3389/frai.2025.1507922). [R, first ~100k characters] AQ-10/QCHAT-10 tabular data, stacked ensemble with SHAP and MC-dropout; 97-99.9% accuracy; no threshold or abstention defined.
+- Alkhaibari S, Dong F. Health Care Science 5(5):514-531, Oct 2026 (DOI 10.1002/hcs2.70098). [A] PROBAST review of 26 studies from 2021-2024; reports "limited external validation" and few ablations.
+- Onyango C, Wanjiku LN, Oketch C. Cureus 18(9):e115572, Sep 2026. [R] Systematic review with 20 studies in the detailed synthesis; leakage and missing calibration are the recurring concerns.
+- Ghennani NL et al., arXiv 2611.30390 [A] (speech, MC-dropout entropy as error detector, AUC 0.836); Dong A et al., arXiv 2510.26808 [A] (ATEC questionnaire shortening, n = 60); Li Y et al., arXiv 2502.20769 / Neurocomputing 2026 [A] (information-bottleneck heterogeneous graph fusing imaging with demographics, no numbers in the abstract); Chen A, arXiv 2510.13841 [A] (3D-CNN + SVM, ABIDE I n = 1,112).
+
+================================================================
+TRENDS
+================================================================
+- Strict evaluation is now the main story. Under fold-internal preprocessing, site-held-out or external tests, ABIDE AUC sits at about 0.55-0.73 (papers 1, 2, 5, 7, 12, 13), and a confound-only baseline can beat imaging (paper 1). Papers reporting 82-99% on random or single splits still appear alongside (paper 9, Madani, Rahman).
+- Bigger models are being audited rather than trusted. Site dominates foundation-model embeddings and is equally decodable from untrained networks (papers 10, 11); graph message passing does not help (paper 12); architecture choice is not significant (paper 7).
+- Attention is moving from accuracy to probability quality and non-decision outputs: Brier and log loss under site holdout (paper 2), abstention thresholds (paper 3), a deployed indeterminate output (paper 4), ECE in tabular benchmarks (ASD-Bench). So far everything is post-hoc thresholding of an existing score.
+- Heterogeneity is handled by "deviation from a typical reference" plus mixtures: normative z-scores as inputs (paper 5, Fan), multiscale normative convergence (paper 15), healthy-reference anomaly scoring (paper 14), finite mixtures and VAE continua on phenotype tables (paper 6, Quigley).
+- Tabular and clinical work splits in two. Large registries give modest but honest performance (Dick et al., AUROC about 0.70) and clear cross-cohort drops (paper 8). Small questionnaire datasets give near-perfect scores where the features are close to the label (ASD-Bench, Mumenin, paper 9). LLMs on clinical notes are the new interpretable route (Stanley et al.).
+- Automated pipeline search has arrived (ANA), which raises the importance of selection-bias controls.
+
+================================================================
+GAPS (not found in 2025-26; queries tried)
+================================================================
+1. Conformal prediction for ASD: none in the window. The only hit was Urchs et al. 2020 (transductive conformal, fMRI), seen in a search result and not opened.
+   Queries: "autism spectrum disorder conformal prediction uncertainty abstention selective classification 2025"; "\"autism\" \"conformal prediction\" 2025 OR 2026".
+2. A classifier with a learned undetermined output on ABIDE or any phenotype table: none. Abstention exists only as post-hoc two-threshold rules on video classifiers (paper 3) and in Canvas Dx (paper 4). Nobody analyses who gets abstained on, by site or by missing block.
+   Queries: "autism \"indeterminate\" OR \"abstain\" OR \"reject option\" OR \"selective prediction\" machine learning classifier 2026"; "autism \"three-way decision\" OR \"gray zone\" OR \"inconclusive\" OR \"undetermined\" classifier uncertainty-aware ABIDE 2025 2026 evidential deep learning"; "autism spectrum disorder calibration \"selective\" OR \"reject\" OR \"defer\" fMRI OR phenotypic uncertainty quantification Bayesian ABIDE 2025 2026 arXiv".
+3. Phenotype-only ABIDE modelling with leakage control: none. The only phenotype-only study surfaced was a 2019 Frontiers in Computational Neuroscience paper (about 62% with six features), not opened. The 2025 paper that does use the phenotypic file feeds in ADOS/ADI-R (paper 9).
+   Queries: "ABIDE phenotypic data only autism classification machine learning 2025 \"phenotypic\" tabular IQ ADOS leakage"; "ABIDE phenotypic features only classifier autism age sex IQ handedness \"without imaging\" baseline 2025 2026 machine learning confound-only"; "autism ABIDE \"phenotypic\" \"population graph\" GCN leakage ADOS OR \"non-imaging\" inductive evaluation critique 2025 2026".
+4. Site-protocol block-wise missingness treated as structure or as a shortcut: none. Only imputation benchmarks surfaced (a 2024 medRxiv SPARK study simulating blockwise missingness; a 2022 EU-AIMS imputation paper), neither opened. Litman drops incomplete data; NormMoX handles a missing modality but not protocol-driven missingness.
+   Queries: "\"block-wise missing\" OR \"blockwise missing\" OR \"structured missingness\" multi-site clinical tabular psychiatric OR autism classification 2025 2026 site protocol missing-indicator shortcut"; "ABIDE phenotypic file missing values \"informative missingness\" OR \"missingness pattern\" site autism classification leakage ADOS FIQ missing by site"; "autism prediction tabular data missing values site-specific \"missingness\" multi-site phenotypic machine learning 2025 SPARK OR ABIDE OR \"Simons\"".
+5. Mixture or subtype models used inside a case-control classifier: none. Mixtures are used for unsupervised subtyping within ASD; "ASDFormer" (arXiv 2508.14005, mixture of pooling-classifier experts on fMRI) appeared in results but was not opened.
+   Query: "autism \"mixture of experts\" OR \"latent class\" OR \"prototype\" interpretable heterogeneity-aware classifier ABIDE subtype-aware classification 2025 2026".
+6. Contrastive, case-control-aware objectives on phenotypic data: none. Contrastive VAE work is on sMRI/fMRI or synthetic MRI only.
+   Queries: "autism heterogeneity contrastive variational autoencoder case-control 2025 ASD-specific features neuroanatomy contrastive learning"; "contrastive learning autism heterogeneity fMRI \"contrastive variational autoencoder\" OR \"contrastive PCA\" ABIDE 2025 2026 ASD-specific latent subtypes generalization".
+7. Label noise or clinician certainty used as soft labels: none in the window.
+   Query: "autism classification label noise diagnostic uncertainty probabilistic labels clinician confidence machine learning 2025 arXiv".
+8. EHR models externally validated across health systems: none found for 2025-26.
+   Queries: "autism prediction electronic health records machine learning 2025 external validation tabular"; "autism electronic health records prediction model 2025 2026 medRxiv OR \"JAMA Pediatrics\" OR \"Nature Medicine\" transformer claims data early detection external validation health systems".
+9. Peer-reviewed sex or fairness audit of ASD classifiers: none for 2025-26.
+   Query: "\"autism\" machine learning sex bias OR fairness generalization females classifier performance 2025 2026 ABIDE OR SPARK subgroup performance disparities".
+10. Venue coverage: nothing surfaced from main-track NeurIPS/ICML/ICLR/AAAI/KDD, Medical Image Analysis, IEEE TMI, JAMA-family or Molecular Autism for 2025-26 beyond the items above. This reflects the queries run, not a confirmed absence.
+
+Overall: a phenotype-only model with typed evidence blocks, site-protocol-aware missingness and a learned or calibrated undetermined region, evaluated site-held-out with proper scoring rules plus coverage, was not found in 2025-26. The closest prior work to cite and differentiate from is papers 2, 5, 3/4, 6 and 9.

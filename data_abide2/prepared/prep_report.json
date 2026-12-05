@@ -1,0 +1,207 @@
+{
+ "n": 1114,
+ "seed": 20261205,
+ "alpha": 0.05,
+ "absent_columns": [
+  "WISC_IV_VCI",
+  "WISC_IV_PRI",
+  "WISC_IV_WMI",
+  "WISC_IV_PSI",
+  "WISC_IV_SIM_SCALED",
+  "WISC_IV_VOCAB_SCALED",
+  "WISC_IV_INFO_SCALED",
+  "WISC_IV_BLK_DSN_SCALED",
+  "WISC_IV_PIC_CON_SCALED",
+  "WISC_IV_MATRIX_SCALED",
+  "WISC_IV_DIGIT_SPAN_SCALED",
+  "WISC_IV_LET_NUM_SCALED",
+  "WISC_IV_CODING_SCALED",
+  "WISC_IV_SYM_SCALED",
+  "qc_rater_1",
+  "qc_anat_rater_2",
+  "qc_func_rater_2",
+  "qc_anat_rater_3",
+  "qc_func_rater_3"
+ ],
+ "test_type_columns_emptied": [
+  "FIQ_TEST_TYPE",
+  "VIQ_TEST_TYPE",
+  "PIQ_TEST_TYPE"
+ ],
+ "qc_emptied": [
+  "anat_efc",
+  "anat_fber",
+  "func_fber",
+  "func_quality"
+ ],
+ "qc_row_used": {
+  "ANAT_QC_ROW": {
+   "session_1/anat_1": 1043,
+   "NaN": 70,
+   "session_2/anat_1": 1
+  },
+  "FUNC_QC_ROW": {
+   "session_1/rest_1": 1037,
+   "NaN": 71,
+   "session_2/rest_1": 6
+  }
+ },
+ "single_group_sites": [
+  "KUL_3",
+  "NYU_2"
+ ],
+ "cells_tested": 36,
+ "cells_blanked": [
+  {
+   "site": "IP_1",
+   "column": "VIQ",
+   "missing_asd": 5,
+   "missing_tc": 32,
+   "n_asd": 22,
+   "n_tc": 34,
+   "p": 3.537834087723924e-08,
+   "exclusive_k2": false,
+   "q": 1.2736202715806126e-06,
+   "blank": true
+  },
+  {
+   "site": "IP_1",
+   "column": "FIQ",
+   "missing_asd": 5,
+   "missing_tc": 26,
+   "n_asd": 22,
+   "n_tc": 34,
+   "p": 0.0001055961880215637,
+   "exclusive_k2": false,
+   "q": 0.0015951809707901575,
+   "blank": true
+  },
+  {
+   "site": "GU_1",
+   "column": "PIQ",
+   "missing_asd": 14,
+   "missing_tc": 1,
+   "n_asd": 51,
+   "n_tc": 55,
+   "p": 0.00013293174756584647,
+   "exclusive_k2": false,
+   "q": 0.0015951809707901575,
+   "blank": true
+  }
+ ],
+ "values_emptied": {
+  "FIQ": 25,
+  "VIQ": 19,
+  "PIQ": 91
+ },
+ "check": {
+  "inputs": {
+   "row_order_auc": 0.515694404434763,
+   "all_sites": {
+    "flags_auc": 0.6114052946564688,
+    "within_obs": 0.5479604622024223,
+    "within_null": 0.522714487911272,
+    "within_p": 0.000999000999000999,
+    "n_flags": 19
+   },
+   "two_group_sites": {
+    "flags_auc": 0.5757110253867848,
+    "within_obs": 0.5479604622024223,
+    "within_null": 0.522714487911272,
+    "within_p": 0.000999000999000999,
+    "n_flags": 19
+   },
+   "flagged_sites": {
+    "GU_1": {
+     "obs": 0.6304812834224599,
+     "null": 0.534691265597148,
+     "p": 0.000999000999000999
+    },
+    "IP_1": {
+     "obs": 0.8656417112299465,
+     "null": 0.6124144385026739,
+     "p": 0.000999000999000999
+    }
+   },
+   "cells_q_below_alpha": 3,
+   "outside_abide1_range": {
+    "AGE_AT_SCAN": 27,
+    "HANDEDNESS_SCORES": 0,
+    "FIQ": 4,
+    "VIQ": 0,
+    "PIQ": 0,
+    "BMI": 0,
+    "anat_cnr": 0,
+    "anat_fwhm": 16,
+    "anat_qi1": 111,
+    "anat_snr": 0,
+    "func_efc": 13,
+    "func_fwhm": 6,
+    "func_dvars": 9,
+    "func_outlier": 6,
+    "func_mean_fd": 9,
+    "func_num_fd": 1,
+    "func_perc_fd": 0,
+    "func_gsr": 2
+   }
+  },
+  "cellblank": {
+   "row_order_auc": 0.515694404434763,
+   "all_sites": {
+    "flags_auc": 0.5880495307268959,
+    "within_obs": 0.5206738131699847,
+    "within_null": 0.5173642860457562,
+    "within_p": 0.12387612387612387,
+    "n_flags": 19
+   },
+   "two_group_sites": {
+    "flags_auc": 0.5449576243585753,
+    "within_obs": 0.5206738131699847,
+    "within_null": 0.5173642860457562,
+    "within_p": 0.12387612387612387,
+    "n_flags": 19
+   },
+   "flagged_sites": {
+    "GU_1": {
+     "obs": 0.5007130124777184,
+     "null": 0.5097882352941178,
+     "p": 1.0
+    },
+    "IP_1": {
+     "obs": 0.5661764705882353,
+     "null": 0.5531270053475936,
+     "p": 0.4025974025974026
+    }
+   },
+   "cells_q_below_alpha": 0,
+   "outside_abide1_range": {
+    "AGE_AT_SCAN": 27,
+    "HANDEDNESS_SCORES": 0,
+    "FIQ": 4,
+    "VIQ": 0,
+    "PIQ": 0,
+    "BMI": 0,
+    "anat_cnr": 0,
+    "anat_fwhm": 16,
+    "anat_qi1": 111,
+    "anat_snr": 0,
+    "func_efc": 13,
+    "func_fwhm": 6,
+    "func_dvars": 9,
+    "func_outlier": 6,
+    "func_mean_fd": 9,
+    "func_num_fd": 1,
+    "func_perc_fd": 0,
+    "func_gsr": 2
+   }
+  }
+ },
+ "sha256": {
+  "abide2_inputs.csv": "92d673dc33f5b6c2df7c6f0196539aa4a112fe954fa391e84bb8c1b4be6798ab",
+  "abide2_inputs_cellblank.csv": "06c72a503d557261e8167e8f4e1ef7ff27b6d7b02d83fda1ecbe8f44f6fbfefc",
+  "abide2_keys.csv": "1f44286e53e0f66a4b495413605f5639fb077e6131070a10c32459806e22cb90",
+  "abide2_labels.csv": "286da91da9b92ec0023352de0ce837cb66659009821c170c8ed7a6fb0430e3cc",
+  "cells_tested.csv": "12b82f9d64c6eea816c32dd094ebe2432fddbcd4e75a2b45678e3d033e1f8e99",
+  "qc_scale_check.csv": "f8ca6fecf64c14479eecf9dbf5845a08d603127235028b5b13f713b61d2d92fa"
+ }
+}

@@ -231,7 +231,7 @@ def fit_record(cells, y, known, record, seed, hp, epochs, every):
     return model, (np.stack(out) if record is not None else None)
 
 
-def run_config_cv(cells, y, tr, va, seed, hp, k=5):
+def run_config_cv(cells, y, tr, va, seed, hp, k=5, return_model=False):
     """Epoch count chosen by 5-fold CV AUROC inside the training split (smoothed over 3 evaluations);
     the OOF predictions are the held-out folds at that epoch; the final model is trained on the whole
     training split for that many epochs and scored on validation once."""
@@ -248,6 +248,8 @@ def run_config_cv(cells, y, tr, va, seed, hp, k=5):
         oof[b] = P[i]
     ep = (i + 1) * every
     model, _ = fit_record(cells, y, tr, None, seed, hp, ep, every)
+    if return_model:  # save_models_stage3plus.py
+        return predict(model, cells, tr, va), oof, ep, model
     return predict(model, cells, tr, va), oof, ep
 
 

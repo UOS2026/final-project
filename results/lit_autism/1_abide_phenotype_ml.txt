@@ -1,0 +1,149 @@
+LITERATURE SEARCH REPORT - phenotype-only / non-imaging ASD classification on ABIDE and its methodological critiques
+(search date 2026-12-05; web search + page reading only)
+
+Process notes
+- [R] = I read the full text (for long pages the fetch tool read the first ~100k characters, i.e. abstract, methods, results; where the tail was cut I say "partial"). [A] = abstract / landing page only.
+- The shared web-search budget ran out after about 35 queries, so the last planned query was not run (see Gaps).
+- One side effect to know about: fetching the arXiv PDF of GKD (2104.03597) made the fetch tool auto-save a copy at C:\Users\UOS\.claude\projects\C--Users-UOS-school-AILab\04fb8a4f-2052-4ca6-8c08-54c80a99a478\tool-results\webfetch-1796463794498-4yxaf8.pdf. I did not open it and used HTML pages after that. Delete it if the no-download rule matters.
+- Already-known papers that kept coming up and are NOT reported again: Parikh 2019, Nebel 2022, Serra 2023, Plitt 2015, Stephens 2023 (OTGCN), Mueller 2024, Ghorbani 2021. I assumed "Ghorbani 2021" is GKD (arXiv 2104.03597). If the team's Ghorbani 2021 is a different paper, GKD is worth adding: it says it discards "the phenotypic features that are only available for ASD patients, to prevent label leakage", and shows Parisot and EV-GCN falling from about 0.70 to 0.60-0.63 accuracy when the population graph is not available at inference.
+
+Headline for the team
+Three independent sources put a non-imaging baseline on ABIDE at about 0.60-0.65: Dvornek 2018 (60.4% accuracy), the known Parikh 2019 (AUC 0.646), and Akar 2026 (confound-only AUC 0.63, which beat their imaging model). The team's 0.66-0.68 is at or slightly above that ceiling. I found no paper that documents IQ-test-type or IQ-missingness leakage in ABIDE; one 2025 paper actually feeds exactly those fields into the model and reports the gain as a positive result (paper 3).
+
+=== MAIN PAPERS (most relevant first) ===
+
+1. Dvornek NC, Ventola P, Duncan JS. 2018. Proc IEEE ISBI, pp. 725-728. "Combining phenotypic and resting-state fMRI data for autism classification with recurrent neural networks."
+- Opened: DOI 10.1109/isbi.2018.8363676, full text of PMC6166875 via https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC6166875/unicode
+- [R]
+- Findings: ABIDE I, 1,100 subjects (529 ASD, 571 controls), 17 sites, 10-fold CV stratified by site. A phenotype-only model (age, sex, handedness, full IQ, eye status) reached 60.4% subject accuracy (SD 3.6), 8.5 points over chance. rsfMRI-only was 67.9%, the best combined model 70.1%. Site was deliberately not used as an input "so that the model would be applicable to new data from other locations".
+- Relevance: A direct phenotype-only ABIDE I number with site excluded; it also shows phenotype adds only about 2 points on top of fMRI.
+
+2. Akar B, Elik Ç, Altıntaş T. 2026 (posted 2 Nov 2026). bioRxiv preprint, not peer reviewed. "How Well Does Structural MRI Classify Autism? A Leakage-Free, Site-Aware and Externally Validated Machine-Learning Evaluation in Two ABIDE Cohorts."
+- Opened: https://sciety.org/articles/activity/10.64898/2026.10.31.763319 (DOI 10.64898/2026.10.31.763319). The bioRxiv full text returned 403.
+- [A]
+- Findings: Trained on ABIDE II (804 participants, 341 ASD, 12 sites), external test on ABIDE I (917, 20 sites); all confound regression and scaling fitted inside training folds; nested 10-fold CV, leave-one-site-out, permutation tests. Best imaging model AUC 0.60 [0.56, 0.64]; the confound-only baseline (age, sex, brain volume, site) reached AUC 0.63, higher than imaging. Pooled leave-one-site-out AUCs were 0.54-0.61, external ABIDE I AUCs 0.52-0.58, and 300 random 80/20 splits gave test AUCs from 0.21 to 0.90.
+- Relevance: The closest existing template for the team's framing: a covariate-only baseline at 0.63, leave-site-out and cross-cohort numbers, and evidence that a single split is unreliable.
+
+3. Liao Q, Cai W, Sun H, Liu D, Chen D, Yao D, Guo D. 2025 (arXiv v2, 15 Oct 2025; venue unconfirmed). "A Brain-to-Population Graph Learning Framework for Diagnosing Brain Disorders."
+- Opened: https://arxiv.org/html/2506.16096
+- [R] (partial: first ~100k characters)
+- Findings: ABIDE I, 850 participants (396 ASD, 454 controls), 20 sites, 5x10-fold CV. Phenotype ablation in the population graph: none 77.1% accuracy / 76.7% AUC; site 77.3 / 77.1; site+age+gender 77.8 / 77.9; site+IQ 82.1 / 81.9; all 83.4 / 83.0. "IQ" here is FIQ, VIQ, PIQ plus the IQ test type, with the 22% missing values imputed by the mean for each test type; the paper does not say whether imputation was fitted on training folds, does not say how test nodes are handled, and never discusses IQ as a label proxy.
+- Relevance: A published model whose roughly 5-point gain comes from exactly the fields the team identified as measurement-process leakage, so it is a concrete example to cite and critique.
+
+4. Spisak T. 2022. GigaScience 11, giac082. "Statistical quantification of confounding bias in predictive modelling."
+- Opened: https://arxiv.org/abs/2111.00814 and full text at https://ar5iv.labs.arxiv.org/html/2111.00814
+- [R]
+- Findings: ABIDE, 866 participants (402 ASD, 464 controls), logistic regression on functional connectivity, nested 10-fold CV, raw AUC 0.71. The partial confounder test found significant acquisition-centre and head-motion bias in the raw model (both p<0.0001; predictions explained by site R2 0.169, by motion R2 0.111). Regression and ComBat reduced but did not remove site bias (partial test p=0.04 and p=0.009), and regressing out motion backfired (predictive R2 fell to 0.02 with strong inverse motion dependence). Some text and table values disagree slightly in the paper.
+- Relevance: Gives a ready statistical test (the mlconfound package) for showing how much of a phenotype model's prediction is explained by site or motion beyond the diagnosis.
+
+5. Ferrari E, Retico A, Bacciu D. 2020. Artificial Intelligence in Medicine (DOI 10.1016/j.artmed.2020.101804 as listed in search results; volume unconfirmed). "Measuring the effects of confounders in medical supervised classification problems: the Confounding Index (CI)."
+- Opened: https://ar5iv.labs.arxiv.org/html/1905.08871 (arXiv:1905.08871)
+- [R] (partial tail cut)
+- Findings: Structural MRI features from 2,226 ABIDE I+II subjects, logistic regression. Confounding Index (0 to 1): site 0.54, sex 0.43, handedness 0.01; an 11-year age difference exceeds 0.6; FIQ is "almost non-confounding" up to about 15 points and grows beyond that. Only 142 ASD females exist in all of ABIDE, which limits matching.
+- Relevance: Quantifies which of the team's own input variables act as confounds in ABIDE (site and sex strong, handedness negligible), for imaging features rather than tabular ones.
+
+6. Dong Y, Batalle D, Deprez M. 2025. Human Brain Mapping 46(5): e70190. "A Framework for Comparison and Interpretation of Machine Learning Classifiers to Predict Autism on the ABIDE Dataset."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC11912182/ (DOI 10.1002/hbm.70190)
+- [R] (partial tail cut)
+- Findings: ABIDE I, 870 participants (403 autistic, 467 controls); SVM, FCN, AE-FCN, GCN, EV-GCN under one 5-fold pipeline with separate validation and test folds. Test accuracy was 58-72% with no significant difference between models (p>0.05); best was a GCN ensemble at 72.2% / AUC 0.774. The authors "resolved an information leakage issue in the EV-GCN model" (not described), found no benefit from graph variables beyond site, no significant gain from adding age/FIQ as features, and note population-graph models cannot be applied to a new site.
+- Relevance: Peer-reviewed evidence that published ABIDE accuracy differences come from inclusion criteria and evaluation pipelines, not architectures, and that phenotypic side information adds little under clean evaluation.
+
+7. Lanka P, Rangaprakash D, Dretsch MN, Katz JS, Denney TS Jr, Deshpande G. 2020. Brain Imaging and Behavior 14(6): 2378-2416. "Supervised machine learning for diagnostic classification from large-scale neuroimaging datasets."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC7198352/ (DOI 10.1007/s11682-019-00191-8)
+- [R] (partial: first third)
+- Findings: ABIDE, 988 subjects, 15 sites, 18 classifiers. Best hold-out accuracy was 70.7% when the hold-out matched training in age and site, 66.8% when the hold-out was a different age range (train 7-21, test 22-58), and 65.8% when three sites (Yale, KKI, UCLA) were held out. Authors: "overfitting can be a huge problem in heterogeneous datasets, especially with fewer samples"; ABIDE CV accuracies appear only in figures.
+- Relevance: Sets the expected size of the drop (about 4-5 points) when moving from a matched hold-out to unseen sites or ages.
+
+8. Benkarim O, Paquola C, Park B, et al. 2022. PLoS Biology 20(4): e3001627. "Population heterogeneity in clinical cohorts affects the predictive accuracy of brain imaging."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC9094526/ (DOI 10.1371/journal.pbio.3001627)
+- [R] (partial: methods and results)
+- Findings: ABIDE (297 participants, 4 sites) and HBN; a propensity score built from age, sex and site measures how far test subjects are from training subjects. In ABIDE, out-of-distribution AUC fell as diversity rose (r = -0.671); regression deconfounding (r = -0.539) and ComBat (r = -0.599) did not remove the effect. The HBN coefficient signs are inconsistent in the text I read.
+- Relevance: Supports a generalization analysis that scores test subjects by phenotypic distance from the training set, using the same variables the team has.
+
+9. Katuwal GJ, Baum SA, Cahill ND, Michael AM. 2016. PLoS ONE 11(4): e0153331. "Divide and Conquer: Sub-Grouping of ASD Improves ASD Detection Based on Brain Morphometry."
+- Opened: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0153331
+- [R]
+- Findings: 734 ABIDE males (361 ASD, 373 controls), random forest, 10-fold CV. Morphometry alone gave AUC 0.61; adding age gave 0.62, adding verbal IQ 0.66, adding both 0.68; adding one-hot site gave no improvement. VIQ and age alone were not reported.
+- Relevance: Shows verbal IQ is the single most informative non-imaging variable and that a morphometry+VIQ+age model lands at the same 0.68 the team reaches without imaging.
+
+10. Vabalas A, Gowen E, Poliakoff E, Casson AJ. 2019. PLoS ONE 14(11): e0224365. "Machine learning algorithm validation with a limited sample size."
+- Opened: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0224365
+- [R]
+- Findings: In a survey of 55 autism ML studies (median 80 subjects), reported accuracy fell with sample size, r(53) = -0.70 on a log scale, explaining 49% of variance. Simulations on pure noise showed K-fold CV with pooled feature selection stays biased even at N=1000, while nested CV and train/test splits are unbiased; pooled feature selection causes far more bias than pooled hyperparameter tuning.
+- Relevance: The standard citation for "smaller ASD studies report higher accuracy" and for why the team's nested, validation-only selection is the correct protocol.
+
+11. Santana CP, de Carvalho EA, Rodrigues ID, Bastos GS, de Souza AD, de Brito LL. 2022. Scientific Reports 12: 6030. "rs-fMRI and machine learning for ASD diagnosis: a systematic review and meta-analysis."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC9001715/ (DOI 10.1038/s41598-022-09821-6)
+- [R] (partial tail cut)
+- Findings: 93 studies reviewed, 55 meta-analysed (132 samples): pooled sensitivity 73.8%, specificity 74.8%, AUC 0.803. Sample size significantly predicted lower sensitivity (p=0.004) and specificity (p<0.001); about 85% of studies and 93% of samples used ABIDE; no study was low risk of bias for patient selection. Only three meta-analysed studies combined fMRI with phenotypic data, too few to analyse.
+- Relevance: Confirms that the field's headline numbers shrink with sample size and that phenotypic inputs are barely studied on their own.
+- Companion meta-analysis, also read: Schielen SJC, Pilmeyer J, Aldenkamp AP, Zinger S. 2024. Translational Psychiatry 14: 318. "The diagnosis of ASD with MRI: a systematic review and meta-analysis." https://pmc.ncbi.nlm.nih.gov/articles/PMC11297045/ [R, partial]. 134 studies / 159 experiments: sensitivity 76.0%, specificity 75.7%, AUC 0.823; 88.1% used ABIDE; Deeks' test showed smaller studies have higher accuracy; single-site studies score higher (79.1% / 80.0%); most studies unclear risk of bias. The term "data leakage" is not used.
+
+12. Zhang-James Y, Buitelaar JK, ENIGMA-ASD Working Group, van Rooij D, Faraone SV. 2021. JCPP Advances 1(3): e12042. "Ensemble classification of autism spectrum disorder using structural magnetic resonance imaging features."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC10242907/ (DOI 10.1002/jcv2.12042)
+- [R]
+- Findings: ENIGMA structural MRI, 3,671 subjects (1,833 ASD, 1,838 controls) from 56 sites, 70/15/15 split. Best hold-out AUC was 0.624 (95% CI 0.57-0.68); children 0.66, adults 0.52; between-site heterogeneity I2 about 70%; learning curves converged at about 2,500 training examples. No covariate-only baseline was reported.
+- Relevance: With the largest sample available, imaging lands at an AUC of 0.62, below the team's phenotype-only result, which supports the "information-limited" reading.
+
+=== ALSO OPENED (lower priority, one line each) ===
+- Kassraian-Fard P, Matthis C, Balsters JH, Maathuis MH, Wenderoth N. 2016. Front Psychiatry 7:177. "Promises, Pitfalls, and Basic Guidelines for Applying Machine Learning Classifiers to Psychiatric Imaging Data, with Autism as an Example." https://pmc.ncbi.nlm.nih.gov/articles/PMC5133050/ [R, partial]. 154 matched ABIDE males: 58-63% under nested CV, 68% with within-site z-scoring; leaked feature selection gave 91% on random labels; warns that unmatched IQ, age or motion lets a classifier separate groups on those variables.
+- Khosla M, Jamison K, Kuceyeski A, Sabuncu MR. 2018. arXiv:1806.04209 (venue unconfirmed). "3D Convolutional Neural Networks for Classification of Functional Connectomes." https://ar5iv.labs.arxiv.org/html/1806.04209 [R]. Train ABIDE I (774), test ABIDE II (393; 163 ASD, 230 controls): 3D-CNN ensemble 73.3% CV to 71.7% test (AUC 75.8%), L1-SVC 70.1% to 64.2%. The ABIDE II test sites also took part in ABIDE I, so this is not an unseen-site test.
+- Mellema CJ, Nguyen KP, Treacher A, Montillo A. 2022. Sci Rep 12:3057. "Reproducible neuroimaging features for diagnosis of autism spectrum disorder with machine learning." https://pmc.ncbi.nlm.nih.gov/articles/PMC8866395/ [R]. Trained on IMPAC (915): internal AUROC 80.4%, ABIDE I 86.0% (n=1,045), ABIDE II 79.2% (n=761); site and sex were model covariates. Caution (my own, not from the page): external scoring above internal is unusual, and the page does not say whether IMPAC overlaps ABIDE; check before citing as external validation.
+- Itahashi T, Yamashita A, Takahara Y, et al. 2023. Research Square preprint, DOI 10.21203/rs.3.rs-2853362/v1 (a later Molecular Psychiatry version exists; not opened). "Generalizable neuromarker for autism spectrum disorder across imaging sites and developmental stages." https://pmc.ncbi.nlm.nih.gov/articles/PMC10246271/ [R, preprint]. Discovery on 730 Japanese adults AUC 0.84; ABIDE adults AUC 0.70 (accuracy 62%); argues leave-one-site-out inside one dataset is not sufficient evidence of generalizability.
+- Reiter MA, Jahedi A, Jac Fredo AR, Fishman I, Bailey B, Müller RA. 2021. Neural Computing and Applications 33(8): 3299-3310. "Performance of machine learning classification models of autism using resting-state fMRI is contingent on sample heterogeneity." DOI 10.1007/s00521-020-05193-y, via the Europe PMC record for PMID 34149191 [A]. Accuracy rose from 62.5% (all genders, all severities) to 73.75% (males, high severity) as the sample got more homogeneous.
+- Moon SJ, Hwang J, Kana R, Torous J, Kim JW. 2019. JMIR Mental Health 6(12): e14108. "Accuracy of Machine Learning Algorithms for the Diagnosis of Autism Spectrum Disorder: Systematic Review and Meta-Analysis of Brain MRI Studies." https://pmc.ncbi.nlm.nih.gov/articles/PMC6942187/ [R]. 43 studies; only one structural-MRI sample used external validation; more than half did not match for age or sex.
+- Rosenblatt M, Tejavibulya L, Jiang R, Noble S, Scheinost D. 2024. Nat Commun 15:1829. "Data leakage inflates prediction performance in connectome-based machine learning models." https://pmc.ncbi.nlm.nih.gov/articles/PMC10901797/ [R, partial]. Not autism or ABIDE. Leaky feature selection inflated r by up to about 0.5 and duplicated subjects by 0.06-0.29; leaky site correction was negligible and leaky covariate regression lowered performance; effects are more erratic in small samples.
+- Soliman K. 2026. arXiv:2604.12294, single-author preprint. "The IQ-Motion Confound in Multi-Site Autism fMRI May Be Inflated by Site-Correlated Measurement Uncertainty." https://arxiv.org/abs/2604.12294 [A]. ABIDE I phenotypic file, 935 subjects, 19 sites: the IQ-to-head-motion slope is 4.67 times smaller under errors-in-variables regression than OLS, and a pooled motion predictor has negative leave-site-out R2 at all 19 sites (overall -0.074).
+- Madani SH, Bibi N, Jeraj AR, Khan S, Zafar A, Qureshi R. 2026. arXiv:2603.02518. "Beyond Anatomy: Interpreting Graph-Based ASD Classification Across ABIDE Settings." https://arxiv.org/abs/2603.02518 [A]. A 95.0% graph-attention result came from one 60-subject site-stratified split; on 1,035 subjects the same family scored 58.26% against 69.37% for an SVM.
+- Mohammadpour Y, Shaeri P, Middel A. 2026. arXiv:2611.30050. "PsyDrift: Healthy-Reference Latent Diffusion for Anomaly Scoring in Autism Spectrum Disorder." https://arxiv.org/abs/2611.30050 [A]. ABIDE I leave-one-site-out AUROC 0.798 (1,102 subjects, 20 sites); frozen transfer to ABIDE II gave 0.69.
+- Kunda M, Zhou S, Gong G, Lu H. 2022. IEEE Trans Med Imaging 42(1): 55-65. "Improving multi-site autism classification via site-dependence minimization and second-order functional connectivity." https://eprints.whiterose.ac.uk/id/eprint/191961/ (DOI 10.1109/tmi.2022.3203899) [A]. Site dependence of features is statistically significant; 73% accuracy after minimizing it; validation scheme unconfirmed.
+- Bone D, Goodwin MS, Black MP, Lee CC, Audhkhasi K, Narayanan S. 2015. J Autism Dev Disord 45(5): 1121-1136. "Applying machine learning to facilitate autism diagnostics: pitfalls and promises." DOI 10.1007/s10803-014-2268-6, via the Europe PMC record for PMID 25294649 [A]. Failed to reproduce Wall et al.'s behavioural-instrument classifiers on larger, more balanced data; not ABIDE.
+
+=== GAPS ===
+Searched for and did NOT find:
+1. Any paper reporting that IQ test type, or whether IQ was measured, depends on diagnosis at some ABIDE sites and leaks the label. The only related hit goes the other way (Liao 2025 uses test type and per-test-type imputation as features). Search snippets (page not opened) indicate the original ABIDE I analysis imputed missing IQ within diagnostic group and site, which is consistent with the team's finding but is not a leakage analysis.
+2. Any formal informative-missingness or missing-not-at-random analysis of the ABIDE phenotypic file.
+3. Any phenotype-only classifier on ABIDE II, or a phenotype-only train-ABIDE-I / test-ABIDE-II result. The cross-cohort numbers found are all imaging-based (Akar 2026, Khosla 2018, PsyDrift 2026).
+4. Any modern tabular-model study (XGBoost, TabPFN) on ABIDE phenotypic variables alone. Hits were on questionnaire data or on connectivity features.
+5. A paper dedicated to transductive leakage in ABIDE population graphs beyond the team's known list (Mueller 2024, Ghorbani 2021). New evidence is indirect: Dong 2025's undisclosed EV-GCN leakage fix and Liao 2025's unstated handling of test nodes.
+6. A classifier predicting ABIDE diagnosis from site, sex and head motion alone. Closest are Akar 2026's confound-only baseline (age, sex, brain volume, site; AUC 0.63) and Spisak 2022's bias tests.
+7. A measured accuracy drop from fitting ComBat inside training folds versus on all data, beyond the known Serra 2023.
+
+Found in search results but NOT opened (so not reported as papers):
+- A 2026 MDPI Diagnostics paper (16(10):1478) on ABIDE II quality metrics; snippet says ASD has higher head motion at 12 of 14 sites and simulated QC excludes up to 31% of ASD vs 18% of controls. Page returned 403.
+- Neuroinformatics 2023 (DOI 10.1007/s12021-023-09639-1) on confounds in ABIDE functional-connectivity classification. Springer redirected to a login page.
+- Ferrari et al. 2020, "Dealing with confounders and outliers in classification medical studies: the Autism Spectrum Disorders case study" (DOI 10.1016/j.artmed.2020.101926), and Ingalhalikar et al. 2021 (IEEE TBME, ComBat on ABIDE).
+- medRxiv and bioRxiv full texts returned 403; several PMC and PubMed pages intermittently returned a browser check, so Dvornek, Reiter and Bone were read through NCBI / Europe PMC API records instead.
+
+Queries tried (all standard web search):
+- ABIDE phenotypic data only classification autism machine learning accuracy age sex IQ without imaging
+- autism classification neuroimaging machine learning meta-analysis accuracy decreases with sample size bias
+- ABIDE I train ABIDE II test external validation autism classification generalization drop cross-site
+- data leakage autism classification ABIDE graph neural network transductive population graph inflated accuracy
+- ENIGMA autism structural MRI machine learning classification hold-out AUC 0.62 JCPP Advances small sample inflated
+- Dvornek "Combining phenotypic and resting-state fMRI data for autism classification with recurrent neural networks" phenotypic only accuracy
+- medRxiv 2024 reproducibility ABIDE autism classification GCN ensemble functional structural AUC 0.78 test set
+- Rosenblatt data leakage inflates prediction performance connectome-based machine learning Nature Communications 2024
+- ABIDE site harmonization ComBat autism classification leakage "site" confound machine learning accuracy drops leave-one-site-out
+- Lanka "Supervised machine learning for diagnostic classification from large-scale neuroimaging datasets" ABIDE leave-site-out accuracy hold-out
+- population graph GCN ABIDE ablation "phenotypic" only MLP baseline accuracy autism "non-imaging" features alone site sex age classification
+- autism machine learning "shortcut" OR "confound" head motion site sex classifier ABIDE predicts diagnosis from confounds alone baseline
+- Ferrari "Dealing with confounders and outliers in classification medical studies: The Autism Spectrum Disorders case study" ABIDE site confound
+- ABIDE phenotypic file "IQ test" type OR "FIQ_TEST_TYPE" missing values diagnosis leakage machine learning autism tabular
+- Benkarim "Population heterogeneity in clinical cohorts affects the predictive accuracy of brain imaging" ABIDE autism PLoS Biology
+- Vabalas "Machine learning algorithm validation with a limited sample size" autism PLoS ONE nested cross-validation bias
+- autism classification trained on ABIDE I tested on ABIDE II independent accuracy AUC "ABIDE II" external test functional connectivity deep learning generalization 2022 2023 2024
+- inductive vs transductive population graph GCN ABIDE test nodes in graph leakage evaluation critique "transductive" autism accuracy overestimated
+- ABIDE classification using phenotypic features ADOS ADI-R scores included label leakage near-perfect accuracy autism machine learning critique
+- Dong Batalle Deprez "Reproducible comparison and interpretation of machine learning classifiers to predict autism on the ABIDE multimodal dataset" published journal 2025
+- Kunda "site-dependence minimization" ABIDE multi-site autism classification second-order functional connectivity leave-one-site-out accuracy
+- Katuwal "Divide and conquer" sub-grouping ASD improves detection brain morphometry verbal IQ age AUC ABIDE
+- Reiter "Performance of machine learning classification models of autism using resting-state fMRI is contingent on sample heterogeneity"
+- ABIDE phenotypic tabular only XGBoost OR TabPFN OR "random forest" autism classification FIQ VIQ PIQ handedness 2024 2025 2026 "phenotypic" no imaging AUC
+- population graph neural network ABIDE evaluation flaw test labels leakage "edge" construction phenotypic site sex re-evaluation simple baselines match 2025
+- Ferrari Retico Bacciu "Confounding Index" measuring effects of confounders medical supervised classification ABIDE age sex FIQ handedness site arXiv
+- autism classifier ABIDE matching IQ age sex motion reduces accuracy "IQ" group difference confound classifier learns IQ not autism machine learning
+- "ABIDE" "missing" IQ "informative missingness" OR "missing not at random" OR "missingness indicator" autism diagnosis phenotypic site-dependent
+- ABIDE II head motion ASD higher framewise displacement site-driven quality metrics 2025 analysis classification confound
+- critical review 2025 autism MRI machine learning generalizability ABIDE overestimated accuracy leakage site "leave-one-site-out" benchmark realistic performance
+- NOT RUN (budget exhausted): ABIDE acquisition site predicts diagnosis ASD proportion per site shortcut "site" one-hot feature classifier autism inflated accuracy phenotypic graph edges same site

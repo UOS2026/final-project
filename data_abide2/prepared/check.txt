@@ -1,0 +1,53 @@
+ABIDE II prepared: 1114 subjects, 19 sites, row shuffle seed 20261205
+columns not in ABIDE II (left empty): 19 ['WISC_IV_VCI', 'WISC_IV_PRI', 'WISC_IV_WMI', 'WISC_IV_PSI', 'WISC_IV_SIM_SCALED', 'WISC_IV_VOCAB_SCALED', 'WISC_IV_INFO_SCALED', 'WISC_IV_BLK_DSN_SCALED', 'WISC_IV_PIC_CON_SCALED', 'WISC_IV_MATRIX_SCALED', 'WISC_IV_DIGIT_SPAN_SCALED', 'WISC_IV_LET_NUM_SCALED', 'WISC_IV_CODING_SCALED', 'WISC_IV_SYM_SCALED', 'qc_rater_1', 'qc_anat_rater_2', 'qc_func_rater_2', 'qc_anat_rater_3', 'qc_func_rater_3']
+IQ test-type columns left empty: ['FIQ_TEST_TYPE', 'VIQ_TEST_TYPE', 'PIQ_TEST_TYPE']
+QC measures left empty (scale differs from ABIDE I): ['anat_efc', 'anat_fber', 'func_fber', 'func_quality']
+      column  a1_q05  a1_median   a1_q95   a2_q05  a2_median    a2_q95  median_ratio  a2_inside_a1_90  same_scale
+    anat_cnr  4.8058    10.9666  21.9259   3.7427     7.4118   11.6936        0.6758           0.8774        True
+    anat_efc  0.4083     1.6751  14.7505   0.3443     0.4294    0.5486        0.2564           0.6561       False
+   anat_fber -0.0037    10.3417 340.7689 142.5315   844.2694 2281.6786       81.6371           0.1446       False
+   anat_fwhm  2.7150     3.4012   4.9529   2.6145     3.1488    4.8396        0.9258           0.8362        True
+    anat_qi1  0.0037     0.0609   0.1816   0.0427     0.1031    0.3021        1.6924           0.7644        True
+    anat_snr  7.8101    15.6018  49.8789   9.4749    15.2793   24.0333        0.9793           0.9923        True
+    func_efc  0.3924     0.5173   0.5943   0.3620     0.4415    0.5858        0.8534           0.7248        True
+   func_fber 51.4001    87.6813 186.3195  12.0881    31.8656   56.8274        0.3634           0.0729       False
+   func_fwhm  1.7404     2.0041   2.7846   1.6880     2.1314    3.0668        1.0635           0.7574        True
+  func_dvars  0.9452     1.0807   1.3238   0.9167     1.1226    1.3713        1.0387           0.8380        True
+func_outlier  0.0004     0.0034   0.0184   0.0007     0.0036    0.0292        1.0355           0.8734        True
+func_quality  0.0030     0.0100   0.0303   0.0008     0.0506    0.1831        5.0415           0.3097       False
+func_mean_fd  0.0301     0.0832   0.3914   0.0348     0.0907    0.4573        1.0903           0.9099        True
+ func_num_fd  0.0000     9.0000 123.4000   0.0000    10.0000   92.0000        1.1111           0.9789        True
+func_perc_fd  0.0000     4.9724  56.2502   0.0000     5.8140   52.1751        1.1693           0.9607        True
+    func_gsr -0.0070     0.0311   0.0611  -0.0048     0.0170    0.0684        0.5453           0.9012        True
+QC row used per subject: {'ANAT_QC_ROW': {'session_1/anat_1': 1043, nan: 70, 'session_2/anat_1': 1}, 'FUNC_QC_ROW': {'session_1/rest_1': 1037, nan: 71, 'session_2/rest_1': 6}}
+
+single-group sites: ['KUL_3', 'NYU_2']
+site x column missingness tests: 36; q < 0.05: 3; exclusive by the leakfree.py rule (K = 2): 1
+  site              column  missing_asd  missing_tc  n_asd  n_tc            p  exclusive_k2        q  blank
+  IP_1                 VIQ            5          32     22    34 3.537834e-08         False 0.000001   True
+  IP_1                 FIQ            5          26     22    34 1.055962e-04         False 0.001595   True
+  GU_1                 PIQ           14           1     51    55 1.329317e-04         False 0.001595   True
+ NYU_1 HANDEDNESS_CATEGORY           11           1     48    30 2.375219e-02         False 0.171016  False
+ NYU_1   HANDEDNESS_SCORES           11           1     48    30 2.375219e-02         False 0.171016  False
+UCLA_1                 FIQ            0           2     16    16 4.838710e-01          True 1.000000  False
+values emptied in abide2_inputs_cellblank.csv: {'FIQ': 25, 'VIQ': 19, 'PIQ': 91}
+
+[inputs] 1114 rows, 49 input columns, same names and order as abide.csv
+  categorical values are all ABIDE I values; no ABIDE II site code equals an ABIDE I site code
+  numeric values outside the ABIDE I min-max range: {'AGE_AT_SCAN': 27, 'FIQ': 4, 'anat_fwhm': 16, 'anat_qi1': 111, 'func_efc': 13, 'func_fwhm': 6, 'func_dvars': 9, 'func_outlier': 6, 'func_mean_fd': 9, 'func_num_fd': 1, 'func_gsr': 2}
+  row order alone: AUROC 0.516
+  missing flags alone (19 flags): AUROC 0.611 all sites, 0.576 two-group sites
+  missing pattern inside sites: 0.548 vs permutation null 0.523 (p 0.001)
+    GU_1: 0.630 vs 0.535 (p 0.001)
+    IP_1: 0.866 vs 0.612 (p 0.001)
+  site x column missingness tests: 36, q < 0.05: 3, smallest p 3.5e-08
+
+[cellblank] 1114 rows, 49 input columns, same names and order as abide.csv
+  categorical values are all ABIDE I values; no ABIDE II site code equals an ABIDE I site code
+  numeric values outside the ABIDE I min-max range: {'AGE_AT_SCAN': 27, 'FIQ': 4, 'anat_fwhm': 16, 'anat_qi1': 111, 'func_efc': 13, 'func_fwhm': 6, 'func_dvars': 9, 'func_outlier': 6, 'func_mean_fd': 9, 'func_num_fd': 1, 'func_gsr': 2}
+  row order alone: AUROC 0.516
+  missing flags alone (19 flags): AUROC 0.588 all sites, 0.545 two-group sites
+  missing pattern inside sites: 0.521 vs permutation null 0.517 (p 0.124)
+    GU_1: 0.501 vs 0.510 (p 1.000)
+    IP_1: 0.566 vs 0.553 (p 0.403)
+  site x column missingness tests: 33, q < 0.05: 0, smallest p 0.024

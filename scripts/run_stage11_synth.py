@@ -98,26 +98,32 @@ def gen_ddpm(X, y, n, seed):
 
 
 # ----------------------------------------------------------------------------- students with sample weights
+def _expose(fn, est, sc=None):
+    """Attach the fitted estimator (and scaler) to the predict function, for save_models_stage3plus.py."""
+    fn.est, fn.sc = est, sc
+    return fn
+
+
 def fit_student(model, Xtr, ytr, wtr, Xva, yva, seed, hp):
     if model == 'rf' or model == 'et':
         from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
         cls = RandomForestClassifier if model == 'rf' else ExtraTreesClassifier
         m = cls(n_estimators=hp['n'], min_samples_leaf=hp['leaf'], max_features=hp['mf'], random_state=seed, n_jobs=1)
         m.fit(Xtr, ytr, sample_weight=wtr)
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return _expose(lambda Z: m.predict_proba(Z)[:, 1], m)
     if model == 'lr':
         from sklearn.linear_model import LogisticRegression
         from sklearn.preprocessing import StandardScaler
         sc = StandardScaler().fit(Xtr)
         m = LogisticRegression(C=hp['C'], max_iter=5000).fit(sc.transform(Xtr), ytr, sample_weight=wtr)
-        return lambda Z: m.predict_proba(sc.transform(Z))[:, 1]
+        return _expose(lambda Z: m.predict_proba(sc.transform(Z))[:, 1], m, sc)
     if model == 'xgb':
         from xgboost import XGBClassifier
         m = XGBClassifier(n_estimators=2000, learning_rate=0.03, max_depth=hp['depth'], subsample=0.8,
                           colsample_bytree=0.6, min_child_weight=hp['mcw'], reg_lambda=1.0, eval_metric='logloss',
                           early_stopping_rounds=100, random_state=seed, n_jobs=1, tree_method='hist')
         m.fit(Xtr, ytr, sample_weight=wtr, eval_set=[(Xva, yva)], verbose=False)
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return _expose(lambda Z: m.predict_proba(Z)[:, 1], m)
     if model == 'lgbm':
         from lightgbm import LGBMClassifier, early_stopping
         m = LGBMClassifier(n_estimators=2000, learning_rate=0.03, num_leaves=hp['leaves'], min_child_samples=hp['mcs'],
@@ -125,14 +131,14 @@ def fit_student(model, Xtr, ytr, wtr, Xva, yva, seed, hp):
                            n_jobs=1, verbose=-1)
         m.fit(Xtr, ytr, sample_weight=wtr, eval_set=[(Xva, yva)], eval_metric='binary_logloss',
               callbacks=[early_stopping(100, verbose=False)])
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return _expose(lambda Z: m.predict_proba(Z)[:, 1], m)
     if model == 'cat':
         from catboost import CatBoostClassifier
         m = CatBoostClassifier(iterations=2000, learning_rate=hp['lr'], depth=hp['depth'], l2_leaf_reg=hp['l2'],
                                random_seed=seed, verbose=0, thread_count=1, allow_writing_files=False,
                                early_stopping_rounds=100)
         m.fit(Xtr, ytr, sample_weight=wtr, eval_set=(Xva, yva))
-        return lambda Z: m.predict_proba(Z)[:, 1]
+        return _expose(lambda Z: m.predict_proba(Z)[:, 1], m)
     raise ValueError(model)
 
 

@@ -1,0 +1,169 @@
+LITERATURE SEARCH REPORT - three-outcome / sequential ASD diagnosis (searched 2026-12-05)
+
+Read this first (process notes):
+- The shared web-search budget ran out after 24 queries; 4 planned queries were never run (listed under Gaps). Topic 4 is therefore the thinnest.
+- WebFetch was blocked on PMC, PubMed, Springer, Nature and JMIR, so pages were read in the in-app browser. JAMA Network full text was blocked by a bot check; those papers were read as PubMed abstracts.
+- Before the budget message, a few known titles were resolved through PubMed's own title lookup. After it, only direct URLs were opened.
+- One unintended file save: fetching the PSB 2026 PDF URL made the harness auto-save a binary copy to C:\Users\UOS\.claude\projects\C--Users-UOS-school-AILab\04fb8a4f-2052-4ca6-8c08-54c80a99a478\tool-results\webfetch-1796463593052-k0w588.pdf. I did not open it. One browser screenshot (.jpg) was also auto-saved in that folder. Nothing else was downloaded, no sign-in, no code run.
+- [R] = full text or substantial results read; [A] = abstract / landing page only.
+
+================ MAIN PAPERS (most relevant first) ================
+
+1. Megerian JT, Dey S, Melmed RD, et al. (2022). npj Digital Medicine 5:57. "Evaluation of an artificial intelligence-based medical device for diagnosis of autism spectrum disorder."
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC9072329/ (doi 10.1038/s41746-022-00598-6)
+- [R] (abstract, intro, results and tables; text cut off before the discussion)
+- Findings: Pivotal study of the FDA-authorized device (Cognoa / Canvas Dx) with three outputs: ASD positive / ASD negative / indeterminate. In 425 children aged 18-72 months (28.7% ASD), only 31.8% (135/425) got a determinate output and 68.2% (290/425) were indeterminate. On the determinate part: PPV 80.8%, NPV 98.3%, sensitivity 98.4%, specificity 78.9%. Without the abstention, sensitivity would fall to 51.6% and specificity to 18.5%. Abstention thresholds were tuned by cross-validation to hold FDA-agreed minimums (PPV > 65%, NPV > 85%). Of the indeterminate group, 91.0% had at least one neurodevelopmental condition and 20.0% were ASD.
+- Relevance: A regulator-accepted precedent for a rule-in / undetermined / rule-out classifier whose thresholds are set from target PPV and NPV, with a large undetermined band reported openly.
+
+2. Salomon C, Heinz K, Aronson-Ramos J, Wall DP (2025). Scientific Reports 15(1):29503. "An analysis of the real world performance of an artificial intelligence based autism diagnostic."
+- URL: https://pubmed.ncbi.nlm.nih.gov/40796609/ (doi 10.1038/s41598-025-15575-8)
+- [A]
+- Findings: First 254 real-world Canvas Dx prescriptions (54.7% ASD prevalence, mean age about 40 months). 63.0% received a determinate result; PPV 92.4% (CI 87.7-97.2), NPV 97.6% (CI 92.8-100); sensitivity 99.1% and specificity 81.6% on determinate results. The study also examined how decision-threshold settings affect performance (details not in abstract). Authors are Cognoa employees or founder.
+- Relevance: The determinate fraction and PPV move with prevalence and threshold settings, so a three-outcome model must report coverage alongside accuracy.
+
+3. Clarke N, Urchs S, Nguyen HD, Moreau C, Dansereau C, Tam A, Evans AC, Bellec L (2025). GigaScience 14:giaf091. "High-precision machine learning identifies a reproducible functional connectivity signature of autism spectrum diagnosis in a subset of individuals."
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC12406215/ (doi 10.1093/gigascience/giaf091)
+- [R] (abstract, intro, most of results; methods and discussion not read)
+- Findings: ABIDE I + II resting-state connectivity with transductive conformal prediction, predicting only for high-confidence individuals. In the independent replication sample the high-risk signature flagged 10 people from 6 sites, 9 with ASD: PPV 90%, specificity 99.5%, sensitivity 4.2% (discovery: PPV 83.4%, specificity 99%, sensitivity 5%). At 1.11% population prevalence this gives PPV 9.2%, a 7.8-fold risk increase. Conformal scores were not correlated with age or head motion. The authors state conformal prediction had, to their knowledge, not been applied to ASD before.
+- Relevance: The closest ML precedent on the team's own data family: confident rule-in for a small subset, abstention for everyone else, and no rule-out. Note it uses imaging features, not the phenotypic table.
+
+4. Wieckowski AT, de Marchena A, Algur Y, et al. (2021). Autism Research 14(9):1923-1934. "The first five minutes: Initial impressions during autism spectrum disorder diagnostic evaluations in young children."
+- URL: https://pubmed.ncbi.nlm.nih.gov/34021728/ (doi 10.1002/aur.2536)
+- [A]
+- Findings: 294 children aged 12-53 months; expert clinicians recorded an impression and confidence after 5 minutes. Impressions matched the final diagnosis in 81% of cases. 92% of initial "ASD" impressions were confirmed, but 24% of initial "not ASD" impressions also ended as ASD. Authors conclude brief observations "should not be used to rule out ASD."
+- Relevance: Direct clinical evidence for the asymmetry: weak evidence can rule in but cannot rule out.
+
+5. Penner M, Senman L, Andoni L, et al. (2023). JAMA Network Open 6(1):e2252879. "Concordance of Diagnosis of Autism Spectrum Disorder Made by Pediatricians vs a Multidisciplinary Specialist Team."
+- URL: https://pubmed.ncbi.nlm.nih.gov/36696109/ (doi 10.1001/jamanetworkopen.2022.52879)
+- [A]
+- Findings: 17 general pediatricians, 106 children under 5.5 years (68% ASD by the specialist team). Sensitivity 0.75, specificity 0.79, PPV 0.89, NPV 0.60. Higher pediatrician certainty was associated with higher accuracy for children with ASD (OR 3.33, 95% CI 1.71-7.34). Accuracy was lower for children with higher developmental skills (OR 0.93) and for speaking children (OR 0.17).
+- Relevance: Supports a tiered pathway where confident positive calls are accepted and negative or uncertain calls go to further assessment; also shows higher-ability children are the hard cases, which matches the IQ feature in the team's table.
+
+6. McDonnell CG, Bradley CC, Kanne SM, Lajonchere C, Warren Z, Carpenter LA (2019). Journal of Autism and Developmental Disorders 49:1391-1401. "When Are We Sure? Predictors of Clinician Certainty in the Diagnosis of Autism Spectrum Disorder."
+- URL: https://link.springer.com/article/10.1007/s10803-018-3831-3
+- [A]
+- Findings: 478 toddlers and preschoolers at academic specialty clinics; only 60% of diagnoses were made with complete certainty. Clinicians were more certain when identifying ASD than when ruling it out. Certainty was lower with moderate (vs high or low) symptom levels, older age, public insurance, and higher IQ and adaptive ability.
+- Relevance: Shows experts themselves have an "undetermined" zone of roughly 40%, concentrated at mid-range presentations and higher IQ.
+
+7. Jones W, Klaiman C, Richardson S, et al. (2023). JAMA 330(9):854-865. "Eye-Tracking-Based Measurement of Social Visual Engagement Compared With Expert Clinical Diagnosis of Autism."
+- URL: https://pubmed.ncbi.nlm.nih.gov/37668621/ (doi 10.1001/jama.2023.13295)
+- [A]
+- Findings: 475 children aged 16-30 months at 6 specialty centers (46.5% autism). Against all expert diagnoses: sensitivity 71.0%, specificity 80.7%. In the 335 children whose diagnosis was certain: sensitivity 78.0%, specificity 85.4%. By subtraction, 140/475 (about 29%) had an uncertain reference diagnosis (my derivation, not stated in the abstract).
+- Relevance: The reference label itself is uncertain for about 3 in 10 children, and a biomarker test performs worse exactly there, which argues for an undetermined output over a forced label.
+
+8. Ozonoff S, Young GS, Landa RJ, et al. (2015). Journal of Child Psychology and Psychiatry 56(9):988-998. "Diagnostic stability in young children at risk for autism spectrum disorder: a baby siblings research consortium study."
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC4532646/ (doi 10.1111/jcpp.12421)
+- [A] (abstract and introduction read)
+- Findings: 418 younger siblings evaluated at 18, 24 and 36 months. An ASD diagnosis was stable in 93% at 18 months and 82% at 24 months. But 63% of children with ASD at 36 months had not been diagnosed at 18 months, and 41% not at 24 months. Authors call for repeated screening and longitudinal follow-up.
+- Relevance: A positive call is stable, a negative call is provisional; this is the clinical basis for "decide later" with repeated evidence.
+
+9. Pierce K, Gazestani VH, Bacon E, et al. (2019). JAMA Pediatrics 173(6):578-587. "Evaluation of the Diagnostic Stability of the Early Autism Spectrum Disorder Phenotype in the General Population Starting at 12 Months."
+- URL: https://pubmed.ncbi.nlm.nih.gov/31034004/ (doi 10.1001/jamapediatrics.2019.0624)
+- [A]
+- Findings: 1269 toddlers with a first evaluation at 12-36 months and at least one later evaluation. Overall ASD stability 0.84 (95% CI 0.80-0.87); only 7 (1.8%) moved from ASD to typical development. Stability was 0.50 at 12-13 months, 0.79 by 14 months, 0.83 by 16 months. 105 toddlers (23.8%) were not labelled ASD at first visit but were identified later. Intermediate labels such as "ASD features" were used at each visit.
+- Relevance: Shows that the reliability of a call depends on when it is made and that clinicians already use an intermediate category.
+
+10. Robins DL, Casagrande K, Barton M, Chen CA, Dumont-Mathieu T, Fein D (2014). Pediatrics 133(1):37-45. "Validation of the Modified Checklist for Autism in Toddlers, Revised with Follow-up (M-CHAT-R/F)."
+- URL: https://pubmed.ncbi.nlm.nih.gov/24366990/ and https://pmc.ncbi.nlm.nih.gov/articles/PMC3876182/ (doi 10.1542/peds.2013-1813)
+- [A] plus one Discussion paragraph of the full text
+- Findings: 16,071 toddlers screened at 18- and 24-month visits. The recommended algorithm has three risk ranges: low (93% of cases; no follow-up, rescreen if under 24 months), medium (6%; administer the Follow-Up interview, after which about one-third still show risk and are referred), high (1%; may bypass Follow-Up and be referred immediately). Children scoring 3 or more initially and 2 or more after Follow-Up had a 47.5% ASD risk and a 94.6% risk of any developmental delay or concern. The numeric cutoff for the high-risk range: unconfirmed in the parts read.
+- Relevance: A deployed three-zone screening procedure where only the middle zone gets a second, more informative test.
+
+11. Pauker SG, Kassirer JP (1980). New England Journal of Medicine 302(20):1109-1117. "The threshold approach to clinical decision making."
+- URL: https://pubmed.ncbi.nlm.nih.gov/7366635/ (doi 10.1056/NEJM198005153022003)
+- [A]
+- Findings: Derives two probability thresholds from test reliability and risk and from treatment benefit and risk. Below the "testing" threshold, withhold treatment; above the "test-treatment" threshold, treat without testing; in between, test and act on the result. No numbers in the abstract.
+- Relevance: The formal decision-theoretic source for three zones on the disease-probability axis; the two cutoffs come from costs and test quality, not from accuracy tuning.
+
+12. Jenkins MM, Youngstrom EA, Youngstrom JK, Feeny NC, Findling RL. Psychological Assessment 24(2):269-281 (online 2011 Oct 17; print year unconfirmed, likely 2012). "Generalizability of Evidence-Based Assessment Recommendations for Pediatric Bipolar Disorder."
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC3752420/ (doi 10.1037/a0025775)
+- [A]
+- Findings: 562 youths aged 5-17 in a community mental health clinic. Bayesian probability estimates built from published likelihood ratios discriminated bipolar diagnoses with AUC .75. They correlated only rs = .30 with clinician confidence, and agreement on the wait / assess / treat "threshold model" action was kappa = .24. Bayesian estimates correlated r = .81 with sample-optimal logistic regression.
+- Relevance: The clearest application found of the Pauker-Kassirer zones plus likelihood-ratio updating to a child psychiatric diagnosis, at an AUC close to the team's.
+
+13. Smits N, Finkelman MD, Kelderman H (2016). Applied Psychological Measurement 40(1):22-36. "Stochastic Curtailment of Questionnaires for Three-Level Classification: Shortening the CES-D for Assessing Low, Moderate, and High Risk of Depression."
+- URL: https://pubmed.ncbi.nlm.nih.gov/29881034/ (doi 10.1177/0146621615592294)
+- [A]
+- Findings: Extends stochastic curtailment (stop asking items once the final class is very unlikely to change) from two classes to three. In a post hoc simulation on CES-D item data, the three variants were equally accurate under regular item order; the ordinal-regression variants needed fewer items. No numeric results in the abstract.
+- Relevance: A worked sequential stopping rule for a three-level psychiatric classification, the nearest thing found to SPRT-style evidence accumulation with three outcomes.
+
+14. Ardulov V, Martinez VR, Somandepalli K, Zheng S, Salzman E, Lord C, Bishop S, Narayanan S (2021). Scientific Reports 11(1):11730. "Robust diagnostic classification via Q-learning."
+- URL: https://pubmed.ncbi.nlm.nih.gov/34083579/ (doi 10.1038/s41598-021-90000-4)
+- [A]
+- Findings: Formulates diagnostic classification as a sequential decision process and trains a Q-learning policy that jointly maximizes accuracy and minimizes the information requested. Demonstrated on differentiating ASD from ADHD in verbal school-aged children using ADI-R items (per figure captions). No numbers in the abstract.
+- Relevance: The only ASD-specific "which item to acquire next, then decide" method found.
+
+================ SECONDARY (also opened; one line each) ================
+
+Clinical uncertainty and stability
+- Klaiman C, White S, Richardson S, et al. JADD 54:393-408 (2024; online Nov 2022). https://link.springer.com/article/10.1007/s10803-022-05812-8 [A]. Replicates McDonnell in 496 children aged 16-30 months at 6 sites: 70.2% of diagnoses fully certain; mid-level ADOS-2 symptomatology was the strongest predictor of uncertainty; no sociodemographic effect.
+- de Marchena A, Wieckowski AT, et al. (2023). Autism Research 16(6):1138-1144. https://pubmed.ncbi.nlm.nih.gov/37084079/ [A]. 29 trainees, 252 children: 75% correct after 5 minutes, specificity 0.92, NPV 0.71; higher confidence went with more correct impressions.
+- Davidovitch M, et al. (2015). J Dev Behav Pediatr 36(4):227-234. https://pubmed.ncbi.nlm.nih.gov/25651066/ [A]. 221 children diagnosed with ASD after age 6 despite an earlier negative multidisciplinary assessment; fewer than half had ASD-suggestive features documented initially.
+- Ozonoff S, et al. (2018). JAACAP 57(11):849-857.e2. https://pmc.ncbi.nlm.nih.gov/articles/PMC6235445/ [A]. 14 children ASD-negative through preschool but ASD in middle childhood; 7 showed very little evidence early and 7 had subthreshold signs.
+- Harstad E, et al. (2023). JAMA Pediatrics 177(11):1197-1205. https://pubmed.ncbi.nlm.nih.gov/37782510/ [A]. Of 213 toddlers diagnosed at 12-36 months, 79 (37.1%) no longer met criteria at 5-7 years; all of these had IQ of at least 70.
+- Kim SH, Lord C (2012). J Child Psychol Psychiatry 53(2):143-151. https://pubmed.ncbi.nlm.nih.gov/21883205/ [A]. ADI-R plus ADOS in 12-47-month-olds: scores were identified that let clinicians decide which instrument to give first and when the second is needed; cutoffs not in abstract.
+
+Decision theory and likelihood ratios
+- Jenkins MM, Youngstrom EA, et al. (2011). Prof Psychol Res Pr 42(2):121-129. https://pmc.ncbi.nlm.nih.gov/articles/PMC3100552/ [A]. Over 600 clinicians; under 30 minutes of probability-nomogram training improved accuracy, consistency and agreement on a bipolar vignette.
+- Van Meter A, et al. J Clin Child Adolesc Psychol 47(S1):S161-S175 (online 2016). https://pmc.ncbi.nlm.nih.gov/articles/PMC5729056/ [A]. 707 youths; SCARED-P subscale cutoffs reported as diagnostic likelihood ratios to rule in (2.7-5.4) or rule out (below 1.0) anxiety disorders.
+- Djulbegovic B, Hozo I, Mayrhofer T, van den Ende J, Guyatt G. J Eval Clin Pract 25(2):186-195 (online Dec 2018). https://pmc.ncbi.nlm.nih.gov/articles/PMC6590161/ [A]. Reformulates the threshold model to include decision-maker values; shows the classic model breaks when outcomes are part of the disease definition.
+- Bartroff J, Finkelman M, Lai TL (2008). Psychometrika 73:473-486. https://arxiv.org/abs/1106.2559 [A]. Sequential generalized likelihood ratio tests for adaptive mastery testing; no medical application.
+
+ML with abstention / adaptive testing
+- Tseng A, Yang A, Mandocescu L, Gibbons RD, Jacob S (2026). JAMA Network Open 9(7):e2622227. https://pubmed.ncbi.nlm.nih.gov/42485044/ [A]. CAT-Autism: 10,309 children (80.1% ASD); adaptive test averaging 13 items (range 6-45) gave AUC 0.95 (ages 1-5) and 0.94 (ages 6-18), r = 0.95 / 0.94 with full item bank. Variable-length adaptive testing, no abstention output.
+- Resnik JB, Lane RT, Turnacioglu SO (2026). JMIR Formative Research 10:e98697. https://formative.jmir.org/2026/1/e98697 [A]. 28 children in a specialty clinic; Canvas Dx determinate in 22 (78.6%); PPV 94.1%, NPV 80% with very wide intervals.
+- Abbas H, Garberson F, Liu-Mayo S, Glover E, Wall DP (2020). Scientific Reports 10:5014. https://pmc.ncbi.nlm.nih.gov/articles/PMC7081341/ [A]. Precursor of the Canvas Dx algorithm (n = 375); its abstention mechanism was not in the part read (unconfirmed).
+- Yang M, Wu W (2026). arXiv:2610.04542, NeurIPS 2026 GenAI4Health Workshop. https://arxiv.org/abs/2610.04542 [A]. DECIDE / ASK / DEFER for clinical LLMs on 200 DDXPlus evidence states; three models disagreed on the action in 137 of 200. Not psychiatric.
+- Jabbour S, et al. (2025, rev. 2026). arXiv:2508.07617. https://arxiv.org/abs/2508.07617 [A]. 259 clinicians: wrong AI advice cut accuracy from 66% to 56%; selective prediction restored it to 64%, but when the AI abstained clinicians missed 18% more diagnoses. Warns that "undetermined" may be read as reassurance.
+- Popat R, Ive J (2023). Frontiers in Digital Health 5:1188338. https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2023.1188338/full [A]. Bayesian deep learning with referral of uncertain mental-health text cases to a human; no numbers in abstract.
+- Vazhentsev A, et al. (2025). arXiv:2502.18050. https://arxiv.org/abs/2502.18050 [A]. Selective prediction on medical text including depression and anxiety detection; no numbers in abstract.
+- Adhikari N, Gautam NR (2026). Research Square preprint, doi 10.21203/rs.3.rs-11076952/v1. https://www.researchsquare.com/article/rs-11076952/v1 [A]. Critical review of pediatric autism AI: external or prospective AUC about 0.73-0.90; PPV and coverage vary with prevalence and abstention. Not peer reviewed.
+
+================ GAPS ================
+
+Not found:
+- No paper applying the Pauker-Kassirer thresholds or Wald's SPRT explicitly to ASD or any neurodevelopmental diagnosis. Nearest: Jenkins 2012 (bipolar) and Smits 2016 (depression).
+- No selective classification, reject option, learning to defer or conformal work on phenotypic or tabular ASD data. Clarke 2025 is imaging only.
+- No active feature acquisition for ASD beyond Ardulov 2021 and CAT-Autism.
+- No outcome study of children whose ASD diagnosis was deliberately deferred ("watchful waiting", provisional diagnosis). Only stability and late-diagnosis cohorts.
+- No tiered-pathway study reporting outcomes for the uncertain cases sent onward. Triage papers (UK adult triage, LANTERN, age-based tracks) appeared in search snippets only and were not opened.
+- No information on whether other FDA-authorized autism devices (e.g. the eye-tracking test) return an indeterminate category.
+
+Located but not readable or not confirmed:
+- Ko A, Kline A, Dunlap K, Surabhi S, Washington P, Wall D, Azizian P. "Abstention and threshold identification for uncertainty management in clinical decision tools: A case study using human-in-the-loop pediatric autism classifiers." Only the F1000 poster landing page was opened (https://f1000research.com/posters/14-1241, doi 10.7490/f1000research.1120389.1, not peer reviewed, no abstract shown). The PSB 2026 proceedings version is PDF only and was not read. Findings unconfirmed.
+- Canvas Dx indeterminate sub-tiers (low / moderate / high, with 5% / 25% / 35% later ASD) appeared in a search snippet attributed to the JMIR 2026 paper; not seen in the part of the page I read. Unconfirmed.
+- ASD instrument likelihood ratios (a 2024 meta-analysis in Clinics; snippet gave ADOS LR+ 3.52, LR- 0.174) were not opened. Unconfirmed.
+- Other unopened leads from snippets: Thomas et al. 2024 Autism Research (toddler initial impressions), Wieckowski et al. 2023 JAMA Pediatrics (M-CHAT meta-analysis), Fokkema et al. 2014 Psychiatry Research (curtailment).
+
+Queries run (24):
+1. Canvas Dx autism diagnosis aid indeterminate output PPV NPV double-blind multi-site study
+2. clinician diagnostic certainty autism spectrum disorder accuracy initial impression certainty rating study
+3. selective classification reject option autism diagnosis machine learning abstention conformal prediction ASD
+4. Pauker Kassirer threshold approach to clinical decision making testing threshold treatment threshold
+5. Canvas Dx real-world data indeterminate rate updated algorithm predetermined change control plan autism 2023 2024 2025
+6. Ozonoff diagnostic stability young children at risk autism baby siblings research consortium 18 24 36 months stability missed
+7. Youngstrom evidence-based assessment wait test treat thresholds likelihood ratios probability nomogram psychiatric diagnosis
+8. conformal prediction psychiatric diagnosis neuroimaging autism ABIDE uncertainty abstain classification 2024 2025
+9. sequential probability ratio test diagnostic classification psychiatric screening computerized adaptive testing stop early classify autism OR depression
+10. active feature acquisition OR "adaptive questionnaire" OR "dynamic testing" autism screening machine learning which item to ask next reinforcement learning
+11. "learning to defer" OR "reject option" OR "selective prediction" mental health OR psychiatric diagnosis classifier clinician deferral 2024 2025 2026
+12. "When are we sure" predictors of clinician certainty diagnosis autism spectrum disorder McDonnell
+13. Penner 2023 JAMA Network Open concordance of diagnosis of autism spectrum disorder made by pediatricians vs multidisciplinary specialist team certainty
+14. Jones Klin 2023 JAMA eye-tracking-based measurement of social visual engagement compared with expert clinical diagnosis of autism certain diagnosis sensitivity specificity
+15. Pierce 2019 JAMA Pediatrics evaluation of diagnostic stability early autism spectrum disorder phenotype general population starting at 12 months
+16. Robins 2014 Pediatrics validation of the modified checklist for autism in toddlers revised with follow-up M-CHAT-R/F medium risk follow-up interview PPV
+17. Ko Wall abstention pediatric autism video classifiers noisy data Pacific Symposium on Biocomputing 2026 abstain "autism"
+18. Wald sequential probability ratio test applied to medical diagnosis sequential diagnostic testing "likelihood ratio" stop testing thresholds review
+19. autism diagnosis "stepped" OR "tiered" diagnostic pathway uncertain cases referred further assessment triage clear-cut cases study outcomes 2022..2026
+20. conformal prediction OR "selective classification" OR "reject option" ADHD OR autism OR schizophrenia diagnosis classifier "abstain" tabular clinical data 2025 2026
+21. Smits Finkelman stochastic curtailment questionnaires three-level classification CES-D low moderate high risk depression
+22. autism "likelihood ratio" post-test probability screening questionnaire sequential combination SCQ ADOS "likelihood ratios" interval diagnostic study
+23. autism "provisional diagnosis" OR "diagnostic uncertainty" OR "watchful waiting" young children reassessment follow-up study clinicians defer diagnosis outcomes
+24. Harstad 2023 JAMA Pediatrics persistence of autism spectrum disorder from early childhood through school age nonpersistent 37%
+
+Queries planned but NOT run (search budget exhausted):
+- Sheldrick thresholds and accuracy in screening tools, decision threshold in developmental / autism screening
+- active feature acquisition for mental health / psychiatric / neurodevelopmental diagnosis (2024-2026)
+- uncertainty quantification with reject / abstain / refer for autism classifiers (ABIDE, eye tracking, questionnaire)
+- conformal prediction for depression / psychosis / ADHD diagnosis (2025-2026)
+A follow-up session with fresh search budget could run these four and open the Ko et al. PSB paper as a web page if an HTML version exists.

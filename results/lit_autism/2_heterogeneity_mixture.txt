@@ -1,0 +1,146 @@
+LITERATURE SEARCH REPORT: "ASD = silent (control-identical) component + deviant component"
+
+Read this first:
+- Every paper below was opened in this session. [R] = full text, [A] = abstract or landing page only.
+- Pages were read through an automated fetch-and-summarise tool, so spot-check exact numbers against the PDFs before they go into the report.
+- The shared web-search budget ran out part-way (limit of 200 per turn across all agents). Three planned searches did not run; see Gaps. The user can send a follow-up to continue, or raise CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION.
+- No files were downloaded or created, and there were no sign-ins.
+
+=== MAIN PAPERS (most relevant first) ===
+
+1. Qin J, Liang K-Y (2011). Biometrics 67(1):182-193. "Hypothesis testing in a mixture case-control model."
+- Opened: Europe PMC record for DOI 10.1111/j.1541-0420.2010.01409.x (PMID 20345497); also the RePEc listing.
+- [A]
+- Findings: Two samples. Sample 1 comes from group one; sample 2 is a mixture of group one and group two with unknown proportion. Assuming the log density ratio is linear in the observations, they give a generalized score test of "proportion = 0", with a weighted chi-square null and a permutation approximation. Listed applications include clinical trials with "nonresponders", contaminated controls, gene-mutation studies and microarrays.
+- Relevance: PRE-EMPTS the statistical skeleton (cases = control distribution + another component, unknown mixing share). It is a test, not a classifier, and has no site structure or psychiatric application. My inference, not stated in the paper: the linear log-ratio assumption does not cover a deviant component that differs mainly in variance, which would need a quadratic term.
+
+2. Patra RK, Sen B. "Estimation of a two-component mixture model with applications to multiple testing." arXiv:1204.5488 (v5, 2015). Journal unconfirmed on the opened pages; a search-result listing says JRSS-B 2016.
+- Opened: https://arxiv.org/abs/1204.5488 and https://ar5iv.labs.arxiv.org/html/1204.5488 (first ~100k of 186k characters).
+- [R] (partial)
+- Findings: The model is F = alpha*F_s + (1-alpha)*F_b with F_b known. With alpha and F_s both unknown, the model is generally non-identifiable. Only alpha_0 is identifiable: the smallest signal weight that leaves a valid CDF, with alpha_0 <= alpha. For continuous components, alpha_0 = alpha*{1 - ess inf(f_s/f_b)}. They give distribution-free finite-sample lower confidence bounds for alpha_0.
+- Relevance: CONTRADICTS a naive reading of the key parameter. Without a parametric assumption on the deviant component, the data give only a lower bound on the deviant share, so only an upper bound on the silent share. My derivation from their formula, not in the paper: if the deviant component is a same-mean Gaussian with larger SD, alpha_0 = alpha*(1 - sd_control/sd_deviant), so a nonparametric estimate would overstate the silent share substantially.
+
+3. Mourão-Miranda J, Hardoon DR, Hahn T, Marquand AF, Williams SCR, Shawe-Taylor J, Brammer M (2011). NeuroImage 58(3):793-804. "Patient classification as an outlier detection problem: an application of the one-class support vector machine."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC3191277 (DOI 10.1016/j.neuroimage.2011.06.042)
+- [R]
+- Findings: A one-class SVM was trained only on healthy controls (19 MDD patients, 19 controls, fMRI). With region features, 52% of patients were outliers, so about 48% looked like controls; 79% of controls were non-outliers in the Results (the abstract says 89%). Outlier score correlated with depression severity (r = -0.81). 89% of non-outlier patients responded to treatment versus 30% of outliers.
+- Relevance: Partial PRE-EMPT in psychiatry. It splits patients into control-like and deviant and reports the share. It has no generative mixture, no estimated mixing proportion with uncertainty, and no "undetermined" output.
+
+4. Lombardo MV, Lai M-C, Auyeung B, et al. (2016). Scientific Reports 6:35333. "Unsupervised data-driven stratification of mentalizing heterogeneity in autism."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC5067562 (DOI 10.1038/srep35333)
+- [R]
+- Findings: Discovery sample 378 ASC / 316 TD adults; replication 123 ASC / 126 TD. Clustering of Eyes-test items gave 5 replicable ASC subgroups. The impaired subgroups held 45% (discovery) and 62% (replication) of ASC adults; the rest fell within the TD range. The whole-group case-control effect was only d = -0.36 and -1.15.
+- Relevance: SUPPORTS. On a cognitive measure, roughly 38-55% of autistic adults are "silent" and a deviant subset drives the group difference.
+
+5. Bethlehem RAI, Seidlitz J, Romero-Garcia R, Trakoshis S, Dumas G, Lombardo MV (2020). Communications Biology 3:486. "A normative modelling approach reveals age-atypical cortical thickness in a subgroup of males with autism spectrum disorder."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC7474067/ (DOI 10.1038/s42003-020-01212-9)
+- [R]
+- Findings: ABIDE I+II males (699 ASD, 624 TD), with age-normed w-scores for 308 regions. The median share of ASD beyond 2 SD was 7.6%, against 5% expected. Of 27 significant case-control regions (26 with effects below 0.2 SD), only 14 survived after removing the outlier individuals.
+- Relevance: SUPPORTS, and on the same cohort family. Small average differences in ABIDE come from a small deviant subset. It uses per-feature thresholds, not a mixture model or an estimated mixing proportion.
+
+6. Loth E, Ahmad J, Chatham C, et al. (2021). PLoS Computational Biology 17(11):e1009477. "The meaning of significant mean group differences for biomarker discovery."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC8601419 (DOI 10.1371/journal.pcbi.1009477)
+- [R]
+- Findings: At the effect sizes typical of autism research, roughly 48-68% of autistic individuals fall within 1 SD of the control mean (the abstract says 45-63%). Reaching 80% sensitivity and specificity needs d = 1.66. Over 95% of autism abstracts omit "on average". Skewed or bimodal case distributions can hide subgroups behind small mean differences.
+- Relevance: SUPPORTS the premise and the "most cases look typical" claim. It did not simulate or fit a case distribution made of a control-identical subgroup plus a shifted one.
+
+7. Mulder EJ, Anderson GM, Kema IP, de Bildt A, van Lang NDJ, den Boer JA, Minderaa RB (2004). J Am Acad Child Adolesc Psychiatry 43(4):491-499. "Platelet serotonin levels in pervasive developmental disorders and mental retardation: diagnostic group differences, within-group distribution, and behavioral correlates."
+- Opened: https://www.em-consulte.com/article/498098/ (DOI 10.1097/00004583-200404000-00016)
+- [A]
+- Findings: PDD n = 81, MR n = 54, controls n = 60. Mixture modelling showed a bimodal platelet 5-HT distribution in the PDD group, with a hyperserotonemic subgroup. Means: autism 4.51 ± 1.61, PDD-NOS 4.90 ± 1.54, controls 3.58 ± 1.08. Subgroup percentages are unconfirmed from the page.
+- Relevance: SUPPORTS, and is an early autism example of a mixture analysis finding a control-like mode plus an elevated mode. The SD ratio of about 1.5 resembles the team's IQ pattern. It is a single biomarker, not a classifier.
+
+8. Parikh MN, Li H, He L (2019). Frontiers in Computational Neuroscience 13:9. "Enhancing diagnosis of autism with optimized machine learning models and personal characteristic data."
+- Opened: https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2019.00009/full
+- [R]
+- Findings: ABIDE I, N = 851 (421 ASD, 430 TC), using age, sex, handedness, FIQ, VIQ, PIQ and site. The best model (neural net) reached AUC 0.646 ± 0.005, accuracy 62.0%, sensitivity 53.3%, specificity 71.2%. IQ alone gave AUC 0.641.
+- Relevance: This is the direct prior art on the team's task and features, and it uses standard two-class models only. Sensitivity near 50% with higher specificity is the pattern a silent-majority mixture predicts (indirect SUPPORT). No mixture or abstention idea.
+
+9. Billeiter KB, Froiland JM (online 27 Jan 2022; issue 4/2023). Child Psychiatry & Human Development. "Diversity of intelligence is the norm within the autism spectrum: full scale intelligence scores among children with ASD." Volume and pages unconfirmed.
+- Opened: https://mijn.bsl.nl/diversity-of-intelligence-is-the-norm-within-the-autism-spectrum/20070680 (DOI 10.1007/s10578-021-01300-9)
+- [A]
+- Findings: NIMH Data Archive, N = 671 children with ASD. FSIQ SD was 25.75, which is 1.72 times the WISC-III normative SD. Children with ASD were about 12 times more likely to score in the intellectual-disability range and about 1.5 times more likely in the superior range.
+- Relevance: SUPPORTS variance inflation in both tails. It is a clinical sample that includes ID, so the SD is larger than in research samples like ABIDE.
+
+10. Li J, Ke Z, Li X, Zhang B, Liao Y, Mou Y (2026). Nature Human Behaviour 10(5):923-936. "A systematic review and meta-analysis of the proficiency and variability of mathematical ability in populations with autism spectrum disorder."
+- Opened: Europe PMC record for DOI 10.1038/s41562-025-02384-2 (PMID 41709032); also the Sciety preprint page.
+- [A]
+- Findings: 66 studies. ASD vs norms: g = -0.360, lnVR = 0.159 (95% CI 0.102-0.216). ASD vs TD controls: g = -0.696, lnVR = 0.298 (0.199-0.396). Moderated by intelligence and age.
+- Relevance: SUPPORTS. This is the only variance-ratio meta-analysis on a cognitive measure I found. Its lnVR of 0.298 (an SD ratio of about 1.35, my conversion) is close to the team's IQ figure, ln(17/12) = 0.35.
+
+11. Howes OD, Chapman GE (2024). Psychological Medicine 54(12):3233-3236. "Understanding variability: the role of meta-analysis of variance."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC11496233/ (DOI 10.1017/S0033291724001971)
+- [R]
+- Findings: Defines the variance ratio (VR) and CV ratio, with rough benchmarks of 1.2 small, 2.0 medium, 2.6 large. It warns that VR > 1 is not proof of subgroups: it can come from unusually homogeneous controls (volunteer bias), patient exclusion criteria, or mean-variance scaling.
+- Relevance: CAVEAT / partial CONTRADICT. The team's control SD of 12 is below the normative 15, so some of the SD gap may be range-restricted controls, not a deviant ASD component. The model should be tested against that alternative.
+
+12. Frazier TW, Chetcuti L, Al-Shaban FA, Haslam N, et al. (2023). JCPP Advances 3(2):e12142. "Categorical versus dimensional structure of autism spectrum disorder: a multi-method investigation."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC10519739/ (DOI 10.1002/jcv2.12142)
+- [R]
+- Findings: Seven samples (N = 512 to 16,755), taxometrics plus latent class analysis on symptom and gaze indicators. Mean CCFI was above 0.50 for all indicator sets (gaze set 0.627), favouring a category. The taxon base rate was 50.7% against a diagnosis base rate of 57.8%. LCA agreement with diagnosis: kappa .356-.662, accuracy 68-86% (gaze set: sensitivity 67.3%, specificity 85.8%).
+- Relevance: SUPPORTS a discrete latent class, and a recovered class smaller than the diagnosed group. This is on symptom and gaze measures, not on IQ or demographics.
+
+13. Fair DA, Bathula D, Nikolas MA, Nigg JT (2012). PNAS 109(17):6769-6774. "Distinct neuropsychological subgroups in typically developing youth inform heterogeneity in children with ADHD."
+- Opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC3340031 (DOI 10.1073/pnas.1115365109)
+- [R]
+- Findings: 285 ADHD and 213 controls. Community detection found 4 neuropsychological subgroups in controls and 6 in ADHD. Patient heterogeneity is "nested" in normal variation. SVM accuracy was 65% overall (specificity 38.5%), rising to as much as 84.1% within a subgroup.
+- Relevance: CONTRADICTS the simple two-component picture. Controls are themselves a mixture, and case heterogeneity mirrors it. The rival design is to stratify both groups by normal-variation profile, not "controls + one shared deviant component".
+
+14. Aglinskas A, Hartshorne JK, Anzellotti S (2022). Science 376(6597):1070-1074. "Contrastive machine learning reveals the structure of neuroanatomical variation within autism."
+- Opened: Europe PMC record for DOI 10.1126/science.abm2461 (PMID 35653486). The dataset (ABIDE) comes from search-result summaries and is not confirmed in the abstract.
+- [A]
+- Findings: Contrastive deep learning separates ASD-specific neuroanatomical variation from variation shared with controls. The ASD-specific features relate to symptoms. Individuals did not form distinct subtypes; they varied along continuous dimensions.
+- Relevance: Partial PRE-EMPT of the "case = shared-with-controls part + ASD-specific part" idea, in imaging. It CONTRADICTS a discrete deviant class, and has no silent-share parameter.
+
+=== ALSO OPENED (one line each) ===
+- Rødgaard E-M, Jensen K, Vergnes J-N, Soulières I, Mottron L (2019). JAMA Psychiatry 76(11):1124-1132. [R] https://pmc.ncbi.nlm.nih.gov/articles/PMC6704749/. 11 meta-analyses, 27,723 people; autism-control effect sizes fell over time on all 7 constructs (slopes -0.067 to -0.003, 5 significant), with no trend in schizophrenia. SUPPORTS a growing control-like share, and implies the mixing proportion varies by recruitment era and site.
+- Towgood KJ, Meuwese JDI, Gilbert SJ, Turner MS, Burgess PW (2009). Neuropsychologia 47(13):2981-2988. [R] https://pmc.ncbi.nlm.nih.gov/articles/PMC2756406. 21 high-IQ ASD adults (FSIQ 116) vs 22 controls on 77 measures; unusual scores per person median 8 vs 3 (p = .0004), with both sub- and supra-normal performance. SUPPORTS variability in both tails in high-functioning samples.
+- Dong A, Honnorat N, Gaonkar B, Davatzikos C (2016). IEEE Trans Med Imaging 35(2):612-621, CHIMERA. [R] https://pmc.ncbi.nlm.nih.gov/articles/PMC4821748. Patients are modelled as controls passed through K transformations. There is no control-identical component and no silent proportion, which shows the gap in the nearest generative ML method.
+- Litman A, Sauerwald N, Green Snyder L, et al. (2025). Nature Genetics 57(7):1611-1619. [R] https://pmc.ncbi.nlm.nih.gov/articles/PMC12283356/. Finite mixture model on 5,392 SPARK probands with 239 features gave 4 classes (37/34/19/10%). Siblings were not in the model, so mixture subtyping of ASD exists but without a control component.
+- Haslam N, McGrath MJ, Viechtbauer W, Kuppens P (2020). Psychological Medicine 50(9):1418-1432. [A] Maastricht repository page. 317 taxometric findings; dimensional outnumber taxonic 5 to 1, but autism is one of six plausible taxon candidates.
+- Ingram DG, Takahashi TN, Miles JH (2008). J Autism Dev Disord, DOI 10.1007/s10803-007-0469-y. [A] Within ASD, intelligence was taxonic (MAXCOV, MAMBAC). Supports discrete IQ subgroups.
+- Munson J, Dawson G, Sterling L, et al. (2008). Am J Ment Retard 113(6):439-452. [A] N = 456; latent class and taxometric analysis of Mullen IQ found multiple IQ-based subgroups. Class count and shares unconfirmed.
+- Palmer BW, Heaton RK, Paulsen JS, et al. (1997). Neuropsychology 11(3):437-446. [A] 171 schizophrenia outpatients, 63 controls; 27% of patients were rated neuropsychologically normal. A psychiatric precedent for reporting the share of patients indistinguishable from controls.
+- Scott C (2015). AISTATS, PMLR 38:838-846. [A] Convergence rate for mixture proportion estimation, applied to classification with label noise. The abstract does not name the distributional assumption.
+- Blanchard G, Lee G, Scott C (2010). JMLR 11:2973-3009, "Semi-supervised novelty detection". [A] Nominal sample plus a contaminated unlabeled sample, reduced to Neyman-Pearson classification. Its treatment of proportion estimation is unconfirmed from the abstract.
+- Kumar P, Lambert CG (2024). PeerJ Computer Science 10:e2451, PULSNAR. [R] Positive-unlabeled class-proportion estimation without the selected-completely-at-random assumption; mentions use for uncoded self-harm in health records.
+- Liu S, Yeh C-K, Zhang X, Tian Q, Li P (2024). arXiv:2407.09735. [A] Double exponential tilting model for positive-unlabeled data, with confidence intervals for the positive proportion.
+- Zhou H, Pan W (2009). Annals of Human Genetics 73(6):614-630. [A] Binomial mixture association test under genetic heterogeneity in case-control data. The exact case/control model was not shown on the page.
+- Di C-Z, Chan KCG, Zheng C, Liang K-Y (2017). Communications in Statistics: Theory and Methods. [A] Supremum-type homogeneity tests extending Qin & Liang.
+
+=== NOVELTY VERDICT ===
+The statistical core is not new. "Cases = controls' distribution + another component with unknown share" is exactly the Qin & Liang (2011) mixture case-control model, and it is the positive-unlabeled / mixture-proportion-estimation setting with controls as the clean sample and cases as the contaminated one. The empirical premise is also established: only a subset of autistic people deviate while the rest look typical (Lombardo 2016, Bethlehem 2020, Loth 2021, Mulder 2004). The closest psychiatric classifier is the one-class approach of Mourão-Miranda (2011), which reports about half of patients as control-like but fits no mixture.
+
+In the searches that ran, I found no work that does any of the following:
+- applies this contamination model to ASD-vs-control classification, let alone on a phenotype-only table (Parikh 2019 uses ordinary two-class models);
+- combines site-specific control components with one deviant component shared across sites;
+- reports the silent share as the headline parameter;
+- outputs "undetermined" instead of "control" for typical profiles.
+
+The combination and the application therefore look new; the model class does not. Two points the team must address: the silent share is identifiable only as an upper bound without a parametric assumption on the deviant component (Patra & Sen), and the variance gap may partly reflect range-restricted controls or nested normal-variation subgroups (Howes & Chapman 2024, Fair 2012).
+
+=== GAPS ===
+Queries that returned nothing matching:
+- mixture model case-control "proportion of patients" indistinguishable from controls contaminated mixture psychiatry biomarker: no psychiatric use of the exact model.
+- positive-unlabeled learning OR "mixture proportion estimation" psychiatric diagnosis case-control heterogeneity "subset of patients": only generic methods papers.
+- autism classification "label noise" OR "noisy labels" OR "positive-unlabeled" ABIDE ... 2024 2025 2026: no positive-unlabeled or control-like-subset work on ABIDE.
+- autism patients modelled as "mixture" of "healthy-like" and abnormal subgroup classifier ... (extended mode): only within-ASD mixture subtyping, no control component.
+- case-control mixture model "same distribution as controls" ... "control-like" subtype: nothing exact.
+- autism "variability ratio" OR "variance ratio" meta-analysis ... cognition, and the lnVR variant: no variance-ratio meta-analysis of IQ in ASD; only maths (Li 2026) and brain lateralisation.
+- autism IQ distribution bimodal wider variance research samples meta-analysis: mostly secondary sources; nothing specific to high-functioning research samples.
+
+Searches not run because the budget ran out:
+- mixture analysis of eye-tracking in schizophrenia (Sweeney/Clementz 1993);
+- Elton et al. 2016, categorical-dimensional hybrid model on ABIDE;
+- Bekker & Davis 2020, positive-unlabeled learning survey.
+
+Leads seen in search results but not opened (blocked or out of budget), so unverified and not to be cited without checking:
+- Gibbons 1984, "Mixture distributions in psychiatric research" (Biol Psychiatry)
+- Lenzenweger, McLachlan & Rubin 2007 (J Abnorm Psychol)
+- James et al. 2016, AQ taxometrics (JADD)
+- Zabihi et al. 2019 and Segal et al. 2023, normative modelling
+- Milhaud et al. 2024, "Two-sample contamination model test" (Bernoulli; R package admix)
+- medRxiv 10.1101/2023.10.21.23297299, ASD clustering plus normative deviations
+- Georgiades et al. 2013, factor mixture model
+- Wilson 2024, WAIS-IV/WISC-V profile meta-analysis
+- PMC1866680, "Using mixture models to characterize disease-related traits"

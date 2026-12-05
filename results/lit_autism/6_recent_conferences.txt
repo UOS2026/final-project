@@ -1,0 +1,185 @@
+LITERATURE SEARCH REPORT: recent conference findings on characteristics of autism (searched 2026-12-05)
+
+Scope note before the items
+- Every item below is a page I opened in this session. [R] = full text read, [A] = abstract / conference report / programme page only.
+- Numbers were extracted from the pages through the fetch tool's page reader; spot-check any number against the URL before it goes into a report.
+- INSAR 2026 abstract-level data could not be reached (online programme requires login; abstract book is a PDF, not opened because of the no-download rule). INSAR 2026 is therefore covered through conference reports and lab/consortium pages only. See "Gaps".
+- The shared web-search budget for this session ran out partway through (limit 200 across all agents), so OHBM / ISBI / ML4H and a few follow-up queries were not run. Items 13-17 are 2026 journal/preprint sources, not conference papers, and are marked as such.
+
+=====================================================================
+A. CONFERENCE ITEMS (most recent first)
+=====================================================================
+
+1. SfN Neuroscience 2026 (press release dated 15 Nov 2026; Walter E. Washington Convention Center); Kliemann, Traer et al. (Univ. of Iowa); release title "People with autism show remarkable variability in brain activity"; linked paper in JNeurosci, "Heterogeneous Encoding Patterns of Dynamic Audiovisual Social Stimuli in Autism Spectrum Disorder"
+- URL: https://www.eurekalert.org/news-releases/1150865 (newsroom list: https://www.eurekalert.org/newsroom/neuroscience2026/home, page 1 of 3 read)
+- [A]
+- Characteristic: an encoding model predicted movie-evoked brain activity equally well on average for autistic and non-autistic adults, but autistic individuals differed more from their own group's average than controls did from theirs. The extra between-person variability appeared in nearly all brain systems and was largest in the social system. Sample size and statistics: not given in the release (unconfirmed).
+- Table-expressible? Partly. The data are fMRI, but the principle (larger dispersion around a norm, with no mean shift) can be tested on IQ, motion and BMI columns.
+- Model idea: fit a controls-only conditional model of each feature given age, sex and site, and classify from the size and pattern of unsigned deviations (a variance / idiosyncrasy head) instead of a signed mean difference.
+
+2. AACAP 2026 Annual Meeting (programme shows sessions 26-31 Oct 2026; items below dated Wed 28 / Thu 29 Oct 2026) - programme pages only
+- URLs opened: https://aacap.confex.com/aacap/2026/meetingapp.cgi/Search/0?sort=Relevance&size=50&page=1&searchterm=autism ; https://aacap.confex.com/aacap/2026/meetingapp.cgi/Paper/55770 ; https://aacap.confex.com/aacap/2026/meetingapp.cgi/Session/40356
+- [A] titles and authors only. Abstract text sits in the JAACAP supplement behind a bot check that I did not bypass. All findings: unconfirmed.
+- Relevant titles: New Research Poster 3.33, Sadeh, Levi, Meiri, Menashe, "Who Gets Diagnosed With Autism Later? Demographic and Psychiatric Correlates of Age at Autism Diagnosis in a Nationwide, Population-Based Cohort" (doi 10.1016/j.jaac.2026.08.218); Symposium 33.3, Joshi, "Clinical Course of Autism and Associated Psychopathology in Youth Attending to Age and Sex Effects"; Symposium 40.2, Ishii, "Sex Differences in Pediatric Autism: A Comprehensive Analysis of Subjective and Objective Sleep Parameters"; Poster 2.6, Lee et al., "Integrating Objective and Subjective Sleep Measures for Autism Prediction and Phenotyping: Cross-Study Machine Learning Validation"; Poster 3.26, Bryant et al., "Attention! Attention! Is Attention More of a Problem in Autism Than ADHD?"; Poster 3.13, O'Sullivan et al., "Shifts in ADHD and Autism Co-Occurrence Following the DSM-5's Release".
+- Characteristic (from titles only): the clinical meeting's autism content centres on age at diagnosis, age-by-sex effects, female presentation and sleep.
+- Table-expressible? Partly (age, sex and their interaction are in the table; age at diagnosis and sleep are not).
+- Model idea: make the autism-vs-control boundary a function of age and sex (interaction as the mechanism) rather than adding age and sex as main effects.
+
+3. SNL 2026, Society for the Neurobiology of Language (poster sessions 30 Sep - 2 Oct 2026; page mentions Geneva)
+3a. Hirai, Pan, Ho, Zhang, Poon, Qi, Wang, Wong (CUHK), "Classification of Autism in Preschoolers Using Neural Encoding of Speech", Poster D18, 1 Oct 2026
+- URL: https://2026.neurolang.org/presentation/?id=1595
+- [A]
+- Characteristic: 149 Cantonese-learning children aged 2-5 (92 autistic, 57 TD, 79% male). Child and parent characteristics alone classified near chance (AUC 0.51-0.56); EEG speech-encoding features gave AUC 0.64-0.83 (best XGBoost 0.83, sensitivity 77.2%, specificity 74.7%); adding characteristics to EEG did not help.
+- Table-expressible? Yes, as a warning: plain demographic columns carry almost no main-effect signal.
+- Model idea: do not expect main effects of demographics; use them as conditioning or gating variables for the other columns.
+3b. Fan, Li, Ding, Li, "Anterior temporal lobe is crucial for phenotypical difficulties of Children with Autism", Poster B28, 30 Sep 2026
+- URL: https://2026.neurolang.org/presentation/?id=1526
+- [A]
+- Characteristic: 987 ASD children (825 male, 8.65 +/- 2.50 y) and 464 TD. Brain-phenotype associations were not constant with age: time-varying effect modelling showed peaks at age 10, 13 and 19 depending on region and phenotype dimension.
+- Table-expressible? Partly (the brain measure is not available, but the age-varying-effect structure is).
+- Model idea: varying-coefficient model in which each feature's weight is a smooth function of age (ABIDE I spans 6-64).
+3c. Mues, Hunnius, Buitelaar, Beckmann, "Understanding the role of the right hemisphere for language processing in autism: A normative modeling approach", Poster E18, 2 Oct 2026
+- URL: https://2026.neurolang.org/presentation/?id=1210
+- [A] No results (study ongoing). Relevant only as a method: normative curves from typical children (ABIDE named as one source), each autistic child scored by a "distance score"; reduced language lateralization framed as cause or compensation. Links to handedness as a lateralization proxy (partly expressible).
+
+4. MICCAI 2026 (page shows September 2026; LNCS 16886, pp. 325-335); Disoki, Sonbol; "Inflated Performance in fMRI-Based ASD Diagnosis: A Reproducibility Study of Data Leakage in Feature Selection Pipelines"
+- URL: https://papers.miccai.org/miccai-2026/0496-Paper5823.html
+- [A] (abstract plus review page)
+- Characteristic: on ABIDE I, fixing feature-selection leakage dropped accuracy from 97.68% to 65.02% (+/- 2.51) for XAI-for-ASD and from 74.04% to 66.35% for MADE-for-ASD; they cite EV-GCN falling from about 81% to about 68%. Honest fMRI accuracy on ABIDE I sits around 65-72%.
+- Table-expressible? Yes (it is about evaluation, and it applies directly to ABIDE I).
+- Model idea: about 0.6 from a phenotypic table is within reach of leak-free imaging results; put every data-dependent step inside the fold and sell the mechanism, not the score.
+
+5. MICCAI 2026 (September 2026; LNCS 16885, pp. 327-337); Xiu, Chen, Huang, Li, Wen, Zhao; "H2GT: Hub-enhanced Hierarchical Graph Transformer for Explainable Diagnosis of ASD with Functional Brain Networks"
+- URL: https://papers.miccai.org/miccai-2026/0439-Paper2266.html
+- [A]
+- Characteristic: uses hub nodes and modular organization of functional networks as priors, on ABIDE I and II. Numbers only from the reviews on the page: ABIDE II specificity 87.5%, sensitivity 51.3%. Site handling in the splits was questioned by a reviewer.
+- Table-expressible? No.
+- Model idea: only the structural analogy transfers: group columns into modules (cognitive, motion/QC, anthropometric) and model within-module and between-module relations separately.
+
+6. MLHC 2026, 11th Machine Learning for Healthcare Conference (12-14 Aug 2026; PMLR 340:2055-2108); Vedula, Kim, Kumar, Troyanskaya, Sapiro; "Real-world sleep phenotyping in autism: compliance, domain shift, and scalable wearable biomarkers"
+- URL: https://proceedings.mlr.press/v340/vedula26a.html
+- [A]
+- Characteristic: Simons Sleep Project, 200 children, 14 nights. EEG-headband compliance fell over each night and was linked to behavioural measures, so missing data are informative and can bias sleep estimates; wrist sensors kept near-full adherence. Macro-F1: 0.780 fine-tuned SleepFM, 0.375 PPG foundation model out of the box, 0.710 supervised PPG features. No autistic-vs-control sleep difference is reported on the page.
+- Table-expressible? Partly: sleep is not in the table, but "tolerating the measurement is itself a phenotype" maps onto MRI head motion, QC ratings and missing fields.
+- Model idea: model data quality and missingness as an outcome of the person (given site), not as noise to be cleaned away. Caution: in ABIDE this is heavily site-driven, so it must be done within site.
+
+7. INSAR 2026 (Prague, 22-25 Apr 2026); conference report by D. Kwon, The Transmitter, 30 Apr 2026, "Reporter's notebook: Highlights from INSAR 2026" - genetics / age-at-diagnosis theme
+- URL: https://www.thetransmitter.org/spectrum/reporters-notebook-highlights-from-insar-2026/ (also https://www.r2d2-mh.eu/r2d2-mh-attended-insar-2026-annual-meeting/ , which lists a Warrier talk on age at diagnosis and mental health, no numbers)
+- [A] report only
+- Characteristic: keynote by Angelica Ronald: GWAS meta-analysis of walking age in more than 70,000 infants; genes for later walking were linked to early-diagnosed but not late-diagnosed autism, genes for earlier walking to ADHD. Jakob Grove described distinct genetic profiles for early versus late diagnosis (no numbers in the report).
+- Table-expressible? Partly: age at diagnosis and motor milestones are absent, but the "two kinds of autism" idea can be approximated by age at scan, sex and IQ.
+- Model idea: two latent autism components (early-developmental vs later / psychiatric-type) with mixing weights that depend on age and sex, each with its own contrast against controls.
+
+8. INSAR 2026 (same report) - subtypes, biomarkers, profound autism
+- URL: same as item 7; plus https://health.ucdavis.edu/cppn/news/headlines/autism-research-in-2026-strong-and-diverse-despite-funding-uncertainty/2026/05 (UC Davis Q&A with programme chair C. W. Nordahl, 7 May 2026)
+- [A] report only
+- Characteristic: stratifying autism into subtypes was the most visible theme. Christine Ecker reported three subgroups from MRI plus transcriptomics; Michael Lombardo said the best subtyping scheme depends on the goal. ABC-CT (more than 400 autistic, 300 non-autistic children) found only two robust markers out of many eye-tracking/EEG measures (N170 latency, oculomotor index of gaze to faces), both only modestly related to phenotype. Speakers said profound autism is badly under-represented; Nordahl named ageing in autism as an emerging area.
+- Table-expressible? Partly.
+- Model idea: goal-specific subtyping: learn the latent subgroups jointly with the classifier (mixture of experts) instead of clustering first; expect each marker to be weak alone.
+- Note: attendance and submission counts differ between the two pages (2,200 attendees and 2,536 submissions in The Transmitter; 2,400 and 2,563 at UC Davis).
+
+9. INSAR 2026 poster (repository record dated 23 Apr 2026); Dobrushina, Sobota, Anzulewicz, ..., Gillberg, Delafield-Butt; "Artificial intelligence serious game assessment reveals shared and distinct motor patterns in autism and ADHD"
+- URL: https://strathprints.strath.ac.uk/id/eprint/96331
+- [A] The page gives no sample size or results (unconfirmed). It lists the event dates as "22 April to 25 May 2026", which looks like a typo for 25 April.
+- Characteristic: abstract frames more variable movement, weaker fine motor skill and atypical sensorimotor integration as a transdiagnostic motor endophenotype shared by autism and ADHD. Related INSAR 2026 poster title seen on the R2D2-MH page (Schaer group): "Atypical interpersonal motor synchrony and interpersonal movement variability in autism: pose estimation analysis of free-play" (title only).
+- Table-expressible? Partly: scanner head-motion metrics are a crude, involuntary motor-variability measure.
+- Model idea: treat head motion as a motor-phenotype channel: model each person's motion relative to what age, sex and site predict, and feed the residual and its interaction with IQ into the classifier.
+
+10. SFARI 2026 Investigator Meeting (16-18 Mar 2026, New York; Simons Foundation report dated 15 Jun 2026)
+- URL: https://www.simonsfoundation.org/news/sfari-hosts-2026-investigator-meeting/
+- [A] report only
+- Characteristic: (i) Varun Warrier: two polygenic profiles, one with early difficulties and one with later-emerging difficulties; the later one is genetically correlated with ADHD and depression. (ii) Lauren Weiss (SPARK): a "major" genetic cluster with earlier diagnosis and a higher male-to-female ratio, and a "minor" cluster with later diagnosis, reduced male bias and depression polygenic risk. (iii) Natalie Sauerwald: 239 phenotypic features in about 5,000 SPARK children gave four groups with different genetic architecture. (iv) Michael Lombardo: in autistic children, males split into two EEG neurosubtypes (higher vs lower excitability); in the first, excitability tracked language, cognition and motor behaviour, in the second it tracked ADHD, anxiety and sleep problems. (v) Elise Robinson: MINERVA predicts the chance of a genetic diagnosis from age of walking, sex and seizures.
+- Table-expressible? Partly: sex ratio as a property of the subtype, and "the same marker means different things in different subtypes", can both be written with sex, age and IQ.
+- Model idea: latent-class model where each class has its own sex ratio and its own feature-to-label map, so sex acts as evidence about class membership instead of as a direct predictor.
+
+11. CoBIC Scientific Opening Symposium (20-21 Apr 2026, Goethe University Frankfurt); Alexandre Jeanne; "Characterization of autism subgroups based on their neuroanatomical fingerprints"
+- URL: https://indico.ae.mpg.de/event/39/contributions/224/
+- [A]
+- Characteristic: cortical thickness from 993 participants (512 autistic, ages 3-31) in three European datasets; normative modelling gives each person a deviation "fingerprint"; 15 principal components explain 72% of the variability; clustering gives three subgroups with different clinical and gene-set profiles.
+- Table-expressible? Partly (method transfers; data do not).
+- Model idea: build a "phenotypic fingerprint" = vector of normative z-deviations for IQ scores, VIQ-PIQ gap, BMI and motion given age/sex/site, then classify or cluster on the fingerprint.
+
+12. INSAR 2025 (Seattle, 30 Apr - 3 May 2025)
+12a. Conference report by D. Yuhas, The Transmitter, 15 May 2025
+- URL: https://www.thetransmitter.org/spectrum/reporters-notebook-highlights-from-insar-2025/
+- [A] report only
+- Characteristic: Lombardo clustered early language, intellectual, motor and adaptive data into subtypes with distinct trajectories over the first 10 years; Siegel found adaptive functioning the best tool for identifying highest support needs; G. Li (US Medicaid 2000-2020): autistic people on Medicaid live 14 years less than privately insured autistic people and 6 years less than the general Medicaid population, with the largest gaps for Hispanic people and women. Sample sizes not in the report.
+- Table-expressible? Partly (IQ plus a motor proxy; no language or adaptive scores).
+- Model idea: joint cognitive-plus-motor profile as the unit of subtyping.
+12b. Poster: Vurgun, Cho, Fusaroli, ..., Schultz, Parish-Morris, "Gender-Specific Clustering in Autism: Implications for Female Identification and Assessment" (author's page updated 3 May 2025)
+- URL: https://ugurcanvurgun.github.io/INSAR_2025
+- [A] author's own summary page
+- Characteristic: 99 adolescents, k-means on behavioural data gave two autistic clusters; females were 51% of the broader-difficulty cluster but only 10% of the near-typical cluster, and the near-typical cluster was indistinguishable from neurotypical peers on 16 features. Cluster sizes, IQ and ages: not given.
+- Table-expressible? Partly (sex composition by subgroup).
+- Model idea: let sex shift the decision threshold or the latent-class prior, since "mild" autistic profiles that reach diagnosis are mostly male.
+
+Brief, low relevance (digital phenotype): ICML 2026 workshop invited talk (MusIML, 9 Jul 2026), A. Sabri, "AI for Social Good: Advancing Autism Detection through Multi-Modal Emotion Estimation", https://icml.cc/virtual/2026/80205 [A]: video emotion and vocal biomarkers in children; no numbers; not expressible.
+
+=====================================================================
+B. SUPPORTING 2026 SOURCES THAT ARE NOT CONFERENCE PAPERS (marked; included because they bear directly on the table)
+=====================================================================
+
+13. arXiv preprint, 14 Apr 2026, no venue; K. Soliman; "The IQ-Motion Confound in Multi-Site Autism fMRI May Be Inflated by Site-Correlated Measurement Uncertainty"
+- URL: https://arxiv.org/html/2604.12294 (abstract page https://arxiv.org/abs/2604.12294)
+- [R] Single-author, not peer reviewed, AI-assisted workflow noted by the author.
+- Characteristic: uses the ABIDE I phenotypic file itself (935 subjects, 449 ASD / 486 controls, 19 sites). Pooled OLS slope of mean framewise displacement on full-scale IQ is -0.00125 mm per IQ point versus -0.00027 with an errors-in-variables estimator (4.67x). The slope exists almost only at high-motion sites (-0.0026 in the top site-quartile vs -0.00006 in the lowest). A pooled IQ-to-motion predictor has negative leave-site-out R2 at all 19 sites (overall -0.074). ASD and controls were pooled; no by-diagnosis analysis was done.
+- Table-expressible? Yes, exactly these columns.
+- Model idea: the open question it leaves is whether the IQ-motion coupling differs between ASD and controls within site; a model can use the within-site coupling (not IQ or motion alone) as its mechanism, with measurement error on both.
+
+14. medRxiv preprint, 3 Jun 2026; Floris et al. (EU-AIMS LEAP); "Attenuation of typical sex differences in the time-resolved functional connectivity of the fusiform gyrus in autism"
+- URL: https://www.medrxiv.org/content/10.64898/2026.06.02.26354318v1
+- [A]
+- Characteristic: 286 autistic (208 M, 78 F) and 228 non-autistic (146 M, 82 F), ages 6-30. A sex difference present in non-autistic people (females: more frequent, longer default-mode-related co-activation states) was absent in autism (significant sex-by-diagnosis interaction). Statistics not on the page.
+- Table-expressible? Partly: the same test (is a control-group sex difference missing in ASD?) can be run on IQ profile, BMI and motion.
+- Model idea: train a "sex-typicality" scorer on controls only and use how weakly a person's profile predicts their own sex as an autism feature.
+
+15. The BMJ, Feb 2026; Fyfe, Sandin et al.; Swedish birth-cohort study of the male-to-female ratio (read through two news reports)
+- URLs: https://www.thetransmitter.org/spectrum/sex-bias-in-autism-drops-as-age-at-diagnosis-rises/ (13 Feb 2026); https://www.news-medical.net/news/20260209/Why-autism-is-diagnosed-later-in-females-than-males.aspx (9 Feb 2026)
+- [A] news reports only
+- Characteristic: about 2.76 million people born 1985-2020, 2.8% diagnosed, median age at diagnosis 14.3. Ratio about 3 boys per girl before age 10, nearly closed in adolescence, cumulative 1.2:1 by age 20 (projected about 1.0). Diagnosis peaks at 10-14 in males and 15-19 in females. Related: Behavior Genetics 2026 (PsyPost 10 Oct 2026, https://www.psypost.org/autism-in-boys-and-girls-looks-genetically-similar-but-early-and-late-diagnoses-dont/ [A]): genetic correlation male vs female autism 0.81, early vs late diagnosis 0.42; early diagnosis related to educational attainment and, in different directions, to memory and processing-speed tests.
+- Table-expressible? Yes in form (sex by age). Caution: ABIDE's sex and age mix is set by site recruitment, so a learned sex-by-age prior would reflect sampling, not biology.
+- Model idea: age-dependent sex prior, estimated within site only.
+
+16. Nature Mental Health 4(6):1010-1020, June 2026; Ilioska, ..., Buitelaar, Fornito; "Multiscale heterogeneity of atypical functional connectivity in autism"
+- URL: https://research.tilburguniversity.edu/en/publications/multiscale-heterogeneity-of-atypical-functional-connectivity-in-a/
+- [A]
+- Characteristic: 796 autistic and 1,028 controls, 32 sites, normative modelling. No single connection was extremely deviant in more than 4% of either group, yet autistic people's deviations overlapped on the same regions and networks up to twice as much as controls'. Heterogeneous at the fine scale, convergent at the coarse scale.
+- Table-expressible? Partly.
+- Model idea: no single column will separate groups; aggregate unsigned deviations into domain-level "deviation burden" scores (cognitive, motion/QC, anthropometric) and classify on those.
+
+17. Cognitive-profile evidence (journals, 2026) - mostly a caution for the "uneven IQ profile" idea
+- J Autism Dev Disord 2026 (news report 13 Sep 2026), Esprit et al., WISC-V latent profile analysis: https://bioengineer.org/?p=387756 [A]. 727 children aged 6-16 (53% autistic). Latent profiles were parallel (differing in level, not shape; entropy 0.62); after general ability, only processing speed carried interpretable unique variance, and slow processing speed was shared with other neurodevelopmental conditions (sensitive, not specific).
+- JCPP Advances, June 2026, Calub et al. (ECHO): https://pure.johnshopkins.edu/en/publications/assessing-cognition-in-autistic-youth-with-and-without-attention--2/ [A]. 1,035 youths aged 12-18 (81 autism only, 55 autism+ADHD). Autistic groups were lower on fluid but not crystallized cognition; no sex differences; four latent classes with heavy overlap between diagnoses; about 19% of the autism-only group fell in the crystallized-above-fluid class.
+- Frontiers in Psychiatry, 3 Mar 2026, Narzisi et al.: https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.1765698/full [R, first 100k characters]. WISC-IV, ages 6-16: ASD-only (n=21) FSIQ 107.8, VCI 108.0, PSI 88.8; ASD+ADHD (n=83) FSIQ 86.2, PSI 75.4, and not different from ADHD on any index.
+- York University news, 19 Jan 2026 (Fewster and Freud, Autism Research): https://www.yorku.ca/news/?p=23329 [A]. 54 right-handed adults, half autistic: autistic right-handers used the right hand much less for grasping, showed less hand specialization and more individually distinct movement sequences.
+- Table-expressible? Partly. ABIDE I has VIQ/PIQ and few subscores, usually no processing-speed index; handedness scores exist at some sites.
+- Model idea: use the verbal-minus-performance gap and handedness strength (how weakly lateralized, not left vs right) as deviation channels, but expect shape-of-profile to add little beyond level except in a minority subgroup.
+
+=====================================================================
+MOST NOVEL ANGLES (newest and expressible in the table), ranked
+=====================================================================
+
+1. Dispersion instead of mean difference (items 1, 11, 16). The newest framing (SfN Nov 2026) is that autistic people are not shifted on average but are further from their group norm, each in their own direction. On the table: controls-only normative model per feature given age, sex and site, then classify on unsigned deviation magnitude and on how many domains deviate. A model whose mechanism is "predict the variance, not the mean" is unusual for ABIDE phenotypic work.
+
+2. Coupling between cognitive and motion channels, within site (items 13, 9, 6). The IQ-head-motion relation in ABIDE I is strongly site-dependent and has not been examined by diagnosis; motor variability is being promoted as a transdiagnostic endophenotype. Mechanism: model the relation between columns (IQ vs motion, IQ vs QC) per site and ask whether ASD rows break the control-group relation. Needs strict within-site handling.
+
+3. Attenuated sex-typicality and subtype-specific sex ratio (items 14, 10, 12b, 15). Sex differences present in controls can be absent in autism, and data-driven subtypes differ in sex ratio. Mechanism: a controls-trained sex-typicality score, or latent classes with class-specific sex ratios, so that sex informs which subtype a row belongs to.
+
+4. Two-type autism with age/sex-dependent mixing (items 7, 10, 2, 15). Early-diagnosed and late-diagnosed autism are now treated as partly different conditions (genetic correlation 0.42 in the journal source). ABIDE I has no age at diagnosis, but its 6-64 age range lets a mixture-of-experts gate on age, sex and IQ level.
+
+5. Age-varying effects (items 3b, 2). Associations peak at specific ages rather than holding across the lifespan. Mechanism: varying-coefficient or age-gated weights for every feature.
+
+Cautions that came out of the same search: demographic columns alone classified at AUC 0.51-0.56 in one 2026 poster (item 3a); leak-free fMRI accuracy on ABIDE I is about 65-72% (item 4); IQ profile shape adds little beyond level except processing speed, which ABIDE mostly lacks (item 17).
+
+=====================================================================
+GAPS
+=====================================================================
+
+- INSAR 2026 abstracts: the online programme (insar.confex.com/insar/2026/meetingapp.cgi) shows "Login required to access program"; I did not sign in. The INSAR archive page (autism-insar.org/page/INSAR2026AnnualMeetingArchives) returned 403. A programme/abstract book PDF appeared in search results (cdn.ymaws.com/www.autism-insar.org/resource/resmgr/2026_annual_meeting/INSAR2026_Program_Book_as_of.pdf) but was not opened because of the no-download rule. Result: no INSAR 2026 abstract-level numbers; nothing found there on IQ profile, BMI, handedness or head motion. Lab pages opened (MacART, R2D2-MH, Rehg lab) list titles only, for example MacART poster 430.212 "Urban-Rural Differences and Sex-Specific Cognitive Effects on Autism Symptom Trajectories" and 427.079 "Sex-Specific Associations Among Sensory Features, Behavioral Inflexibility, and Emotional-Behavioral Challenges in Autistic Children" (no results shown).
+- AACAP 2026: programme pages open but carry no abstract text; JAACAP/ScienceDirect pages hit CAPTCHA or bot checks, not bypassed.
+- NeurIPS 2026, ICML 2026, ICLR 2026: virtual paper lists did not load (showed "0 of 0 papers"); searches returned no main-track autism paper. Only the ICML workshop talk above was found.
+- MICCAI 2026: the paper index was readable only for titles A to L (page truncated); titles M to Z were not checked. Two ASD papers found in A-L (items 4, 5).
+- OHBM 2026, ISBI 2026, ML4H 2026, CHIL 2026: nothing found; OHBM and a few follow-ups were not searched because the session's shared web-search limit was reached. CHIL 2026 proceedings (PMLR v333) exist per search results but the volume page was not opened.
+- SfN 2026: only the first of three newsroom pages was read; one autism release found (item 1).
+- Could not open (seen only in search snippets, so not reported as items and unverified): a Diagnostics (MDPI) May 2026 ABIDE II study on head motion (snippet: higher motion in ASD across 14 sites, simulated QC excluding up to 31% of ASD vs 18% of TD), HTTP 403; an epocrates piece on late-diagnosed autism, HTTP 403.
+- No 2026 conference item was found on BMI or growth in autism, on handedness prevalence, or on within-person IQ subtest variability.

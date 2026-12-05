@@ -1,0 +1,50 @@
+abide1_col,kind,abide2_source,abide2_col,miss_abide1,miss_abide2,note
+AGE_AT_SCAN,num,composite,AGE_AT_SCAN,0.0,0.0,
+HANDEDNESS_SCORES,num,composite,HANDEDNESS_SCORES,0.673,0.425,
+FIQ,num,composite,FIQ,0.065,0.089,
+VIQ,num,composite,VIQ,0.175,0.283,
+PIQ,num,composite,PIQ,0.163,0.217,
+AGE_AT_MPRAGE,num,composite,AGE_AT_MPRAGE,0.91,1.0,
+BMI,num,composite,BMI,0.915,0.87,
+WISC_IV_VCI,num,absent,,0.951,1.0,
+WISC_IV_PRI,num,absent,,0.951,1.0,
+WISC_IV_WMI,num,absent,,0.951,1.0,
+WISC_IV_PSI,num,absent,,0.951,1.0,
+WISC_IV_SIM_SCALED,num,absent,,0.951,1.0,
+WISC_IV_VOCAB_SCALED,num,absent,,0.951,1.0,
+WISC_IV_INFO_SCALED,num,absent,,0.951,1.0,
+WISC_IV_BLK_DSN_SCALED,num,absent,,0.951,1.0,
+WISC_IV_PIC_CON_SCALED,num,absent,,0.951,1.0,
+WISC_IV_MATRIX_SCALED,num,absent,,0.951,1.0,
+WISC_IV_DIGIT_SPAN_SCALED,num,absent,,0.951,1.0,
+WISC_IV_LET_NUM_SCALED,num,absent,,0.951,1.0,
+WISC_IV_CODING_SCALED,num,absent,,0.951,1.0,
+WISC_IV_SYM_SCALED,num,absent,,0.951,1.0,
+anat_cnr,num,qc_zip/anat_qap.csv,CNR,0.012,0.063,scale differs (see p50)
+anat_efc,num,qc_zip/anat_qap.csv,EFC,0.012,0.063,scale differs (see p50)
+anat_fber,num,qc_zip/anat_qap.csv,FBER,0.012,0.063,scale differs (see p50)
+anat_fwhm,num,qc_zip/anat_qap.csv,Smoothness_of_Voxels,0.012,0.063,scale similar
+anat_qi1,num,qc_zip/anat_qap.csv,Qi1,0.012,0.063,scale differs (see p50)
+anat_snr,num,qc_zip/anat_qap.csv,SNR,0.012,0.063,scale similar
+func_efc,num,qc_zip/functional_qap.csv,EFC,0.012,0.064,scale similar
+func_fber,num,qc_zip/functional_qap.csv,FBER,0.012,0.064,scale differs (see p50)
+func_fwhm,num,qc_zip/functional_qap.csv,Smoothness_of_Voxels,0.012,0.064,scale similar
+func_dvars,num,qc_zip/functional_qap.csv,DVARS,0.012,0.064,scale similar
+func_outlier,num,qc_zip/functional_qap.csv,Outliers,0.012,0.064,scale similar
+func_quality,num,qc_zip/functional_qap.csv,Median_Distance_Index,0.012,0.064,scale differs (see p50)
+func_mean_fd,num,qc_zip/functional_qap.csv,mFD,0.012,0.064,scale similar
+func_num_fd,num,qc_zip/functional_qap.csv,NumFD_greater_than_0.20,0.012,0.064,scale similar
+func_perc_fd,num,qc_zip/functional_qap.csv,PercentFD_greater_than_0.20,0.012,0.064,scale similar
+func_gsr,num,qc_zip/functional_qap.csv,GSR,0.012,0.064,scale similar
+SITE_ID,cat,composite,SITE_ID,0.0,0.0,
+SEX,cat,composite,SEX,0.0,0.0,
+HANDEDNESS_CATEGORY,cat,composite,HANDEDNESS_CATEGORY,0.293,0.021,
+FIQ_TEST_TYPE,cat,composite,FIQ_TEST_TYPE,0.152,0.089,
+VIQ_TEST_TYPE,cat,composite,VIQ_TEST_TYPE,0.25,0.283,
+PIQ_TEST_TYPE,cat,composite,PIQ_TEST_TYPE,0.233,0.217,
+EYE_STATUS_AT_SCAN,cat,composite,EYE_STATUS_AT_SCAN,0.0,0.001,
+qc_rater_1,cat,absent,,0.0,1.0,
+qc_anat_rater_2,cat,absent,,0.011,1.0,
+qc_func_rater_2,cat,absent,,0.011,1.0,
+qc_anat_rater_3,cat,absent,,0.001,1.0,
+qc_func_rater_3,cat,absent,,0.001,1.0,

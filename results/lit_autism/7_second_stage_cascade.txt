@@ -1,0 +1,115 @@
+READ THIS FIRST
+- 21 web searches used; everything else was direct page fetches (arXiv abs/html, ar5iv, Europe PMC REST records and fullTextXML, PMC HTML, Frontiers HTML, neurips.cc).
+- All pages came through a summarising reader that refuses verbatim quotes and truncates long pages at 100k characters. Every number below is as that reader reported it; spot-check before citing. Highest-priority checks are marked (CHECK).
+- Blocked, not bypassed: bioRxiv and medRxiv (403), one PMC page (reCAPTCHA), PubMed (cookie wall), AAAI OJS (bot wall), Springer/Nature (redirect to an identity-provider "authorize" URL, not followed), two Europe PMC full-text calls (500/timeout).
+- No PDF URL was fetched; no file was saved; nothing created or run.
+- [R] = full text read (possibly truncated), [A] = abstract/record only.
+
+MAIN PAPERS
+
+Q1: cascades where only the undecided band gets the second test
+
+1. Brum WS et al. 2023, Nature Aging, two-step plasma p-tau217 workflow. Europe PMC PMC10501903 fullTextXML [R, first 100k chars].
+- Stage 1 = logistic model (p-tau217, age, APOE e4), n=348 MCI. Lower cutoff fixed at 90/95/97.5% sensitivity, upper at the same specificity; probability cutoffs <42/31/20% and >70/80/85%.
+- Intermediate share 13.5% / 29.0% / 41.1%. Low-risk NPV 82.0/89.0/93.4%; high-risk PPV 92.2/95.2/97.7%.
+- Only the intermediate band gets CSF Abeta42/40 (a new measurement). Overall accuracy 88.2/90.5/92.0% (text also says 92.7%, CHECK). CSF tests avoided 85.9/72.7/61.2% (does not equal 100 minus intermediate share exactly, CHECK).
+- Amyloid-PET positivity inside the band is 51-59%, i.e. a coin flip for stage 1. Cutoffs were derived on the pooled cohorts; the only independent test is TRIAD (n=84): 89.3% at the 95% strategy.
+- Relevance: closest clinical template. Cutoffs are set by target sensitivity/specificity, the band is 14-41%, and the report is accuracy on all plus tests saved.
+
+2. Koutsouleris N et al. 2021, JAMA Psychiatry (PRONIA), multimodal workflows for psychosis prediction. Europe PMC PMC7711566 [R, chars 0-200k].
+- Sequence: clinical-neurocognitive model first, then expert rating, polygenic score, structural MRI, each added only when the case is still uncertain; order and uncertainty thresholds were optimised jointly.
+- Balanced accuracy: clinical model alone 75.7%, full stacked model 82.9%, sequential workflow 85.9%. 41.1% of patients needed the full battery; 23.2% with a parsimony penalty (BAC 83.3%); 0% at the strongest penalty (79.6%).
+- The sequential workflow was validated only in leave-one-site-out CV plus a held-back sample (specificity 84.1%), not externally. Only 26 transitions. Dropping the final MRI step raised false positives in the higher-risk subgroup.
+- "Case propagation cutoffs" (25%/100% etc.) are not explained in the main text (CHECK eMethods).
+- Relevance: a psychiatric cascade where the later stages are new modalities, and it beats the first stage; opposite outcome to the team's same-table stage 2.
+
+3. Rhodius-Meester HFM et al. 2020, PLoS One, selecting memory-clinic patients for CSF. Europe PMC PMC6961870 [R, first 100k].
+- Stage 1 = Disease State Index on tests + MRI + APOE, n=535. "Confident" = class probability >=0.80 (authors call the cutoff arbitrary; 0.5-1.0 tested).
+- CSF ordered only if a simulated positive or negative CSF result could lift the case over 0.80: 26% of patients.
+- Confident diagnoses: 58% without CSF, 71% with selective CSF, 65% with CSF for everyone. Of the 140 tested, 71 (51%) became confident.
+- Relevance: tests whether the second measurement could change the decision before ordering it, a better trigger than "stage 1 is unsure".
+
+4. Trapeznikov K, Saligrama V, Castanon D, Multi-Stage Classifier Design, arXiv 1205.4377 (ACML 2012 per its bibliography). ar5iv [R].
+- Each stage classifies or rejects to the next, costlier sensor; reject regions are learned jointly with later stages via cost-to-go.
+- Fraction needing stage 2 to reach full-sensor error (read from curves, approximate): Mammogram 15% (vs 60% for a utility baseline), Pima 45% (vs 60% myopic), Polyps 50% (vs 75%), Threat 45% (vs 50%). Evaluation = error vs reject-rate curve, 50 random splits.
+- Notes that when stage measurements are complementary, rejecting cases near the stage-1 boundary may not be meaningful, and margin-based rejection degrades clearly on synthetic complementary data.
+- Relevance: formal version of the design; the reject zone should depend on what stage 2 can fix.
+
+5. hs-troponin 0/1h algorithm (Europe PMC records [A], except the last).
+- Reichlin 2012, Arch Intern Med: derivation 436 / validation 436; rule-out 60%, rule-in 17%, observe 23%; rule-out sensitivity and NPV 100%, rule-in specificity 97%, PPV 84%; MI prevalence in observe zone 8%. Cutoff values unconfirmed.
+- Nestelberger 2016, Int J Cardiol: 24% in observe zone, AMI 15% there; 3-hour absolute change AUC 0.86 inside the zone.
+- Lopez-Ayala 2021, Circulation: 27.2% in observe zone, NSTEMI 21.3%; new 3-hour criteria resolve 25% to rule-out (sensitivity 99.2%) and 11.2% to rule-in (specificity 98%), shrinking the zone by 36%.
+- Johannessen 2022, JAHA, PMC9075426 [R]: low-risk cohort, 19.5% observe; a 4-hour sample moved 125 of 296 out; overall triaged 90%.
+- Wang Y 2019, Clin Biochem: adding NT-proBNP inside the observe zone gave AUC 0.773 vs 0.809, p=0.076.
+- Relevance: the middle band is 20-27%, is resolved by a repeat measurement over time, and is reported as efficacy (share triaged) plus safety (NPV/sensitivity).
+
+6. Khlifi G, NeurIPS 2026 poster (NewInML), "When Marginal Risk Hides Routing Failure: Path-Aware Selective Prediction in Multimodal Neurodegenerative Assessment". neurips.cc/virtual/2026/180014 [A].
+- PPMI, n=902, clinical first, DTI acquired adaptively. Pooled policy: coverage 0.675, selective risk 0.087, but the clinical-plus-DTI path had 14 errors in 68 (0.206, upper bound 0.303). The path-aware policy acquired no imaging and deferred 40% (coverage 0.600, risk 0.072).
+- Relevance: report error per path (decided at stage 1, decided at stage 2, undecided), not only pooled.
+
+7. Liu Y et al. 2024, arXiv 2407.18466v1, progressive single- to multi-modality Alzheimer subtype diagnosis [R]. Tabular, then MRI, then PET; one confidence threshold 0.3 (selection method not stated). Progressive: accuracy 78.2 / AUC 77.4 at mean 2.21 stages; all modalities for all: 80.8 / 81.7 at 3 stages. Shares per stage and deferred-subset gains not reported.
+
+8. Ma W et al., ActiveMedAgent, arXiv 2610.11140 (EMNLP 2026) [R, first 100k]. Cost-aware escalation with a frozen vision-language model on three benchmarks; matches or beats full-modality in six settings with fewer channels; early-stop rate 17-27%; 175 cases correct with fewer channels where full-modality failed (denominator not given).
+
+Q2: complementarity in autism
+
+9. Katuwal GJ et al. 2016, PLoS One, sub-grouping improves morphometry-based ASD detection. Europe PMC PMC4827874 [R, first 100k].
+- ABIDE males, 361 ASD / 373 TD. Random forest on FreeSurfer features: AUC 0.61; plus age 0.62; plus VIQ 0.66; plus both 0.68. No phenotype-only model.
+- By VIQ band: low (75-90) 0.75, normal (90-115) 0.63, high (115-150) 0.62. By age: 6-13 0.66, 13-18 0.50, 18-40 0.65. Low-VIQ groups are tiny (15 TD), SD about 0.2-0.3.
+- Relevance: structural MRI works best where IQ already separates the groups and is near its overall level in the normal/high-IQ band, where a phenotype model is most likely undecided. Indirect evidence against strong complementarity.
+
+10. Nielsen JA et al. 2013, Front Hum Neurosci, multisite ABIDE fMRI classification. Frontiers HTML [R]. n=964, accuracy 60.0%. Classifier score vs verbal IQ r=-0.07 (p=0.05), performance IQ r=-0.03, SRS r=0.17, ADOS r=0.13; 0.5-2.9% of variance. No IQ-stratified accuracy, no phenotype-only model.
+
+11. Spisak T 2022, GigaScience, partial confounder test. Europe PMC PMC9412867 [R, first 100k]. ABIDE n=866, connectivity model AUC 0.71. Raw predictions were significantly tied to site (R2 0.169) and head motion (R2 0.111), partial test p<0.0001; motion bias gone after feature regression (p=0.51). Relevance: an uncorrected fMRI classifier partly re-reads motion and site, which the team's table already holds.
+
+12. Plitt M et al. 2015, NeuroImage Clin. PMC4309950 [R]. IQ- and age-matched males: fMRI peak 76.67%, SRS-based classifier 95.19%; age and IQ "not predictive" in a matched sample. No error-overlap analysis.
+
+13. Benkarim O et al. 2022, PLoS Biol. Europe PMC PMC9094526 [R, chars 0-200k]. ABIDE n=297; out-of-distribution AUC falls as test subjects move away from training subjects in age/sex/site propensity (r=-0.671); regression or ComBat barely helps (-0.539 / -0.599).
+
+Q3: specialist trained only on the undecided subset
+
+14. Paynter NP, Cook NR 2016, BMJ 354:i4450, adding tests for an intermediate-risk group. PMC6884000 [R].
+- Fitting only inside the intermediate band: the same marker went from p<0.001 (full population) to p=0.13, attributed to smaller n and restricted predictor range.
+- Improvement measures computed only in the band are non-zero under the null: intermediate NRI 0.20 observed vs 0.15 expected, corrected 0.05 (-0.10 to 0.18); type-1 error above 25% for intermediate-only fits.
+- Advice: fit the second-stage marker on everyone, then evaluate in the band against the null expectation.
+- Relevance: the nearest published statement of the team's finding, and a concrete fix (train stage 2 on all subjects, score it in the zone).
+
+15. Globus-Harris I et al. 2023, Multicalibration as Boosting for Regression, arXiv 2301.13767 [A]. Algorithm needs only a regression oracle for a class H; a weak-learning condition is necessary and sufficient for multicalibration with respect to H to imply Bayes optimality. My reading (not in the abstract): a learner that finds nothing on stage 1's score band is evidence stage 1 has used what that class can extract from the table.
+
+16. Swayamdipta S et al. 2020, Dataset Cartography, EMNLP. ar5iv [R]. Training on the ambiguous third works (WinoGrande 78.7 in-distribution vs 79.7 full), but at 17% or less the model is at chance despite restarts; swapping about a tenth for easy examples restores learning. NLP with large data, an analogy only.
+
+17. Zimmermann S et al. 2017, BMC Med Educ. PMC5725878 [R]. Predictor validity in the selected group r=.39 vs about .59 corrected for range restriction; selection on a composite induces a negative correlation between its parts (about -.71 in simulation).
+
+Q4: the three leads
+
+(a) Elton A, Di Martino A, Hazlett HC, Gao W 2016, Biol Psychiatry 80:120-128. PMC4853295 [R]. 90 ASD / 95 TD boys, four ABIDE sites, 6.5-18.7 y, motion <=0.2 mm. Mixed models of seed connectivity in four networks with diagnosis, SRS, and diagnosis x SRS. Found SRS-related effects shared by both groups, diagnosis effects after controlling SRS, and interactions. No classifier, no accuracy. Introduction gives 107/109 vs 95/90 in Methods (CHECK). A conceptual citation only.
+
+(b) Urchs SG et al. 2020, bioRxiv 10.1101/2020.06.01.127688. Europe PMC record [A]; full text blocked. Abstract: a connectivity signature carrying more than 7-fold higher ASD risk, present in about 1 in 200 of the general population, more than 3-fold the risk increase of earlier models, replicated on independent data. Sample sizes, flagged share, sensitivity, PPV: unconfirmed. It is a high-precision, very-low-coverage design.
+
+(c) Izadi M, Safayani M, ASDFormer, arXiv 2508.14005. arxiv.org/html [R]. ABIDE, 1009 scans, CC200, one 70/10/20 stratified split, five runs. Two pooling-classifier experts gated by an MLP on the transformer output; no phenotypic input. AUC 81.17 +/- 5.00, accuracy 74.60 vs Com-BrainTF 78.77 / 69.60. Ablation confounded. Expert specialisation shown for two subjects only; no routing or error analysis. Does not support any claim about who is routed where.
+
+ALSO OPENED (one line each)
+- Reiter 2021, Neural Comput Appl [A]: fMRI accuracy 62.5% (all) to 73.75% (males, higher severity).
+- Saponaro 2022, NeuroImage Clin [A]: ABIDE structural AUC 0.67 after harmonisation; children 0.62, adolescents 0.65, adults 0.69.
+- Wang YC 2025, Autism [A]: SRS-questionnaire model (no imaging); autistic people it missed had fewer symptoms and, in the community model, higher IQ.
+- Traut 2022, NeuroImage [A]: imaging challenge AUC about 0.80, 0.72 on external sample.
+- Dong/Batalle/Deprez 2024 medRxiv record [A]: appears to be the preprint of the excluded Dong 2025; no error overlap in abstract.
+- Palmqvist 2025 [A] and Schindler 2024 [A]: triage blood tests need >=90% sensitivity and >=75-85% specificity; about 90%/90% to stand alone. Intermediate-share target not in the abstracts.
+- Jimenez-Huete 2026, JNNP [A]: two cutoffs at 0.99 sensitivity/specificity leave 20-30% intermediate.
+- Prodan 2022 [A], Sanchez-Duran 2019 [A], Nicolaides 2013 [A]: prenatal "contingent screening"; intermediate band (1:11 to 1:1000 or 1:1500) gets cfDNA; 27% (Prodan) or 11-36% (Nicolaides) need it.
+- Srivastava 2019, J Hepatol [A]: FIB-4 then ELF; unnecessary referrals down 81%; cutoffs unconfirmed.
+- Hugosson 2022, NEJM [A]: PSA >=3 then MRI then targeted biopsy; a single-cutoff cascade.
+- Jeske 2020, Stat Methods Med Res [A]: "neutral zone classifiers" built from the ROC curve; neutral cases get costlier features.
+- Ferri/Flach/Hernandez-Orallo 2004, ICML abstract [A]: second classifier trained on delegated hard examples; "not far behind" bagging/boosting, no numbers.
+- Mozannar and Sontag 2020 [A]; Rheude 2025 arXiv 2505.16791 [A] (imputation-based selection beat entropy-based); Stothers 2025 arXiv 2511.18457 [A] (conformal deferral ultrasound to X-ray); Cole 2018 [R]; Usher-Smith 2016 BMJ [R] (no AUC numbers for a middle band); Reich 2025 and Yildirim 2025 [A]; Huang arXiv 2605.26147 [A]; Hullermeier and Waegeman [A] (abstract does not state reducibility); Gama and Brazdil 2000 (metadata only, no abstract).
+
+ANSWERS
+1. Yes, this is a standard design under several names (two-cutoff or two-step workflow, contingent screening, observe zone, neutral zone classifier, multi-stage reject classifier). Cutoffs are usually fixed by a target sensitivity for rule-out and specificity or PPV for rule-in; the middle band is typically 14-41%, and reports give overall accuracy, safety of the decided groups and tests saved. In every working example the second stage is a new measurement; the team's 69% band is far wider than any found.
+2. Nothing found that measures per-subject error overlap between a phenotype model and an imaging model in autism, or shows who gains from adding imaging to phenotype on ABIDE (six differently worded searches). Indirect evidence points to limited complementarity: structural MRI is best in the low-VIQ band and ordinary in the normal/high band, and uncorrected fMRI predictions track site and motion. This is an open gap the team could fill with out-of-fold predictions.
+3. No paper found that tests exactly "specialist on the uncertain subset, same features, versus generalist". The closest is Paynter and Cook 2016: fitting inside the intermediate band loses power through restricted range and smaller n, and band-only measures mislead. Range-restriction and multicalibration results give the statistical and theoretical reasons; Dataset Cartography is a loose analogy.
+4. Elton 2016 is group-level statistics with no classifier. Urchs 2020 (abstract only) is a rare high-risk signature, about 1 in 200, more than 7-fold risk. ASDFormer is a two-expert fMRI model with no phenotype input and no routing analysis.
+
+GAPS
+- Not opened (unverified): Sci Rep s41598-024-71174-z; arXiv 2205.13421; arXiv 2604.05116, 2605.16401, 2603.15110, 2603.02518, 2510.13841; DISC (AAAI 2026); PMC5653144, PMC9977381, PMC7202917; the Oxford review of neutral-zone methods; grayROC; Chow 1970; Rakic 2020; STHLM3-MRI.
+- Not obtained: Urchs 2020 full text; Ferri 2004 and Gama 2000 full texts; Schindler 2024 full text; Brum pages past 100k chars; Koutsouleris eMethods.
+- Not run: searches on "oracle accuracy / discordant subjects" between modalities; "learning to defer" on ABIDE; thyroid indeterminate-cytology molecular testing; Wells/D-dimer primary studies.

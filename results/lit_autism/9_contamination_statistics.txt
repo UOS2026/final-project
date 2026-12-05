@@ -1,0 +1,172 @@
+READ THIS FIRST
+- 15 web searches used. Everything else was opened directly: arXiv abs / ar5iv pages, arXiv API listings, Europe PMC REST records (PubMed abstracts), Crossref and Semantic Scholar metadata, CRAN.
+- No PDFs fetched, no files saved, no sign-ins.
+- Blocked or empty:
+- HAL shows a bot-check (not bypassed), so the abstract of Milhaud et al., Bernoulli 2024, was never obtained.
+- Project Euclid ".full" pages came back empty.
+- ar5iv conversion failed for Chen & Li (0908.3428) and Efron (0808.0572), so both are abstract-only.
+- Springer, Wiley and T&F pages were not readable.
+- All page contents came through a summarising reader. Spot-check before citing: the Lubich table rows (the reader inferred column alignment), the Feller pile-up numbers, the Niu power table, the ABIDE IQ ranges.
+- "EPMC" below means a Europe PMC REST record (abstract only): www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:<PMID>.
+- Items marked "mine" are my own derivations, not run numerically.
+
+MAIN PAPERS
+
+1. Lubich, Jeske & Yao 2021, arXiv, "Method of Moments Confidence Intervals for a Semi-Supervised Two-Component Mixture Model". ar5iv.labs.arxiv.org/html/2107.06503 [R]
+- Design: control sample from F; treated sample from (1-θ)F + θF(·-δ). θ is the deviant share, i.e. 1-π in the team's notation.
+- Normal F, m = n = 100, θ = 0.5, shift 1 SD: 95% interval average length 0.81 (asymptotic); BCa bootstrap length 0.67 with coverage only 0.83.
+- Shift 3 SD: length 0.30. At n = 500 with shift 1 SD: still 0.48.
+- Quote: "increasing the sample size seems to have a slow effect" when components are not well separated.
+- Relevance: the closest published analogue of the team's design. Even the easier pure-shift case is uninformative at n = 100.
+
+2. Feller, Greif, Ho, Miratrix & Pillai 2016 (v. 2019), arXiv, "Weak separation in mixture models and implications for principal stratification". ar5iv.labs.arxiv.org/html/1602.06595 [R, about 90%]
+- Two-Gaussian mixture with π known. MLE rates n^-1/6, and n^-1/8 with unknown variance.
+- MLE piles up at zero separation: at N = 132, for Δ < 0.5 SD the most likely MLE is 0.
+- Distribution "markedly non-Normal"; sign "no better than a coin flip".
+- Advises against bootstrap standard errors or intervals; recommends test-inversion confidence sets.
+- Relevance: explains bootstrap intervals touching the boundary, and why they should not be trusted there.
+
+3. Chen & Li 2009, Ann. Statist. 37:2523, "Hypothesis test for normal mixture models: the EM approach". arxiv.org/abs/0908.3428 [A]
+- Normal mixtures with unequal variances are not strongly identifiable.
+- It is hard to tell over-dispersion due to a mixture from over-dispersion due to a large variance.
+- Fisher information for the mixing proportion can be infinite. EM-test limit is χ²₂ (unequal variances).
+- Relevance: a direct statement of the team's "mixture vs one wide Gaussian" problem.
+
+4. Niu, Li & Fu 2025, arXiv, "Testing homogeneity in a heteroscedastic contaminated normal mixture". arxiv.org/html/2507.15630 [R]
+- Model: (1-α)N(0,σ1²) + αN(μ,σ2²).
+- Power reported only at n = 500, α ≤ 0.10, always with μ ≥ 1. Example: α = 0.05, μ = 1, σ2² = 2 gives EM-test power 41%.
+- No equal-mean, variance-only alternative. n = 100 appears only for type-I error.
+- Real example has n = 2,749.
+- Relevance: the newest test paper, and it works at 5 to 25 times the team's n.
+
+5. Gadat, Kahn, Marteau & Maugis-Rabusseau 2016, arXiv, "Parameter recovery in two-component contamination mixtures: the L² strategy". ar5iv.labs.arxiv.org/html/1604.00306 [R, about 60%]
+- Known shape plus a location-shifted copy. Always identifiable.
+- E[‖μ‖⁴(λ̂-λ)²] ≲ log²n/n, with matching lower bounds. Requires √n·λ‖μ‖² → ∞.
+- Scale contamination is not treated.
+- Mine: error of λ̂ is about 1/(√n‖μ‖²), i.e. about 0.4 at n = 107 with a 0.5 SD shift (constants unknown).
+
+6. Semiparametric "one known component" line
+- Bordes, Delmas & Vandekerkhove 2006, Scand. J. Stat. 33:733. ideas.repec.org/a/bla/scjsta/v33y2006i4p733-752.html [A]
+- Xiang, Yao & Yang 2018, overview. ar5iv.labs.arxiv.org/html/1811.05575 [R, sec. 2.5]
+- Bordes & Vandekerkhove 2010 [A, Semantic Scholar]; Xiang, Yao & Wu 2014 [A, Crossref]; Ma & Yao 2015 [A]; Nguyen & Matias, arxiv.org/abs/1205.4097 [A]
+- Findings:
+- The model is "generally not identifiable". It is identifiable when the unknown component is zero-symmetric about a shift and has a third moment.
+- The 2006 estimator is "numerically unstable"; later estimators are asymptotically normal.
+- Optimal rates remain open.
+- Nguyen–Matias: no parametric rate when the unknown density does not vanish on an interval.
+- Relevance: all identification here comes from a location shift. Nothing covers an unknown component centred on the known one.
+
+7. Jain, Levine, Radivojac & Trosset 2017, arXiv, "Identifiability of two-component skew normal mixtures with one known component". ar5iv.labs.arxiv.org/html/1801.00038 [R, about 60%]
+- Lemma 2: identifiable iff no mixture of the known density with a family member is itself in the unknown family.
+- The theorem covers different scale parameters; Gaussian is the zero-skew special case (reader's inference).
+- Relevance: the formal reason π is identified once the deviant component is assumed Gaussian.
+
+8. Pommeret & Vandekerkhove 2019, EJS 13:4743 [A, Semantic Scholar]; admix vignette, cran.r-project.org/web/packages/admix/vignettes/test-hypothesis.html [R]; CRAN index (v2.6.1, 2026-05-30) [R]
+- Tests offered: (i) the unknown component belongs to a parametric (Gaussian) family; (ii) two or K unknown components are equal.
+- Needs a perfectly known component. Bordes–Vandekerkhove-based tests need a symmetric unknown density.
+- Vignette examples use n = 300 to 800. No minimum n is given.
+- The 2019 abstract says the ML version has poor power near non-identifiable configurations.
+- Relevance: none of these tests π = 0, and none targets "mixture vs single wide Gaussian".
+
+9. Battey, McCullagh & Xiang 2024, arXiv, "Non-standard boundary behaviour in binary mixture models". ar5iv.labs.arxiv.org/html/2407.20162 [R]
+- Known N(0,1) plus a fully specified heavier-tailed component.
+- At θ = 0 the Fisher information is infinite, P(θ̂ > 0) ≤ 1/2, and the LR limit is not χ²₁.
+- At θ = 1 the classical 1/2 result holds.
+- Fitted local fdr is computed from θ̂.
+- Relevance: the two boundaries of the mixing proportion behave very differently.
+
+10. Efron 2008, Stat. Sci. 23:1, arxiv.org/abs/0808.0572 [A]; Padilla & Bickel 2010, arXiv 1009.5981, ar5iv [R]
+- LFDR = π0·g0(t)/g(t) (their eqs. 2–3), so 1-LFDR is the posterior non-null probability.
+- With few units, π0 estimators are strongly biased.
+
+11. Event-based model
+- Young et al. 2014, Brain 137:2564, EPMC full text PMC4132648 [R, about 65%]; Fonteijn et al. 2012, NeuroImage (EPMC 22281676) [A]; Oxtoby chapter, arXiv 2211.05786 [R]
+- Per biomarker, a two-Gaussian "normal/abnormal" mixture gives each person an abnormality probability.
+- Young: fitted on all 285 subjects, with SDs capped by the control and AD group SDs because the distributions "overlap significantly". Uncertainty in the distribution fit is not propagated.
+- Fonteijn: the normal component is estimated directly from a clean control group (as stated in Young; the exact procedure is unconfirmed).
+- Relevance: the nearest existing patient-level use of the team's construction.
+
+12. Responder mixtures in trials
+- Conover & Salsburg 1988 (EPMC 3358987) [A]; Rosenbaum 2007 (EPMC 17425641) [A]; Jeske & Yao 2020, Statistics 54:97 [A, Semantic Scholar]; Huang 2020, arXiv 2011.13496 [R, about 85%]; Rukina 2018, arXiv 1812.02687 [A]
+- Treated group = control-like non-responders plus responders.
+- Rank tests for "any responders"; the pure-shift sample-size formula is under-powered.
+- Huang simulates m = n = 10⁵ and treats location shifts only.
+
+13. Genetics
+- Yuan et al. 2020, PLoS Genet (CLiP), EPMC PMC7529195 [R, about 30%]; Han et al. 2016, Nat Genet (BUHMBOX), EPMC 27182969 [A]; Shafquat et al. 2020 (EPMC 32381021) [A]; Zhou & Pan 2009 (EPMC 19725835) [A]
+- Cohort-level tests for a control-like subset of cases. They neither classify individuals nor estimate the share.
+- CLiP needs about 10,000 cases in simulation. PGC schizophrenia: 23,517 cases, p = 8.5e-4.
+
+14. Normative modelling
+- Marquand et al. 2016 (EPMC 26927419) [A]; Wolfers et al. 2018 (EPMC 30304337) [A]; Zabihi et al. 2019 (EPMC 30799285) [A]
+- Zabihi: 321 ASD vs 206 TD, few group differences, highly individualised deviations.
+
+15. ML counterpart
+- Bates et al. 2023, Ann. Statist., arxiv.org/abs/2104.08279 [A]; Marandon et al. 2022, arXiv 2208.06685 [A]; Mary & Roquain 2022, arXiv 2106.13501 [A]
+- Clean null sample plus a mixed test sample; finite-sample FDR control per individual with no model for the non-null.
+
+ALSO OPENED
+- Ho & Nguyen, arXiv 1501.02497 [A]: location-scale Gaussian mixtures are weakly identifiable; rates set by polynomial systems. Ho & Nguyen, arXiv 1609.02655 [A]. Manole & Ho, arXiv 2006.00704 [A]. Shi & Drton, arXiv 2407.19361 [A].
+- Zhou & Yao, arXiv 1903.11200 (log-concave unknown component) [A, listing]. Zhu et al., ICML 2023, arXiv 2306.01253 (irreducibility) [A, listing]. Hohmann & Holzmann 2013, EJS [A, Crossref]. Punzo & McNicholas, arXiv 1305.4669 [A]. Cai & Jin, arXiv 1001.1609 [A]. Jin & Cai, math/0611108 [A].
+- Milhaud et al., JMLR 2024 [A]. Lopez, Milhaud & Vandekerkhove, arXiv 2610.35028 (Oct 2026) [A]. Lacour & Vandekerkhove, arXiv 2601.07503 [A]. Bordes, Kojadinovic & Vandekerkhove, arXiv 1301.3473 [A].
+- Dalmaijer, Nord & Astle 2022, BMC Bioinformatics (EPMC 35641905) [A]: subgroups detectable only at centroid separation Δ of about 3–4; more n does not help. Dalmaijer, arXiv 2309.00866 [A].
+- Psychiatry mixtures (all EPMC [A]): Gibbons 1984 (6477998); Lenzenweger 2007 (17324013); Sweeney 1993 (8399833); Ross DE 1996 (8753939) and 1998 (9766766); Ross RG 2002 (12462508); Iacono 1992 (1537957); Clementz 1992 (1537958); Holzman 1988 (3164183); Levy 1993 (8235455); Grove & Iacono 1994 (7701283); Maclean 1976 (963179); Bauer & Curran 2003 (14596495); Palmer 1997 (9223148); Wilk 2005 (16351353).
+- Beedie et al. 2011, pmc.ncbi.nlm.nih.gov/articles/PMC3080511 [R, part]. Levy et al. 2010, PMC3212396 [R, part; no mixture numbers]. Chen et al. 1999, PNAS, PMC16399 [R].
+- Controls: Schwartz & Link 1989 (2798641) [A]; Schwartz & Susser 2011 (20810003) [A] plus the BPS digest page [R]; Tsuang 1988 (3178411) [A]; Hodge et al. 2012, AJP, PMC3921907 [R]; Kendler, Chatzinakos & Bacanu 2020 (31961015) [A]; Moskvina 2005 (16138915) [A]; Kendler 1990 (Crossref metadata only); Di Martino et al. 2014 (ABIDE), EPMC PMC4162310 [R, about 60%]; Alyas et al. 2025, arXiv 2509.07237 [R].
+
+ANSWERS
+
+Q1. Identifiability and sample size
+- In theory: π is identified once the deviant component is assumed Gaussian and differs from the control one (item 7; classical finite-Gaussian-mixture identifiability, not opened). Away from π = 1 and D = T the problem is regular √n.
+- Without the Gaussian shape (mine): only the bound π ≤ a* = inf g/f_T = π + (1-π)·inf f_D/f_T is identified. With equal means and variance ratio 2, inf f_D/f_T is 0.71 in 1-D and 0.35 in 3-D. Everything below a* rests on Gaussianity alone.
+- Published semiparametric theory identifies π only through a location shift (items 5, 6). I found no paper treating the equal-mean, variance-inflation case with one known component.
+- Efficient Fisher information for π at π = 0 (mine), equal means, variance ratio s², 1-D: I = s²/√(2s²-1) - 1 - (1-1/s²)²/2.
+
+| Case | I | SE at n = 107 | n for SE 0.1 |
+|---|---|---|---|
+| 1-D, s² = 1.5 | 0.005 | about 1.3 | about 19,000 |
+| 1-D, s² = 2 | 0.030 | 0.56 | about 3,400 |
+| 1-D, s² = 3 | 0.12 | 0.28 | not computed |
+| 3-D, all s² = 2 | 0.165 | 0.24 | about 600 |
+
+- The 3-D figure is the same order as the team's simulated sd of 0.21. The calculation ignores control-estimation noise and the 20% missing values.
+- What the team can claim: "π is formally identified under Gaussianity but practically unidentified at n ≈ 107; the data are compatible with π = 0", ideally with a profile-likelihood or test-inversion upper bound.
+- What it cannot claim: a point estimate, π > 0, or bootstrap intervals as valid (items 1, 2).
+
+Q2. Tests
+- No paper found with power at n ≈ 100 for an equal-mean, variance-only alternative. The nearest is item 4 (n = 500, 41% power with a 1 SD shift and α = 0.05). Chen & Li state the difficulty in the abstract.
+- The admix tests answer different nulls (item 8).
+- Mine: testing π = 0 with a fixed control component is a regular boundary problem. I expect a 50:50 χ²₀/χ²₁ limit if 2S_T⁻¹ - S_D⁻¹ is positive definite, so half of null samples give π̂ = 0. Local power is about Φ(π√(nI) - 1.645), i.e. roughly 13–35% for π = 0.3 at n = 107.
+
+Q3. Two-groups model and local fdr
+- Yes, same object: P(deviant | z) = 1 - fdr(z) with p0 = π and f0 = the control density (item 10 formula). The team's version is a two-groups model with a separately sampled null.
+- Three searches plus Europe PMC queries found no paper that names local fdr or the two-groups model with individual patients as units.
+- Nearest relatives: the event-based model (item 11), responder mixtures (12), cohort-level genetic heterogeneity tests (13), normative modelling (14), conformal/FDR novelty detection (15).
+- The other direction, contaminated controls: Moskvina 2005 and Kendler 2020 (unscreened controls).
+
+Q4. Mixtures in psychiatric research
+- Gibbons 1984: EM normal mixtures on MAO / red-cell membrane data and smooth pursuit. Sample sizes and proportions are unconfirmed (not in the abstract).
+- Lenzenweger 2007: community N = 311, two components, schizotypy class 27% (so 73% in the other).
+- Eye tracking:
+- Ross DE 1998: mixture split of 59 patients into 18 abnormal and 41 (69%) normal-like.
+- Sweeney 1993: 101 patients, two subgroups, but concluded the heterogeneity may be "a measurement artifact".
+- Clementz 1992 (38 probands, 99 relatives, 41 controls) and Iacono 1992 (482 in total): bimodality in patients and relatives.
+- Beedie 2011, citing Calkins 2008: impaired tracking in 12–96% of patients (mostly 50–86%) vs 1–8% of controls.
+- Criticism:
+- Maclean 1976: skewness mimics commingling, and commingling "cannot be proven".
+- Bauer & Curran 2003: non-normality yields spurious classes.
+- Grove & Iacono 1994: abnormality rates depend on the method.
+- Palmer 1997 (27% of 171 patients "neuropsychologically normal") was rebutted by Wilk 2005 using IQ-matched controls.
+
+Q5. Super-normal controls
+- Schwartz & Link 1989 and Schwartz & Susser 2011: screening controls more strictly than cases biases comparisons and "never improves validity".
+- Tsuang 1988: 361 unscreened vs 318 screened controls; relatives' affective-disorder risk 8.1% vs 7.6% (the figures come from Hodge 2012).
+- Kendler 2020: both super-normal and unscreened controls bias genetic correlations upward.
+- ABIDE descriptor: TC full-scale IQ is higher than ASD (p < 0.0001); site minimum FIQ is 41–95 for ASD vs 73–101 for TC; TC mean is above 100 at every site.
+- All of these concern means or risks. I found nothing that quantifies shrinkage of control variance. That a truncated control IQ range alone would produce "larger case variance" is my inference.
+
+GAPS
+- Not opened (unverified leads): Milhaud et al. Bernoulli 2024 and JSPI 2022 abstracts; Hohmann & Holzmann 2013 (Statistics); Niu, Li & Zhang 2016 (Stat. Papers 57:499, scale-mixture homogeneity test, the most relevant unread item); Dai & Charnigo (seen only as a comparator in item 4); Lemdani & Pons 1999; Self & Liang 1987; Hosmer 1973 (Biometrics 29:761, mixture plus a sample from one component); Uher & Rutter 2012; Klein 1993; Levy 1993 full text; Efron's own sample-size remarks.
+- Search-snippet only: Chen & Li power "71.5% vs 71.0%" at n = 100 (alternative unknown).
+- Returned nothing: local fdr with patients as units; "super-normal controls" combined with neuroimaging or IQ variance; sample size for equal-mean scale mixtures.
+- Not run: Gibbons 1984 full-text numbers; taxometric critiques beyond Bauer & Curran; citation-forward search on Lubich et al.

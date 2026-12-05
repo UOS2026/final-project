@@ -1,0 +1,139 @@
+LITERATURE SEARCH REPORT - medical grounding for ASD vs TC from non-behavioural measures (ABIDE I)
+
+Access notes (read first)
+- Every paper below was opened in this session. [R] = full-text page read, [A] = abstract / record only. Pages were read through a summarising fetch tool, so spot-check any number against the source before it goes into the final report. Where the tool flagged an inconsistency inside a paper, it is noted.
+- PubMed pages were blocked (cookie wall) and PMC intermittently returned a browser-check page; abstracts were then read from Europe PMC records or publisher / repository pages. No files were downloaded, no sign-in, no code.
+- The session's web-search budget ran out part-way (shared limit). Topics affected are listed under Gaps. A follow-up message can continue the search.
+
+=== MAIN PAPERS (most relevant first) ===
+
+1. Dennis M, Francis DJ, Cirino PT, Schachar R, Barnes MA, Fletcher JM (2009). Why IQ is not a covariate in cognitive studies of neurodevelopmental disorders. J Int Neuropsychol Soc 15(3):331-343.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC3075072 (DOI 10.1017/S1355617709090481)
+- [R] (full body read; only the reference list was left over)
+- Findings: ANCOVA assumes groups equal on the covariate in expectation (random assignment); in neurodevelopmental disorders IQ is measured after onset and is an outcome of the condition, so it is not independent of group. Matching on IQ either selects an unusually high-IQ clinical group or an unusually low-IQ control group; covarying can shrink, enlarge or reverse a group difference (their Figure 2: comparing at the grand mean is roughly comparing the 25th percentile of the higher group with the 75th of the lower; Figure 4: within-group IQ-outcome correlations of .4 vs .8 make one common slope over-adjust one group and under-adjust the other). Worked examples are spina bifida, learning disability and ADHD (IQ gap about 2-8 points, executive deficits not explained by IQ); autism is NOT mentioned anywhere in the paper. Recommendation: do not routinely match or covary IQ; use it mainly as an index of sample representativeness, or only when the theoretical model specifies its role.
+- Relevance: an ASD-TC IQ gap in a matched cohort is a design artefact of the matching rule as much as a medical fact, so "IQ" as a feature partly encodes each site's recruitment policy; cite this for the principle, not for autism-specific numbers.
+
+2. Russell G, Mandy W, Elliott D, White R, Pittwood T, Ford T (2019). Selection bias on intellectual ability in autism research: a cross-sectional review and meta-analysis. Molecular Autism 10:9.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC6397505 (DOI 10.1186/s13229-019-0260-x)
+- [R]
+- Findings: 301 studies published in 2016 in four autism journals (100,245 autistic participants). Pooled, about 94% of autistic participants had no intellectual disability (95% CI 91-97%), against roughly 50% with ID in the autistic population; 82% of the 165 studies that reported ID data were biased (>75% without ID), 25% excluded ID outright, 38% gave no ID information, and only 31% of biased studies named it as a limitation. In the "biology" field (imaging, genetics) 22 of 24 studies were biased, about 97% without ID. (The per-field table has small internal inconsistencies; use the headline figures.)
+- Relevance: ABIDE I's near-normal ASD IQ is typical research selection, not the clinical picture, so an IQ effect learned here will not transfer to community cases where the true IQ gap is far larger.
+
+3. Rødgaard E-M, Jensen K, Vergnes J-N, Soulières I, Mottron L (2019). Temporal changes in effect sizes of studies comparing individuals with and without autism: a meta-analysis. JAMA Psychiatry 76(11):1124-1132.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC6704749/ (DOI 10.1001/jamapsychiatry.2019.1956)
+- [R]
+- Findings: 11 meta-analyses, 27,723 individuals, 7 constructs. All seven case-control effect sizes fell with publication year (slopes -0.003 to -0.067 per year), five significantly, including brain size (-0.047/yr, P = .003); relative decline 2000-2015 was about 45% to over 80%. No such trend in three matched schizophrenia constructs. Authors attribute it to diagnostic broadening and more heterogeneous samples.
+- Relevance: small ASD-TC differences on any measure are expected in a broad, high-functioning cohort; a modest AUROC ceiling from phenotypic features is consistent with the field, not a modelling failure.
+
+4. D'Mello AM, Frosch IR, Li CE, Cardinaux AL, Gabrieli JDE (2022). Exclusion of females in autism research: empirical evidence for a "leaky" recruitment-to-research pipeline. Autism Research 15(10):1929-1940.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC9804357/ (DOI 10.1002/aur.2795)
+- [R]
+- Findings: of 145 adults with a community autism diagnosis (95 M, 50 F), 50% of females vs 19% of males failed the ADOS research cutoff (about 2.6 times the exclusion rate); the sex ratio moved from 1.9:1 to 3.1:1 after confirmation. Datasets requiring ADOS had about 7-8:1 (the authors tally ABIDE I at 7.8:1 and ABIDE II at 7.3:1, on 109 M/14 F and 80 M/11 F - evidently a subset, basis unconfirmed), while community-diagnosis datasets ranged from 0.68:1 to 1.8:1.
+- Relevance: the male excess in ABIDE is partly manufactured by the inclusion instrument, so "sex" is a recruitment feature and the females who remain are those with the most male-typical presentation.
+
+5. Cruz S, Conde-Pumpido Zubizarreta S, Costa AD, et al. (2024 online; issue dated 2025). Is there a bias towards males in the diagnosis of autism? A systematic review and meta-analysis. Neuropsychology Review 35(1):153-176.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC11965184 (DOI 10.1007/s11065-023-09630-2)
+- [R]
+- Findings: 67 studies, 16,066 autistic participants (10,917 M / 5,149 F), all IQ >= 70. Males score slightly higher on clinician-rated severity (ADOS CSS SMD 0.15, 95% CI 0.02-0.29; social affect 0.26), females higher on parent-rated SRS-2 (T-score SMD -0.23). No sex difference on Wechsler FSIQ / VIQ / PIQ (SMDs about 0.00-0.09, all CIs include 0; only DAS-II showed males higher, 0.44). Females camouflage more (CAT-Q total SMD -0.30, 95% CI -0.48 to -0.12; 10 studies).
+- Relevance: among diagnosed, non-ID cases the sexes do not differ in IQ profile, so a sex-by-IQ interaction is not medically expected in ABIDE; the sex signal is about who gets diagnosed, not about cognition.
+
+6. Torres EB, Denisova K (2016). Motor noise is rich signal in autism research and pharmacological treatments. Scientific Reports 6:37422.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC5116649 (DOI 10.1038/srep37422)
+- [R]
+- Findings: head-motion time series from 1,048 resting-state scans (ABIDE: 304 ASD / 301 TC; ADHD-200: 175 ADHD / 268 TC); main analysis 246 scans from three ABIDE sites. ASD showed higher noise-to-signal ratio and more random head micro-movements (Kruskal-Wallis p about 3.4e-5), also in medication-naive cases; noise rose with number of psychotropic medications, with higher ADOS severity, with lower IQ (in both groups) and with comorbid ADHD. The authors hold provisional patents on the method (conflict of interest), and female results are labelled preliminary.
+- Relevance: direct ABIDE evidence that motion carries diagnosis-, severity-, IQ- and medication-related signal, so motion QC features are partly trait; but medication is a confound that makes this signal cohort-specific.
+
+7. Couvy-Duchesne B, Ebejer JL, Gillespie NA, et al. (2016). Head motion and inattention/hyperactivity share common genetic influences: implications for fMRI studies of ADHD. PLoS ONE 11(1):e0146271.
+- URL: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0146271
+- [R]
+- Findings: healthy young-adult twins/siblings (N = 627 with maternal ratings, 725 self-report). Head motion heritability h2 = 0.40 (95% CI 0.26-0.53); phenotypic correlation with inattention r = 0.17 and hyperactivity-impulsivity r = 0.16; genetic correlations 0.24 and 0.23, larger than environmental ones. Authors warn that regressing out motion removes trait-related variance.
+- Relevance: motion is a moderately heritable trait tied to ADHD-type symptoms, which are common in ASD, so part of any ASD motion signal is really ADHD comorbidity.
+
+8. Hodgson K, Poldrack RA, Curran JE, et al. (2017; online 2016). Shared genetic factors influence head motion during MRI and body mass index. Cerebral Cortex 27(12):5539-5546.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC6075600 (DOI 10.1093/cercor/bhw321)
+- [R]
+- Findings: two family samples (GOBS n = 689; HCP n = 864). Head motion h2 = 0.31 and 0.43; BMI was its strongest correlate (phenotypic rho 0.29 and 0.62; genetic rho 0.84 and 0.80). IQ and psychiatric diagnosis were not examined.
+- Relevance: BMI and motion are strongly collinear, so in a table that has both, motion may be standing in for body size (and obesity is itself more common in ASD - see paper 13).
+
+9. Cosgrove KT, McDermott TJ, White EJ, et al. (2022). Limits to the generalizability of resting-state fMRI studies of youth: an examination of ABCD Study baseline data. Brain Imaging and Behavior 16(4):1919-1925.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC9296258 (DOI 10.1007/s11682-022-00665-2)
+- [R]
+- Findings: of 11,793 children aged 9-10, only 36.9% had low-noise data (mean FD <= 0.15 mm). The retained group was older (d = 0.24), leaner (BMI d = -0.24), higher in general cognition (d = 0.30), lower in neurodevelopmental symptoms (d = -0.20), more often female (53% vs 45%) and more advantaged. Within the retained group BMI was still the strongest predictor of motion (d = 0.27). Autism and ADHD diagnoses were not analysed directly.
+- Relevance: motion-based QC selects for higher IQ, lower BMI and fewer symptoms, so any cohort that passed scanning is already filtered on the very features the model uses.
+
+10. Simhal AK, Filho JOA, Segura P, et al. (2021). Predicting multiscan MRI outcomes in children with neurodevelopmental conditions following MRI simulator training. Developmental Cognitive Neuroscience 52:101009.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC8517836 (DOI 10.1016/j.dcn.2021.101009)
+- [R]
+- Findings: 250 children aged 5.5-11.9 with ASD and/or ADHD. 12% failed mock-scanner training; ASD was more common among failures (72% vs 42%, p = .021) and their ADOS-2 totals were higher (p = .003), whereas ADHD severity did not differ. Age was the strongest predictor of completing multiple scans, with verbal IQ and repetitive-behaviour scores contributing; success fell steeply across the scan sequence (under 9 years: 78% to 3% by the seventh scan).
+- Relevance: who reaches an imaging dataset is filtered by ASD severity, age and verbal IQ, which is the concrete mechanism behind "who can tolerate scanning".
+
+11. Prigge MBD, Bigler ED, Lange N, et al. (2022; online 2021). Longitudinal stability of intellectual functioning in autism spectrum disorder: from age 3 through mid-adulthood. J Autism Dev Disord 52(10):4490-4504.
+- URL: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9090201/fullTextXML (DOI 10.1007/s10803-021-05227-x)
+- [R] (body text; figures not viewable, so exact gap sizes unconfirmed)
+- Findings: 119 ASD (114 male; only NVIQ >= 70) and 128 controls, ages 3-46, 436 ASD test sessions over 20 years. FSIQ and VIQ started lower in ASD and rose faster than in controls through childhood, levelling in early adulthood; the curves narrow but never cross. Group-level retest reliability was high (ASD ICC: FSIQ 0.80, VIQ 0.78, NVIQ 0.75; 0.91 for adult FSIQ), yet over half of repeatedly tested ASD participants had at least one score outside the 95% CI.
+- Relevance: the ASD-TC IQ gap is age-dependent (largest in young children, smaller in adults), so an age-by-IQ interaction is medically justified and a single IQ score in a child is a noisy feature.
+
+12. Wang LAL, Petrulla V, Zampella CJ, Waller R, Schultz RT (2022). Gross motor impairment and its relation to social skills in autism spectrum disorder: a systematic review and two meta-analyses. Psychological Bulletin 148(3-4):273-300.
+- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC9894569 (DOI 10.1037/bul0000358)
+- [R] (author manuscript, read through Results and part of Discussion)
+- Findings: 114 studies, 6,423 autistic and 2,941 neurotypical participants: Hedges g = -1.04 (95% CI -1.16 to -0.92), I2 = 88%, no publication bias. Age, sex and IQ were all non-significant moderators; object control was the most impaired domain (text and table give different values, -1.79 vs -1.37) and reaching the least (g = -0.54). Motor-social correlation r = 0.27 (21 studies, 654 participants).
+- Relevance: motor difference is one of the largest non-social effects and does not shrink with age or IQ, which gives a medical reason why motion metrics could carry real signal, and is in the same family of evidence as the handedness effect.
+
+13. Sammels O, Karjalainen L, Dahlgren J, Wentz E (2022). Autism spectrum disorder and obesity in children: a systematic review and meta-analysis. Obesity Facts 15(3):305-320.
+- URL: https://karger.com/ofa/article/15/3/305/825721/Autism-Spectrum-Disorder-and-Obesity-in-Children-A (DOI 10.1159/000523943)
+- [R]
+- Findings: 20 studies (14 pooled): obesity prevalence in ASD 17% (95% CI 13-22); OR 1.70 (95% CI 1.44-1.99); RR 1.58 (1.34-1.86); heterogeneity very high (I2 90-98%). About 35% of children with ASD were on medication and five of six studies linked medication to obesity; almost all data are from the USA. Consistent with Kahathuduwa et al. 2019, Obesity Reviews 20(12):1667-1679, DOI 10.1111/obr.12933 [A]: prevalence 22.2%, 41.1% greater risk, stronger with older age, female sex, non-Caucasian race and US residence.
+- Relevance: a BMI difference is real but modest and heavily medication- and country-driven, so BMI is a weak, confounded feature that will behave differently across ABIDE sites.
+
+14. Zapparrata NM, Brooks PJ, Ober TM (2023; online 2022). Slower processing speed in autism spectrum disorder: a meta-analytic investigation of time-based tasks. J Autism Dev Disord 53(12):4618-4640.
+- URL: Europe PMC record for PMID 36112302 (DOI 10.1007/s10803-022-05736-3)
+- [A]
+- Findings: 44 studies, 106 effects, 893 autistic and 1,063 neurotypical participants (mean ASD age 17): slower reaction times in ASD, g = 0.35 (95% CI 0.16-0.54); larger for simple RT than interference tasks; age and stimulus type were not moderators. Complemented by Velikonja T, Fett A-K, Velthorst E (2019), JAMA Psychiatry 76(2):135-151, DOI 10.1001/jamapsychiatry.2018.3645 [A]: 75 studies, 3,361 autistic and 5,344 neurotypical adults (mean age 32, 76% male), processing speed g = -0.61 (95% CI -0.83 to -0.38), verbal learning/memory -0.55, working memory -0.23 (CI includes 0).
+- Relevance: processing speed is the most reliable non-social cognitive deficit (g about 0.35-0.6) and does not fade with age, so Wechsler subscores tied to speed (e.g. Coding / PSI) are better grounded features than FSIQ itself.
+
+=== SUPPORTING PAPERS (also opened; one line each) ===
+
+Topic 1 - matching / representativeness
+- Jack A, Pelphrey KA (2017). Annual Research Review: Understudied populations within the autism spectrum - neuroimaging. J Child Psychol Psychiatry 58(4):411-435. https://pmc.ncbi.nlm.nih.gov/articles/PMC5367938 [R, partial]. Only 25 MRI/diffusion studies of ASD with ID were found; in NDAR (about 47,400 ASD participants) about 11% had IQ < 85 and under 1% of those had any imaging; motion and compliance are the stated barriers. Implication: imaging cohorts cannot represent low-IQ autism.
+- Jarrold C, Brock J (2004). To match or not to match? Methodological issues in autism-related research. J Autism Dev Disord 34(1):81-86. Europe PMC record, DOI 10.1023/B:JADD.0000018078.82542.ab [A]. Argues matched-group designs are hard to interpret; recommends matching on control tasks or regression on background measures. No numbers.
+- Shaked M, Yirmiya N (2004). Matching procedures in autism research: evidence from meta-analytic studies. J Autism Dev Disord 34(1):35-40. https://cris.huji.ac.il/en/publications/matching-procedures-in-autism-research-evidence-from-meta-analyti/ [A]. Matching procedure, chronological age and mental age significantly moderated theory-of-mind effect sizes; direction and size not given in the abstract.
+- Mervis CB, Klein-Tasman BP (2004). Methodological issues in group-matching designs. J Autism Dev Disord 34(1):7-17. DOI 10.1023/B:JADD.0000018069.69562.b8 [A]. A non-significant t-test is weak evidence of matching; argues against age-equivalent scores. No numbers.
+
+Topic 2 - motion as trait
+- Engelhardt LE, Roe MA, Juranek J, et al. (2017). Children's head motion during fMRI tasks is heritable and stable over time. Dev Cogn Neurosci 25:58-68. https://pmc.ncbi.nlm.nih.gov/articles/PMC5478437 [R]. 73 twins aged 7-12: MZ r = 0.79 vs DZ r = 0.45 (difference not significant, small sample); within-session alpha 0.91; cross-session r = 0.62 over about 8 months; no relation to ADHD symptom scores in this sample.
+- Kong X-Z, Zhen Z, Li X, et al. (2014). Individual differences in impulsivity predict head motion during MRI. PLoS One 9(8):e104989. https://pmc.ncbi.nlm.nih.gov/articles/PMC4141798 [R]. Adults r = 0.10; ADHD-200 children r = 0.34; impulsivity fully mediated the ADHD-control motion difference; motion regression erased an impulsivity-brain association.
+- Pardoe HR, Kucharsky Hiess R, Kuzniecky R (2016). Motion and morphometry in clinical and nonclinical populations. NeuroImage 135:177-185. DOI 10.1016/j.neuroimage.2016.05.005 [A]. 2,141 participants from ABIDE, ADHD-200, COBRE: motion higher in ASD, ADHD and schizophrenia than controls; under-20s and over-40s move more; cortical thickness -0.014 mm per mm of motion.
+- Thomson P, Loosley V, Friedel E, Silk TJ (2024). Changes in MRI head motion across development: typical development and ADHD. Brain Imaging and Behavior 18(5):1144-1152. DOI 10.1007/s11682-024-00910-w [A]. 105 ADHD and 84 controls, ages 9-14, three waves: motion falls with age (p < .001); ADHD moves more, and children in remission still move more than controls.
+- Frew S, Samara A, Shearer H, Eilbott J, Vanderwal T (2022). Getting the nod: pediatric head motion in a transdiagnostic sample. PLoS ONE 17(4):e0265112. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265112 [R]. HBN, N = 1,388, ages 5-21: mean FD vs age r = -0.25 to -0.34; females move less; NO significant correlation of motion with CBCL, ADHD scores or IQ - a counterweight to the trait view.
+
+Topic 3 - sex
+- Dougherty JD, Marrus N, Maloney SE, et al. (2022). Can the "female protective effect" liability threshold model explain sex differences in ASD? Neuron 110(20):3243-3262. https://pmc.ncbi.nlm.nih.gov/articles/PMC9588569/ [R, partial]. Ratio about 4:1 overall (about 2:1 with ID, 4:1 without; perhaps 3.2:1 after diagnostic bias); sibling-recurrence (Carter effect) evidence is mixed and large registries mostly do not support it; heritability is not higher in females; females carry proportionally more high-penetrance de novo variants. Conclusion: key predictions of the threshold model are not supported.
+- Giofrè D, Lievore R, Allen K, et al. (2024). Understanding sex/gender differences in intelligence profiles of children with autism: a comprehensive WISC meta-analysis. Res Dev Disabil 154:104854. DOI 10.1016/j.ridd.2024.104854 [A]. 9 studies, N = 1,105 (809 boys, 296 girls): no sex difference in FSIQ, verbal comprehension, working memory or processing speed; boys higher only on perceptual reasoning, as in typical children.
+
+Topic 4 - age
+- Simonoff E, Kent R, Stringer D, et al. (2020). Trajectories in symptoms of autism and cognitive ability in autism from childhood to adult life. J Am Acad Child Adolesc Psychiatry 59(12):1342-1352. DOI 10.1016/j.jaac.2019.11.020 [A]. Population cohort (SNAP): 158 at age 12, 126 followed to 23; mean IQ rose 7.48 points while parent-rated autism symptoms were unchanged; wide individual variation.
+- Lord C, McCauley JB, Pepa LA, Huerta M, Pickles A (2020). Work, living, and the pursuit of happiness. Autism 24(7):1691-1703. https://pmc.ncbi.nlm.nih.gov/articles/PMC7541415 [R]. Early-referred cohort followed from age 2 to 26 (n = 123): in the higher-IQ ASD group mean verbal IQ went from 58.1 at first test to 108.5 as adults, while the lower-IQ group fell (29.2 to 24.0) - early IQ is very unstable and trajectories diverge.
+
+Topic 5 - other correlates
+- Packheiser J, Borawski J, Berretz G, Merklein SA, Papadatou-Pastou M, Ocklenburg S (2025). Handedness in mental and neurodevelopmental disorders: a systematic review and second-order meta-analysis. Psychological Bulletin 151(4):476-512. DOI 10.1037/bul0000471 [A]. 402 datasets, 202,434 individuals; cases vs controls across all diagnoses: non-right-handed OR 1.46 (95% CI 1.35-1.59), left OR 1.34 (1.22-1.48), mixed OR 1.63 (1.38-1.93); higher in neurodevelopmental, early-onset and language-related conditions. The autism-specific OR is NOT in the abstract - unconfirmed. Implication: mixed-handedness is the more informative category, so ABIDE's handedness coding (category vs score) matters.
+- Kim JY, Son MJ, Son CY, et al. (2019). Environmental risk factors and biomarkers for autism spectrum disorder: an umbrella review. Lancet Psychiatry 6(7):590-600. DOI 10.1016/S2215-0366(19)30181-6 [A]. 46 meta-analyses, 67 risk factors: convincing evidence for maternal age >= 35 (RR 1.31), chronic hypertension (OR 1.48), gestational hypertension (OR 1.37), maternal overweight (RR 1.28), pre-eclampsia (RR 1.32), antidepressant use; all effects are small (RR below 2) and none of these variables is in the ABIDE phenotypic table.
+
+=== SYNTHESIS FOR THE MODEL (what the evidence supports) ===
+- IQ: the gap is a property of recruitment and matching (papers 1, 2), shrinks with age (11) and does not differ by sex among diagnosed non-ID cases (5, Giofrè). Processing speed is the best-supported specific deficit (14).
+- Motion: partly a heritable trait linked to ADHD symptoms, impulsivity, age, sex and BMI (7, 8, Kong, Engelhardt, Thomson), with ABIDE-specific evidence of ASD, severity and medication effects (6); but one large transdiagnostic sample found no link to symptom scores or IQ (Frew). Motion QC also filters who is in the data (9, 10).
+- Sex: the ratio is shaped by the ADOS inclusion rule (4); the protective-effect model is contested (Dougherty).
+- BMI and handedness: real but small effects (OR about 1.3-1.7), BMI confounded with medication and with motion (13, 8).
+
+=== GAPS ===
+Not found, or not confirmed:
+1. No paper that directly compares IQ-matched vs unmatched ASD samples within ABIDE, or quantifies how a site's matching rule changes the ASD-TC IQ gap. Queries: "IQ matching autism research covariate debate case-control matching group differences matching autism methodological"; "autism case-control neuroimaging IQ matching covariate ABIDE effect of matching on group differences cortical thickness brain volume IQ matched vs unmatched samples". The autism-specific matching papers found are from 2004 and have no numbers in their abstracts.
+2. IQ-instrument bias (Wechsler vs Raven's in autism; Mottron 2004, Dawson 2007, Nader 2016) - the search was attempted after the budget ran out, so nothing was opened. Query not executed: "Nader Courchesne Dawson Soulières Does WISC-IV underestimate the intelligence of autistic children Raven's Progressive Matrices percentile difference". Relevant because ABIDE sites used different IQ tests.
+3. No large study correlating in-scanner motion with autism severity (ADOS / SRS) or with autistic traits in the general population, other than Torres & Denisova. Queries: "head motion MRI autism traits ADHD symptoms predict in-scanner motion children large cohort autism severity framewise displacement 2020..2025"; "head motion resting-state fMRI autism correlated with social responsiveness scale symptom severity head motion trait autistic traits general population"; "head motion fMRI stable trait heritable autism ADHD in-scanner motion children exclusion bias".
+4. No study that trains an ASD classifier on males and reports held-out performance on females. Query: "autism classification machine learning trained on males generalize to females ABIDE sex bias model performance female" (only sex-classification and sex-stratified work surfaced; not opened).
+5. Autism-specific handedness estimate newer than Markou 2017: Packheiser 2025 covers it but the number is only in the full text (PDF, not opened). Query: "handedness neurodevelopmental disorders second-order meta-analysis Mundorf Ocklenburg autism non-right-handedness odds ratio".
+6. No meta-analysis specifically testing whether ASD-TC IQ or motor gaps change with age; the evidence is indirect (age was a non-significant moderator in Wang 2022 and Zapparrata 2023; Prigge and Simonoff are single cohorts). Query: "longitudinal IQ stability autism childhood to adulthood cohort Simonoff 2020 SNAP trajectories cognitive ability increase IQ 12 to 23".
+7. Anthropometric / perinatal items that could sit in a phenotypic table (preterm birth, birth weight, head circumference, height) - only the Kim 2019 umbrella abstract was read; preterm and birth-weight grades are unconfirmed. Query: "umbrella review environmental risk factors autism Kim 2019 Lancet Psychiatry maternal age preterm birth weight meta-analysis convincing evidence". Adult BMI in ASD was not searched.
+8. Not read in full: Velikonja 2019 (moderators for age / sex / IQ matching unconfirmed), Zapparrata 2023, Pardoe 2016 (ASD-specific motion size unconfirmed), Simonoff 2020, Packheiser 2025, Kim 2019, Giofrè 2024.
+9. Wigdor 2022 (Cell Genomics, female protective effect) was searched but not found or opened. Query: "female protective effect autism liability threshold Dougherty 2022 Neuron OR Wigdor 2022 Cell Genomics evidence".
+
+Other queries run: "selection bias autism research intellectual disability exclusion meta-analysis Russell 2019"; "autism motor coordination meta-analysis effect size 2018..2026"; "D'Mello 2022 exclusion of females in autism research leaky pipeline ADOS"; "Rødgaard 2019 JAMA Psychiatry temporal changes in effect sizes"; "Zapparrata 2023 slower processing speed"; "Pardoe 2016 Motion and morphometry"; "ABCD study head motion exclusion bias Cosgrove 2022"; "Hodgson 2017 shared genetic factors head motion BMI"; "camouflaging autism systematic review meta-analysis sex differences CAT-Q"; "sex differences cognitive profile IQ autistic females vs males meta-analysis Wechsler"; "Jarrold Brock 2004 To match or not to match OR Shaked Yirmiya 2004"; "Kahathuduwa 2019 overweight obesity autism"; "Velikonja 2019 JAMA Psychiatry"; "Jack Pelphrey 2017 understudied populations"; "Couvy-Duchesne 2014 heritability of head motion"; "Torres Denisova 2016 Motor noise is rich signal"; "Frew 2022 Getting the nod"; "Thomson 2024 longitudinal trajectories in-scanner head motion ADHD".

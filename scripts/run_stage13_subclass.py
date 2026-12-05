@@ -86,6 +86,12 @@ class _CatBinLL:
         return float(-(w * (t * np.log(p) + (1 - t) * np.log(1 - p))).sum()), float(w.sum())
 
 
+def _expose(fn, est, sc, asd):
+    """Attach the fitted estimator, scaler and ASD class ids to the predict function (save_models_stage3plus.py)."""
+    fn.est, fn.sc, fn.asd = est, sc, list(asd)
+    return fn
+
+
 def fit_multi(model, Xtr, ztr, asd, Xva, yva, seed, hp):
     """Multi-class fit on subclass labels ztr (0..K-1); returns Z -> P(ASD). asd = the ASD subclass ids.
     Validation rows are given as class asd[0] (ASD) or the first TC class (TC); boosters stop on binary log-loss."""
@@ -99,13 +105,13 @@ def fit_multi(model, Xtr, ztr, asd, Xva, yva, seed, hp):
         cls = RandomForestClassifier if model == 'rf' else ExtraTreesClassifier
         m = cls(n_estimators=hp['n'], min_samples_leaf=hp['leaf'], max_features=hp['mf'], random_state=seed,
                 n_jobs=1).fit(Xtr, ztr)
-        return lambda Z: m.predict_proba(Z)[:, np.isin(m.classes_, asd)].sum(1)
+        return _expose(lambda Z: m.predict_proba(Z)[:, np.isin(m.classes_, asd)].sum(1), m, None, asd)
     if model == 'lr':
         from sklearn.linear_model import LogisticRegression
         from sklearn.preprocessing import StandardScaler
         sc = StandardScaler().fit(Xtr)
         m = LogisticRegression(C=hp['C'], max_iter=5000).fit(sc.transform(Xtr), ztr)
-        return lambda Z: m.predict_proba(sc.transform(Z))[:, np.isin(m.classes_, asd)].sum(1)
+        return _expose(lambda Z: m.predict_proba(sc.transform(Z))[:, np.isin(m.classes_, asd)].sum(1), m, sc, asd)
     if model == 'xgb':
         from xgboost import XGBClassifier
 
@@ -119,7 +125,7 @@ def fit_multi(model, Xtr, ztr, asd, Xva, yva, seed, hp):
                           num_class=K, eval_metric=metric, disable_default_eval_metric=True,
                           early_stopping_rounds=100, random_state=seed, n_jobs=1, tree_method='hist')
         m.fit(Xtr, ztr, eval_set=[(Xva, zva)], verbose=False)
-        return lambda Z: pick(m.predict_proba(Z))
+        return _expose(lambda Z: pick(m.predict_proba(Z)), m, None, asd)
     if model == 'lgbm':
         from lightgbm import LGBMClassifier, early_stopping
 
@@ -132,14 +138,14 @@ def fit_multi(model, Xtr, ztr, asd, Xva, yva, seed, hp):
                            subsample=0.8, subsample_freq=1, colsample_bytree=0.6, reg_lambda=1.0, random_state=seed,
                            objective='multiclass', num_class=K, metric='None', n_jobs=1, verbose=-1)
         m.fit(Xtr, ztr, eval_set=[(Xva, zva)], eval_metric=metric, callbacks=[early_stopping(100, verbose=False)])
-        return lambda Z: pick(m.predict_proba(Z))
+        return _expose(lambda Z: pick(m.predict_proba(Z)), m, None, asd)
     if model == 'cat':
         from catboost import CatBoostClassifier
         m = CatBoostClassifier(iterations=2000, learning_rate=hp['lr'], depth=hp['depth'], l2_leaf_reg=hp['l2'],
                                loss_function='MultiClass', eval_metric=_CatBinLL(asd), random_seed=seed, verbose=0,
                                thread_count=1, allow_writing_files=False, early_stopping_rounds=100)
         m.fit(Xtr, ztr, eval_set=(Xva, zva))
-        return lambda Z: pick(m.predict_proba(Z))
+        return _expose(lambda Z: pick(m.predict_proba(Z)), m, None, asd)
     raise ValueError(model)
 
 
