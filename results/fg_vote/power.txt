@@ -1,0 +1,22 @@
+
+[std] mean val AUROC difference, subject-level bootstrap 95% interval, share of replicates above 0
+gap+dev_iq / site split 4 | model output  -  gap+dev_iq / plain split | model output: +0.018 [+0.004, +0.032]  P(>0) 0.993
+gap+dev_iq / plain split / grown on centred labels | model output  -  gap+dev_iq / plain split | model output: +0.015 [-0.001, +0.030]  P(>0) 0.966
+gap+dev_iq / plain split | site-centred labels kappa=1  -  gap+dev_iq / plain split | model output: +0.014 [+0.007, +0.022]  P(>0) 1.000
+gap+dev_iq / site split 4 | model output  -  gap+dev_iq / plain split / grown on centred labels | model output: +0.003 [-0.010, +0.018]  P(>0) 0.682
+gap+dev_iq / site split 4 / grown on centred labels | model output  -  gap+dev_iq / site split 4 | model output: +0.003 [-0.005, +0.012]  P(>0) 0.776
+gap+dev_iq / site split 4 / grown on centred labels | model output  -  gap+dev_iq / plain split / grown on centred labels | model output: +0.007 [-0.006, +0.020]  P(>0) 0.856
+raw / plain split / grown on centred labels | model output  -  raw / plain split | model output: +0.035 [+0.016, +0.054]  P(>0) 1.000
+gap+dev_iq / plain split | vote rho=0  -  gap+dev_iq / plain split | vote rho=1: -0.008 [-0.014, -0.002]  P(>0) 0.004
+gap+dev_iq / plain split | newton T=4 eta=0.5 rho=1  -  gap+dev_iq / plain split | vote rho=1: -0.007 [-0.011, -0.002]  P(>0) 0.003
+
+[newsite] mean val AUROC difference, subject-level bootstrap 95% interval, share of replicates above 0
+gap+dev_iq / site split 4 | model output  -  gap+dev_iq / plain split | model output: +0.011 [-0.009, +0.030]  P(>0) 0.850
+gap+dev_iq / plain split / grown on centred labels | model output  -  gap+dev_iq / plain split | model output: +0.000 [-0.020, +0.020]  P(>0) 0.490
+gap+dev_iq / plain split | site-centred labels kappa=1  -  gap+dev_iq / plain split | model output: +0.004 [-0.008, +0.014]  P(>0) 0.771
+gap+dev_iq / site split 4 | model output  -  gap+dev_iq / plain split / grown on centred labels | model output: +0.011 [-0.011, +0.033]  P(>0) 0.846
+gap+dev_iq / site split 4 / grown on centred labels | model output  -  gap+dev_iq / site split 4 | model output: -0.004 [-0.018, +0.010]  P(>0) 0.319
+gap+dev_iq / site split 4 / grown on centred labels | model output  -  gap+dev_iq / plain split / grown on centred labels | model output: +0.007 [-0.010, +0.026]  P(>0) 0.788
+raw / plain split / grown on centred labels | model output  -  raw / plain split | model output: +0.013 [-0.010, +0.036]  P(>0) 0.864
+gap+dev_iq / plain split | vote rho=0  -  gap+dev_iq / plain split | vote rho=1: +0.000 [+0.000, +0.000]  P(>0) 0.000
+gap+dev_iq / plain split | newton T=4 eta=0.5 rho=1  -  gap+dev_iq / plain split | vote rho=1: -0.009 [-0.016, -0.002]  P(>0) 0.007

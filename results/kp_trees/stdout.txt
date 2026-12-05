@@ -1,0 +1,310 @@
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+C:\Users\UOS\school\AILab\final\scripts\run_pn_boost.py:197: RuntimeWarning: overflow encountered in exp
+  return 1.0 / (1.0 + np.exp(-z))
+C:\Users\UOS\school\AILab\final\scripts\run_hg_boost.py:215: RuntimeWarning: overflow encountered in square
+  gain = 0.5 * (nR * GL - nL * GR) ** 2 / den
+1110 fits in 477 s; modes {'boost': {'rounds': 200, 'per_round': 1, 'eta': 0.05, 'depth': 3, 'lam': 1.0, 'min_child': 5, 'subsample': 0.8, 'colsample': 0.5, 'mtry': 0}, 'forest': {'rounds': 1, 'per_round': 300, 'eta': 1.0, 'depth': 10, 'lam': 0.0, 'min_child': 3, 'subsample': 0.632, 'colsample': 1.0, 'mtry': -1}, 'forest2': {'rounds': 1, 'per_round': 500, 'eta': 1.0, 'depth': 12, 'lam': 0.0, 'min_child': 5, 'subsample': 0.5, 'colsample': 1.0, 'mtry': -1}, 'merge2': {'rounds': 30, 'per_round': 10, 'eta': 0.2, 'depth': 5, 'lam': 1.0, 'min_child': 5, 'subsample': 0.5, 'colsample': 1.0, 'mtry': -1}}
+[std] official split, val AUROC mean over seeds 0-4 (d_vs_raw: paired difference to the same mode on the raw leak-free inputs without coupling)
+                                             val     sd    oob  posthoc_oob  posthoc_val  within_site  val_site_share  oob_site_share  split_phi2  train  n_feat     sec  d_vs_raw  seeds_up                       per_seed
+variant                                                                                                                                                                                                                    
+forest|raw|none                            0.609  0.034  0.592        0.629        0.633        0.650           0.272           0.284       0.458  0.998    79.0   2.470     0.000         0  0.592 0.584 0.627 0.661 0.583
+forest2|raw|none                           0.616  0.024  0.584        0.634        0.636        0.659           0.302           0.322       0.491  0.968    79.0   2.081     0.000         0  0.599 0.605 0.652 0.628 0.596
+forest2|gap|none                           0.619  0.026  0.606        0.629        0.635        0.656           0.287           0.305       0.472  0.969    81.0   2.015     0.003         3  0.599 0.599 0.632 0.658 0.608
+forest2|gap+dev_iq|none                    0.644  0.030  0.625        0.651        0.651        0.673           0.253           0.259       0.451  0.962    84.0   2.075     0.028         4  0.629 0.626 0.622 0.694 0.650
+forest2|gap+dev_all|none                   0.633  0.026  0.614        0.644        0.643        0.665           0.282           0.287       0.437  0.979   104.4   1.812     0.017         4  0.620 0.622 0.614 0.678 0.632
+forest2|sitec|none                         0.629  0.025  0.602        0.637        0.636        0.655           0.169           0.129       0.379  0.978    79.0   1.867     0.013         3  0.636 0.632 0.635 0.654 0.587
+forest2|sitec+gap+dev_iq|none              0.649  0.030  0.633        0.646        0.642        0.654           0.154           0.110       0.356  0.972    84.0   1.757     0.033         4  0.652 0.653 0.634 0.694 0.614
+forest2|raw|between 1                      0.645  0.038  0.612        0.641        0.649        0.675           0.115           0.123       0.441  0.969    79.0   5.561     0.029         5  0.621 0.621 0.672 0.697 0.612
+forest2|raw|between 4                      0.660  0.031  0.615        0.650        0.655        0.673           0.088           0.081       0.422  0.954    79.0   5.677     0.044         5  0.635 0.639 0.684 0.702 0.639
+forest2|gap+dev_iq|between 1               0.659  0.032  0.635        0.653        0.657        0.679           0.149           0.115       0.408  0.954    84.0   5.237     0.043         4  0.652 0.643 0.635 0.714 0.650
+forest2|gap+dev_iq|between 4               0.665  0.032  0.637        0.656        0.660        0.680           0.128           0.090       0.386  0.947    84.0   5.206     0.049         4  0.661 0.639 0.636 0.716 0.671
+forest2|gap+dev_all|between 1              0.659  0.032  0.631        0.655        0.653        0.676           0.162           0.122       0.389  0.977   104.4   5.542     0.043         4  0.649 0.650 0.627 0.712 0.656
+forest2|gap+dev_all|between 4              0.656  0.030  0.638        0.646        0.648        0.666           0.128           0.092       0.363  0.965   104.4   5.603     0.040         4  0.636 0.665 0.637 0.706 0.638
+forest2|sitec+gap+dev_iq|between 1         0.661  0.030  0.634        0.656        0.654        0.669           0.116           0.077       0.338  0.965    84.0   5.138     0.045         4  0.659 0.660 0.641 0.710 0.636
+forest2|gap+dev_iq|between 4 (grad only)   0.515  0.020  0.505        0.521        0.531        0.531           0.269           0.137       0.577  0.535    84.0   2.150    -0.101         0  0.516 0.481 0.534 0.528 0.518
+forest2|gap+dev_iq|between 4 (split only)  0.662  0.034  0.641        0.653        0.656        0.675           0.153           0.154       0.361  0.938    84.0   5.188     0.046         4  0.639 0.662 0.630 0.718 0.661
+forest2|gap+dev_iq|between 4 (diag only)   0.648  0.025  0.624        0.652        0.652        0.671           0.112           0.081       0.515  0.969    84.0   5.427     0.032         4  0.633 0.625 0.649 0.690 0.639
+merge2|raw|none                            0.622  0.034  0.464        0.636        0.637        0.657           0.256           0.210       0.494  0.997    79.0   0.895     0.000         0  0.619 0.578 0.656 0.656 0.600
+merge2|gap+dev_iq|none                     0.633  0.025  0.512        0.648        0.644        0.664           0.243           0.196       0.465  0.998    84.0   0.861     0.011         4  0.632 0.605 0.623 0.674 0.632
+merge2|gap+dev_iq|between 1                0.647  0.044  0.562        0.643        0.647        0.657           0.131           0.082       0.404  0.995    84.0   4.527     0.026         4  0.621 0.596 0.649 0.713 0.659
+merge2|gap+dev_iq|between 4                0.645  0.034  0.596        0.637        0.643        0.652           0.114           0.059       0.394  0.982    84.0   4.677     0.023         4  0.624 0.620 0.630 0.704 0.648
+merge2|raw|none +oobgrad                   0.616  0.026  0.424        0.613        0.625        0.642           0.244           0.159       0.497  0.999    79.0   0.905    -0.006         2  0.611 0.580 0.643 0.640 0.604
+merge2|gap+dev_iq|none +oobgrad            0.617  0.028  0.469        0.622        0.622        0.632           0.253           0.165       0.463  0.999    84.0   0.890    -0.005         3  0.600 0.589 0.613 0.662 0.622
+merge2|gap+dev_iq|between 1 +oobgrad       0.637  0.045  0.495        0.631        0.634        0.647           0.133           0.059       0.418  0.998    84.0   4.372     0.015         3  0.604 0.611 0.603 0.706 0.660
+merge2|gap+dev_iq|between 4 +oobgrad       0.645  0.046  0.522        0.637        0.644        0.644           0.096           0.038       0.398  0.988    84.0   4.539     0.023         4  0.624 0.605 0.608 0.707 0.681
+merge2|gap+dev_iq|between 4 (grad only)    0.544  0.037  0.523        0.542        0.526        0.517           0.228           0.151       0.627  0.498    84.0   1.536    -0.078         0  0.535 0.493 0.546 0.595 0.550
+merge2|gap+dev_iq|between 4 (split only)   0.655  0.034  0.606        0.644        0.650        0.660           0.164           0.166       0.358  0.964    84.0   4.479     0.033         4  0.634 0.643 0.623 0.710 0.663
+merge2|gap+dev_iq|between 4 (diag only)    0.640  0.035  0.645        0.632        0.640        0.662           0.094           0.045       0.556  0.988    84.0   4.926     0.018         4  0.617 0.602 0.665 0.686 0.630
+boost|raw|none                             0.615  0.033  0.370        0.622        0.628        0.651           0.237           0.117       0.395  1.000    79.0   0.500     0.000         0  0.596 0.603 0.633 0.662 0.579
+boost|gap+dev_iq|none                      0.606  0.036  0.397        0.618        0.611        0.624           0.237           0.123       0.369  1.000    84.0   0.534    -0.009         2  0.590 0.589 0.581 0.669 0.599
+boost|gap+dev_iq|between 4                 0.648  0.039  0.601        0.635        0.640        0.653           0.096           0.060       0.307  0.992    84.0  29.524     0.033         4  0.629 0.615 0.619 0.707 0.670
+boost|gap+dev_iq|between 16                0.645  0.046  0.605        0.634        0.639        0.663           0.071           0.051       0.302  0.966    84.0  30.460     0.030         3  0.608 0.601 0.626 0.701 0.688
+boost|raw|between 4 (grad only)            0.496  0.042  0.518        0.512        0.488        0.479           0.643           0.230       0.693  0.480    79.0   0.414    -0.118         0  0.550 0.498 0.434 0.512 0.487
+boost|raw|between 4 (split only)           0.634  0.038  0.503        0.625        0.629        0.644           0.119           0.111       0.212  0.980    79.0  28.586     0.019         4  0.618 0.620 0.620 0.702 0.610
+boost|raw|between 4 (diag only)            0.586  0.057  0.653        0.562        0.594        0.611           0.093           0.032       0.721  0.967    79.0  30.448    -0.029         1  0.556 0.524 0.559 0.662 0.626
+boost|raw|between 4                        0.634  0.043  0.574        0.626        0.633        0.652           0.089           0.051       0.317  0.989    79.0  29.575     0.019         4  0.617 0.583 0.654 0.697 0.618
+boost|gap+dev_iq|between 4 +oobgrad        0.619  0.043  0.458        0.611        0.613        0.625           0.150           0.019       0.325  0.969    84.0  30.240     0.005         2  0.578 0.586 0.613 0.683 0.637
+
+[newsite] held-out site groups, val AUROC (fold_mean: size-weighted mean over the 5 site groups; pooled: all held-out validation rows of a seed together)
+                                           fold_mean     sd  pooled  val_site_share  d_vs_raw  seeds_up  d_pooled
+variant                                                                                                          
+forest|raw|none                                0.592  0.030   0.595           0.274     0.000         0     0.000
+forest2|raw|none                               0.596  0.020   0.598           0.295     0.000         0     0.000
+forest2|gap|none                               0.611  0.014   0.618           0.263     0.016         4     0.019
+forest2|gap+dev_iq|none                        0.628  0.029   0.627           0.223     0.033         4     0.029
+forest2|gap+dev_all|none                       0.619  0.031   0.620           0.271     0.023         4     0.021
+forest2|sitec|none                             0.585  0.053   0.580           0.352    -0.011         2    -0.018
+forest2|sitec+gap+dev_iq|none                  0.610  0.043   0.610           0.261     0.014         3     0.011
+forest2|raw|between 1                          0.615  0.025   0.619           0.278     0.019         4     0.021
+forest2|raw|between 4                          0.624  0.027   0.623           0.411     0.028         5     0.024
+forest2|gap+dev_iq|between 1                   0.642  0.033   0.641           0.232     0.046         4     0.042
+forest2|gap+dev_iq|between 4                   0.648  0.036   0.635           0.355     0.052         4     0.037
+forest2|gap+dev_all|between 1                  0.636  0.037   0.635           0.276     0.041         4     0.036
+forest2|gap+dev_all|between 4                  0.626  0.041   0.623           0.389     0.030         4     0.025
+forest2|sitec+gap+dev_iq|between 1             0.628  0.041   0.623           0.301     0.032         3     0.025
+forest2|gap+dev_iq|between 4 (grad only)       0.500  0.049   0.506           0.351    -0.095         0    -0.092
+forest2|gap+dev_iq|between 4 (split only)      0.644  0.042   0.634           0.355     0.048         4     0.036
+forest2|gap+dev_iq|between 4 (diag only)       0.634  0.031   0.629           0.445     0.038         5     0.031
+merge2|raw|none                                0.583  0.013   0.583           0.358     0.000         0     0.000
+merge2|gap+dev_iq|none                         0.596  0.020   0.592           0.276     0.013         4     0.009
+merge2|gap+dev_iq|between 1                    0.614  0.032   0.613           0.225     0.031         3     0.030
+merge2|gap+dev_iq|between 4                    0.621  0.036   0.625           0.239     0.038         4     0.041
+merge2|raw|none +oobgrad                       0.569  0.012   0.569           0.361    -0.014         1    -0.014
+merge2|gap+dev_iq|none +oobgrad                0.591  0.019   0.589           0.235     0.008         3     0.006
+merge2|gap+dev_iq|between 1 +oobgrad           0.608  0.036   0.609           0.229     0.025         4     0.026
+merge2|gap+dev_iq|between 4 +oobgrad           0.586  0.039   0.593           0.232     0.003         2     0.010
+merge2|gap+dev_iq|between 4 (grad only)        0.477  0.050   0.471           0.316    -0.106         0    -0.112
+merge2|gap+dev_iq|between 4 (split only)       0.628  0.052   0.628           0.199     0.045         4     0.045
+merge2|gap+dev_iq|between 4 (diag only)        0.613  0.031   0.619           0.293     0.030         4     0.035
+boost|raw|none                                 0.562  0.023   0.564           0.299     0.000         0     0.000
+boost|gap+dev_iq|none                          0.563  0.024   0.564           0.273     0.001         2     0.001
+boost|gap+dev_iq|between 4                     0.591  0.039   0.594           0.211     0.028         3     0.031
+boost|gap+dev_iq|between 16                    0.608  0.040   0.615           0.220     0.045         5     0.051
+boost|raw|between 4 (grad only)                0.478  0.032   0.479           0.357    -0.085         0    -0.085
+boost|raw|between 4 (split only)               0.591  0.045   0.590           0.199     0.029         4     0.026
+boost|raw|between 4 (diag only)                0.528  0.044   0.519           0.293    -0.035         2    -0.045
+boost|raw|between 4                            0.585  0.028   0.586           0.229     0.023         3     0.023
+boost|gap+dev_iq|between 4 +oobgrad            0.564  0.052   0.565           0.262     0.001         3     0.002

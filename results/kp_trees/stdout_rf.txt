@@ -1,0 +1,43 @@
+[std] official split, val AUROC mean over seeds 0-4 (d_vs_raw: paired difference to the same mode on the raw leak-free inputs without coupling)
+                                                         val     sd    oob  posthoc_oob  posthoc_val  within_site  val_site_share  oob_site_share  split_phi2  train  n_feat     sec  d_vs_raw  seeds_up                       per_seed
+variant                                                                                                                                                                                                                                
+forest2|raw|none                                       0.616  0.024  0.584        0.634        0.636        0.659           0.302           0.322       0.491  0.968    79.0   2.312     0.000         0  0.599 0.605 0.652 0.628 0.596
+forest2|gap+dev_iq|none                                0.644  0.030  0.625        0.651        0.651        0.673           0.253           0.259       0.451  0.962    84.0   2.106     0.028         4  0.629 0.626 0.622 0.694 0.650
+forest2|gap+dev_iq|between 4                           0.665  0.032  0.637        0.656        0.660        0.680           0.128           0.090       0.386  0.947    84.0   5.236     0.049         4  0.661 0.639 0.636 0.716 0.671
+forest2|gap+dev_iq|between 4 (grad only)               0.515  0.020  0.505        0.521        0.531        0.531           0.269           0.137       0.577  0.535    84.0   2.178    -0.101         0  0.516 0.481 0.534 0.528 0.518
+forest2|gap+dev_iq|between 4 (split only)              0.662  0.034  0.641        0.653        0.656        0.675           0.153           0.154       0.361  0.938    84.0   5.257     0.046         4  0.639 0.662 0.630 0.718 0.661
+forest2|gap+dev_iq|between 4 (diag only)               0.648  0.025  0.624        0.652        0.652        0.671           0.112           0.081       0.515  0.969    84.0   5.482     0.032         4  0.633 0.625 0.649 0.690 0.639
+merge2|gap+dev_iq|between 4 (split only)               0.655  0.034  0.606        0.644        0.650        0.660           0.164           0.166       0.358  0.964    84.0   2.881       NaN         0  0.634 0.643 0.623 0.710 0.663
+boost|raw|between 4 (split only)                       0.634  0.038  0.503        0.625        0.629        0.644           0.119           0.111       0.212  0.980    79.0  27.056       NaN         0  0.618 0.620 0.620 0.702 0.610
+forest2|gap+dev_iq|between 1 (split only)              0.662  0.029  0.633        0.654        0.657        0.681           0.179           0.179       0.388  0.954    84.0   5.270     0.046         4  0.641 0.661 0.639 0.711 0.660
+forest2|gap+dev_iq|between 2 (split only)              0.666  0.032  0.632        0.656        0.659        0.682           0.164           0.162       0.372  0.944    84.0   5.292     0.050         4  0.648 0.668 0.633 0.718 0.662
+forest2|gap+dev_iq|between 8 (split only)              0.659  0.031  0.638        0.651        0.651        0.665           0.134           0.128       0.352  0.933    84.0   5.313     0.043         4  0.642 0.653 0.631 0.712 0.657
+forest2|gap+dev_iq|between 16 (split only)             0.658  0.031  0.636        0.649        0.650        0.664           0.118           0.116       0.350  0.930    84.0   5.298     0.042         4  0.632 0.647 0.636 0.708 0.667
+forest2|gap+dev_iq|none +siteblock                     0.635  0.035  0.625        0.629        0.643        0.662           0.227           0.239       0.330  0.974    84.0   1.963     0.019         4  0.611 0.609 0.639 0.694 0.620
+forest2|gap+dev_iq|between 1 (split only) +siteblock   0.657  0.035  0.624        0.643        0.651        0.674           0.170           0.195       0.259  0.957    84.0   5.322     0.041         4  0.627 0.656 0.639 0.718 0.647
+forest2|gap+dev_iq|between 4 (split only) +siteblock   0.665  0.037  0.628        0.648        0.655        0.673           0.147           0.176       0.226  0.944    84.0   5.399     0.049         4  0.633 0.663 0.647 0.728 0.655
+forest2|gap+dev_iq|between 16 (split only) +siteblock  0.657  0.037  0.623        0.641        0.649        0.664           0.113           0.179       0.208  0.929    84.0   5.430     0.041         4  0.637 0.652 0.632 0.723 0.643
+forest2|gap+dev_iqs|none                               0.637  0.027  0.637        0.648        0.645        0.671           0.244           0.256       0.450  0.962    84.0   2.009     0.021         4  0.626 0.633 0.622 0.685 0.621
+forest2|gap+dev_iqs|between 4 (split only)             0.657  0.031  0.650        0.649        0.652        0.670           0.150           0.144       0.359  0.939    84.0   5.297     0.041         4  0.633 0.653 0.630 0.708 0.662
+
+[newsite] held-out site groups, val AUROC (fold_mean: size-weighted mean over the 5 site groups; pooled: all held-out validation rows of a seed together)
+                                                       fold_mean     sd  pooled  val_site_share  d_vs_raw  seeds_up  d_pooled
+variant                                                                                                                      
+forest2|raw|none                                           0.596  0.020   0.598           0.295     0.000         0     0.000
+forest2|gap+dev_iq|none                                    0.628  0.029   0.627           0.223     0.033         4     0.029
+forest2|gap+dev_iq|between 4                               0.648  0.036   0.635           0.355     0.052         4     0.037
+forest2|gap+dev_iq|between 4 (grad only)                   0.500  0.049   0.506           0.351    -0.095         0    -0.092
+forest2|gap+dev_iq|between 4 (split only)                  0.644  0.042   0.634           0.355     0.048         4     0.036
+forest2|gap+dev_iq|between 4 (diag only)                   0.634  0.031   0.629           0.445     0.038         5     0.031
+merge2|gap+dev_iq|between 4 (split only)                   0.628  0.052   0.628           0.199       NaN         0       NaN
+boost|raw|between 4 (split only)                           0.591  0.045   0.590           0.199       NaN         0       NaN
+forest2|gap+dev_iq|between 1 (split only)                  0.637  0.042   0.638           0.223     0.042         4     0.039
+forest2|gap+dev_iq|between 2 (split only)                  0.648  0.048   0.644           0.271     0.053         4     0.046
+forest2|gap+dev_iq|between 8 (split only)                  0.644  0.043   0.626           0.475     0.049         4     0.028
+forest2|gap+dev_iq|between 16 (split only)                 0.636  0.048   0.604           0.622     0.040         4     0.006
+forest2|gap+dev_iq|none +siteblock                         0.627  0.036   0.626           0.211     0.031         4     0.028
+forest2|gap+dev_iq|between 1 (split only) +siteblock       0.633  0.043   0.637           0.206     0.038         4     0.039
+forest2|gap+dev_iq|between 4 (split only) +siteblock       0.634  0.041   0.636           0.257     0.038         4     0.037
+forest2|gap+dev_iq|between 16 (split only) +siteblock      0.634  0.049   0.619           0.394     0.038         3     0.021
+forest2|gap+dev_iqs|none                                   0.625  0.029   0.624           0.219     0.030         4     0.026
+forest2|gap+dev_iqs|between 4 (split only)                 0.646  0.045   0.635           0.330     0.050         4     0.036

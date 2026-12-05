@@ -1,0 +1,27 @@
+[std] mean val AUROC difference over seeds 0-4, subject-level bootstrap 95% interval, share of replicates above 0
+forest2|raw|none                       - forest|raw|none               : +0.007 [-0.006, +0.020]  P(>0) 0.849
+forest2|gap+dev_iq|none                - forest2|raw|none              : +0.028 [+0.009, +0.047]  P(>0) 0.998
+forest2|raw|between 4                  - forest2|raw|none              : +0.044 [+0.024, +0.064]  P(>0) 1.000
+forest2|gap+dev_iq|between 1           - forest2|gap+dev_iq|none       : +0.015 [+0.002, +0.028]  P(>0) 0.984
+forest2|gap+dev_iq|between 4           - forest2|gap+dev_iq|none       : +0.021 [+0.004, +0.037]  P(>0) 0.992
+forest2|gap+dev_iq|between 4           - forest2|raw|none              : +0.049 [+0.021, +0.077]  P(>0) 1.000
+forest2|gap+dev_iq|between 4           - forest|raw|none               : +0.055 [+0.027, +0.082]  P(>0) 1.000
+forest2|sitec|none                     - forest2|raw|none              : +0.013 [-0.010, +0.035]  P(>0) 0.866
+forest2|raw|none [posthoc]             - forest2|raw|none              : +0.018 [-0.003, +0.038]  P(>0) 0.955
+forest2|raw|between 4                  - forest2|raw|none [posthoc]    : +0.026 [+0.008, +0.042]  P(>0) 0.998
+forest2|raw|between 4                  - forest2|sitec|none            : +0.031 [+0.007, +0.054]  P(>0) 0.993
+forest2|gap+dev_iq|between 4           - forest2|gap+dev_iq|none [posthoc]: +0.014 [-0.003, +0.031]  P(>0) 0.945
+forest2|gap+dev_iq|between 4           - forest2|sitec+gap+dev_iq|none : +0.015 [-0.004, +0.036]  P(>0) 0.943
+forest2|gap+dev_iq|between 4           - forest2|gap+dev_iq|between 4 (split only): +0.002 [-0.006, +0.010]  P(>0) 0.681
+forest2|gap+dev_iq|between 4           - forest2|gap+dev_iq|between 4 (diag only): +0.017 [-0.000, +0.034]  P(>0) 0.973
+merge2|gap+dev_iq|between 4            - merge2|raw|none               : +0.023 [-0.005, +0.051]  P(>0) 0.945
+merge2|gap+dev_iq|between 4 +oobgrad   - merge2|gap+dev_iq|between 4   : -0.000 [-0.016, +0.015]  P(>0) 0.468
+merge2|raw|none +oobgrad               - merge2|raw|none               : -0.006 [-0.022, +0.010]  P(>0) 0.216
+boost|gap+dev_iq|between 4             - boost|raw|none                : +0.033 [+0.004, +0.061]  P(>0) 0.987
+
+between-site share of the label on the training + validation rows of each seed, and the value expected for a variable unrelated to site, (S - 1) / (n - 1)
+  seed 0: label 0.046, chance 0.043; validation rows only: label 0.093, chance 0.086
+  seed 1: label 0.056, chance 0.043; validation rows only: label 0.140, chance 0.086
+  seed 2: label 0.061, chance 0.043; validation rows only: label 0.130, chance 0.086
+  seed 3: label 0.034, chance 0.043; validation rows only: label 0.053, chance 0.086
+  seed 4: label 0.026, chance 0.043; validation rows only: label 0.085, chance 0.086
