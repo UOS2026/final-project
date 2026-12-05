@@ -1,0 +1,46 @@
+done seed 0 aug motion 55s
+done seed 1 aug motion 56s
+done seed 2 aug motion 47s
+done seed 3 aug motion 44s
+done seed 4 aug motion 81s
+15 jobs, 0 s
+[none] site - global pairs: AUROC +0.013 (p 0.283), within -0.010, between +0.015; site pairs - logistic: AUROC +0.008 (p 0.540)
+[FD swap] site - global pairs: AUROC +0.003 (p 0.828), within +0.006, between +0.003; site pairs - logistic: AUROC +0.000 (p 0.979)
+[motion swap] site - global pairs: AUROC +0.021 (p 0.345), within +0.017, between +0.021; site pairs - logistic: AUROC +0.016 (p 0.438)
+                                                     auc  within_site  between_site  auc_fd_cf  fd_share  rho_fd  site_auc_sd  n_sites  auc_sd  minus_c  seeds_above_c  p_vs_c  aug_minus_none  p_aug  rho_fd_minus_none
+model                                 aug                                                                                                                                                                               
+(c) S+T+H                             —            0.683        0.698         0.682      0.652     0.194   0.467        0.130      7.6   0.034    0.000            0.0     NaN             NaN    NaN                NaN
+(c) without FD                        —            0.673        0.682         0.672        NaN       NaN   0.134        0.104      7.6   0.054   -0.010            2.0   0.490             NaN    NaN                NaN
+linear logistic                       none         0.574        0.622         0.570      0.542     0.475   0.326        0.139      7.6   0.030   -0.109            0.0   0.008             NaN    NaN                NaN
+linear conditional                    none         0.584        0.602         0.583      0.548     0.382   0.339        0.171      7.6   0.037   -0.099            0.0   0.025             NaN    NaN                NaN
+boost logistic                        none         0.618        0.646         0.616      0.592     0.210   0.272        0.128      7.6   0.030   -0.065            0.0   0.021             NaN    NaN                NaN
+boost pairs (global)                  none         0.613        0.647         0.610      0.587     0.225   0.275        0.128      7.6   0.033   -0.070            0.0   0.014             NaN    NaN                NaN
+boost pairs (site)                    none         0.626        0.637         0.625      0.600     0.209   0.368        0.141      7.6   0.047   -0.057            0.0   0.091             NaN    NaN                NaN
+(c) + boost pairs (site) (5th member) none         0.682        0.697         0.681        NaN       NaN   0.473        0.130      7.6   0.030   -0.001            3.0   0.922             NaN    NaN                NaN
+(c) + linear conditional (5th member) none         0.680        0.698         0.679        NaN       NaN   0.484        0.148      7.6   0.029   -0.002            3.0   0.659             NaN    NaN                NaN
+linear logistic                       FD swap      0.553        0.582         0.551      0.581    -1.209   0.112        0.181      7.6   0.034   -0.130            0.0   0.003          -0.020  0.048             -0.214
+linear conditional                    FD swap      0.560        0.590         0.558      0.593    32.883   0.074        0.192      7.6   0.038   -0.123            0.0   0.008          -0.024  0.047             -0.265
+boost logistic                        FD swap      0.603        0.635         0.601      0.629    -0.314   0.130        0.134      7.6   0.042   -0.079            0.0   0.001          -0.015  0.377             -0.142
+boost pairs (global)                  FD swap      0.601        0.627         0.599      0.626    -0.283   0.137        0.147      7.6   0.029   -0.082            0.0   0.001          -0.012  0.166             -0.137
+boost pairs (site)                    FD swap      0.604        0.633         0.602      0.627    -0.383   0.157        0.149      7.6   0.054   -0.079            0.0   0.017          -0.022  0.314             -0.211
+(c) + boost pairs (site) (5th member) FD swap      0.683        0.704         0.682        NaN       NaN   0.438        0.129      7.6   0.036    0.000            2.0   0.966             NaN    NaN                NaN
+(c) + linear conditional (5th member) FD swap      0.681        0.695         0.680        NaN       NaN   0.444        0.147      7.6   0.030   -0.002            4.0   0.779             NaN    NaN                NaN
+linear logistic                       motion swap  0.548        0.569         0.547      0.569    -2.277   0.026        0.197      7.6   0.037   -0.135            0.0   0.004          -0.025  0.026             -0.300
+linear conditional                    motion swap  0.560        0.576         0.559      0.575    -1.276   0.017        0.199      7.6   0.040   -0.123            0.0   0.012          -0.024  0.037             -0.322
+boost logistic                        motion swap  0.596        0.623         0.594      0.611    -0.159   0.099        0.146      7.6   0.026   -0.087            0.0   0.002          -0.022  0.103             -0.173
+boost pairs (global)                  motion swap  0.591        0.625         0.588      0.607    -0.213   0.103        0.146      7.6   0.023   -0.092            0.0   0.002          -0.022  0.260             -0.172
+boost pairs (site)                    motion swap  0.612        0.642         0.609      0.628    -0.195   0.170        0.171      7.6   0.044   -0.071            0.0   0.006          -0.014  0.579             -0.198
+(c) + boost pairs (site) (5th member) motion swap  0.684        0.708         0.682        NaN       NaN   0.440        0.132      7.6   0.036    0.001            2.0   0.777             NaN    NaN                NaN
+(c) + linear conditional (5th member) motion swap  0.682        0.698         0.681        NaN       NaN   0.432        0.144      7.6   0.027   -0.001            3.0   0.906             NaN    NaN                NaN
+                                                             C                   n_copies                                                                    loss                      depth                               rounds
+model                aug                                                                                                                                                                                                         
+boost logistic       FD              [nan, nan, nan, nan, nan]  [220, 219, 220, 219, 218]                      [logistic, logistic, logistic, logistic, logistic]  [3.0, 3.0, 3.0, 3.0, 2.0]  [200.0, 300.0, 600.0, 100.0, 200.0]
+                     motion          [nan, nan, nan, nan, nan]  [220, 219, 220, 219, 218]                      [logistic, logistic, logistic, logistic, logistic]  [3.0, 3.0, 3.0, 3.0, 2.0]   [100.0, 300.0, 50.0, 100.0, 200.0]
+boost pairs (global) FD              [nan, nan, nan, nan, nan]  [220, 219, 220, 219, 218]  [pairs-global, pairs-global, pairs-global, pairs-global, pairs-global]  [3.0, 3.0, 3.0, 3.0, 2.0]    [300.0, 450.0, 50.0, 50.0, 300.0]
+                     motion          [nan, nan, nan, nan, nan]  [220, 219, 220, 219, 218]  [pairs-global, pairs-global, pairs-global, pairs-global, pairs-global]  [3.0, 3.0, 3.0, 2.0, 2.0]   [100.0, 100.0, 300.0, 50.0, 300.0]
+boost pairs (site)   FD              [nan, nan, nan, nan, nan]  [220, 219, 220, 219, 218]            [pairs-site, pairs-site, pairs-site, pairs-site, pairs-site]  [3.0, 3.0, 2.0, 3.0, 2.0]    [200.0, 600.0, 50.0, 50.0, 300.0]
+                     motion          [nan, nan, nan, nan, nan]  [220, 219, 220, 219, 218]            [pairs-site, pairs-site, pairs-site, pairs-site, pairs-site]  [3.0, 3.0, 2.0, 3.0, 2.0]    [200.0, 100.0, 50.0, 50.0, 300.0]
+linear conditional   FD         [0.003, 0.01, 0.1, 0.003, 0.1]  [220, 219, 220, 219, 218]                                               [nan, nan, nan, nan, nan]  [nan, nan, nan, nan, nan]            [nan, nan, nan, nan, nan]
+                     motion      [0.003, 0.1, 0.1, 0.003, 0.1]  [220, 219, 220, 219, 218]                                               [nan, nan, nan, nan, nan]  [nan, nan, nan, nan, nan]            [nan, nan, nan, nan, nan]
+linear logistic      FD        [0.003, 0.01, 0.03, 0.003, 0.1]  [220, 219, 220, 219, 218]                                               [nan, nan, nan, nan, nan]  [nan, nan, nan, nan, nan]            [nan, nan, nan, nan, nan]
+                     motion  [0.003, 0.003, 0.003, 0.003, 0.1]  [220, 219, 220, 219, 218]                                               [nan, nan, nan, nan, nan]  [nan, nan, nan, nan, nan]            [nan, nan, nan, nan, nan]

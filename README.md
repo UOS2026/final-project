@@ -12,7 +12,7 @@
 |---|---|
 | `main` | 교수님 자료 원본만 (슬라이드 PDF, `Option_3.zip`, 압축 푼 `data_option3/`) |
 | `soyeon` | 분석 코드·결과·그림·노트북·보고서 초안 전부 |
-| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가, 3단계 트리아지, 반사실 매개 분석, 예측 다중성, 정수 점수표 |
+| `dongyun` | `soyeon` + `myeonghee`(leak-free S+T+H, v2 노트북) 병합 + 거부 옵션(stage 14), 등각 예측, 교란변수 분리 평가, 3단계 트리아지, 반사실 매개 분석, 예측 다중성, 정수 점수표, 새 학습 방법(병원 내 쌍 비교 · 반사실 움직임 증강 · 애매한 아이 전용 모델) |
 
 ## 규칙 (Medical_Classification.ipynb §4)
 1. 분할은 `random_split(len(y), seed)`, seed 0–4 (학습 20 / 검증 20 / 테스트 60). 결과는 5 seed 평균 ± sd로 보고합니다.
@@ -108,6 +108,13 @@ Baseline 테스트 값: acc .585 ± .027, AUROC .632 ± .035.
 - 5개 seed 모두 첫 문항으로 **사이트 상대 FIQ**(FIQ − 같은 사이트 TC 중앙값)를 골랐습니다. IQ가 사이트 TC보다 훨씬 높을 때도 점수를 주는 U자 모양이 나타납니다.
 - 후보 문항이 많으면(218개) 과적합합니다(학습 CV .724 → validation .598). 문항 구성은 seed마다 달라 점수표 자체는 불안정합니다. test 후보가 아니라 해석용입니다.
 - 재현 (약 1분): `.venv/bin/python -I scripts/dongyun_pointscore.py data_option3/abide.csv results/dongyun/sth_cache.pkl results/dongyun figures/dongyun 4`
+
+**새 학습 방법 세 가지: (c)의 약점을 학습 단계에서 고칠 수 있나** (노트 `results/dongyun_newmethods_note.md`, 그림 `figures/dongyun/fig_dy_pairboost.png`)
+- ① **같은 병원 안 쌍 비교:** 같은 병원의 ASD–TC 쌍만 비교하는 손실(조건부 로지스틱의 부스팅판, 직접 구현). 로지스틱 손실 대비 +.008 (p = .54). (c)는 원래 같은 병원 쌍(.698)을 다른 병원 쌍(.682)보다 잘 맞춰, 막을 병원 지름길이 없었습니다.
+- ② **반사실 움직임 증강:** 머리 움직임만 반대 그룹 값으로 바꾼 복사본으로 학습(Kaushik et al. 2020 방식). 점수와 움직임의 그룹 내 상관은 .47 → .12로 사라지지만, (c)에 적용하면 .659로 FD 열 제거(.673)보다 낮습니다.
+- ③ **애매한 아이 전용 모델:** (c)의 확률이 기준값 근처인 아이만으로 학습(구간은 학습 OOF로만 정함). IQ·움직임 외 열로는 .46–.51로 우연 수준이고, (c)와 합치면 나빠집니다.
+- 결론: 학습 방법을 바꿔도 (c)를 넘는 신호는 나오지 않았습니다. 새 test 후보는 없습니다.
+- 재현: `scripts/dongyun_pairboost.py` (약 5분), `scripts/dongyun_cfaug_sth.py` (약 16분), `scripts/dongyun_specialist.py` (약 30초), 인자는 노트 참고
 
 참고: soyeon의 `RESULTS_SUMMARY`에서 "stage 14"는 특성 선택 실험을 가리킵니다. 위 ①의 stage 14와는 다른 내용입니다.
 

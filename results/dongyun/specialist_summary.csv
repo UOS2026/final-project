@@ -1,0 +1,26 @@
+,0.3,0.4,0.5
+seed,2.0,2.0,2.0
+n_gate_tr,67.2,89.2,111.0
+n_gate_va,62.2,86.0,106.8
+asd_gate_tr,0.4076,0.417,0.4
+asd_gate_va,0.3609,0.3782,0.3956
+cut,0.4108,0.4108,0.4108
+n_other,74.0,74.0,74.0
+auc_gate_c,0.5921,0.5973,0.5939
+auc_all_c,0.6829,0.6829,0.6829
+"auc_gate|RF, other columns",0.4801,0.4632,0.4468
+"auc_gate|(c) + RF, other columns",0.5548,0.5371,0.5205
+"auc_all|(c), gate averaged with RF, other columns",0.6757,0.6737,0.6669
+"oof_auc_gate|RF, other columns",0.4983,0.5061,0.5161
+"auc_gate|logistic, other columns",0.4995,0.4811,0.4635
+"auc_gate|(c) + logistic, other columns",0.5636,0.5507,0.5379
+"auc_all|(c), gate averaged with logistic, other columns",0.6707,0.6767,0.6722
+"oof_auc_gate|logistic, other columns",0.5308,0.5102,0.5386
+"auc_gate|RF, all columns",0.5101,0.4883,0.4858
+"auc_gate|(c) + RF, all columns",0.5625,0.556,0.543
+"auc_all|(c), gate averaged with RF, all columns",0.6744,0.6726,0.669
+"oof_auc_gate|RF, all columns",0.4829,0.4821,0.5098
+"auc_gate|logistic, all columns",0.5056,0.5052,0.4886
+"auc_gate|(c) + logistic, all columns",0.5612,0.5643,0.5527
+"auc_all|(c), gate averaged with logistic, all columns",0.674,0.6756,0.6716
+"oof_auc_gate|logistic, all columns",0.5293,0.5182,0.5195
