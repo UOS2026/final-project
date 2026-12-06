@@ -1,0 +1,21 @@
+                    skew  excess_kurtosis  beyond_3mad  site_share  shift_sd  var_ratio  val_auc_alone
+col                                                                                                   
+VIQ               -0.265            0.536        0.006       0.102    -0.538      1.918          0.629
+FIQ               -0.197            0.063        0.003       0.136    -0.444      1.876          0.605
+PIQ               -0.132            0.458        0.008       0.146    -0.218      1.863          0.557
+func_mean_fd       3.807           20.649        0.107       0.171     0.543      4.541          0.618
+log func_mean_fd   0.675            0.464        0.012       0.235     0.364      1.370          0.618
+func_perc_fd       2.060            4.162        0.150       0.269     0.372      1.752          0.631
+func_dvars         0.640            0.540        0.030       0.597     0.029      0.870          0.516
+anat_snr          10.092          110.068        0.087       0.467    -0.012      0.739          0.523
+                                            val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                       
+GLM, raw motion (reference)                   0.675       0.676           0.164       0.631          0.647              0.010  0.621 0.729 0.644 0.728 0.651
+GLM without motion                            0.655       0.648           0.180       0.600          0.601              0.075  0.613 0.705 0.574 0.733 0.649
+GLM, log motion                               0.679       0.677           0.171       0.632          0.649              0.047  0.619 0.742 0.659 0.723 0.650
+GLM, motion as rank                           0.676       0.672           0.176       0.626          0.641              0.055  0.617 0.744 0.656 0.715 0.650
+GLM, motion clipped at the 90th percentile    0.672       0.675           0.173       0.625          0.642              0.052  0.621 0.742 0.651 0.712 0.636
+  GLM without motion - GLM, raw motion (reference): -0.020 [-0.035, -0.004] | ABIDE II -0.031 [-0.039, -0.023]
+  GLM, log motion - GLM, raw motion (reference): +0.004 [-0.002, +0.010] | ABIDE II +0.001 [-0.002, +0.004]
+  GLM, motion as rank - GLM, raw motion (reference): +0.002 [-0.006, +0.010] | ABIDE II -0.005 [-0.010, -0.001]
+  GLM, motion clipped at the 90th percentile - GLM, raw motion (reference): -0.002 [-0.009, +0.005] | ABIDE II -0.006 [-0.010, -0.003]
