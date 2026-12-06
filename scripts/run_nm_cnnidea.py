@@ -120,8 +120,5 @@ if __name__ == '__main__':
     for a in models:
         for b in ('RF (scikit-learn)', 'quadratic-IQ GLM'):
             print(' ', H.paired(p, a, b, ref), '| ABIDE II', H.paired(p, a, b, ref, target=1).split(': ')[1])
-    D = H.data(0)
-    print('learned filters (w; b), seed 0, first init:', np.round(D['_sfp'][(0, 0)], 2).tolist())
-    print('generalised eigenvalues (top two, bottom), seed 0:', {k[1]: np.round(v, 2).tolist() for k, v in D['_lrq'].items()})
     print('inside ABIDE II')
     H.run({'quadratic-IQ GLM': H.ref_glm, **models}, 'batch12_inside', data=H.data2)
