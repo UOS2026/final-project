@@ -1,0 +1,12 @@
+  ABIDE I seed 0 done
+  ABIDE I seed 1 done
+  ABIDE I seed 2 done
+  ABIDE I seed 3 done
+  ABIDE I seed 4 done
+                                      mean                         std                     
+n                                      55     111    166    222    55     111    166    222
+table   model                                                                              
+ABIDE I PCF (fractional)             0.616  0.642  0.655  0.653  0.041  0.032  0.029  0.038
+        RF                           0.615  0.625  0.640  0.650  0.042  0.032  0.021  0.027
+        linear logistic (4 columns)  0.603  0.623  0.633  0.646  0.039  0.043  0.043  0.033
+        quadratic-IQ GLM             0.614  0.649  0.661  0.675  0.050  0.061  0.054  0.051
