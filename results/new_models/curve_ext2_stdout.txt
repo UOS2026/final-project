@@ -1,0 +1,15 @@
+seed 0 done
+seed 1 done
+seed 2 done
+seed 3 done
+seed 4 done
+                                          n_train  auc_222  auc_more   gain  gain_sd  seeds_up
+model                                  K                                                      
+quadratic-IQ GLM                       2    333.0    0.675     0.682  0.007    0.017         3
+CE pairs (full)                        2    333.0    0.683     0.689  0.006    0.018         3
+CE pairs, no covariance correction     2    333.0    0.690     0.691  0.000    0.024         3
+CE linear terms, products by zero rule 2    333.0    0.677     0.688  0.011    0.018         4
+quadratic-IQ GLM                       4    388.5    0.676     0.676  0.001    0.018         3
+CE pairs (full)                        4    388.5    0.683     0.692  0.009    0.023         3
+CE pairs, no covariance correction     4    388.5    0.690     0.691  0.001    0.027         3
+CE linear terms, products by zero rule 4    388.5    0.678     0.691  0.012    0.017         3

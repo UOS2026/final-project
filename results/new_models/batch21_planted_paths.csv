@@ -1,0 +1,13 @@
+model,coefficients,rows,auc,blanked_asd_pct,n_blank
+CE pairs (full),clean,clean,0.6825509434631194,0.5863168709387196,52.6
+CE pairs (full),clean,planted,0.674380847548537,0.5719556596027184,52.6
+CE pairs (full),planted,clean,0.6676154796681419,0.576114944476289,52.6
+CE pairs (full),planted,planted,0.6984078622201899,0.6274750098699678,52.6
+"CE pairs, no covariance correction",clean,clean,0.6898657259077995,0.5940731016361267,52.6
+"CE pairs, no covariance correction",clean,planted,0.6620840156048103,0.5504614231925157,52.6
+"CE pairs, no covariance correction",planted,clean,0.67454394393706,0.5823910405002842,52.6
+"CE pairs, no covariance correction",planted,planted,0.6959782815142386,0.6153592904013072,52.6
+"CE linear terms, products by zero rule",clean,clean,0.6776011068237366,0.5806960437212538,52.6
+"CE linear terms, products by zero rule",clean,planted,0.6510506599149323,0.5382112909844002,52.6
+"CE linear terms, products by zero rule",planted,clean,0.6544246226621325,0.5725173871812527,52.6
+"CE linear terms, products by zero rule",planted,planted,0.6856040519315906,0.617641911465441,52.6
