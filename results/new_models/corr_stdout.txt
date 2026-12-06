@@ -1,0 +1,49 @@
+21 columns, 210 pairs;  |r| >= .7: 7  .4-.7: 9  < .2: 173
+
+strongest pairs (mean over 5 seeds of the training rows)
+           a            b     r  r_asd  r_tc  z_diff
+ func_num_fd func_perc_fd  0.94   0.94  0.96   -1.45
+    func_efc    func_fber -0.87  -0.85 -0.88    0.96
+func_mean_fd func_perc_fd  0.86   0.88  0.86    0.56
+         FIQ          VIQ  0.86   0.86  0.84    0.36
+         FIQ          PIQ  0.85   0.85  0.84    0.43
+func_mean_fd  func_num_fd  0.83   0.86  0.79    1.63
+func_quality func_mean_fd  0.74   0.80  0.59    2.97
+    anat_efc     anat_snr -0.69  -0.63 -0.75    1.79
+func_quality  func_num_fd  0.66   0.78  0.42    4.44
+func_quality func_perc_fd  0.61   0.71  0.41    3.21
+   func_fber     func_gsr -0.57  -0.62 -0.53   -0.94
+func_outlier func_mean_fd  0.54   0.59  0.46    1.34
+    func_efc     func_gsr  0.52   0.55  0.50    0.41
+         VIQ          PIQ  0.48   0.49  0.44    0.37
+func_outlier func_quality  0.42   0.48  0.32    1.35
+func_outlier func_perc_fd  0.41   0.49  0.28    1.80
+    anat_efc    anat_fber -0.38  -0.45 -0.34   -0.99
+ AGE_AT_SCAN    func_fwhm -0.37  -0.33 -0.42    0.70
+func_outlier  func_num_fd  0.35   0.45  0.20    2.06
+  func_dvars func_quality -0.32  -0.24 -0.45    1.72
+   anat_fber     anat_snr  0.30   0.36  0.28    0.58
+ AGE_AT_SCAN func_outlier -0.30  -0.32 -0.28   -0.29
+
+largest ASD - control difference in correlation (z = Fisher z per seed, averaged; |z| > 2 would be nominal p < .05)
+           a            b     r  r_asd  r_tc  z_diff
+func_quality  func_num_fd  0.66   0.78  0.42    4.44
+func_quality func_perc_fd  0.61   0.71  0.41    3.21
+func_quality func_mean_fd  0.74   0.80  0.59    2.97
+    anat_qi1 func_mean_fd  0.04  -0.06  0.22   -2.07
+func_outlier  func_num_fd  0.35   0.45  0.20    2.06
+         VIQ    anat_fwhm -0.13  -0.23  0.05   -1.81
+func_outlier func_perc_fd  0.41   0.49  0.28    1.80
+    anat_efc     anat_snr -0.69  -0.63 -0.75    1.79
+  func_dvars func_quality -0.32  -0.24 -0.45    1.72
+ AGE_AT_SCAN  func_num_fd  0.03  -0.07  0.16   -1.69
+pairs with mean |z| > 2: 5 of 210 (about 10 expected by chance at one seed)
+                              val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                         
+quadratic-IQ GLM                0.675       0.676           0.164       0.631          0.647              0.010  0.621 0.729 0.644 0.728 0.651
++ func_quality, func_num_fd     0.656       0.677           0.169       0.625          0.641              0.019  0.601 0.724 0.640 0.696 0.619
++ their products with motion    0.648       0.667           0.171       0.618          0.633              0.012  0.599 0.723 0.641 0.658 0.617
+  + func_quality, func_num_fd - quadratic-IQ GLM: -0.019 [-0.032, -0.005] | ABIDE II -0.006 [-0.010, -0.000]
+  + their products with motion - quadratic-IQ GLM: -0.027 [-0.045, -0.009] | ABIDE II -0.013 [-0.017, -0.008]
+func_num_fd sd ASD / sd control (seed 0 training rows): 1.55
+func_quality sd ASD / sd control (seed 0 training rows): 1.95
