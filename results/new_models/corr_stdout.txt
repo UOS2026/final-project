@@ -47,3 +47,4 @@ quadratic-IQ GLM                0.675       0.676           0.164       0.631   
   + their products with motion - quadratic-IQ GLM: -0.027 [-0.045, -0.009] | ABIDE II -0.013 [-0.017, -0.008]
 func_num_fd sd ASD / sd control (seed 0 training rows): 1.55
 func_quality sd ASD / sd control (seed 0 training rows): 1.95
+columns, participation ratio, comps for 80%, 90%, share of top 3: [20.8   9.92  8.6  11.6   0.45]
