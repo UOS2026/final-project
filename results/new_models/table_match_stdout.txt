@@ -1,0 +1,20 @@
+file (1112, 106) | numeric 87 categorical 19
+pairs of dropped columns giving 85 numeric + 19 categorical and 52.52 +- 0.01 % missing: 231
+columns that appear among the dropped ones: {'Unnamed: 0.1': np.int64(26), 'Unnamed: 0': np.int64(26), 'SUB_ID': np.int64(26), 'X': np.int64(26), 'subject': np.int64(26), 'DX_GROUP': np.int64(26), 'DSM_IV_TR': np.int64(26), 'AGE_AT_SCAN': np.int64(26), 'SEX': np.int64(26), 'EYE_STATUS_AT_SCAN': np.int64(26), 'SUB_IN_SMP': np.int64(26), 'anat_cnr': np.int64(11), 'anat_efc': np.int64(11), 'anat_fber': np.int64(11), 'anat_fwhm': np.int64(11), 'anat_qi1': np.int64(11), 'anat_snr': np.int64(11), 'func_efc': np.int64(11), 'func_fber': np.int64(11), 'func_fwhm': np.int64(11), 'func_dvars': np.int64(11), 'func_outlier': np.int64(11), 'func_quality': np.int64(11), 'func_mean_fd': np.int64(11), 'func_num_fd': np.int64(11), 'func_perc_fd': np.int64(11), 'func_gsr': np.int64(11)}
+missing rate of those selections: 52.5154 - 52.5266
+columns with no missing cell: ['Unnamed: 0.1', 'Unnamed: 0', 'SUB_ID', 'X', 'subject', 'SITE_ID', 'FILE_ID', 'DX_GROUP', 'DSM_IV_TR', 'AGE_AT_SCAN', 'SEX', 'EYE_STATUS_AT_SCAN', 'qc_rater_1', 'SUB_IN_SMP']
+                                                                                acc    auc
+columns                                                      n_cols model                 
+104 columns (label and one index column dropped)             104    logistic  0.698  0.763
+                                                                    MLP 2x64  0.667  0.746
+                                                                    RF        0.989  1.000
+  minus DSM_IV_TR                                            103    logistic  0.699  0.764
+                                                                    MLP 2x64  0.684  0.751
+                                                                    RF        0.973  0.996
+  minus diagnostic instruments, medication, comorbidity, DSM 60     logistic  0.611  0.649
+                                                                    MLP 2x64  0.589  0.638
+                                                                    RF        0.738  0.812
+  and minus identifier columns                               55     logistic  0.607  0.639
+                                                                    MLP 2x64  0.590  0.628
+                                                                    RF        0.596  0.642
+leak columns dropped in the third set: ['ADI_R_SOCIAL_TOTAL_A', 'ADI_R_VERBAL_TOTAL_BV', 'ADI_RRB_TOTAL_C', 'ADI_R_ONSET_TOTAL_D', 'ADI_R_RSRCH_RELIABLE', 'ADOS_MODULE', 'ADOS_TOTAL', 'ADOS_COMM', 'ADOS_SOCIAL', 'ADOS_STEREO_BEHAV', 'ADOS_RSRCH_RELIABLE', 'ADOS_GOTHAM_SOCAFFECT', 'ADOS_GOTHAM_RRB', 'ADOS_GOTHAM_TOTAL', 'ADOS_GOTHAM_SEVERITY', 'SRS_VERSION', 'SRS_RAW_TOTAL', 'SRS_AWARENESS', 'SRS_COGNITION', 'SRS_COMMUNICATION', 'SRS_MOTIVATION', 'SRS_MANNERISMS', 'SCQ_TOTAL', 'AQ_TOTAL', 'VINELAND_RECEPTIVE_V_SCALED', 'VINELAND_EXPRESSIVE_V_SCALED', 'VINELAND_WRITTEN_V_SCALED', 'VINELAND_COMMUNICATION_STANDARD', 'VINELAND_PERSONAL_V_SCALED', 'VINELAND_DOMESTIC_V_SCALED', 'VINELAND_COMMUNITY_V_SCALED', 'VINELAND_DAILYLVNG_STANDARD', 'VINELAND_INTERPERSONAL_V_SCALED', 'VINELAND_PLAY_V_SCALED', 'VINELAND_COPING_V_SCALED', 'VINELAND_SOCIAL_STANDARD', 'VINELAND_SUM_SCORES', 'VINELAND_ABC_STANDARD', 'VINELAND_INFORMANT', 'DSM_IV_TR', 'COMORBIDITY', 'CURRENT_MED_STATUS', 'MEDICATION_NAME', 'OFF_STIMULANTS_AT_SCAN']
