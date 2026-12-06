@@ -1,0 +1,16 @@
+                                           val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                      
+PC-GLM                                       0.673       0.671           0.155       0.626          0.643              0.009  0.626 0.707 0.656 0.738 0.636
+PC-GLM + handedness score                    0.668       0.673           0.132       0.639          0.634              0.011  0.617 0.675 0.657 0.736 0.657
+PC-GLM + anat QC rater 3                     0.665       0.664           0.163       0.625          0.641              0.009  0.627 0.671 0.656 0.735 0.635
+PC-GLM + both                                0.662       0.665           0.142       0.638          0.634              0.010  0.619 0.647 0.657 0.735 0.653
+GLM, median imputation                       0.675       0.676           0.164       0.631          0.647              0.010  0.621 0.729 0.644 0.728 0.651
+GLM, median imputation + handedness score    0.668       0.663           0.142       0.639          0.644              0.012  0.617 0.700 0.641 0.732 0.649
+GLM, median imputation + anat QC rater 3     0.665       0.669           0.172       0.627          0.643              0.016  0.623 0.693 0.648 0.723 0.637
+GLM, median imputation + both                0.660       0.657           0.150       0.637          0.642              0.016  0.620 0.668 0.645 0.726 0.639
+  PC-GLM + handedness score - PC-GLM: -0.005 [-0.020, +0.011] | ABIDE II +0.013 [+0.005, +0.021]
+  PC-GLM + anat QC rater 3 - PC-GLM: -0.008 [-0.016, +0.000] | ABIDE II -0.001 [-0.003, -0.000]
+  PC-GLM + both - PC-GLM: -0.011 [-0.027, +0.006] | ABIDE II +0.012 [+0.004, +0.021]
+  GLM, median imputation + handedness score - GLM, median imputation: -0.007 [-0.018, +0.005] | ABIDE II +0.009 [+0.002, +0.015]
+  GLM, median imputation + anat QC rater 3 - GLM, median imputation: -0.009 [-0.019, +0.000] | ABIDE II -0.004 [-0.005, -0.002]
+  GLM, median imputation + both - GLM, median imputation: -0.015 [-0.029, -0.001] | ABIDE II +0.006 [-0.001, +0.012]
