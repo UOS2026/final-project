@@ -1,0 +1,14 @@
+                                  val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                             
+CNN, correlation order, kernel 3    0.617       0.637           0.170       0.603          0.584              0.327  0.557 0.607 0.630 0.646 0.647
+CNN, random order, kernel 3         0.618       0.638           0.172       0.585          0.568              0.325  0.550 0.603 0.628 0.633 0.677
+kernel 1 (no neighbours)            0.630       0.642           0.185       0.604          0.579              0.364  0.575 0.633 0.643 0.640 0.658
+CNN, correlation order, kernel 5    0.616       0.637           0.174       0.593          0.580              0.289  0.550 0.616 0.620 0.647 0.646
+  CNN, correlation order, kernel 3 - RF (scikit-learn): -0.032 [-0.060, -0.004] | ABIDE II -0.036 [-0.051, -0.022]
+  CNN, correlation order, kernel 3 - quadratic-IQ GLM: -0.057 [-0.090, -0.023] | ABIDE II -0.027 [-0.044, -0.011]
+  CNN, random order, kernel 3 - RF (scikit-learn): -0.031 [-0.059, -0.005] | ABIDE II -0.055 [-0.069, -0.041]
+  CNN, random order, kernel 3 - quadratic-IQ GLM: -0.056 [-0.088, -0.024] | ABIDE II -0.046 [-0.062, -0.029]
+  kernel 1 (no neighbours) - RF (scikit-learn): -0.020 [-0.044, +0.006] | ABIDE II -0.036 [-0.050, -0.022]
+  kernel 1 (no neighbours) - quadratic-IQ GLM: -0.045 [-0.075, -0.014] | ABIDE II -0.027 [-0.043, -0.011]
+  CNN, correlation order, kernel 5 - RF (scikit-learn): -0.034 [-0.062, -0.005] | ABIDE II -0.047 [-0.062, -0.032]
+  CNN, correlation order, kernel 5 - quadratic-IQ GLM: -0.059 [-0.091, -0.024] | ABIDE II -0.038 [-0.055, -0.021]

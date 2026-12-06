@@ -1,0 +1,19 @@
+                            val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                       
+SFP, learned shared filter    0.648       0.643           0.192       0.627          0.616              0.281  0.629 0.631 0.651 0.708 0.618
+SFP, fixed filters            0.660       0.661           0.214       0.637          0.635              0.226  0.666 0.662 0.673 0.684 0.616
+LRQ, all numeric columns      0.606       0.610           0.186       0.562          0.574              0.219  0.553 0.625 0.650 0.623 0.581
+LRQ, four GLM columns         0.654       0.656           0.166       0.623          0.636              0.088  0.629 0.689 0.636 0.692 0.625
+  SFP, learned shared filter - RF (scikit-learn): -0.002 [-0.030, +0.026] | ABIDE II -0.013 [-0.027, +0.002]
+  SFP, learned shared filter - quadratic-IQ GLM: -0.027 [-0.057, +0.004] | ABIDE II -0.004 [-0.020, +0.012]
+  SFP, fixed filters - RF (scikit-learn): +0.010 [-0.017, +0.037] | ABIDE II -0.002 [-0.015, +0.011]
+  SFP, fixed filters - quadratic-IQ GLM: -0.015 [-0.042, +0.013] | ABIDE II +0.007 [-0.008, +0.021]
+  LRQ, all numeric columns - RF (scikit-learn): -0.043 [-0.075, -0.014] | ABIDE II -0.078 [-0.093, -0.061]
+  LRQ, all numeric columns - quadratic-IQ GLM: -0.068 [-0.102, -0.035] | ABIDE II -0.069 [-0.085, -0.051]
+  LRQ, four GLM columns - RF (scikit-learn): +0.005 [-0.021, +0.030] | ABIDE II -0.017 [-0.028, -0.007]
+  LRQ, four GLM columns - quadratic-IQ GLM: -0.020 [-0.040, -0.002] | ABIDE II -0.008 [-0.018, +0.001]
+Traceback (most recent call last):
+  File "C:\Users\UOS\school\AILab\final\scripts\run_nm_cnnidea.py", line 124, in <module>
+    print('learned filters (w; b), seed 0, first init:', np.round(D['_sfp'][(0, 0)], 2).tolist())
+                                                                  ~^^^^^^^^
+KeyError: '_sfp'
