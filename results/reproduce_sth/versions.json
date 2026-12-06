@@ -1,0 +1,10 @@
+{
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "joblib": "1.6.0",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+ "data": "/home/claude/final-project/data_option3/abide.csv"
+}

@@ -11,6 +11,19 @@
 
 ---
 
+## 재현 방법 (한 줄)
+
+```
+python scripts/reproduce_sth.py                 # 저장소 루트에서, abide.csv 자동 탐색
+sbatch ubai/reproduce_sth.sbatch                # UBAI (CPU 8개, 약 5분)
+```
+- 4개 멤버를 처음부터 다시 학습합니다 (seed 0–4 × 검증 1회 + 학습 행 OOF 5회).
+- seed별 값을 기대값과 비교하고, 0.002 넘게 다르면 종료 코드 1과 함께 다른 항목을 출력합니다.
+- 기준 실행 결과는 `results/reproduce_sth/`에 있습니다 (`per_seed.csv`, `val_predictions.csv`, `versions.json`). 2026-12-06, scikit-learn 1.9.1 / numpy 2.5.3 / pandas 3.0.5, 2 CPU 11분.
+- 결과: 팀 방식 순위 평균 .685, 개인 단위 보정 .683 (정확도 .627), baseline .564.
+
+---
+
 ## 0. 무엇을 했나
 
 1. **소연 방식을 그대로 옮겼습니다.** soyeon 브랜치 `scripts/`의 코드를 그대로 가져왔습니다. 팀 test 후보 (c)이며, 네 멤버를 순위 평균하고 가중치는 1/4씩으로 미리 고정합니다.
