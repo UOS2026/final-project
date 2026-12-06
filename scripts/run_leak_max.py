@@ -1,8 +1,9 @@
 """Leak ladder: how far validation AUROC climbs when leakage is used on purpose (ABIDE I, inductive, validation only).
 
-The user asked (2026-12-06) to ignore leakage, weight it, and push the score as high as possible. This script is that
-experiment. It is NOT a candidate for the final model: every tier above T0 uses information that a new, undiagnosed
-subject would not have in the same form. Test rows are never scored and their labels are never read.
+The team already knew that the raw table contains columns that give away the diagnosis. This script re-runs that fact
+on 2026-12-06 so the report can show it (the "observation" step of the leak-discovery story), with leakage used and
+weighted on purpose. It is NOT a candidate for the final model: every tier above T0 uses information that a new,
+undiagnosed subject would not have in the same form. Test rows are never scored and their labels are never read.
 
 Tiers (each one adds to the previous one):
   T0   notebook inputs as given (IQ test types and missingness kept) = the course's X, preprocess_v2 defaults
