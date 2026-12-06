@@ -1,0 +1,155 @@
+[leak-free table] value vs diagnosis, sorted by |r|
+                          kind      n      r  r_site    auc  same  big
+col                                                                   
+WISC_IV_CODING_SCALED      num   10.0 -0.567  -0.567  0.161     4    4
+WISC_IV_PSI                num   10.0 -0.555  -0.555  0.151     4    4
+WISC_IV_SYM_SCALED         num   10.0 -0.508  -0.508  0.175     4    3
+WISC_IV_LET_NUM_SCALED     num   10.0 -0.504  -0.504  0.274     4    4
+WISC_IV_WMI                num   10.0 -0.487  -0.487  0.286     4    4
+WISC_IV_VOCAB_SCALED       num   10.0 -0.481  -0.481  0.223     4    4
+WISC_IV_PIC_CON_SCALED     num   10.0 -0.471  -0.471  0.170     3    4
+WISC_IV_VCI                num   10.0 -0.451  -0.451  0.266     4    3
+WISC_IV_INFO_SCALED        num   10.0 -0.443  -0.443  0.259     3    3
+WISC_IV_DIGIT_SPAN_SCALED  num   10.0 -0.392  -0.392  0.327     4    4
+WISC_IV_SIM_SCALED         num   10.0 -0.324  -0.324  0.307     3    3
+FIQ_dev                    dev  206.6  0.246   0.239  0.632     5    5
+VIQ_dev                    dev  180.4  0.238   0.228  0.620     5    5
+VIQ                        num  180.4 -0.214  -0.215  0.379     5    4
+PIQ_dev                    dev  182.0  0.213   0.207  0.614     5    5
+AGE_AT_MPRAGE              num   14.6 -0.198  -0.184  0.400     3    3
+HANDEDNESS_SCORES          num   63.4 -0.192  -0.211  0.429     4    4
+FIQ                        num  206.6 -0.181  -0.169  0.395     5    4
+WISC_IV_BLK_DSN_SCALED     num   10.0  0.175   0.175  0.676     2    4
+BMI                        num   17.0  0.165   0.143  0.551     5    3
+func_mean_fd               num  211.6  0.150   0.153  0.586     5    3
+func_perc_fd               num  211.6  0.147   0.168  0.583     4    4
+VIQ_minus_PIQ              gap  180.0 -0.133  -0.147  0.417     5    3
+func_num_fd                num  211.6  0.131   0.160  0.582     4    4
+qc_anat_rater_3=ok         cat  222.0 -0.126  -0.122  0.462     5    4
+qc_anat_rater_3=fail       cat  222.0  0.126   0.122  0.538     4    4
+WISC_IV_PRI                num   10.0 -0.123  -0.123  0.407     3    4
+FIQ_minus_meanVP           gap  172.8 -0.122  -0.123  0.418     5    3
+WISC_IV_MATRIX_SCALED      num   10.0 -0.119  -0.119  0.408     2    3
+func_quality               num  211.6  0.106   0.112  0.548     4    2
+qc_rater_1=maybe           cat  222.0  0.093   0.080  0.509     2    0
+PIQ                        num  182.0 -0.089  -0.078  0.448     5    1
+HANDEDNESS_CATEGORY=l->r   cat  158.2 -0.085  -0.051  0.493     1    0
+qc_rater_1=ok              cat  222.0 -0.083  -0.072  0.475     5    1
+func_efc                   num  211.6  0.082   0.060  0.545     5    0
+qc_func_rater_2=fail       cat  212.2  0.081   0.082  0.517     3    1
+qc_rater_1=fail            cat  222.0  0.071   0.061  0.522     4    1
+SEX=2                      cat  222.0 -0.070  -0.068  0.475     5    1
+SEX=1                      cat  222.0  0.070   0.068  0.525     5    1
+qc_func_rater_2=maybe      cat  212.2 -0.054  -0.101  0.480     5    0
+HANDEDNESS_CATEGORY=ambi   cat  158.2  0.053   0.036  0.509     4    1
+func_outlier               num  211.6  0.051   0.102  0.541     3    1
+anat_fwhm                  num  211.6  0.050   0.041  0.514     4    0
+anat_cnr                   num  211.6 -0.049  -0.036  0.487     3    1
+func_gsr                   num  211.6  0.048  -0.020  0.532     5    1
+func_fber                  num  211.6 -0.041   0.039  0.492     3    0
+HANDEDNESS_CATEGORY=r      cat  158.2 -0.037  -0.044  0.488     3    0
+anat_fber                  num  211.6 -0.035  -0.054  0.492     3    0
+EYE_STATUS_AT_SCAN=1       cat  222.0  0.025   0.078  0.511     3    1
+EYE_STATUS_AT_SCAN=2       cat  222.0 -0.025  -0.078  0.489     3    1
+func_fwhm                  num  211.6 -0.023   0.060  0.507     3    1
+AGE_AT_SCAN                num  222.0 -0.015  -0.047  0.480     3    0
+func_dvars                 num  211.6  0.015   0.002  0.512     4    0
+HANDEDNESS_CATEGORY=l      cat  158.2  0.015   0.024  0.505     3    0
+anat_snr                   num  211.6 -0.012  -0.038  0.501     3    0
+anat_efc                   num  211.6 -0.011   0.005  0.503     2    0
+qc_anat_rater_2=maybe      cat  212.2  0.011  -0.010  0.504     3    2
+qc_func_rater_2=ok         cat  212.2  0.010   0.056  0.503     2    0
+qc_anat_rater_2=ok         cat  212.2 -0.005  -0.000  0.497     3    1
+anat_qi1                   num  211.6 -0.004   0.001  0.508     2    1
+qc_func_rater_3=fail       cat  222.0 -0.004  -0.017  0.499     2    0
+qc_func_rater_3=ok         cat  222.0  0.004   0.017  0.501     2    0
+qc_anat_rater_2=fail       cat  212.2 -0.002   0.026  0.498     3    0
+HANDEDNESS_CATEGORY=mixed  cat  158.2 -0.000   0.022  0.500     3    0
+
+[site columns] r of "is at this site" with the diagnosis: mean |r| 0.028, max |r| 0.063
+
+[is the cell measured] r with the diagnosis after the leak cells are blanked
+                               n  r_measured  r_measured_site
+col                                                          
+WISC_IV_WMI                 10.0      -0.052              NaN
+WISC_IV_PSI                 10.0      -0.052              NaN
+WISC_IV_VCI                 10.0      -0.052              NaN
+WISC_IV_PRI                 10.0      -0.052              NaN
+WISC_IV_DIGIT_SPAN_SCALED   10.0      -0.052              NaN
+WISC_IV_LET_NUM_SCALED      10.0      -0.052              NaN
+WISC_IV_PIC_CON_SCALED      10.0      -0.052              NaN
+WISC_IV_MATRIX_SCALED       10.0      -0.052              NaN
+WISC_IV_SIM_SCALED          10.0      -0.052              NaN
+WISC_IV_VOCAB_SCALED        10.0      -0.052              NaN
+WISC_IV_BLK_DSN_SCALED      10.0      -0.052              NaN
+WISC_IV_INFO_SCALED         10.0      -0.052              NaN
+WISC_IV_CODING_SCALED       10.0      -0.052              NaN
+WISC_IV_SYM_SCALED          10.0      -0.052              NaN
+anat_snr                   211.6      -0.040           -0.057
+anat_qi1                   211.6      -0.040           -0.057
+anat_fwhm                  211.6      -0.040           -0.057
+anat_fber                  211.6      -0.040           -0.057
+anat_efc                   211.6      -0.040           -0.057
+anat_cnr                   211.6      -0.040           -0.057
+func_fwhm                  211.6      -0.040           -0.057
+func_dvars                 211.6      -0.040           -0.057
+func_outlier               211.6      -0.040           -0.057
+func_quality               211.6      -0.040           -0.057
+func_mean_fd               211.6      -0.040           -0.057
+func_num_fd                211.6      -0.040           -0.057
+func_efc                   211.6      -0.040           -0.057
+func_fber                  211.6      -0.040           -0.057
+func_perc_fd               211.6      -0.040           -0.057
+func_gsr                   211.6      -0.040           -0.057
+AGE_AT_MPRAGE               14.6       0.037           -0.037
+VIQ_dev                    180.4       0.034            0.078
+VIQ                        180.4       0.034            0.078
+HANDEDNESS_SCORES           63.4      -0.034           -0.052
+VIQ_minus_PIQ              180.0       0.029            0.028
+FIQ                        206.6      -0.019           -0.021
+FIQ_dev                    206.6      -0.019           -0.021
+qc_anat_rater_2=ok         212.2      -0.019           -0.029
+qc_func_rater_2=maybe      212.2      -0.019           -0.029
+qc_anat_rater_2=maybe      212.2      -0.019           -0.029
+qc_func_rater_2=fail       212.2      -0.019           -0.029
+qc_func_rater_2=ok         212.2      -0.019           -0.029
+qc_anat_rater_2=fail       212.2      -0.019           -0.029
+PIQ                        182.0       0.016           -0.054
+PIQ_dev                    182.0       0.016           -0.054
+BMI                         17.0       0.013            0.056
+FIQ_minus_meanVP           172.8       0.009           -0.017
+HANDEDNESS_CATEGORY=r      158.2       0.009           -0.048
+HANDEDNESS_CATEGORY=ambi   158.2       0.009           -0.048
+HANDEDNESS_CATEGORY=l      158.2       0.009           -0.048
+HANDEDNESS_CATEGORY=l->r   158.2       0.009           -0.048
+HANDEDNESS_CATEGORY=mixed  158.2       0.009           -0.048
+
+[WISC-IV check] training rows vs validation rows of the same seed
+ seed part  n  n_asd      r sites
+    0   tr 12      5 -0.837   KKI
+    0   va  5      3  0.465   KKI
+    1   tr 10      2 -0.624   KKI
+    1   va  7      3 -0.385   KKI
+    2   tr  8      2  0.124   KKI
+    2   va  5      3 -0.444   KKI
+    3   tr 10      5 -0.262   KKI
+    3   va 14      6 -0.908   KKI
+    4   tr 10      5 -0.499   KKI
+    4   va 11      4 -0.101   KKI
+                           n             r       
+part                      tr     va     tr     va
+col                                              
+WISC_IV_PSI             10.0    8.4 -0.420 -0.274
+WISC_IV_CODING_SCALED   10.0    8.4 -0.416 -0.321
+WISC_IV_SYM_SCALED      10.0    8.4 -0.388 -0.283
+WISC_IV_WMI             10.0    8.4 -0.478 -0.224
+WISC_IV_VCI             10.0    8.4 -0.516 -0.352
+WISC_IV_PRI             10.0    8.4 -0.100 -0.122
+FIQ                    206.6  206.0 -0.181 -0.181
+VIQ                    180.4  186.4 -0.214 -0.211
+func_mean_fd           211.6  213.8  0.150  0.177
+seed 0 val rows with PSI 5 AUROC of -PSI inside them 0.333
+seed 1 val rows with PSI 7 AUROC of -PSI inside them 0.75
+seed 2 val rows with PSI 5 AUROC of -PSI inside them 0.833
+seed 3 val rows with PSI 14 AUROC of -PSI inside them 1.0
+seed 4 val rows with PSI 11 AUROC of -PSI inside them 0.625
