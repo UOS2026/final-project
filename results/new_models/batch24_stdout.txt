@@ -1,0 +1,46 @@
+                                                   val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                              
+quadratic-IQ GLM                                     0.675       0.676           0.164       0.631          0.647              0.010  0.621 0.729 0.644 0.728 0.651
+RF                                                   0.650       0.679           0.271       0.640          0.642              0.192  0.616 0.632 0.661 0.685 0.653
+site-centred GLM | inductive                         0.642       0.659           0.187       0.635          0.650              0.006  0.591 0.665 0.578 0.693 0.682
+site-centred GLM | transductive                      0.660       0.670           0.114       0.639          0.654              0.006  0.609 0.697 0.609 0.708 0.675
+site-centred RF | inductive                          0.651       0.663           0.152       0.627          0.637              0.166  0.634 0.642 0.625 0.710 0.645
+site-centred RF | transductive                       0.660       0.661           0.108       0.622          0.632              0.166  0.644 0.647 0.644 0.700 0.664
+MICE GLM | inductive                                 0.670       0.668           0.159       0.637          0.647              0.049  0.633 0.718 0.641 0.704 0.652
+MICE GLM | transductive                              0.669       0.669           0.150       0.634          0.644              0.048  0.633 0.712 0.644 0.718 0.637
+MICE RF | inductive                                  0.658       0.679           0.235       0.648          0.642              0.140  0.629 0.638 0.658 0.698 0.668
+MICE RF | transductive                               0.656       0.671           0.252       0.649          0.642              0.161  0.631 0.631 0.653 0.701 0.663
+CE pairs | inductive                                 0.683       0.678           0.146       0.631          0.641              0.019  0.640 0.714 0.654 0.727 0.678
+CE pairs | transductive                              0.680       0.680           0.142       0.632          0.641              0.018  0.639 0.711 0.653 0.732 0.667
+feature propagation GLM | inductive                  0.673       0.671           0.162       0.630          0.646              0.010  0.619 0.733 0.632 0.725 0.659
+feature propagation GLM | transductive               0.672       0.674           0.154       0.629          0.645              0.011  0.622 0.721 0.629 0.731 0.654
+feature propagation RF | inductive                   0.653       0.674           0.262       0.645          0.644              0.183  0.623 0.644 0.660 0.690 0.649
+feature propagation RF | transductive                0.655       0.675           0.247       0.645          0.644              0.175  0.620 0.648 0.664 0.701 0.642
+GLM scores smoothed over the graph | transductive    0.658       0.659           0.164       0.631          0.647              0.044  0.617 0.668 0.630 0.700 0.673
+label spreading, four GLM columns | transductive     0.596       0.592           0.123         NaN            NaN                NaN  0.645 0.583 0.597 0.579 0.575
+self-training RF | transductive                      0.656       0.680           0.275       0.641          0.642              0.164  0.621 0.637 0.668 0.687 0.666
+
+  site-centred GLM | transductive - site-centred GLM | inductive: +0.018 [+0.005, +0.031]
+  site-centred RF | transductive - site-centred RF | inductive: +0.009 [-0.004, +0.021]
+  MICE GLM | transductive - MICE GLM | inductive: -0.001 [-0.009, +0.006]
+  MICE RF | transductive - MICE RF | inductive: -0.002 [-0.009, +0.005]
+  CE pairs | transductive - CE pairs | inductive: -0.002 [-0.005, +0.001]
+  feature propagation GLM | transductive - feature propagation GLM | inductive: -0.002 [-0.009, +0.005]
+  feature propagation RF | transductive - feature propagation RF | inductive: +0.002 [-0.005, +0.009]
+  GLM scores smoothed over the graph | transductive - quadratic-IQ GLM: -0.017 [-0.033, +0.000]
+  label spreading, four GLM columns | transductive - quadratic-IQ GLM: -0.079 [-0.111, -0.047]
+  self-training RF | transductive - RF: +0.006 [-0.000, +0.012]
+  site-centred GLM | inductive - quadratic-IQ GLM: -0.033 [-0.055, -0.011]
+  site-centred RF | inductive - RF: +0.002 [-0.019, +0.023]
+  MICE GLM | inductive - quadratic-IQ GLM: -0.005 [-0.016, +0.007]
+  MICE RF | inductive - RF: +0.008 [-0.002, +0.018]
+
+real	1m11.201s
+user	0m0.015s
+sys	0m0.015s
+
+  site-centred GLM | transductive - quadratic-IQ GLM: -0.015 [-0.034, +0.005]
+  site-centred RF | transductive - RF: +0.010 [-0.009, +0.030]
+  CE pairs | transductive - quadratic-IQ GLM: +0.006 [-0.008, +0.020]
+  MICE RF | transductive - RF: +0.006 [-0.004, +0.017]
+  feature propagation RF | transductive - RF: +0.005 [-0.003, +0.014]
