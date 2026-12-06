@@ -1,0 +1,7 @@
+                                               val_auc  val_within  val_site_share  abide2_auc  abide2_within  abide2_site_share                   per_seed_val
+model                                                                                                                                                          
+site only (ASD share of the site in training)    0.496       0.500           1.000       0.502          0.500              1.000  0.557 0.474 0.489 0.506 0.453
+RF with site columns                             0.650       0.679           0.271       0.640          0.642              0.192  0.616 0.632 0.661 0.685 0.653
+RF without site columns                          0.650       0.669           0.270       0.639          0.639              0.210  0.623 0.631 0.664 0.682 0.650
+  RF with site columns - RF without site columns: -0.001 [-0.007, +0.006]
+  ASD share per site in the training rows (seed 0): min 0.22, max 0.71, sites 20, rows per site 3-34
