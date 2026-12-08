@@ -1,0 +1,24 @@
+% 인공지능실습 (40180-01) 최종 프로젝트 보고서, Option 3 (ABIDE), 한국어판. 2026-12-08 초안.
+% 컴파일: xelatex 또는 pdflatex + bibtex (Overleaf), 또는 tectonic main_ko.tex.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\input{preamble}
+\title{표현형 표는 자폐를 얼마나 아는가:\\ ABIDE의 측정 과정 누수, 소표본 한계, 기관 효과}
+\author{김명준 \quad 김동윤 \quad 조명희 \quad 박소연\\
+서울시립대학교 인공지능실습 (40180-01) 최종 프로젝트, Option 3}
+\newcommand{\appAttemptsTitle}{모든 시도 목록}
+\newcommand{\appAttemptsIntro}{프로젝트에서 해 본 모든 방법을 진행 순서대로 적었다. 수치는 validation AUROC(5 seed 평균)이고 \texttt{results/}의 노트에서 옮겼다. n.s.는 기준과 유의하게 다르지 않다는 뜻이다. 표 안의 항목은 영어로 두었다.}
+\newcommand{\appLeakTitle}{PCF와 PC-GLM의 심은 누수 실험}
+\newcommand{\appLeakIntro}{누수 A는 모든 기관에서 ASD의 FIQ를 확률 .5로 지운다. 누수 B는 가장 큰 기관 4곳에서 대조군의 FIQ를 모두 지운다. 결측을 읽는 모델은 점수가 부풀고, 과정 조건부 모델은 부풀지 않아야 한다. 마지막 열은 다시 학습하지 않고 ABIDE~II에 적용한 값이다.}
+\newcommand{\appAbideTitle}{ABIDE II 점검}
+\newcommand{\appAbideText}{ABIDE~II 표현형 파일(1{,}114명, 19개 기관)에도 같은 종류의 누수가 있다. 행 순서만으로 AUROC .972, 피험자 ID만으로 .836이 나온다. 두 기관은 ASD만 있다. IQ 검사 이름만으로 .632, 결측 표시만으로 .611이다. 두 기관에는 ABIDE~I의 규칙이 놓치는 IQ 결측 쏠림이 있다(한 기관에서 VIQ 결측이 ASD 5명, 대조군 32명). 전이 확인에서는 그 칸을 지웠다. 이 결정은 ABIDE~II 라벨을 본 뒤에 내렸고, 이것은 한계다. ABIDE~II는 ABIDE~I 모델의 학습과 선택에 쓰지 않았다.}
+\begin{document}
+\maketitle
+\input{body_ko}
+
+\nocite{*}
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
+}
+\input{appendix}
+\end{document}

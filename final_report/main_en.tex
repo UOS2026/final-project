@@ -1,0 +1,24 @@
+% AI Lab (40180-01) Final Project report, Option 3 (ABIDE), English version. Draft of 2026-12-08.
+% Compile: pdflatex or xelatex + bibtex (Overleaf), or tectonic main_en.tex.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\input{preamble}
+\title{What a Phenotype Table Knows About Autism:\\ Process Leakage, a Small-Sample Ceiling and Site Effects on ABIDE}
+\author{김명준 \quad 김동윤 \quad 조명희 \quad 박소연\\
+University of Seoul, AI Lab (40180-01) Final Project, Option 3}
+\newcommand{\appAttemptsTitle}{All attempts}
+\newcommand{\appAttemptsIntro}{Every method we tried, in the order of the project. Numbers are validation AUROC (5-seed mean) copied from the notes in \texttt{results/}. ``n.s.'' = not significant against the reference.}
+\newcommand{\appLeakTitle}{Planted-leak experiment for PCF and PC-GLM}
+\newcommand{\appLeakIntro}{Leak A deletes the FIQ of ASD subjects with probability .5 at every site. Leak B deletes the FIQ of all controls at the four largest sites. A model that reads missingness inflates; a process-conditional model should not. The last column is transfer to ABIDE~II without retraining.}
+\newcommand{\appAbideTitle}{ABIDE II audit}
+\newcommand{\appAbideText}{The ABIDE~II phenotypic file (1{,}114 subjects, 19 sites) has the same kinds of leak. Row order alone gives AUROC .972 and the subject ID .836. Two sites are ASD-only. IQ test name alone gives .632 and missing flags .611. Two sites have near-exclusive IQ missingness that the ABIDE~I rule misses (VIQ missing for 5 ASD and 32 TC subjects at one site). We blanked those cells for the transfer checks; this decision was made after looking at ABIDE~II labels, which is a limitation. ABIDE~II was never used to train or select the ABIDE~I model.}
+\begin{document}
+\maketitle
+\input{body_en}
+
+\nocite{*}
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{main}
+}
+\input{appendix}
+\end{document}
