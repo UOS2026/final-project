@@ -81,7 +81,7 @@ training subjects of one group and in none of the other.
 $\mathcal{T}_k$ is blanked for all subjects of that site, in training, validation and test;
 (2) the three IQ test-name columns and their missing flags are dropped. The rule was fixed before
 any validation score was seen. It blanks 11--35 cells per seed.
-\paragraph{What removal costs.} Table~\ref{tab:leak} (bottom) reruns every family on leak-free
+\paragraph{What removal costs.} Table~\ref{tab:leak} (bottom) and Fig.~\ref{fig:leakdrop} rerun every family on leak-free
 inputs. Every family loses .02--.06 and the baseline .074; the pooled ensemble of all families (3{,}831 configurations) falls from .683
 to .639, and the grand ensemble in the table (2{,}109 configurations of the November grid) from .685 to .640. Models that use only IQ values and motion lose almost nothing (quadratic GLM $-.004$).
 The gain of our RF over the baseline grows from $+.042$ ($p{=}.10$) to $+.095$ (5/5 seeds,
@@ -131,6 +131,15 @@ S+T+H & .694 & .685 & $-.009$ \\
 before and after leak removal.}
 \label{tab:leak}
 \end{table}
+
+\ifleakfiginbody
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_leak_drop.pdf}
+\caption{Validation AUROC before and after leak removal (the bottom rows of Table~\ref{tab:leak}), sorted by loss.}
+\label{fig:leakdrop}
+\end{figure}
+\fi
 
 %--------------------------------------------------------------------------------------------
 \section{Related Work}
@@ -273,9 +282,17 @@ seeds, $p\ge.32$). Using the control correlations (broken relations) adds $+.003
 column pairs, a violated relation is no more informative than a deviating value ($-.001$).
 Supervised models on this table mostly learn deviation from controls.
 \paragraph{Shift plus variance.} Within site, the ASD/TC variance ratio is 1.84 (VIQ), 1.74 (FIQ)
-and 1.73 (PIQ), and the mean shift is $-.19$ to $-.35$ SD. A variance difference is exactly what
+and 1.73 (PIQ) (Fig.~\ref{fig:iqspread}), and the mean shift is $-.19$ to $-.35$ SD. A variance difference is exactly what
 a squared term captures, which explains why the quadratic GLM is enough. The correlation
 structure is the same in both groups (FIQ--VIQ $r$ .86 vs.\ .84).
+\ifiqfiginbody
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_iq_spread.pdf}
+\caption{IQ of training subjects relative to the other training controls of their site (five splits pooled, kernel density). The ASD group is shifted and wider.}
+\label{fig:iqspread}
+\end{figure}
+\fi
 \paragraph{Most ASD subjects are inside the typical range.} At a threshold that 11\% of validation
 controls exceed, only 25\% of ASD subjects do. Outside the range 70\% are ASD; inside, 46\% still
 are. A mixture model that lets a fraction of ASD subjects be control-like scores .669, but that
@@ -289,7 +306,7 @@ the small model wins; we do not claim that more data would not help. Tables: App
 \centering
 \includegraphics[width=\linewidth]{figures/fig_nm_learning_curve.pdf}
 \caption{Learning curves on leak-free inputs: ABIDE~I (55--222 training rows) and inside ABIDE~II
-(111--892 rows).}
+(111--892 rows). Mean of 5 seeds $\pm$ s.e.; 222 validation rows.}
 \label{fig:lc}
 \end{figure}
 

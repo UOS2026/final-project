@@ -4,6 +4,14 @@
 
 %============================================================================================
 \section{\bi{Leakage study: full tables}{누수 연구: 전체 표}}\label{app:leak}
+\ifleakfiginbody\else
+\begin{figure}[!h]
+\centering
+\ifko\includegraphics[width=.45\linewidth]{figures/fig_leak_drop_ko.pdf}\else\includegraphics[width=.45\linewidth]{figures/fig_leak_drop.pdf}\fi
+\caption{\bi{Validation AUROC before and after leak removal (the bottom rows of Table~\ref{tab:leak}), sorted by loss.}{누수 제거 전과 후의 validation AUROC(표~\ref{tab:leak}의 아래쪽 행). 잃은 폭이 큰 순서다.}}
+\label{fig:leakdrop}
+\end{figure}
+\fi
 
 \subsection{\bi{Audit of the 49 course inputs}{수업 입력 49개의 점검}}
 \bi{For each column we count the subjects (of the 444 training + validation subjects, mean of 5 seeds)
@@ -223,6 +231,14 @@ rule-out risk ratio of .43 on test (.38 on validation) and refers 75\% of subjec
 
 %============================================================================================
 \section{\bi{Why small models win: full tables}{작은 모델이 이기는 이유: 전체 표}}\label{app:ceiling}
+\ifiqfiginbody\else
+\begin{figure}[!h]
+\centering
+\ifko\includegraphics[width=.45\linewidth]{figures/fig_iq_spread_ko.pdf}\else\includegraphics[width=.45\linewidth]{figures/fig_iq_spread.pdf}\fi
+\caption{\bi{IQ of training subjects relative to the other training controls of their site (five splits pooled, kernel density). The ASD group is shifted and wider.}{학습 피험자의 IQ를 같은 기관의 다른 학습 TC 평균과 비교한 분포(5개 seed의 학습 행을 합친 커널 밀도). ASD 집단은 한쪽으로 옮겨져 있고 더 넓다.}}
+\label{fig:iqspread}
+\end{figure}
+\fi
 
 \subsection{\bi{Model families at 222 rows (leak-free)}{222행에서의 모델 계열 (누수 제거)}}
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
