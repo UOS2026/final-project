@@ -24,13 +24,12 @@
 \def\paperID{*****}
 \def\confName{CVPR}
 \def\confYear{2026}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
 \newif\ifko
 \newcommand{\bi}[2]{\ifko#2\else#1\fi}
 % Page budget (the body may not exceed 6 pages). Two body figures can be moved to the appendix without any other
-% edit: \leakfiginbodyfalse prints Fig. "leak drop" in Appendix D instead of Sec. 2, \iqfiginbodyfalse prints
-% Fig. "IQ spread" in Appendix F instead of Sec. 5.2. The references in the body stay valid in both settings.
-\newif\ifleakfiginbody \leakfiginbodytrue
+% edit: \leakfiginbodyfalse prints Fig. "leak drop" in Appendix D instead of Sec. 4.1, \iqfiginbodyfalse prints
+% Fig. "IQ spread" in Appendix F instead of Sec. 4.3. The references in the body stay valid in both settings.
+% Since the team review (2026-12-08) the leak-drop figure is in Appendix D: it repeats the bottom of Table 1.
+\newif\ifleakfiginbody \leakfiginbodyfalse
 \newif\ifiqfiginbody \iqfiginbodytrue
 \input{test_numbers}

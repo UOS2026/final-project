@@ -10,7 +10,8 @@
 | `report/` | 보고서 LaTeX 원본 (CVPR 양식). `main_en.tex`는 영어판, `main_ko.tex`는 한국어판이다. 컴파일한 PDF도 여기 있다: `final_report_en.pdf`(영어판, 22쪽), `final_report_ko.pdf`(한국어판, 21쪽). 두 판 모두 본문과 개별 기여가 6쪽에서 끝난다 |
 | `code/` | 소스 코드 (`.py`, `.ipynb`, 실행 스크립트 `.sh`, `.sbatch`). 데이터셋과 결과 파일은 넣지 않았다 |
 | `code/SOURCES.txt` | 파일마다 어느 브랜치에서 가져왔는지 적은 목록 |
-| `code/requirements.txt` | 파이썬 패키지 목록 |
+| `code/requirements.txt` | 파이썬 패키지 목록. 최종 모델과 보고서 그림에는 이것으로 충분하다 |
+| `code/requirements-baselines.txt` | 비교군(CatBoost, 딥러닝·사전학습 표 모델)에 더 필요한 패키지. 버전은 기록이 없어 적지 않았다 |
 
 ## 코드 안내
 
@@ -20,8 +21,8 @@
 | `code/scripts/abide_lab.py` | 데이터 읽기, 분할(`random_split`), 공통 함수 |
 | `code/scripts/leakfree.py` | 누수 제거 입력을 만드는 규칙 |
 | `code/scripts/run_leak_max.py` | 누수 사다리 (validation AUROC 1.000) |
-| `code/scripts/reproduce_sth.py`, `code/scripts/nb_builders/sth_lib.py` | 최종 모델 S+T+H 재현 |
-| `code/scripts/run_typical_dist.py` | 라벨 없는 전형성 거리 |
+| `code/scripts/reproduce_sth.py`, `code/scripts/nb_builders/sth_lib.py` | 최종 모델 재현. 보고서의 S+T+R+H이고 코드에서는 S+T+H라고 부른다. 그 밖의 표는 `soyeon` 브랜치의 `results/`가 있어야 다시 만들 수 있다 |
+| `code/scripts/run_typical_dist.py` | 대조군만으로 맞춘 전형성 거리 |
 | `code/scripts/` 나머지 | 단계별 실험, 기관 고려 트리, 경로 분해, PCF / PC-GLM, ABIDE II 준비와 확인, 최종 테스트 |
 | `code/notebooks/` | 일반화 분석과 Fightin' Words 노트북 (조명희) |
 | `code/repro/` | 논문 재현 코드 |

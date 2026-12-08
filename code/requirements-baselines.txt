@@ -1,0 +1,9 @@
+# Extra packages for the comparison baselines and the November grid (not needed for the final model).
+# requirements.txt is enough for the final model (scripts/reproduce_sth.py) and the report figures.
+# These packages ran in a separate environment on the university GPU server. Their exact versions were not
+# recorded in this repository, so they are not pinned here.
+catboost
+torch
+tabpfn
+pytabkit
+tabicl
