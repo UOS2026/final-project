@@ -82,8 +82,8 @@ $\mathcal{T}_k$ is blanked for all subjects of that site, in training, validatio
 (2) the three IQ test-name columns and their missing flags are dropped. The rule was fixed before
 any validation score was seen. It blanks 11--35 cells per seed.
 \paragraph{What removal costs.} Table~\ref{tab:leak} (bottom) reruns every family on leak-free
-inputs. Every family loses .02--.06 and the baseline .074; the pooled ensemble of 3{,}831 configurations falls from .683
-to .639. Models that use only IQ values and motion lose almost nothing (quadratic GLM $-.004$).
+inputs. Every family loses .02--.06 and the baseline .074; the pooled ensemble of all families (3{,}831 configurations) falls from .683
+to .639, and the grand ensemble in the table (2{,}109 configurations of the November grid) from .685 to .640. Models that use only IQ values and motion lose almost nothing (quadratic GLM $-.004$).
 The gain of our RF over the baseline grows from $+.042$ ($p{=}.10$) to $+.095$ (5/5 seeds,
 $p{=}.017$): the baseline depended on the leak more than we did.
 \paragraph{Route split.} To measure what remains, we decompose a forest exactly. A forest score is
@@ -122,7 +122,7 @@ FT-Transformer~\cite{gorishniy2021revisiting} & .678 & .648 & $-.030$ \\
 TabPFN v2~\cite{hollmann2025tabpfn} & .669 & .643 & $-.026$ \\
 GRAPE~\cite{you2020grape} & .680 & .627 & $-.053$ \\
 HGNN~\cite{feng2019hgnn} & .661 & .614 & $-.047$ \\
-Grand ensemble (Nov.) & .685 & .641 & $-.044$ \\
+Grand ensemble, 2{,}109 configs & .685 & .640 & $-.045$ \\
 Quadratic GLM (S) & .679 & .675 & $-.004$ \\
 S+T+H & .694 & .685 & $-.009$ \\
 \bottomrule
