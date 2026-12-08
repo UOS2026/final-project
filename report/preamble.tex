@@ -1,0 +1,24 @@
+% Shared preamble. CVPR author kit files: cvpr.sty, ieeenat_fullname.bst (same as the progress report).
+\usepackage{cvpr}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{iftex}
+\usepackage{kotex}
+\ifXeTeX
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmainhangulfont{Batang}
+\fi
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\newif\ifko
+\newcommand{\bi}[2]{\ifko#2\else#1\fi}
+\input{test_numbers}

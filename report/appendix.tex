@@ -1,0 +1,128 @@
+% Appendix shared by the English and Korean reports. Numbers copied from results/*.md (validation AUROC, 5-seed mean).
+\onecolumn
+\appendix
+\section{\appAttemptsTitle}\label{app:attempts}
+\appAttemptsIntro
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.31\linewidth}p{0.06\linewidth}p{0.27\linewidth}p{0.20\linewidth}p{0.10\linewidth}@{}}
+\toprule
+Attempt & Input & Validation AUROC & Reference & Verdict \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{@{}l}{\textbf{A. November: imputation and model search (original inputs)}}\\
+Course baseline: zero-fill + MLP & O / L & .638 / .564 (test, original: .632) & -- & reference \\
+806-config grid (5 feature sets $\times$ 7 imputers $\times$ 5 models); RF + MICE-clip & O & .673 & baseline .638 & helps \\
+Grand ensemble, plain mean of 2{,}001 configs & O & .685 & baseline, $p{=}.024$ & helps \\
+Validation-selected top-5 ensemble; best CatBoost & O & .698; .687 & optimistic (OOF-chosen .669) & helps$^\ast$ \\
+TabPFN v2; TabICL v2 & O & .669; .673 & below trees & no gain \\
+Stacking with logistic meta-learner & O & .645--.687 & plain average .685 & hurts \\
+Column subsets (drop QC, drop site, IQ only) & O & RF .637 / .659 / .665 & full .673 & hurts \\
+GRAPE classifier (inductive), 48 configs & O & .671 & trees .685 & no gain \\
+GRAPE as imputer; GRAPE pooled with trees & O & .675; .683--.686 & MICE .679; .685 & no gain \\
+Diffusion imputer (CSDI-style) & O & .678 & MICE-clip .679 & no gain \\
+Diffusion augmentation $\times$1 / $\times$2; SMOTE & O & .680 / .676; .668 & none .685 & no gain; hurts \\
+Feature propagation on a kNN graph & O & .672 & MICE-clip .676 & no gain \\
+Graph-denoiser diffusion imputer & O & .663 & MICE-clip .676 & no gain \\
+Engineered features (IQ $z$ by test, site target encoding, predicted SRS) & O & .679--.684 & .681 & no gain \\
+TabM-style MLP, SVM, GP, LDA, kNN & O & .640--.660 & trees & no gain \\
+Caruana selection on OOF; logit mean & O & .667; .681 & .685 & hurts; no gain \\
+Thresholds chosen on OOF (accuracy) & O & acc .623--.626 & acc .624 & no gain \\
+Normative $z$ features; QC free-text flags & O & .668; .682 & .681 & hurts; no gain \\
+Synthetic rows, teacher labels / generator labels & O & .683--.686 / .661--.683 & .684 & no gain; hurts \\
+Fold bagging; monotone IQ constraint; pairwise-rank XGBoost & O & .687; $-.010$; .644 & .684; .673 & no gain; hurts \\
+Spline GAM & O & .656 & LR .643 & no gain \\
+DSM subtypes as training classes; k-means subclasses & O & .685; .672--.676 & .684 & no gain; hurts \\
+Label cleaning; per-site correction of scores & O & .665--.673; .614--.658 & .684 & hurts \\
+Column selection (univariate, permutation, stability, Boruta) & O & .670--.684 & .684 & no gain \\
+Classical statistics (lasso, ridge, stepwise, GLMM, QDA, Firth, PLS, ...) & O & .599--.660 & trees & no gain \\
+Quadratic GLM, 7 coefficients & O / L & .679 / .675 & RF .680 / .659 & helps \\
+RF focus sweep (288 configs), final RF & O / L & .680 / .659 & baseline & helps \\
+Reproduction: IICN & O & .615--.625 & baseline .638 & no gain \\
+Reproduction: Diff-Joint & O & .652 & MICE-clip .667 & no gain \\
+Reproduction: GNNmim (graph vs.\ no graph) & O & .617 vs.\ .634 & baseline .638 & hurts \\
+Reproduction: AugMask (LGBM-S imputer; TabDiff rows) & O & .681; .651--.676 & .675 & no gain \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{B. Leak review and leak-free rerun}}\\
+Test-name ablation (RF without 34 one-hots) & O & .658 & .680, $p{=}.037$ & diagnostic \\
+Exclusive-cell audit and leak-free recipe & O$\to$L & RF .680$\to$.659; baseline .638$\to$.564 & -- & diagnostic \\
+Leak-free rerun of all families, 3{,}831 configs & O$\to$L & pooled .683$\to$.639 & RF .659 & no gain \\
+TabM, FT-Transformer, MLP-PLR, RealTabR, RealMLP, xRFM & L & .611--.654 & RF .659 & no gain \\
+Inductive HGNN & L & .614 & RF .659 & no gain \\
+Pattern submodels; RDA; fractional polynomials & L & .676; .675; .660--.664 & RF .659 & helps (n.s.) \\
+S+T rank average; more families added & L & .680; .647--.681 & S+T & no gain beyond S+T \\
+Learned rank-average weights & L & .671--.672 & equal weights .681 & hurts \\
+Site-hierarchical Gaussian model H & L & .678 (no offset .661) & RF .659 & helps (n.s.) \\
+S+T+H (final) & L & .685 & S+T $+.005$ & helps (n.s.) \\
+Clinical priors on a ridge logistic model & L & .572--.585 alone; $-.002$ to $-.006$ added & S+T .680 & no gain \\
+LLM zero-shot rating; distilled student & L & .649; .671 & S+T+H .685 & no gain \\
+Leak ladder (ID, instruments, DSM subtype) & raw & .965; .996; 1.000 & .658 & diagnostic \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{C. December: own model designs (leak-free inputs)}}\\
+Silent-ASD mixture vs.\ two Gaussians & L & .669 vs.\ .666 & RF .659 & no gain \\
+Three zones + specialist for the ambiguous zone & L & .611 & .669, $p{=}.041$ & hurts \\
+Label-free typicality distance; with relations; with labels & L & .633; .636; .645 & -- & diagnostic \\
+Process-neutral boosting, soft / hard projection & L & .634 / .576 & own XGB .610 & helps; hurts \\
+Site term in split gain: boosting / forest & L & .641 / .648 & .615 / .609 & helps \\
+Feature ladder + site term (key-point trees) & L & .665 & plain .644 & helps \\
+Chance-corrected site term, $\mu{=}4$ & L & .669 (unseen sites $+.021$) & plain .644 & helps \\
+Label site-centring before a plain forest & L & .659 & plain .644 & helps \\
+Same-site edge down-weighting; Newton steps on forest graph & L & .636; .627 & .644 & hurts \\
+Automatic $\mu$ rule & L & .665 & tuned .669 & no gain \\
+Published site baselines: ComBat$\to$RF, MERF, GPBoost & L & .643; .652; .609 & RF .650 & no gain \\
+Site formulas on ABIDE~II (train I, score II) & L$\to$II & plain .668; corrected .627 & -- & hurts \\
+Row trees (trees over subjects) & L & best .613 & forest .644 & no gain \\
+Hyperedge / table-bin rewrite of the split gain & L & .627 & forest .644 & no gain \\
+Route split (value vs.\ process) & O / L & share 25\% / 8\% & -- & diagnostic \\
+Site-balanced forest; within-site pair GLM & L & .663; .677 & RF .650; GLM .675 & no gain \\
+CMH forest & L & .669 & RF $+.019$ & helps (ABIDE~I only) \\
+PCF; PC-GLM; PC ensemble & L & .657; .673; .673 & RF .650; GLM .675 & leak-immune \\
+Conditional-expectation model & L & .683 & GLM $+.008$ n.s. & no gain \\
+SEP, SCAD, ICS, SOOB, MTF, DEP, PCB, SUB, PROP, HINGE & L & .617--.669 & GLM .675 & no gain \\
+1D CNN, shared filters, low-rank quadratic & L & .606--.660 & GLM .675 & no gain \\
+Autoencoders, RBF net, LVQ, RBM, ELM, GMDH & L & .507--.668 & GLM .675 & no gain \\
+Interval splits; site as an input; two weak columns & L & .616--.631; .650; .660--.668 & -- & no gain \\
+Inductive prediction refinement by neighbours & L & .625--.671 & GLM .675 & hurts \\
+Transductive variants (analysis only) & L & $-.002$ to $+.018$ & inductive & no gain \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{D. Evaluation and training-method studies of the final model}}\\
+Added missingness, 9 settings (E2) & L & S+T+H .648 vs.\ baseline .550 & -- & robust \\
+Group DRO for the worst subgroup & O & worst group $+.037$ & -- & helps \\
+Token (Fightin' Words) classifier & L & .602 & -- & diagnostic \\
+Selective prediction at 50\% coverage & L & acc .714 vs.\ .555 & -- & helps \\
+Conformal prediction, class-wise $\alpha{=}.10$ & L & coverage .930, 28.5\% labelled & -- & diagnostic \\
+Confound-matched evaluation; mediation & L & .628 / .612 / .582; IQ path 94\% & .683 & diagnostic \\
+Three-tier triage at 3.2\% prevalence & L & rule-out risk ratio .38 & -- & diagnostic \\
+Predictive multiplicity & L & 11--36\% ambiguous & -- & diagnostic \\
+Integer point score (5 items) & L & .642 & S+T+H $-.041$ & no gain \\
+Within-site pair boosting & L & .626 & .618, $p{=}.54$ & no gain \\
+Counterfactual motion augmentation & L & .655--.659 & .673 & hurts \\
+Gated specialist for ambiguous subjects & L & .463--.505 in zone & .597 & hurts \\
+\end{longtable}}
+\noindent O = original course inputs, L = leak-free inputs, II = ABIDE~II. $^\ast$selected on validation.
+
+\section{\appLeakTitle}\label{app:pcf}
+\appLeakIntro
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & clean & leak A & leak B & ABIDE~II \\
+\midrule
+Forest, median imputation & .645 & .768 & .776 & .633 \\
+Forest, default direction for missing & .644 & .809 & .842 & .638 \\
+CMH forest, median imputation & .664 & .771 & .785 & .645 \\
+PCF (fractional descent) & .657 & .651 & .653 & .649 \\
+Quadratic GLM, median imputation & .675 & .685 & .745 & .631 \\
+PC-GLM, strict pairs & .673 & .661 & .682 & .626 \\
+PC ensemble & .673 & .666 & .677 & .646 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{\appAbideTitle}\label{app:abide2}
+\appAbideText
+\input{appendix_more}
