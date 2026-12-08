@@ -214,7 +214,7 @@ All numbers are validation AUROC (mean of 5 seeds) unless marked as test.
 \subsection{Model comparison at 222 rows (Q2)}\label{sec:models}
 Table~\ref{tab:main} gives the leak-free comparison. The seven-coefficient GLM (.675) is above the
 RF (.659; its 12-variant average, .670, is $+.011$ above the RF, $p{=}.56$), every deep model and both pretrained
-models. Nothing differs significantly from the RF; all rows beat the baseline on 5/5 seeds.
+models. Nothing differs significantly from the RF; every row in Table~\ref{tab:main} is above the baseline on validation on 5/5 seeds, except XGBoost and FT-Transformer (4/5).
 The rank average S+T+H reaches .685 $\pm$ .034 (per-subject scoring .683, accuracy .627). Three
 observations limit this number. (a) More families do not help: adding boosters to S+T gives
 $+.001$, all 25 families give $-.033$. (b) Learned weights are worse than equal weights (.672 vs.\
@@ -226,8 +226,8 @@ the list and the settings were fixed and pushed. S+T+H gives test AUROC .703 $\p
 .645) against .550 for the baseline ($+.154$, 5/5 seeds, $p<.001$). The per-subject S+T+H score (.704) has a higher mean than all 23 existing methods we scored.
 The strongest are CatBoost (.680) and a standard random forest (.678): the difference is $+.024$
 and $+.026$, on 4/5 seeds, with $p=.08$ and $.11$. S+T+H is therefore not shown to be clearly better
-than a tuned standard model; against TabPFN v2 the difference is $+.042$ (5/5 seeds). The broad order of validation
-is kept (baseline $<$ typicality distance $<$ single models $<$ rank averages), but five single
+than a tuned standard model; against TabPFN v2 the difference is $+.042$ (5/5 seeds). Including our models in Appendix~\ref{app:test}, the broad order of validation
+is kept (baseline $<$ typicality distance $<$ single models $<$ rank averages), but five of our single
 models lie within .01 of each other (.684--.692), and S+T (.705) equals S+T+H (.703), as the
 multiplicity analysis predicted. Except for the baseline, test scores are .01--.03 above
 validation and their seed spread is smaller (668 vs.\ 222 subjects), so selecting on validation
@@ -304,13 +304,13 @@ $+.039$] over the plain forest, a shuffled-site control removes the effect, and 
 of ABIDE~I the chance-corrected version gives $+.021$ [$+.004$, $+.038$]. Centring training
 labels within site gives the same value on the official split.
 \paragraph{It does not transfer.} Trained on ABIDE~I and applied to all of ABIDE~II, the plain
-forest scores .668 and the corrected one .627. Inside ABIDE~II the site share of the labels is
+forest scores .643 and the chance-corrected one .627. The simplest forest (inputs as given, without the IQ-interval features) is the highest, .668. Inside ABIDE~II the site share of the labels is
 twice the chance level, and the penalty hurts ($-.045$). The gain is specific to a cohort in which
 site and diagnosis are unrelated.
 \paragraph{External test of the final model.} The leak-free models were also scored once on
 ABIDE~II (1{,}114 subjects, 19 unseen sites; evaluation only). S+T+H gives .647 against .704 on
-the ABIDE~I test and stays above the baseline (.549, $+.099$, 5/5 seeds). Its lead over a plain
-forest shrinks from .027 to .004, so the ranking of our models is not confirmed outside ABIDE~I
+the ABIDE~I test and stays above the baseline (.549, $+.099$, 5/5 seeds). Its lead over the plain
+forest (.643) shrinks from .027 to .004, and the simplest forest above (.668) is higher than S+T+H, so the ranking of our models is not confirmed outside ABIDE~I
 (Appendix~\ref{app:abide2ext}).
 \paragraph{Leak-immune models.} Under a planted missingness leak a median-imputed forest inflates
 from .645 to .768--.776 and the quadratic GLM by up to $+.070$; PCF stays at .651--.653 and PC-GLM

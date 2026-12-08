@@ -210,12 +210,12 @@ Baseline (course notebook) & O & .638{\scriptsize$\pm$.028} & .632{\scriptsize$\
 \end{tabular}
 \end{center}
 \bi{L = leak-free inputs, O = original inputs. All leak-free models beat the leak-free baseline on
-5/5 seeds on test. The original-input baseline was tested once in November.
+5/5 seeds on test, except the scikit-learn MLP (4/5). The original-input baseline was tested once in November.
 Rules fixed on training rows, applied to S+T+H on test: class-wise conformal prediction at
 $\alpha{=}.10$ gives coverage .927 (validation .930), 30.3\% of subjects with a single label
 (28.5\%) and accuracy .763 on them (.755). The three-tier rule (10\%/10\%) at 3.2\% prevalence gives a
 rule-out risk ratio of .43 on test (.38 on validation) and refers 75\% of subjects.}{L은 누수 제거
-입력, O는 원래 입력이다. 누수 제거 모델은 모두 테스트에서 5/5 seed로 누수 제거 기준선을 넘는다. 원래
+입력, O는 원래 입력이다. 누수 제거 모델은 모두 테스트에서 5/5 seed로 누수 제거 기준선을 넘는다. scikit-learn MLP만 4/5다. 원래
 입력의 기준선은 11월에 한 번 테스트했다. 학습 행에서 고정한 규칙을 S+T+H의 테스트에 적용하면, 클래스별
 컨포멀 예측($\alpha{=}.10$)의 포함률은 .927(validation .930), 판정 하나를 받는 피험자는
 30.3\%(28.5\%), 그 안의 정확도는 .763(.755)이다. 3단계 규칙(10\%/10\%)은 유병률 3.2\%에서 배제 구간의
