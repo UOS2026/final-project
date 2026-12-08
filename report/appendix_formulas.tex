@@ -1,7 +1,9 @@
-% Appendix L: the formulas behind Sec. 3.4 (route split) and Sec. 4.4 (site term, PCF, PC-GLM).
+% Appendix L: the formulas behind Sec. 3.4 (route split) and Sec. 4.4 (site term, PCF, PC-GLM),
+% and (L.5) the split gain on overlapping row sets, an attempt listed only in Appendix A.
 % Shared by both language versions; \bi{English}{Korean} picks the language, the equations are common.
 % Sources: results/hg_boost_note.md, results/cc_trees_note.md, results/route_split_note.md,
-% results/new_models_note.md. Checked numerically by scripts/check_appendix_formulas.py (synthetic data).
+% results/new_models_note.md, results/hyperedge_newton_note.md.
+% Checked numerically by scripts/check_appendix_formulas.py (synthetic data).
 % Symbols are local to each subsection (a few letters of the main text are reused and redefined here).
 
 \section{\bi{Formulas}{수식}}\label{app:formulas}
@@ -9,11 +11,14 @@
 (Secs.~\ref{sec:routesplit} and \ref{sec:site}). Here are the formulas as implemented. None of
 these models is the final model (scores: Appendices~\ref{app:attempts}, \ref{app:pcf},
 \ref{app:test}, \ref{app:site}). The principles are known; what we did not find in our search is
-listed in Appendix~\ref{app:novelty}. Symbols are defined again in each subsection.}{본문은 기관 항,
+listed in Appendix~\ref{app:novelty}. The last subsection (Appendix~\ref{app:f-hyper}) gives the
+formulas of one attempt that the main text does not describe. Symbols are defined again in each
+subsection.}{본문은 기관 항,
 경로 분해, PCF, PC-GLM을 말로만 적었다(\ref{sec:routesplit}절, \ref{sec:site}절). 여기에 구현한
 그대로의 식을 적는다. 이 모델들은 최종 모델이 아니다(점수: 부록~\ref{app:attempts}, \ref{app:pcf},
 \ref{app:test}, \ref{app:site}). 원리는 모두 알려진 것이다. 검색에서 찾지 못한 부분은
-부록~\ref{app:novelty}에 적었다. 기호는 소절마다 다시 정의한다.}
+부록~\ref{app:novelty}에 적었다. 마지막 소절(부록~\ref{app:f-hyper})은 본문에 나오지 않는 시도 하나의
+식이다. 기호는 소절마다 다시 정의한다.}
 
 %--------------------------------------------------------------------------------------------
 \subsection{\bi{Site term inside the split gain}{분기 이득 안의 기관 항}}\label{app:f-site}
@@ -261,12 +266,142 @@ within one missingness pattern.}{$\sigma$는 로지스틱 함수다. 절편, 기
 않는다. $\kappa_s$는 쌍이 많은 큰 기관이 가능도를 지배하지 않게 한다. 알려진 한계: 일부 항이 가려진 쌍은
 항이 적은 모형을 맞추는 셈이다. 그래서 계수는 같은 결측 패턴 안에서만 정확히 비교된다.}
 
+%--------------------------------------------------------------------------------------------
+\subsection{\bi{Split gain on overlapping row sets}{겹치는 행 집합 위의 분기 이득}}\label{app:f-hyper}
+\bi{This subsection belongs to one row of Appendix~\ref{app:attempts} (``Split gain rewritten for
+overlapping row sets''). The leaves of a tree are disjoint sets of rows, and a row receives the
+weight of its one leaf. Here the row sets (hyperedges) may overlap, and a row receives the sum of
+the weights of the sets that contain it. There are $n$ training rows and $E$ sets.
+$B\in\{0,1\}^{n\times E}$ is the membership matrix: $B_{ie}=1$ if row $i$ is in set $e$ (in
+Appendix~\ref{app:f-site} the sets were the sites). A row whose value in a column is missing is in
+none of the sets built from that column, so a missing value adds nothing to the score. With
+weights $w\in\mathbb{R}^E$ the score is $F=F_0+Bw$. $g_i$ and $h_i>0$ are the first and second
+derivatives of the loss at $F_0$, and $H=\mathrm{diag}(h)$. The second-order objective of
+XGBoost~\cite{chen2016xgboost} becomes}{이 소절은 부록~\ref{app:attempts}의 한 행(``분기 이득을 트리 잎
+대신 겹치는 행 집합(하이퍼에지)과 표 구간에 대해 다시 쓴 식'')에 해당한다. 트리의 잎은 서로 겹치지 않는
+행 집합이고, 행은 자기가 속한 잎 하나의 가중치를 받는다. 여기서는 행 집합(하이퍼에지)이 겹쳐도 되고,
+행은 자기가 속한 모든 집합의 가중치 합을 받는다. 학습 행은 $n$개, 집합은 $E$개다.
+$B\in\{0,1\}^{n\times E}$는 소속 행렬이다. 행 $i$가 집합 $e$에 있으면 $B_{ie}=1$이다(부록~\ref{app:f-site}에서는
+집합이 기관이었다). 어떤 열이 결측인 행은 그 열로 만든 어느 집합에도 들어가지 않는다. 그래서 결측은
+점수에 아무것도 더하지 않는다. 가중치가 $w\in\mathbb{R}^E$이면 점수는 $F=F_0+Bw$다. $g_i$와 $h_i>0$는
+$F_0$에서 손실의 1차, 2차 미분이고 $H=\mathrm{diag}(h)$다. XGBoost~\cite{chen2016xgboost}의 2차 근사
+목적함수는 다음이 된다.}
+\begin{equation}\label{eq:f-hq}
+Q(w)=g^{\top}Bw+\tfrac12\,w^{\top}B^{\top}HB\,w+\tfrac{\lambda}{2}\,w^{\top}w,\qquad
+G=B^{\top}g,\qquad A=B^{\top}HB+\lambda I .
+\end{equation}
+
+\paragraph{\bi{Weights.}{가중치.}}
+\bi{For $\lambda>0$ the matrix $A$ is positive definite, because
+$x^{\top}Ax=\sum_ih_i(Bx)_i^2+\lambda\,x^{\top}x>0$ for every $x\neq0$. $Q$ is then a convex
+quadratic with gradient $G+Aw$, and}{$\lambda>0$이면 $A$는 양의 정부호다. $x\neq0$인 모든 $x$에서
+$x^{\top}Ax=\sum_ih_i(Bx)_i^2+\lambda\,x^{\top}x>0$이기 때문이다. 그러면 $Q$는 볼록한 2차식이고 기울기는
+$G+Aw$다. 따라서}
+\begin{equation}\label{eq:f-hw}
+w^{\ast}=-A^{-1}G,\qquad Q(w^{\ast})=-\tfrac12\,G^{\top}A^{-1}G .
+\end{equation}
+\bi{If the sets are disjoint, $B^{\top}HB$ is diagonal. With $G_e=\sum_{i\in e}g_i$ and
+$H_e=\sum_{i\in e}h_i$,}{집합이 서로 겹치지 않으면 $B^{\top}HB$는 대각 행렬이다.
+$G_e=\sum_{i\in e}g_i$, $H_e=\sum_{i\in e}h_i$로 쓰면}
+\begin{equation}\label{eq:f-hleaf}
+w_e^{\ast}=-\frac{G_e}{H_e+\lambda},\qquad Q(w^{\ast})=-\frac12\sum_e\frac{G_e^2}{H_e+\lambda} .
+\end{equation}
+\bi{These are the leaf weight and the objective of XGBoost. A tree is the case of disjoint
+sets.}{이것은 XGBoost의 잎 가중치와 목적함수다. 트리는 집합이 겹치지 않는 경우다.}
+
+\paragraph{\bi{Gain of one more set.}{집합 하나를 더할 때의 이득.}}
+\bi{Add a set with indicator vector $b\in\{0,1\}^n$. Let $G_b=b^{\top}g$, $H_b=b^{\top}Hb$ and
+$c=B^{\top}Hb$; $c_e$ is the sum of $h_i$ over the rows that the new set shares with set $e$. The
+matrix $A$ gains one row and one column, $(c^{\top},\,H_b+\lambda)$. The enlarged matrix is
+positive definite, so its Schur complement $s=H_b+\lambda-c^{\top}A^{-1}c$ is positive, and the
+block inverse turns $G^{\top}A^{-1}G$ into $G^{\top}A^{-1}G+(G_b-c^{\top}A^{-1}G)^2/s$. By
+\eqref{eq:f-hw} the minimum of $Q$ falls by}{지시 벡터가 $b\in\{0,1\}^n$인 집합을 하나 더한다.
+$G_b=b^{\top}g$, $H_b=b^{\top}Hb$, $c=B^{\top}Hb$라 하자. $c_e$는 새 집합이 집합 $e$와 함께 갖는 행에서
+$h_i$의 합이다. 행렬 $A$에는 행과 열이 하나씩 붙는다($(c^{\top},\,H_b+\lambda)$). 커진 행렬도 양의
+정부호이므로 슈어 보수 $s=H_b+\lambda-c^{\top}A^{-1}c$는 양수다. 블록 역행렬 공식에 따라
+$G^{\top}A^{-1}G$는 $G^{\top}A^{-1}G+(G_b-c^{\top}A^{-1}G)^2/s$로 바뀐다. \eqref{eq:f-hw}에 의해 $Q$의
+최솟값은 다음만큼 내려간다.}
+\begin{equation}\label{eq:f-hgain}
+\mathrm{Gain}=\frac{\bigl(G_b-c^{\top}A^{-1}G\bigr)^2}{2\,\bigl(H_b+\lambda-c^{\top}A^{-1}c\bigr)},
+\qquad G_b-c^{\top}A^{-1}G=b^{\top}\bigl(g+HBw^{\ast}\bigr) .
+\end{equation}
+\bi{The numerator is the gradient left on the new set after the old sets are fitted. The
+denominator is the curvature of the new set minus the part that the old sets already
+cover.}{분자는 기존 집합을 맞춘 뒤 새 집합에 남은 기울기다. 분모는 새 집합의 곡률에서 기존 집합이 이미
+설명하는 부분을 뺀 것이다.}
+
+\paragraph{\bi{A tree split as a special case.}{특수한 경우: 트리의 분기.}}
+\bi{Let the family be one node $P$ and add a subset $L\subset P$, with $R=P\setminus L$ and
+$\lambda=0$. Write $G_S$ and $H_S$ for the sums of $g_i$ and $h_i$ over a row set $S$. Then
+$A=H_P$, $G=G_P$ and $c=H_L$, and \eqref{eq:f-hgain} gives}{집합이 노드 $P$ 하나뿐이고, 그 부분집합
+$L\subset P$를 더한다고 하자. $R=P\setminus L$, $\lambda=0$이다. $G_S$와 $H_S$를 행 집합 $S$에서 $g_i$와
+$h_i$의 합이라 하면 $A=H_P$, $G=G_P$, $c=H_L$이고 \eqref{eq:f-hgain}은 다음이 된다.}
+\begin{equation}\label{eq:f-hsplit}
+\mathrm{Gain}=\frac{(G_LH_P-H_LG_P)^2}{2\,H_PH_LH_R}
+=\frac12\Bigl[\frac{G_L^2}{H_L}+\frac{G_R^2}{H_R}-\frac{G_P^2}{H_P}\Bigr] .
+\end{equation}
+\bi{This is the split gain of XGBoost at $\lambda=0$; the second equality follows from
+$G_R=G_P-G_L$ and $H_R=H_P-H_L$. With $h\equiv1$ and $g=p_0-y$ the gain is
+$n_P\,\Delta_{\mathrm{Gini}}/4$, where $n_P$ is the number of rows of $P$ and
+$\Delta_{\mathrm{Gini}}$ the Gini decrease of this split. This is the random-forest
+rule~\cite{breiman2001rf} of Appendix~\ref{app:f-site} at $\mu=0$. For $\lambda=0$ the families
+$\{P,L\}$ and $\{L,R\}$ give the same scores. For $\lambda>0$ they do not: the ridge term
+penalises the weights, and the weights of $\{P,L\}$ are not the weights of $\{L,R\}$. The gain
+\eqref{eq:f-hgain} and the XGBoost gain with $\lambda$ are then different numbers.}{이것은
+$\lambda=0$일 때 XGBoost의 분기 이득이다. 둘째 등호는 $G_R=G_P-G_L$, $H_R=H_P-H_L$에서 나온다.
+$h\equiv1$이고 $g=p_0-y$이면 이득은 $n_P\,\Delta_{\mathrm{Gini}}/4$다. $n_P$는 $P$의 행 수,
+$\Delta_{\mathrm{Gini}}$는 이 분기의 Gini 감소량이다. 부록~\ref{app:f-site}에서 $\mu=0$일 때의 랜덤
+포레스트~\cite{breiman2001rf} 규칙과 같다. $\lambda=0$이면 $\{P,L\}$과 $\{L,R\}$은 같은 점수를 낸다.
+$\lambda>0$이면 그렇지 않다. 릿지 항은 가중치에 벌점을 주는데, $\{P,L\}$의 가중치와 $\{L,R\}$의 가중치는
+다르기 때문이다. 이때 \eqref{eq:f-hgain}의 이득과 $\lambda$를 넣은 XGBoost 이득은 서로 다른 값이다.}
+
+\paragraph{\bi{What was run.}{실험.}}
+\bi{The sets are one per (column, quartile bin of the measured training values) and one per binary
+column (value 1), 112 on average; site columns are not used. A second version also offers
+intersections of a chosen set with a bin of another column (up to three conditions). A forest of
+sets averages 300 models. Each model sees half of the training rows and a random subset of the
+columns, picks 16 sets by \eqref{eq:f-hgain} and weights them by \eqref{eq:f-hw} ($h\equiv1$,
+$\lambda=1$). On the leak-free inputs the validation AUROC is .627 with bins only and .626 with
+intersections; the plain forest on the leak-free inputs has .644. Boosting with the same two
+formulas has .597 and .592, and all bins at once with ridge 1 / 4 / 16 have .593 / .605 / .618.
+These are all the runs: no setting was selected and no test row was read. On ABIDE~II (trained on
+ABIDE~I) the forest of sets has .653 and the plain forest .643; no interval was computed for this
+difference.}{집합은 (열, 측정된 학습 값의 4분위 구간)마다 하나, 이진 열(값 1)마다 하나이고 평균
+112개다. 기관 열은 쓰지 않는다. 둘째 판은 이미 고른 집합과 다른 열 구간의 교집합(조건 3개까지)도 후보로
+둔다. 집합 포레스트는 모델 300개를 평균한다. 모델마다 학습 행의 절반과 무작위로 뽑은 열 일부만 쓰고,
+\eqref{eq:f-hgain}으로 집합 16개를 고른 뒤 \eqref{eq:f-hw}로 가중치를 구한다($h\equiv1$, $\lambda=1$).
+누수 제거 입력에서 validation AUROC는 구간만 쓰면 .627, 교집합을 넣으면 .626이다. 누수 제거 입력의 보통
+포레스트는 .644다. 같은 두 식으로 부스팅하면 .597과 .592이고, 모든 구간을 한꺼번에 넣고 릿지
+1 / 4 / 16을 주면 .593 / .605 / .618이다. 실험은 이것이 전부다. 설정을 고르지 않았고 테스트 행은 읽지
+않았다. ABIDE~II에서는(ABIDE~I로 학습) 집합 포레스트가 .653, 보통 포레스트가 .643이다. 이 차이의 구간은
+계산하지 않았다.}
+
+\paragraph{\bi{Not a new result.}{새 결과가 아니다.}}
+\bi{\eqref{eq:f-hw} is the Newton step of a ridge regression on the membership matrix.
+\eqref{eq:f-hgain} is, in weighted ridge form, the decrease of the residual sum of squares when
+one regressor is added; orthogonal least squares~\cite{chen1989ols} selects regressors by this
+quantity. Linear weights on overlapping row sets taken from trees are
+RuleFit~\cite{friedman2008rulefit}. Boosting on bins of single columns and of pairs of columns is
+the GA$^2$M family~\cite{lou2013ga2m}. A tree read as a ridge-penalised linear model on node
+indicators is in~\cite{agarwal2022hs}. We ran no separate literature search for this attempt, so
+it is not listed in Appendix~\ref{app:novelty}. The rewrite only puts the leaf weight and split
+gain of XGBoost and the Gini rule of the random forest into one frame.}{\eqref{eq:f-hw}는 소속 행렬을
+설명 변수로 둔 릿지 회귀의 뉴턴 한 걸음이다. \eqref{eq:f-hgain}은 설명 변수 하나를 더할 때 잔차 제곱합이
+줄어드는 양을 가중치와 릿지가 있는 꼴로 쓴 것이다. 직교 최소제곱법~\cite{chen1989ols}이 이 양으로 변수를
+고른다. 트리에서 얻은 겹치는 행 집합에 선형 가중치를 맞추는 것은 RuleFit~\cite{friedman2008rulefit}이다.
+열 하나 또는 열 쌍의 구간 위에서 부스팅하는 것은 GA$^2$M~\cite{lou2013ga2m} 계열이다. 트리를 노드 표시
+변수 위의 릿지 선형 모델로 읽는 것은 \cite{agarwal2022hs}에 있다. 이 시도에 대해서는 문헌 검색을 따로
+하지 않았다. 그래서 부록~\ref{app:novelty}에 넣지 않았다. 이 다시 쓰기가 주는 것은 XGBoost의 잎 가중치와
+분기 이득, 랜덤 포레스트의 Gini 규칙을 한 틀에 놓는 것뿐이다.}
+
 \paragraph{\bi{Numerical checks.}{수치 검산.}}
 \bi{\texttt{python scripts/check\_appendix\_formulas.py} checks \eqref{eq:f-gain}--\eqref{eq:f-e0},
 \eqref{eq:f-ccdiscount}, \eqref{eq:f-cmh}, the zero-sum property in \eqref{eq:f-pcf} and that the
-PC-GLM code maximises \eqref{eq:f-pcglm}, on synthetic data (no ABIDE row is needed). The route
+PC-GLM code maximises \eqref{eq:f-pcglm}, on synthetic data (no ABIDE row is needed). It also
+checks \eqref{eq:f-hw}--\eqref{eq:f-hsplit} against a direct minimisation of $Q$. The route
 identity \eqref{eq:f-cells} is checked inside \texttt{scripts/run\_route\_split.py} on the fitted
 forests.}{\texttt{python scripts/check\_appendix\_formulas.py}는 \eqref{eq:f-gain}--\eqref{eq:f-e0},
 \eqref{eq:f-ccdiscount}, \eqref{eq:f-cmh}, \eqref{eq:f-pcf}의 합이 0인 성질, 그리고 PC-GLM 코드가
-\eqref{eq:f-pcglm}을 최대화한다는 것을 합성 데이터로 확인한다(ABIDE 행은 필요하지 않다). 경로 항등식
+\eqref{eq:f-pcglm}을 최대화한다는 것을 합성 데이터로 확인한다(ABIDE 행은 필요하지 않다).
+\eqref{eq:f-hw}--\eqref{eq:f-hsplit}도 $Q$를 직접 최소화한 값과 비교한다. 경로 항등식
 \eqref{eq:f-cells}은 \texttt{scripts/run\_route\_split.py} 안에서 학습한 포레스트로 확인한다.}

@@ -10,10 +10,10 @@ Claude가 네 브랜치(soyeon, dongyun, myeonghee, kmj)의 노트와 커밋 기
 | `appendix.tex` | 공통 부록 A–C: 모든 시도 표, 심은 누수 실험, ABIDE II 점검. 표 항목은 `\bi{영어}{한국어}`로 두 언어를 함께 적었다 |
 | `appendix_more.tex` | 공통 부록 D–J: 누수 연구 전체 표(누수 사다리 포함), 테스트 전체 표(기존 방법 23개 포함), 작은 모델이 이기는 이유, 기관 연구, 최종 모델 평가, 11월 작업, 문헌 확인. 설명 문장과 표 항목을 모두 `\bi{영어}{한국어}`로 두 언어를 함께 적었다 |
 | `appendix_abide2ext.tex` | 공통 부록 K: ABIDE II 외부 테스트. `results/final_test/abide2_external_summary.csv`(3568202)에서 옮겼다 |
-| `appendix_formulas.tex` | 공통 부록 L: 수식. 분기 이득 안의 기관 항, 우연 보정($E_0$)의 유도, 경로 분해 항등식, PCF와 PC-GLM의 식. 식은 두 언어가 같이 쓰고 설명만 `\bi{영어}{한국어}`다. `python scripts/check_appendix_formulas.py`가 합성 데이터로 검산한다(12-08, 14개 항목 통과) |
+| `appendix_formulas.tex` | 공통 부록 L: 수식. 분기 이득 안의 기관 항, 우연 보정($E_0$)의 유도, 경로 분해 항등식, PCF와 PC-GLM의 식, 겹치는 행 집합 위의 분기 이득(L.5, 부록 A에만 있는 시도의 식). 식은 두 언어가 같이 쓰고 설명만 `\bi{영어}{한국어}`다. `python scripts/check_appendix_formulas.py`가 합성 데이터로 검산한다(12-08, 21개 항목 통과) |
 | `leak_ladder_test.tex` | 누수 사다리의 테스트 결과. `results/final_test/leak_ladder_test_summary.csv`(c30911d)에서 채웠다 |
 | `test_numbers.tex` | 본문 결과표에서 우리 모델의 테스트 칸. `results/final_test/final_test_summary.csv`에서 채웠다. 기존 방법의 테스트 칸은 본문 파일에 직접 적었다 |
-| `main.bib` | 참고문헌 59개. 링크는 2026-12-08에 모두 확인했다 |
+| `main.bib` | 참고문헌 63개(12-08 밤에 부록 L.5용 4편 추가). 링크는 2026-12-08에 모두 확인했다 |
 | `figures/` | 그림 3개(본문 2개, 부록 D 1개). 영어판은 `fig_leak_drop.pdf`(누수 제거 전후), `fig_iq_spread.pdf`(기관 안 IQ 분포), `fig_nm_learning_curve.pdf`(학습 곡선)를, 한국어판은 이름 끝에 `_ko`가 붙은 파일을 쓴다. 각각 `scripts/plot_leak_drop.py`, `scripts/plot_iq_spread.py`, `scripts/plot_nm_learning_curve.py`가 만든다. 인자 `ko`를 주면 한국어 그림이 나온다. 모양(한 단 너비 3.3인치, 글자 6–7pt, 색)은 `scripts/report_fig.py`가 정한다 |
 
 ## 한국어판에서 영어로 남는 것
@@ -108,6 +108,16 @@ bash scripts/build_report.sh both     # en, ko, both
   - 한국어판 22쪽(부록이 늘어 21쪽에서 22쪽이 됐다). 본문과 개별 기여는 6쪽 오른쪽 단 위에서 끝나고 참고문헌이 6쪽에서 시작한다.
   - 쪽마다 잉크가 닿는 범위를 쟀다. 고치기 전 PDF와 같은 범위이고 여백을 넘는 쪽이 없다.
   - 고치기 전 원본을 이 TeX Live로 컴파일하면 커밋된 PDF와 쪽 수와 배치가 같다. PDF에서 큰 연산자(∑, 큰 괄호) 일부를 복사할 때 나오는 글자만 다르다.
+
+## 부록 L.5 추가 (12-08 밤)
+
+요청에 따라 "겹치는 행 집합 위의 분기 이득"을 부록 L의 마지막 소절로 넣었다. 부록 A의 한 행(분기 이득을 겹치는 행 집합과 표 구간에 대해 다시 쓴 식)에만 있던 시도의 식과 증명이다. 본문은 바꾸지 않았다.
+
+- **내용.** 목적함수(식 16), 가중치와 겹치지 않는 경우의 XGBoost 잎 가중치(식 17–18), 집합 하나를 더할 때의 이득(식 19, 슈어 보수), 트리 분기가 특수한 경우라는 것(식 20), 실험 결과(validation .627, 보통 포레스트 .644), 새 결과가 아니라는 문단이다. 출처는 `results/hyperedge_newton_note.md`다. 노트에서 검산하지 않았다고 적은 문장(기관 결합 이득도 같은 틀이라는 문장)은 넣지 않았다.
+- **검산.** `scripts/check_appendix_formulas.py`에 9–12번 항목을 더했다. 합성 데이터만 쓰고 `scripts/run_hyperedge_newton.py`에서 아무것도 가져오지 않는다. 21개 항목이 모두 통과한다.
+- **참고문헌 4편 추가(모두 63개).** 직교 최소제곱법(Chen 외 1989), RuleFit(Friedman과 Popescu 2008), GA2M(Lou 외 2013), 트리의 릿지 선형 모델 읽기(Agarwal 외 2022). 앞의 3편은 Crossref 등록 정보로, 마지막 1편은 PMLR 쪽으로 제목, 저자, 쪽수를 확인했다. 이 시도에 대해서는 문헌 검색을 따로 하지 않았다. 그래서 부록 J에는 넣지 않았고 그 사실을 L.5에 적었다.
+- **연결.** 부록 A의 해당 행에 "(부록 L.5)"를 붙였고, 부록 L 첫 문단에 한 문장을 넣었다.
+- **컴파일.** 영어판 24쪽, 한국어판 23쪽이다. 본문과 개별 기여는 그대로 6쪽에서 끝난다. 풀리지 않은 참조와 인용, BibTeX 경고가 없고 여백을 넘는 쪽이 없다. 부록의 식 번호는 (2)–(20)이다.
 
 ## 아직 확인하지 않은 것
 

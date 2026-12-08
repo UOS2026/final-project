@@ -12,6 +12,11 @@ Each block recomputes one displayed formula in a second, independent way and pri
   7  PCF tree: increments of every node sum to zero over its measured rows; an all-missing row scores 0 (eq. f-pcf)
   8  PC-GLM code: scores are linear in the stated terms, and the coefficients maximise the stated
      pairwise likelihood                                                                               (eq. f-pcglm)
+  9  overlapping row sets: w* = -A^-1 G and Q(w*) = -G'A^-1 G / 2, against a least-squares solve       (eq. f-hw)
+ 10  disjoint sets: the XGBoost leaf weight and objective                                              (eq. f-hleaf)
+ 11  gain of one more set against the difference of the two minima; numerator = b'(g + H B w*)         (eq. f-hgain)
+ 12  one node plus a subset, lam = 0: XGBoost split gain; h = 1: n_P * Gini decrease / 4;
+     {P, L} and {L, R} give the same scores at lam = 0 and different gains at lam > 0                  (eq. f-hsplit)
 
     python scripts/check_appendix_formulas.py
 
@@ -259,6 +264,95 @@ e8c = np.abs(own - beta).max() / np.abs(own).max()
 report(8, 'PC-GLM: code scores against beta . psi with the stated terms, relative', e8, 1e-9)
 report('8b', 'PC-GLM: gradient of the stated pairwise likelihood at the fitted beta, relative to beta = 0', e8b, 1e-3)
 report('8c', f'PC-GLM: fitted beta against the maximiser of the stated likelihood ({len(P)} pairs), relative', e8c, 1e-2)
+
+# 9-12 ------------------------------------------------------------------ overlapping row sets (Appendix L.5)
+# Written independently of scripts/run_hyperedge_newton.py: nothing is imported from it.
+r5 = np.random.RandomState(5)
+n5 = 300
+g5, h5 = r5.randn(n5), r5.uniform(0.05, 0.25, n5)
+
+
+def q_value(M, g, h, lam, w):
+    """Q(w) = g'Mw + w'M'HMw / 2 + lam w'w / 2, written out row by row (M: membership matrix)."""
+    f = M @ w
+    return float((g * f).sum() + 0.5 * (h * f * f).sum() + 0.5 * lam * (w * w).sum())
+
+
+def q_min(M, g, h, lam):
+    """Closed form of eq. f-hw: w*, Q(w*), A, G."""
+    A5 = M.T @ (h[:, None] * M) + lam * np.eye(M.shape[1])
+    G5 = M.T @ g
+    return -np.linalg.solve(A5, G5), -0.5 * float(G5 @ np.linalg.solve(A5, G5)), A5, G5
+
+
+e9 = 0.0
+for lam5 in (0.5, 1.0, 4.0):
+    M5 = (r5.rand(n5, 12) < 0.3).astype(float)
+    M5[r5.rand(n5) < 0.1] = 0.0                                 # rows that are in no set (unmeasured)
+    w5, q5, A5, G5 = q_min(M5, g5, h5, lam5)
+    lhs = np.vstack([np.sqrt(h5)[:, None] * M5, np.sqrt(lam5) * np.eye(12)])    # the same problem as least squares
+    w_ls = np.linalg.lstsq(lhs, np.concatenate([-g5 / np.sqrt(h5), np.zeros(12)]), rcond=None)[0]
+    e9 = max(e9, np.abs(w5 - w_ls).max(), abs(q5 - q_value(M5, g5, h5, lam5, w5)), np.abs(G5 + A5 @ w5).max())
+    assert np.linalg.eigvalsh(A5).min() > 0
+    assert all(q_value(M5, g5, h5, lam5, w5 + 0.1 * r5.randn(12)) > q5 for _ in range(200))
+report(9, 'overlapping sets: minimiser and minimum of Q against a least-squares solve', e9, 1e-10)
+
+e10 = 0.0
+leaf5 = r5.randint(0, 7, n5)
+for lam5 in (0.0, 1.0):
+    w5, q5, _, _ = q_min(np.eye(7)[leaf5], g5, h5, lam5)
+    Ge = np.array([g5[leaf5 == e].sum() for e in range(7)])
+    He = np.array([h5[leaf5 == e].sum() for e in range(7)])
+    e10 = max(e10, np.abs(w5 + Ge / (He + lam5)).max(), abs(q5 + 0.5 * (Ge ** 2 / (He + lam5)).sum()))
+report(10, 'disjoint sets: XGBoost leaf weight and objective', e10, 1e-12)
+
+e11, e11b = 0.0, 0.0
+for lam5 in (0.0, 1.0):
+    M5 = (r5.rand(n5, 12) < 0.3).astype(float)
+    for _ in range(5):
+        b5 = (r5.rand(n5) < 0.2).astype(float)
+        w5, q5, A5, G5 = q_min(M5, g5, h5, lam5)
+        q_new = q_min(np.column_stack([M5, b5]), g5, h5, lam5)[1]            # brute force: refit with the new set
+        c5 = M5.T @ (h5 * b5)
+        num = b5 @ g5 - c5 @ np.linalg.solve(A5, G5)
+        schur = b5 @ (h5 * b5) + lam5 - c5 @ np.linalg.solve(A5, c5)
+        assert schur > 0
+        e11 = max(e11, abs(0.5 * num ** 2 / schur - (q5 - q_new)))
+        e11b = max(e11b, abs(num - b5 @ (g5 + h5 * (M5 @ w5))))
+report(11, 'gain of one more set against the difference of the two minima', e11, 1e-10)
+report('11b', "numerator of the gain = b'(g + H B w*)", e11b, 1e-10)
+
+node = (r5.rand(n5) < 0.5).astype(float)                        # a node P, a subset L and R = P minus L
+left = node * (r5.rand(n5) < 0.4)
+right = node - left
+
+
+def tot(m, v):
+    return float((m * v).sum())
+
+
+def one_split_gain(g, h, lam):
+    return q_min(node[:, None], g, h, lam)[1] - q_min(np.column_stack([node, left]), g, h, lam)[1]
+
+
+GL, GR, GP, HL, HR, HP = tot(left, g5), tot(right, g5), tot(node, g5), tot(left, h5), tot(right, h5), tot(node, h5)
+closed = 0.5 * (GL * HP - HL * GP) ** 2 / (HP * HL * HR)
+xgb0 = 0.5 * (GL ** 2 / HL + GR ** 2 / HR - GP ** 2 / HP)
+report(12, 'node plus subset, lam = 0: both forms of eq. f-hsplit against the refit',
+       max(abs(one_split_gain(g5, h5, 0.0) - closed), abs(closed - xgb0)), 1e-12)
+y5 = (r5.rand(n5) < 0.45).astype(float)
+nL5, nR5, nP5 = left.sum(), right.sum(), node.sum()
+yL5, yR5, yP5 = tot(left, y5) / nL5, tot(right, y5) / nR5, tot(node, y5) / nP5
+d_gini = 2 * yP5 * (1 - yP5) - (nL5 / nP5) * 2 * yL5 * (1 - yL5) - (nR5 / nP5) * 2 * yR5 * (1 - yR5)
+report('12b', 'h = 1, g = p0 - y (p0 = 0.3): gain = n_P * Gini decrease / 4',
+       abs(one_split_gain(0.3 - y5, np.ones(n5), 0.0) - nP5 * d_gini / 4), 1e-12)
+s_pl = np.column_stack([node, left]) @ q_min(np.column_stack([node, left]), g5, h5, 0.0)[0]
+s_lr = np.column_stack([left, right]) @ q_min(np.column_stack([left, right]), g5, h5, 0.0)[0]
+report('12c', 'lam = 0: the families {P, L} and {L, R} give the same scores', np.abs(s_pl - s_lr).max(), 1e-12)
+xgb1 = 0.5 * (GL ** 2 / (HL + 1.0) + GR ** 2 / (HR + 1.0) - GP ** 2 / (HP + 1.0))
+assert abs(one_split_gain(g5, h5, 1.0) - xgb1) > 1e-4           # lam > 0: different numbers, as the text says
+print(f'     lam = 1: gain with weights on (P, L) {one_split_gain(g5, h5, 1.0):.4f}, '
+      f'XGBoost gain with weights on (L, R) {xgb1:.4f} (different)')
 
 bad = [k for k, (err, tol) in worst.items() if not err <= tol]
 print('all checks passed' if not bad else f'FAILED: {bad}')
