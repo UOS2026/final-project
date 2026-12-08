@@ -205,13 +205,15 @@ recursion}{두 합은 $n_z\ge2$인 층에 대한 것이다. 한 클래스만 측
 분모에 모두 0을 더한다. 그래서 그런 층은 분기 선택에 영향을 주지 못한다. \emph{증분과 결측.} 자식
 $C\in\{A_L,A_R\}$은 층 안에서 중심화한 증분을 받고, 피험자의 점수는 다음 재귀식으로 구한다.}
 \begin{equation}\label{eq:f-pcf}
+\begin{gathered}
 w_C=\frac{1}{|C|}\sum_{i\in C}\bigl(y_i-\bar y^{A}_{z(i)}\bigr),\qquad
+\pi_\nu=\frac{n_L}{n_L+n_R},\\[4pt]
 V_\nu(x)=\begin{cases}
 w_{A_L}+V_{L}(x) & x_j\le\theta\\
 w_{A_R}+V_{R}(x) & x_j>\theta\\
-\pi_\nu V_{L}(x)+(1-\pi_\nu)V_{R}(x) & x_j\ \text{\bi{missing}{결측}},
+\pi_\nu V_{L}(x)+(1-\pi_\nu)V_{R}(x) & x_j\ \text{\bi{missing}{결측}} .
 \end{cases}
-\qquad \pi_\nu=\frac{n_L}{n_L+n_R} .
+\end{gathered}
 \end{equation}
 \bi{$\bar y^{A}_{z}$ is the mean label of stratum $z$ among the rows of $A$, $(j,\theta)$ the split
 of node $\nu$, and $V_L,V_R$ the values of the two subtrees ($V=0$ below a leaf). Hence
