@@ -172,7 +172,10 @@ $X\in\mathbb{R}^{N\times d}$는 표, $M$은 관측 마스크, $y\in\{0,1\}^N$은
 \subsection{모델}\label{sec:modeldefs}
 \paragraph{S: 2차식 GLM.} $v,f,p$를 언어성, 전체, 동작성 IQ, $m$을 평균 프레임 변위라 하면
 \begin{equation}
-\mathrm{logit}\,P(y{=}1)=\beta_0+\beta_1 v+\beta_2 f+\beta_3 p+\beta_4 m+\beta_5 v^2+\beta_6 f^2+\beta_7 vf .
+\begin{aligned}
+\mathrm{logit}\,P(y{=}1)={}&\beta_0+\beta_1 v+\beta_2 f+\beta_3 p+\beta_4 m\\
+&+\beta_5 v^2+\beta_6 f^2+\beta_7 vf .
+\end{aligned}
 \end{equation}
 팀 모델은 12개 변형(피쳐 묶음 2 $\times$ 대체기 3 $\times$ ComBat 유무)의 평균을 쓴다.
 \paragraph{T: 패턴 부분모델.} IQ 결측 패턴마다 GLM을 하나씩 맞춘다~\cite{mercaldo2020pattern}.

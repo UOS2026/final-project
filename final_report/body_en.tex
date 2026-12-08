@@ -190,7 +190,10 @@ transfer, never to train or select the ABIDE~I model; its 38 longitudinal subjec
 \paragraph{S: quadratic GLM.} With $v,f,p$ the verbal, full-scale and performance IQ and $m$ the
 mean framewise displacement,
 \begin{equation}
-\mathrm{logit}\,P(y{=}1)=\beta_0+\beta_1 v+\beta_2 f+\beta_3 p+\beta_4 m+\beta_5 v^2+\beta_6 f^2+\beta_7 vf .
+\begin{aligned}
+\mathrm{logit}\,P(y{=}1)={}&\beta_0+\beta_1 v+\beta_2 f+\beta_3 p+\beta_4 m\\
+&+\beta_5 v^2+\beta_6 f^2+\beta_7 vf .
+\end{aligned}
 \end{equation}
 The team model uses the average of 12 variants (2 feature sets $\times$ 3 imputers $\times$ ComBat on/off).
 \paragraph{T: pattern submodels.} One GLM per IQ-missingness pattern~\cite{mercaldo2020pattern}.
