@@ -108,7 +108,7 @@ CatBoost & .687 & .654 & $-.033$ \\
 TabM~\cite{gorishniy2025tabm} & .692 & .653 & $-.039$ \\
 FT-Transformer~\cite{gorishniy2021revisiting} & .678 & .648 & $-.030$ \\
 TabPFN v2~\cite{hollmann2025tabpfn} & .669 & .643 & $-.026$ \\
-GRAPE~\cite{you2020grape} & .680 & .627 & $-.053$ \\
+GRAPE~\cite{you2020grape} & .680 & .626 & $-.054$ \\
 HGNN~\cite{feng2019hgnn} & .661 & .614 & $-.047$ \\
 전체 앙상블 (설정 2{,}109개) & .685 & .640 & $-.045$ \\
 2차식 GLM (S) & .679 & .675 & $-.004$ \\
@@ -171,7 +171,7 @@ $X\in\mathbb{R}^{N\times d}$는 표, $M$은 관측 마스크, $y\in\{0,1\}^N$은
 \paragraph{H: 기관 계층 생성 모델.} 클래스마다 $(v,f,p,\log m)$의 가우시안을 두고, 0 쪽으로 수축한
 기관 오프셋을 더한다. 결측값은 적분해서 없앤다. 수축 세기는 $\mathcal{T}_k$ 안의 5-fold 교차검증으로
 고른다.
-\paragraph{S+T+H (최종 모델).} 네 점수를 순위로 바꿔 같은 가중치로 평균한다. 가중치는 학습하지
+\paragraph{S+T+H (최종 모델).} 네 점수(S, T, RF, H)를 순위로 바꿔 같은 가중치로 평균한다. 이름에는 RF가 빠져 있지만 RF도 구성원이다. S+T는 H를 뺀 같은 평균이다. 가중치는 학습하지
 않는다. 학습한 가중치가 더 나빴기 때문이다(\ref{sec:models}절).
 
 \subsection{기관을 고려한 모델과 과정 조건부 모델}\label{sec:method-site}

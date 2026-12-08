@@ -120,7 +120,7 @@ CatBoost & .687 & .654 & $-.033$ \\
 TabM~\cite{gorishniy2025tabm} & .692 & .653 & $-.039$ \\
 FT-Transformer~\cite{gorishniy2021revisiting} & .678 & .648 & $-.030$ \\
 TabPFN v2~\cite{hollmann2025tabpfn} & .669 & .643 & $-.026$ \\
-GRAPE~\cite{you2020grape} & .680 & .627 & $-.053$ \\
+GRAPE~\cite{you2020grape} & .680 & .626 & $-.054$ \\
 HGNN~\cite{feng2019hgnn} & .661 & .614 & $-.047$ \\
 Grand ensemble, 2{,}109 configs & .685 & .640 & $-.045$ \\
 Quadratic GLM (S) & .679 & .675 & $-.004$ \\
@@ -189,8 +189,8 @@ The team model uses the average of 12 variants (2 feature sets $\times$ 3 impute
 \paragraph{H: site-hierarchical generative model.} Each class is a Gaussian on $(v,f,p,\log m)$
 with a site offset shrunk towards zero; missing values are integrated out. The shrinkage weight is
 chosen by 5-fold cross-validation inside $\mathcal{T}_k$.
-\paragraph{S+T+H (final model).} The four scores are converted to ranks and averaged with equal
-weights. No weight is learned, because learned weights were worse (Sec.~\ref{sec:models}).
+\paragraph{S+T+H (final model).} The four scores (S, T, RF, H) are converted to ranks and averaged with equal
+weights; the label omits the RF, and S+T is the same average without H. No weight is learned, because learned weights were worse (Sec.~\ref{sec:models}).
 
 \subsection{Site-aware and process-conditional models}\label{sec:method-site}
 \paragraph{Site term in the split gain.} We add a quadratic penalty $\mu\sum_s n_s(\bar f_s-\bar f)^2$
