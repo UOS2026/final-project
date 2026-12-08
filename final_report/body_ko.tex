@@ -217,6 +217,13 @@ $-.033$이다. (b) 학습한 가중치는 같은 가중치보다 나쁘다(.672 
 S+T (GLM + 패턴 + RF) & .680{\scriptsize$\pm$.035} & \tST \\
 \textbf{S+T+H} (최종) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
 \midrule
+\multicolumn{3}{@{}l}{\emph{기존 방법 (설정은 validation으로 선택)}} \\
+MLP (scikit-learn) & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} \\
+FT-Transformer & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} \\
+TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
+GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
+전체 앙상블 (설정 2{,}109개) & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} \\
+\midrule
 라벨 없는 전형성 거리 & .636{\scriptsize$\pm$.048} & \tTyp \\
 보통 포레스트 / + 기관 벌점$^\dagger$ & .644 / .669 & \tForest \\
 PCF / PC-GLM & .657 / .673 & \tPC \\

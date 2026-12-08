@@ -239,13 +239,20 @@ Site-hierarchical Gaussian (H) & .678{\scriptsize$\pm$.024} & -- \\
 S+T (GLM + pattern + RF) & .680{\scriptsize$\pm$.035} & \tST \\
 \textbf{S+T+H} (final) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
 \midrule
+\multicolumn{3}{@{}l}{\emph{Existing methods, configuration chosen on validation}} \\
+MLP (scikit-learn) & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} \\
+FT-Transformer & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} \\
+TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
+GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
+Grand ensemble, 2{,}109 configs & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} \\
+\midrule
 Label-free typicality distance & .636{\scriptsize$\pm$.048} & \tTyp \\
 Plain forest / + site penalty$^\dagger$ & .644 / .669 & \tForest \\
 PCF / PC-GLM & .657 / .673 & \tPC \\
 \bottomrule
 \end{tabular}
 \caption{Validation and test AUROC (5 seeds). Each model is scored on test once
-(\texttt{results/final\_test}). $^\dagger$chance-corrected, $\mu{=}4$ chosen on validation.}
+(\texttt{results/final\_test}). Existing methods are taken from the full test table (Appendix~\ref{app:test}). $^\dagger$chance-corrected, $\mu{=}4$ chosen on validation.}
 \label{tab:main}
 \end{table}
 
