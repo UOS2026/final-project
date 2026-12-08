@@ -70,7 +70,7 @@ SBL에서는 ASD만 IQ를 쟀다. 입력 49개를 모두 점검하니 검사 이
 \paragraph{제거 규칙.} 누수 제거 입력은 seed마다 다음과 같이 만든다. (1) $\mathcal{T}_k$에서 찾은 배타적 (기관, 열) 쌍은 그
 기관의 모든 피험자(학습, validation, 테스트)에서 비운다. (2) IQ 검사 이름 열 3개와 그 결측 표시를
 뺀다. 이 규칙은 validation 점수를 보기 전에 정했다. seed마다 11--35칸이 비워진다.
-\paragraph{지우면 얼마나 잃는가.} 표~\ref{tab:leak}(아래)는 모든 계열을 누수 제거 입력에서 다시 돌린
+\paragraph{지우면 얼마나 잃는가.} 표~\ref{tab:leak}(아래)와 그림~\ref{fig:leakdrop}은 모든 계열을 누수 제거 입력에서 다시 돌린
 것이다. 모든 계열이 .02--.06을 잃고 기준선은 .074를 잃는다. 모든 계열의 설정 3{,}831개를 합친 앙상블은 .683에서
 .639로, 표의 전체 앙상블(11월 탐색의 설정 2{,}109개)은 .685에서 .640으로 내려간다. IQ 값과 움직임만 쓰는 모델은 거의 잃지 않는다(2차식 GLM $-.004$). 우리 RF가
 기준선보다 높은 폭은 $+.042$($p{=}.10$)에서 $+.095$(5/5 seed, $p{=}.017$)로 커진다. 기준선이 우리보다
@@ -108,7 +108,7 @@ CatBoost & .687 & .654 & $-.033$ \\
 TabM~\cite{gorishniy2025tabm} & .692 & .653 & $-.039$ \\
 FT-Transformer~\cite{gorishniy2021revisiting} & .678 & .648 & $-.030$ \\
 TabPFN v2~\cite{hollmann2025tabpfn} & .669 & .643 & $-.026$ \\
-GRAPE~\cite{you2020grape} & .680 & .627 & $-.053$ \\
+GRAPE~\cite{you2020grape} & .680 & .626 & $-.054$ \\
 HGNN~\cite{feng2019hgnn} & .661 & .614 & $-.047$ \\
 전체 앙상블 (설정 2{,}109개) & .685 & .640 & $-.045$ \\
 2차식 GLM (S) & .679 & .675 & $-.004$ \\
@@ -118,6 +118,15 @@ S+T+H & .694 & .685 & $-.009$ \\
 \caption{위: 누수 열을 일부러 더했을 때의 validation과 테스트 AUROC(단계마다 테스트는 한 번 채점). 아래: 같은 모델의 누수 제거 전과 후.}
 \label{tab:leak}
 \end{table}
+
+\ifleakfiginbody
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_leak_drop_ko.pdf}
+\caption{누수 제거 전과 후의 validation AUROC(표~\ref{tab:leak}의 아래쪽 행). 잃은 폭이 큰 순서다.}
+\label{fig:leakdrop}
+\end{figure}
+\fi
 
 %--------------------------------------------------------------------------------------------
 \section{관련 연구}
@@ -171,7 +180,7 @@ $X\in\mathbb{R}^{N\times d}$는 표, $M$은 관측 마스크, $y\in\{0,1\}^N$은
 \paragraph{H: 기관 계층 생성 모델.} 클래스마다 $(v,f,p,\log m)$의 가우시안을 두고, 0 쪽으로 수축한
 기관 오프셋을 더한다. 결측값은 적분해서 없앤다. 수축 세기는 $\mathcal{T}_k$ 안의 5-fold 교차검증으로
 고른다.
-\paragraph{S+T+H (최종 모델).} 네 점수를 순위로 바꿔 같은 가중치로 평균한다. 가중치는 학습하지
+\paragraph{S+T+H (최종 모델).} 네 점수(S, T, RF, H)를 순위로 바꿔 같은 가중치로 평균한다. 이름에는 RF가 빠져 있지만 RF도 구성원이다. S+T는 H를 뺀 같은 평균이다. 가중치는 학습하지
 않는다. 학습한 가중치가 더 나빴기 때문이다(\ref{sec:models}절).
 
 \subsection{기관을 고려한 모델과 과정 조건부 모델}\label{sec:method-site}
@@ -248,9 +257,17 @@ S+T (절제: H 제외) & .680{\scriptsize$\pm$.035} & \tST \\
 피쳐에 ASD 라벨을 써도 $+.010$--$+.015$만 오른다(3/5 seed, $p\ge.32$). 대조군의 상관(깨진 관계)을
 써도 $+.003$이다. 열 쌍 342개에서, 관계가 어긋난 정도는 값이 벗어난 정도보다 정보가 많지
 않았다($-.001$). 이 표에서 지도학습 모델은 주로 대조군에서 벗어난 정도를 배운다.
-\paragraph{평균 이동과 분산.} 기관 안에서 ASD/TC 분산비는 VIQ 1.84, FIQ 1.74, PIQ 1.73이다. 평균
+\paragraph{평균 이동과 분산.} 기관 안에서 ASD/TC 분산비는 VIQ 1.84, FIQ 1.74, PIQ 1.73이다(그림~\ref{fig:iqspread}). 평균
 차이는 $-.19$에서 $-.35$ 표준편차다. 분산 차이는 제곱항이 잡는 것이다. 2차식 GLM으로 충분한 이유가
 여기에 있다. 상관 구조는 두 집단이 같다(FIQ--VIQ $r$ .86 대 .84).
+\ifiqfiginbody
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_iq_spread_ko.pdf}
+\caption{학습 피험자의 IQ를 같은 기관의 다른 학습 TC 평균과 비교한 분포(5개 seed의 학습 행을 합친 커널 밀도). ASD 집단은 한쪽으로 옮겨져 있고 더 넓다.}
+\label{fig:iqspread}
+\end{figure}
+\fi
 \paragraph{ASD의 대부분은 전형 범위 안에 있다.} Validation 대조군의 11\%가 넘는 기준에서 ASD는
 25\%만 넘는다. 범위 밖은 70\%가 ASD지만, 범위 안에서도 46\%가 ASD다. ASD의 일부를 대조군과 같은
 분포로 두는 혼합 모델은 .669다. 그러나 그 비율은 이 표본 크기에서 식별되지 않는다(부트스트랩 구간이
@@ -263,7 +280,7 @@ S+T (절제: H 제외) & .680{\scriptsize$\pm$.035} & \tST \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_nm_learning_curve_ko.pdf}
-\caption{누수 제거 입력의 학습 곡선. ABIDE~I(학습 55--222행)과 ABIDE~II 안(111--892행).}
+\caption{누수 제거 입력의 학습 곡선. ABIDE~I(학습 55--222행)과 ABIDE~II 안(111--892행). 5개 seed 평균 $\pm$ 표준오차, validation 222행.}
 \label{fig:lc}
 \end{figure}
 

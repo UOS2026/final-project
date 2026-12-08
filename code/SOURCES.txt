@@ -97,10 +97,13 @@ scripts/nb_builders/build_nb_generalization_sth.py	myeonghee
 scripts/nb_builders/nb_common.py	myeonghee
 scripts/nb_builders/sth_lib.py	soyeon
 scripts/nm_harness.py	soyeon
+scripts/plot_iq_spread.py	soyeon
+scripts/plot_leak_drop.py	soyeon
 scripts/plot_nm_learning_curve.py	soyeon
 scripts/posthoc_caruana.py	soyeon
 scripts/probe_typical_relation_coupling.py	soyeon
 scripts/probe_typical_relation_edges.py	soyeon
+scripts/report_fig.py	soyeon
 scripts/reproduce_sth.py	soyeon
 scripts/run_abide2_check.py	soyeon
 scripts/run_abide2_external.py	soyeon

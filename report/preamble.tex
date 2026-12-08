@@ -28,4 +28,9 @@
 \setlength{\floatsep}{6pt plus 2pt minus 2pt}
 \newif\ifko
 \newcommand{\bi}[2]{\ifko#2\else#1\fi}
+% Page budget (the body may not exceed 6 pages). Two body figures can be moved to the appendix without any other
+% edit: \leakfiginbodyfalse prints Fig. "leak drop" in Appendix D instead of Sec. 2, \iqfiginbodyfalse prints
+% Fig. "IQ spread" in Appendix F instead of Sec. 5.2. The references in the body stay valid in both settings.
+\newif\ifleakfiginbody \leakfiginbodytrue
+\newif\ifiqfiginbody \iqfiginbodytrue
 \input{test_numbers}

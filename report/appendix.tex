@@ -24,12 +24,12 @@ TabPFN v2; TabICL v2 & O & .669; .673 & \bi{below trees}{트리보다 낮음} & 
 \bi{GRAPE classifier (inductive), 48 configs}{GRAPE 분류기 (귀납적), 설정 48개} & O & .671 & \bi{trees .685}{트리 .685} & \bi{no gain}{이득 없음} \\
 \bi{GRAPE as imputer; GRAPE pooled with trees}{GRAPE를 대체기로; GRAPE와 트리를 합침} & O & .675; .683--.686 & MICE .679; .685 & \bi{no gain}{이득 없음} \\
 \bi{Diffusion imputer (CSDI-style)}{확산 대체기 (CSDI 방식)} & O & .678 & \bi{MICE-clip .679}{MICE(범위 제한) .679} & \bi{no gain}{이득 없음} \\
-\bi{Diffusion augmentation $\times$1 / $\times$2; SMOTE}{확산 증강 $\times$1 / $\times$2; SMOTE} & O & .680 / .676; .668 & \bi{none .685}{증강 없음 .685} & \bi{no gain; hurts}{이득 없음; 해로움} \\
+\bi{Diffusion augmentation (TabDDPM~\cite{kotelnikov2023tabddpm}) $\times$1 / $\times$2; SMOTE~\cite{chawla2002smote}}{확산 증강 (TabDDPM~\cite{kotelnikov2023tabddpm}) $\times$1 / $\times$2; SMOTE~\cite{chawla2002smote}} & O & .680 / .676; .668 & \bi{none .685}{증강 없음 .685} & \bi{no gain; hurts}{이득 없음; 해로움} \\
 \bi{Feature propagation on a kNN graph}{kNN 그래프 위의 피쳐 전파} & O & .672 & \bi{MICE-clip .676}{MICE(범위 제한) .676} & \bi{no gain}{이득 없음} \\
 \bi{Graph-denoiser diffusion imputer}{그래프 잡음 제거 확산 대체기} & O & .663 & \bi{MICE-clip .676}{MICE(범위 제한) .676} & \bi{no gain}{이득 없음} \\
 \bi{Engineered features (IQ $z$ by test, site target encoding, predicted SRS)}{만든 피쳐 (검사별 IQ $z$, 기관 타깃 인코딩, 예측한 SRS)} & O & .679--.684 & .681 & \bi{no gain}{이득 없음} \\
 \bi{TabM-style MLP, SVM, GP, LDA, kNN}{TabM 방식 MLP, SVM, GP, LDA, kNN} & O & .640--.660 & \bi{trees}{트리} & \bi{no gain}{이득 없음} \\
-\bi{Caruana selection on OOF; logit mean}{out-of-fold 기준 Caruana 선택; 로짓 평균} & O & .667; .681 & .685 & \bi{hurts; no gain}{해로움; 이득 없음} \\
+\bi{Caruana selection~\cite{caruana2004ensemble} on OOF; logit mean}{out-of-fold 기준 Caruana 선택~\cite{caruana2004ensemble}; 로짓 평균} & O & .667; .681 & .685 & \bi{hurts; no gain}{해로움; 이득 없음} \\
 \bi{Thresholds chosen on OOF (accuracy)}{out-of-fold로 고른 문턱값 (정확도)} & O & \bi{acc .623--.626}{정확도 .623--.626} & \bi{acc .624}{정확도 .624} & \bi{no gain}{이득 없음} \\
 \bi{Normative $z$ features; QC free-text flags}{규준 $z$ 피쳐; QC 자유 기술 표시} & O & .668; .682 & .681 & \bi{hurts; no gain}{해로움; 이득 없음} \\
 \bi{Synthetic rows, teacher labels / generator labels}{합성 행, 교사 모델 라벨 / 생성기 라벨} & O & .683--.686 / .661--.683 & .684 & \bi{no gain; hurts}{이득 없음; 해로움} \\
