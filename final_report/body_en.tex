@@ -290,6 +290,11 @@ labels within site gives the same value on the official split.
 forest scores .668 and the corrected one .627. Inside ABIDE~II the site share of the labels is
 twice the chance level, and the penalty hurts ($-.045$). The gain is specific to a cohort in which
 site and diagnosis are unrelated.
+\paragraph{External test of the final model.} The leak-free models were also scored once on
+ABIDE~II (1{,}114 subjects, 19 unseen sites; evaluation only). S+T+H gives .647 against .704 on
+the ABIDE~I test and stays above the baseline (.549, $+.099$, 5/5 seeds). Its lead over a plain
+forest shrinks from .027 to .004, so the ranking of our models is not confirmed outside ABIDE~I
+(Appendix~\ref{app:abide2ext}).
 \paragraph{Leak-immune models.} Under a planted missingness leak a median-imputed forest inflates
 from .645 to .768--.776 and the quadratic GLM by up to $+.070$; PCF stays at .651--.653 and PC-GLM
 moves by $-.012$/$+.009$. Their accuracy equals the RF (.657) and GLM (.673). They need no
@@ -355,7 +360,7 @@ subjects. After removing it, seven coefficients on IQ and head motion match ever
 222 rows, and an equal-weight average of four simple models gives validation AUROC .685 and test AUROC .703 against
 a baseline of .564 and .550. The remaining signal is distance from typical controls, which most autistic
 subjects in this table do not show. Site-aware formulas improved ABIDE~I and did not transfer to
-ABIDE~II. The practical conclusion is to audit the measurement process before modelling.
+ABIDE~II, where the final model scores .647 and no longer leads a plain forest. The practical conclusion is to audit the measurement process before modelling.
 
 \section*{Individual Contributions}
 \noindent\textbf{박소연.} Experiment pipeline and protocol; stages 2--13 (imputation $\times$ model
