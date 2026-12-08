@@ -154,3 +154,93 @@ sbatch ubai/final_test_gpu.sbatch   # TabPFN v2, GRAPE
 - `results/final_test/leak_ladder_gate.csv`: val 재현 관문 기록
 - `results/final_test/leak_ladder_*stdout.txt`: 실행 로그
 - `results/final_test_note.md`에 절을 추가한다.
+
+## 8. 추가 항목: ABIDE II 외부 테스트 (2026-12-08 추가)
+
+**이 절은 1부, 2부, 누수 사다리의 수치가 나온 뒤에 추가했다(커밋 c30911d 이후).** 위 1–7절의 목록과 설정은 바꾸지 않았다. 이 절을 쓰고 푸시한 뒤에 실행한다.
+
+- 이유: 사용자 요청(2026-12-08, "그리고 appendix에 abdie2로 test돌려서 해봐 일반화되는지"). 보고서 부록에 넣는다.
+- 질문: ABIDE I 학습 행 222개로 학습한 모델이 ABIDE II(다른 피험자, 다른 기관 19곳)에서도 통하는가.
+- ABIDE II는 평가에만 쓴다. 학습, 모델 선택, 튜닝, 보정, 문턱값 어디에도 쓰지 않는다. 최종 모델과 팀 후보는 바꾸지 않는다.
+
+### 이미 본 수치 (숨기지 않고 적는다)
+
+아래 모델은 앞선 작업에서 ABIDE II 전이 AUROC를 이미 계산했다(`results/new_models_note.md`, `results/abide2_check_note.md`). 이들에게 이번 실행은 재현이다. 나머지 모델은 ABIDE II를 처음 채점한다.
+
+| 모델 | 저장소의 ABIDE II 전이 AUROC (주 표, seed 0–4 평균) |
+|---|---|
+| 2차식 GLM (L5) | .631 (.657 / .623 / .632 / .639 / .602) |
+| PCF 분수 하강 (L6) | .649 (.659 / .642 / .632 / .641 / .671) |
+| PC-GLM 엄격한 쌍 (L7) | .626 (.654 / .612 / .619 / .615 / .631) |
+| 보통 숲 (L8) | .643 (.662 / .646 / .636 / .645 / .626). 칸 비움 표 .643 |
+| RF (scikit-learn), `nm_harness.ref_rf` | .640 (.656 / .651 / .636 / .641 / .615). 테스트 계획에는 없던 기준 모델이다. 재현 확인용으로만 넣는다 |
+
+### 대상
+
+누수 제거 입력의 모델이다. seed 0–4마다 ABIDE I 학습 행 222개로 한 번 학습하고, 같은 학습 결과로 ABIDE I val·테스트 행과 ABIDE II 행을 함께 예측한다. 설정은 2절과 같다. 다시 튜닝하지 않는다.
+
+| # | 모델 | 판독 | 정확도 |
+|---|---|---|---|
+| L1 | 수업 기준선 (0 채움 + MLP) | P(ASD) | 문턱 0.5 |
+| L2 | (b) 최종 RF 방식 | 대상자별 보정 확률 | 문턱 0.5 |
+| L3 | (a) S+T | 대상자별 보정 확률, 팀 방식 순위 평균 | 대상자별만 |
+| L4 | (c) S+T+H | 대상자별 보정 확률, 팀 방식 순위 평균 | 대상자별만 |
+| – | 멤버 단독: S(glm), T(pat), H | 멤버의 원래 점수 | 없음 |
+| L5 | 2차식 GLM | 로짓 | 로짓 0 |
+| L6 | PCF | 점수 | 없음 |
+| L7 | PC-GLM | 점수 | 없음 |
+| L8 | 보통 숲 | 로짓 | 로짓 0 |
+| L9 | 우연 보정 사이트 벌점 숲 μ=4 | 로짓 | 로짓 0 |
+| L10 | 전형성 거리 (IQ 3개, 레이블 없음) | 점수 | 없음 |
+| – | RF (scikit-learn) 기준 모델 | P(ASD) | 없음 |
+
+- 문턱값과 보정은 ABIDE I 학습 행(OOF 포함)에서만 나온다. ABIDE I에서 쓴 것 그대로다.
+- 팀 방식 순위 평균은 ABIDE II 1,114명 안에서 순위를 매긴다.
+- 멤버 단독(S, T, H)은 ABIDE I 테스트 계획에 없었다. ABIDE I 테스트는 채점하지 않고 val 값만 나란히 적는다.
+- 하지 않는 것: L11a–d(val로 고른 격자 모델)와 L13(2,109개 앙상블)은 UBAI 격자 코드에 ABIDE II용 전처리가 없어서 뺀다. O12, O13은 원래 입력(검사 종류 열 포함) 모델인데 ABIDE II 표에는 검사 종류가 비어 있어서 뺀다. 누수 사다리는 뺀다.
+
+### ABIDE II 입력
+
+- 주 설정: `data_abide2/prepared/abide2_inputs.csv` (1,114명, 라벨을 쓰지 않는 처리만 한 표).
+- 민감도: `abide2_inputs_cellblank.csv` (IP_1의 FIQ·VIQ, GU_1의 PIQ를 더 비운 표). **이 칸 비움은 ABIDE II 라벨을 본 뒤에 정한 것이다**(`results/abide2_leakage_note.md`).
+- 재방문 컬렉션의 38명(UCLA_Long, UPSM_Long)은 쓰지 않는다. 준비된 표에 없는지 SUB_ID로 확인한다.
+- ABIDE II에 없는 열(27개)은 결측으로 둔다. 대체는 ABIDE I 학습 행에서 맞춘 대체기로 한다.
+- min-max 범위, 더미 열, 결측 표시 열은 ABIDE I 표에서 구한 것을 ABIDE II에 적용한다. ABIDE I 행의 값은 원래 실행과 같아야 한다(아래 관문 1).
+- ABIDE II 기관은 모두 새 기관으로 다룬다. `SITE_ID`에 `ABIDEII-` 접두어가 있어서 ABIDE I의 기관과 이름이 겹치지 않는다. 기관을 쓰는 부분(누수 규칙의 기관 × 열 비우기, 기관 원-핫 입력, H의 기관 오프셋, S의 ComBat 변형, 사이트 벌점)이 새 기관을 어떻게 처리하는지는 코드에서 확인해 노트에 적는다. 새 기관을 위한 규칙을 새로 만들지 않는다. 지금 코드가 "학습 행이 없는 ABIDE I 기관"에 하는 처리를 그대로 쓴다.
+
+### 관문
+
+1. **ABIDE I 재현 (ABIDE II 라벨을 읽기 전).** 같은 학습에서 나온 ABIDE I val·테스트 행의 예측이 테스트 실행 때 저장한 예측(`final_test_preds.pkl`)과 같아야 한다(최대 차이 1e-6 이하). val AUROC도 저장소 값과 .005 안이어야 한다. 벗어난 모델은 ABIDE II를 채점하지 않고 보고한다.
+2. **ABIDE II 재현.** 위 표의 다섯 모델은 채점한 값이 저장소 값과 .005 안인지 확인한다. 벗어나면 원인을 적어 보고한다.
+
+### 지표
+
+- ABIDE II 전체를 합친 AUROC와 정확도. seed별 값, 평균 ± 표준편차.
+- 기관 안 AUROC: 두 집단이 3명 이상씩 있는 기관의 AUROC를 표본 수로 가중 평균한다(`run_pn_boost.within_site_auroc`).
+- ASD만 있는 두 기관(KUL_3, NYU_2)을 뺀 AUROC.
+- 같은 모델의 ABIDE I val·테스트 값을 나란히 적는다.
+- 기준선(L1)과의 차이: 평균, 기준선보다 높은 seed 수, 짝지은 t 검정 p.
+
+### 한계 (노트에도 적는다)
+
+- seed 5개가 같은 ABIDE II 피험자 1,114명을 채점한다. seed 사이 표준편차는 학습 행 표본의 흔들림만 보여 준다. 평가 표본의 불확실성은 들어 있지 않다. p 값은 참고용이다.
+- 칸 비움 표는 ABIDE II 라벨을 보고 만든 것이다. 주 표가 아니라 민감도 분석이다.
+- 위 다섯 모델의 ABIDE II 수치는 이미 본 것이다. ABIDE II를 보고 고른 모델이나 설정은 없다.
+- ABIDE II는 ABIDE I과 나이, 성별 구성, 결측 양상이 다르다(`data_abide2/README.md`).
+
+### 실행
+
+```powershell
+.venv\Scripts\python -I scripts\run_abide2_external.py data_option3\abide.csv results\final_test --predict-only
+.venv\Scripts\python -I scripts\run_abide2_external.py data_option3\abide.csv results\final_test
+```
+
+첫 줄은 예측을 만들고 관문 1만 확인한다. ABIDE II 라벨을 읽지 않는다. 둘째 줄이 ABIDE II를 한 번 채점한다. 결과 파일이 이미 있으면 다시 채점하지 않는다.
+
+### 결과 파일
+
+- `results/final_test/abide2_external.csv`: model, inputs, seed, auc, acc, within_site_auc, auc_excl_asd_only_sites (+ 같은 seed의 ABIDE I val·테스트 AUROC)
+- `results/final_test/abide2_external_summary.csv`: 평균 ± 표준편차, 기준선과의 차이
+- `results/final_test/abide2_external_gate.csv`: 관문 기록
+- `results/final_test/abide2_external_*stdout.txt`: 실행 로그
+- `results/final_test_note.md`에 "ABIDE II 외부 테스트" 절을 추가한다.
