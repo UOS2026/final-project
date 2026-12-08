@@ -1,0 +1,19 @@
+model,family,n_in_family,max_abs_diff_to_stored_val_pred
+"C1 logistic regression, chosen on validation",lr,135,0.0
+"C2 random forest (scikit-learn), chosen on validation",rf,426,0.0
+"C3 ExtraTrees, chosen on validation",et,228,0.0
+"C4 XGBoost, chosen on validation",xgb,468,0.0
+"C5 LightGBM, chosen on validation",lgbm,288,0.0
+"C6 CatBoost, chosen on validation",cat,351,0.0
+"C7 SVM (RBF), chosen on validation",svm,18,0.0
+"C8 kNN, chosen on validation",knn,12,0.0
+"C9 Gaussian process classifier, chosen on validation",gpc,6,0.0
+"C10 LDA, chosen on validation",lda,6,0.0
+"C11 TabM-style MLP ensemble (own lite implementation), chosen on validation",tabm,24,4.464387893676758e-05
+"C12 TabM (pytabkit TabM_D), chosen on validation",tabm_d,6,0.0
+"C13 MLP-PLR (pytabkit), chosen on validation",mlpplr,6,0.0
+"C14 RealMLP (pytabkit), chosen on validation",realmlp,6,0.0
+"C15 RealTabR (pytabkit), chosen on validation",realtabr,6,0.0
+"C16 xRFM (pytabkit), chosen on validation",xrfm,6,0.0
+"C17 TabICL v2, chosen on validation",tabicl,18,0.0
+"C18 HGNN, inductive (own lite implementation), chosen on validation",hgnn,48,0.0

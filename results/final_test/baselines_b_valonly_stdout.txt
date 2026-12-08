@@ -1,0 +1,37 @@
+score comparison baselines | val_only=True | 2026-12-08 16:02:13
+C1 logistic regression, chosen on validation: 135 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[skip] C1 logistic regression, chosen on validation: already scored on test once
+C2 random forest (scikit-learn), chosen on validation: 426 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[skip] C2 random forest (scikit-learn), chosen on validation: already scored on test once
+C3 ExtraTrees, chosen on validation: 228 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[skip] C3 ExtraTrees, chosen on validation: already scored on test once
+C4 XGBoost, chosen on validation: 468 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[skip] C4 XGBoost, chosen on validation: already scored on test once
+C5 LightGBM, chosen on validation: 288 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[skip] C5 LightGBM, chosen on validation: already scored on test once
+C6 CatBoost, chosen on validation: 351 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[skip] C6 CatBoost, chosen on validation: already scored on test once
+C7 SVM (RBF), chosen on validation: 18 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C7 SVM (RBF), chosen on validation: val AUROC 0.6228 vs repo 0.6228 (diff +0.0000) | per-seed diff +0.0000 -0.0000 +0.0000 +0.0000 -0.0000
+C8 kNN, chosen on validation: 12 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C8 kNN, chosen on validation: val AUROC 0.6166 vs repo 0.6166 (diff -0.0000) | per-seed diff +0.0000 -0.0000 +0.0000 -0.0000 -0.0000
+C9 Gaussian process classifier, chosen on validation: 6 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C9 Gaussian process classifier, chosen on validation: val AUROC 0.6120 vs repo 0.6120 (diff -0.0000) | per-seed diff -0.0000 -0.0000 -0.0000 +0.0000 -0.0000
+C10 LDA, chosen on validation: 6 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C10 LDA, chosen on validation: val AUROC 0.6052 vs repo 0.6052 (diff +0.0000) | per-seed diff +0.0000 +0.0000 -0.0000 -0.0000 +0.0001
+C11 TabM-style MLP ensemble (own lite implementation), chosen on validation: 24 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C11 TabM-style MLP ensemble (own lite implementation), chosen on validation: val AUROC 0.6305 vs repo 0.6305 (diff -0.0000) | per-seed diff +0.0000 +0.0000 -0.0001 -0.0000 -0.0000
+C12 TabM (pytabkit TabM_D), chosen on validation: 6 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C12 TabM (pytabkit TabM_D), chosen on validation: val AUROC 0.6527 vs repo 0.6527 (diff -0.0000) | per-seed diff -0.0000 +0.0000 -0.0000 +0.0000 -0.0000
+C13 MLP-PLR (pytabkit), chosen on validation: 6 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C13 MLP-PLR (pytabkit), chosen on validation: val AUROC 0.6536 vs repo 0.6536 (diff -0.0000) | per-seed diff +0.0000 -0.0000 -0.0000 +0.0000 -0.0000
+C14 RealMLP (pytabkit), chosen on validation: 6 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C14 RealMLP (pytabkit), chosen on validation: val AUROC 0.6178 vs repo 0.6178 (diff +0.0000) | per-seed diff +0.0000 -0.0000 -0.0000 +0.0000 +0.0000
+C15 RealTabR (pytabkit), chosen on validation: 6 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C15 RealTabR (pytabkit), chosen on validation: val AUROC 0.6320 vs repo 0.6320 (diff +0.0000) | per-seed diff -0.0000 +0.0000 -0.0000 +0.0000 -0.0000
+C16 xRFM (pytabkit), chosen on validation: 6 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C16 xRFM (pytabkit), chosen on validation: val AUROC 0.6108 vs repo 0.6108 (diff -0.0000) | per-seed diff +0.0000 -0.0000 -0.0000 -0.0000 +0.0000
+C17 TabICL v2, chosen on validation: 18 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C17 TabICL v2, chosen on validation: val AUROC 0.6409 vs repo 0.6408 (diff +0.0000) | per-seed diff +0.0000 -0.0000 +0.0000 +0.0000 -0.0000
+C18 HGNN, inductive (own lite implementation), chosen on validation: 48 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C18 HGNN, inductive (own lite implementation), chosen on validation: val AUROC 0.6142 vs repo 0.6142 (diff -0.0000) | per-seed diff -0.0000 -0.0000 +0.0000 +0.0000 -0.0000

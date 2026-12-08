@@ -1,0 +1,159 @@
+cpu: 11 configurations, 15 tasks, 15 workers, leak-free=1
+[Parallel(n_jobs=15)]: Using backend LokyBackend with 15 concurrent workers.
+factory is None, creating factory
+kernel_type='l2', M_batch_size=8000
+Fitting xRFM with 1 trees and 0 iterations per tree
+factory is None, creating factory
+kernel_type='l2', M_batch_size=8000
+Fitting xRFM with 1 trees and 0 iterations per tree
+factory is None, creating factory
+kernel_type='l2', M_batch_size=8000
+Fitting xRFM with 1 trees and 0 iterations per tree
+factory is None, creating factory
+kernel_type='l2', M_batch_size=8000
+Fitting xRFM with 1 trees and 0 iterations per tree
+Building trees:   0%|          | 0/1 [00:00<?, ?it/s]Building trees:   0%|          | 0/1 [00:00<?, ?it/s]Building trees:   0%|          | 0/1 [00:00<?, ?it/s]Building trees:   0%|          | 0/1 [00:00<?, ?it/s]factory is None, creating factory
+kernel_type='l2', M_batch_size=8000
+Fitting xRFM with 1 trees and 0 iterations per tree
+Building trees:   0%|          | 0/1 [00:00<?, ?it/s]======================================================================
+Fitting RFM with ntrain: 222, d: 79, and nval: 222
+======================================================================
+Round 0 Val log-loss: 0.8461
+Sampling AGOP on maximum of 24000 total points
+
+======================================================================
+Fitting RFM with ntrain: 222, d: 79, and nval: 222
+======================================================================
+Round 0 Val log-loss: 0.7399
+Sampling AGOP on maximum of 24000 total points
+======================================================================
+Fitting RFM with ntrain: 222, d: 79, and nval: 222
+======================================================================
+Round 0 Val log-loss: 0.7898
+Sampling AGOP on maximum of 24000 total points
+
+======================================================================
+Fitting RFM with ntrain: 222, d: 79, and nval: 222
+======================================================================
+Round 0 Val log-loss: 0.8298
+Sampling AGOP on maximum of 24000 total points
+
+
+======================================================================
+Fitting RFM with ntrain: 222, d: 79, and nval: 222
+======================================================================
+Round 0 Val log-loss: 0.7998
+Sampling AGOP on maximum of 24000 total points
+  0%|          | 0/1 [00:00<?, ?it/s]  0%|          | 0/1 [00:00<?, ?it/s][A
+[A  0%|          | 0/1 [00:00<?, ?it/s][A  0%|          | 0/1 [00:00<?, ?it/s][A  0%|          | 0/1 [00:00<?, ?it/s][A100%|██████████| 1/1 [00:00<00:00, 216.72it/s]100%|██████████| 1/1 [00:00<00:00, 218.53it/s]100%|██████████| 1/1 [00:00<00:00, 215.02it/s]100%|██████████| 1/1 [00:00<00:00, 221.42it/s]100%|██████████| 1/1 [00:00<00:00, 219.16it/s]
+
+
+
+
+Time taken for round 0: 0.020237445831298828 seconds
+Round 1 Val log-loss: 0.7219
+Sampling AGOP on maximum of 24000 total points
+Time taken for round 0: 0.020298242568969727 seconds
+Round 1 Val log-loss: 0.8870
+Sampling AGOP on maximum of 24000 total points
+
+
+  0%|          | 0/1 [00:00<?, ?it/s][A  0%|          | 0/1 [00:00<?, ?it/s][ATime taken for round 0: 0.020206451416015625 seconds
+Round 1 Val log-loss: 0.8393
+Sampling AGOP on maximum of 24000 total points
+Time taken for round 0: 0.018438100814819336 seconds
+Round 1 Val log-loss: 0.7988
+Sampling AGOP on maximum of 24000 total points
+
+
+Time taken for round 0: 0.02016162872314453 seconds
+Round 1 Val log-loss: 0.7696
+Sampling AGOP on maximum of 24000 total points
+  0%|          | 0/1 [00:00<?, ?it/s]  0%|          | 0/1 [00:00<?, ?it/s]
+[A[A  0%|          | 0/1 [00:00<?, ?it/s][A100%|██████████| 1/1 [00:00<00:00, 962.66it/s]
+100%|██████████| 1/1 [00:00<00:00, 948.51it/s]
+100%|██████████| 1/1 [00:00<00:00, 850.43it/s]100%|██████████| 1/1 [00:00<00:00, 852.15it/s]
+
+100%|██████████| 1/1 [00:00<00:00, 818.08it/s]
+Building trees:   0%|          | 0/1 [00:00<?, ?it/s]
+Time taken for round 1: 0.005663871765136719 seconds
+Round 2 Val log-loss: 0.7482
+Sampling AGOP on maximum of 24000 total points
+
+  0%|          | 0/1 [00:00<?, ?it/s][A100%|██████████| 1/1 [00:00<00:00, 1032.06it/s]
+Time taken for round 1: 0.008959531784057617 seconds
+Round 2 Val log-loss: 0.8474
+Sampling AGOP on maximum of 24000 total points
+
+Building trees:   0%|          | 0/1 [00:00<?, ?it/s]Time taken for round 1: 0.008997440338134766 seconds
+Round 2 Val log-loss: 0.8156
+Sampling AGOP on maximum of 24000 total points
+
+
+  0%|          | 0/1 [00:00<?, ?it/s][A  0%|          | 0/1 [00:00<?, ?it/s][ATime taken for round 2: 0.0052034854888916016 seconds
+Round 3 Val log-loss: 0.7584
+Sampling AGOP on maximum of 24000 total points
+
+  0%|          | 0/1 [00:00<?, ?it/s][A100%|██████████| 1/1 [00:00<00:00, 876.37it/s]100%|██████████| 1/1 [00:00<00:00, 819.68it/s]
+
+100%|██████████| 1/1 [00:00<00:00, 1047.53it/s]
+Time taken for round 3: 0.004974365234375 seconds
+Round 4 Val log-loss: 0.7936
+Sampling AGOP on maximum of 24000 total points
+
+Building trees:   0%|          | 0/1 [00:00<?, ?it/s]
+  0%|          | 0/1 [00:00<?, ?it/s][ATime taken for round 2: 0.006213665008544922 seconds
+Round 3 Val log-loss: 0.7833
+Sampling AGOP on maximum of 24000 total points
+
+  0%|          | 0/1 [00:00<?, ?it/s][A100%|██████████| 1/1 [00:00<00:00, 1031.05it/s]
+100%|██████████| 1/1 [00:00<00:00, 877.10it/s]
+Building trees:   0%|          | 0/1 [00:00<?, ?it/s]
+Time taken for round 3: 0.006045818328857422 seconds
+Round 4 Val log-loss: 0.7827
+Sampling AGOP on maximum of 24000 total points
+
+  0%|          | 0/1 [00:00<?, ?it/s][A100%|██████████| 1/1 [00:00<00:00, 923.04it/s]
+[Parallel(n_jobs=15)]: Done   2 out of  15 | elapsed:   12.3s remaining:  1.3min
+Building trees:   0%|          | 0/1 [00:00<?, ?it/s]
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+        ^^^^^^^^^^^
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "<dynamic-code>", line 49, in task
+TypeError: 'int' object is not iterable
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/gpfs/home1/soyeon24/ailab_final/scripts/final_test_grid_predict.py", line 120, in <module>
+    main()
+  File "/gpfs/home1/soyeon24/ailab_final/scripts/final_test_grid_predict.py", line 112, in main
+    res = Parallel(n_jobs=n_jobs, verbose=5)(delayed(task)(csv, *j) for j in jobs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/gpfs/home1/soyeon24/ailab_final/venv/lib/python3.12/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+TypeError: 'int' object is not iterable
+/home1/soyeon24/miniconda3/envs/w9g/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

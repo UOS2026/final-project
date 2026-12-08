@@ -1,0 +1,25 @@
+score comparison baselines | val_only=True | 2026-12-08 15:58:36
+C1 logistic regression, chosen on validation: 135 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C1 logistic regression, chosen on validation: val AUROC 0.6240 vs repo 0.6240 (diff -0.0000) | per-seed diff -0.0000 +0.0000 -0.0000 +0.0000 +0.0000
+C2 random forest (scikit-learn), chosen on validation: 426 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C2 random forest (scikit-learn), chosen on validation: val AUROC 0.6479 vs repo 0.6479 (diff +0.0000) | per-seed diff -0.0000 +0.0000 -0.0000 +0.0000 +0.0000
+C3 ExtraTrees, chosen on validation: 228 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C3 ExtraTrees, chosen on validation: val AUROC 0.6295 vs repo 0.6295 (diff -0.0000) | per-seed diff -0.0000 -0.0000 +0.0000 +0.0000 -0.0000
+C4 XGBoost, chosen on validation: 468 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C4 XGBoost, chosen on validation: val AUROC 0.6583 vs repo 0.6583 (diff +0.0000) | per-seed diff +0.0000 +0.0000 -0.0000 -0.0000 +0.0000
+C5 LightGBM, chosen on validation: 288 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C5 LightGBM, chosen on validation: val AUROC 0.6604 vs repo 0.6604 (diff -0.0000) | per-seed diff +0.0000 +0.0000 -0.0000 -0.0000 +0.0000
+C6 CatBoost, chosen on validation: 351 configurations in the family; largest difference of the refit validation predictions to the stored ones 0.0000
+[gate PASS] C6 CatBoost, chosen on validation: val AUROC 0.6540 vs repo 0.6540 (diff -0.0000) | per-seed diff -0.0000 -0.0000 -0.0000 +0.0000 -0.0000
+[not scored] C7 SVM (RBF), chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C8 kNN, chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C9 Gaussian process classifier, chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C10 LDA, chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C11 TabM-style MLP ensemble (own lite implementation), chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C12 TabM (pytabkit TabM_D), chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C13 MLP-PLR (pytabkit), chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C14 RealMLP (pytabkit), chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C15 RealTabR (pytabkit), chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C16 xRFM (pytabkit), chosen on validation: predictions not found in leakfree_baselines_cpu.pkl
+[not scored] C17 TabICL v2, chosen on validation: predictions not found in leakfree_baselines_gpu.pkl
+[not scored] C18 HGNN, inductive (own lite implementation), chosen on validation: predictions not found in leakfree_baselines_cpu.pkl

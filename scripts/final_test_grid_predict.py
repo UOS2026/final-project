@@ -45,7 +45,7 @@ def task(csv, feat, imp, seed, cfgs):
     out = {}
     for model, hp_json in cfgs:
         hp = json.loads(hp_json)
-        if 'hidden' in hp:
+        if isinstance(hp.get('hidden'), list):  # scikit-learn MLP: layer sizes are a tuple; TabM-lite / HGNN-lite: an int
             hp['hidden'] = tuple(hp['hidden'])
         t = time.time()
         p_va, p_te = np.zeros(len(va)), np.zeros(len(te))

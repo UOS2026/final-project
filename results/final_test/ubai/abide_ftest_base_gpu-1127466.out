@@ -1,0 +1,4 @@
+icl: 1 configurations, 5 tasks, 2 workers, leak-free=1
+[Parallel(n_jobs=2)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=2)]: Done   5 out of   5 | elapsed:  1.1min finished
+icl: 5 prediction sets written to results/final_test/ubai/leakfree_baselines_gpu.pkl in 66 s

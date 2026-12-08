@@ -87,7 +87,8 @@ def main():
     res = pd.read_csv(os.path.join(out, 'final_test_results.csv'))
     sys.stdout.reconfigure(encoding='utf-8')
     pos = {m: i for i, m in enumerate(dict.fromkeys(res.model))}
-    order = sorted(pos, key=lambda m: (m[0] != 'L', int(''.join(c for c in m.split()[0][1:] if c.isdigit())), pos[m]))
+    # L = leak-free models of the plan, C = added comparison baselines (leak-free), O = original inputs
+    order = sorted(pos, key=lambda m: ('LCO'.index(m[0]), int(''.join(c for c in m.split()[0][1:] if c.isdigit())), pos[m]))
     g = res.groupby('model')
     base = res[res.model.str.startswith('L1 ')].set_index('seed')
     print('| 모델 | 입력 | val AUROC | 테스트 AUROC | val 정확도 | 테스트 정확도 | 테스트 AUROC − 기준선 (높은 seed, p) |')
@@ -124,6 +125,23 @@ def main():
     print(f'\nleak-free models: n = {len(lf)}, Spearman rank correlation of mean val and mean test AUROC = '
           f'{rho.statistic:.3f}; test minus val: mean {np.mean(v.test_auc - v.val_auc):+.4f}, '
           f'range {np.min(v.test_auc - v.val_auc):+.4f} to {np.max(v.test_auc - v.val_auc):+.4f}')
+
+    # team candidate against every comparison model (other people's methods, leak-free); descriptive, same once-scored numbers
+    cand = 'L4 (c) S+T+H, per-subject'
+    comp = [m for m in order if m.startswith(('L1 ', 'L11', 'C'))]
+    if cand in g.groups and comp:
+        A = g.get_group(cand).set_index('seed')
+        print('\n| 비교군 모델 | val | 테스트 | (c) − 비교군, 테스트 | (c)가 높은 seed | 짝지은 p |')
+        print('|---|---|---|---|---|---|')
+        for m in sorted(comp, key=lambda m: -v.loc[m, 'test_auc']):
+            Bm = g.get_group(m).set_index('seed')
+            dt = A.test_auc - Bm.test_auc
+            print(f'| {m} | {f3(Bm.val_auc.mean())} | {f3(Bm.test_auc.mean())} ± {f3(Bm.test_auc.std())} | {sg(dt.mean())} | '
+                  f'{int((dt > 0).sum())}/5 | {stats.ttest_1samp(dt, 0).pvalue:.3f} |')
+        cv = v.loc[comp]
+        print(f'comparison models: n = {len(comp)}; test AUROC range {cv.test_auc.min():.3f} to {cv.test_auc.max():.3f}; '
+              f'test minus val: mean {(cv.test_auc - cv.val_auc).mean():+.4f}; Spearman val vs test '
+              f'{stats.spearmanr(cv.val_auc, cv.test_auc).statistic:.3f}')
 
     a2 = os.path.join(out, 'abide2_external.csv')
     if os.path.exists(a2):

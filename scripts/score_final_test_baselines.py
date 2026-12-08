@@ -100,6 +100,7 @@ def main():
     ap.add_argument('out')
     ap.add_argument('--val-only', action='store_true')
     a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
     print(f'score comparison baselines | val_only={a.val_only} | {time.strftime("%Y-%m-%d %H:%M:%S")}', flush=True)
     _, y = R.load(a.csv)
     B = R.Book(a.out, y, a.val_only)
