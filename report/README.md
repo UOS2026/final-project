@@ -103,7 +103,7 @@ bash scripts/build_report.sh both     # en, ko, both
 - **4.3 ABIDE II 안의 .755.** 단서를 붙였다. ABIDE II는 기관마다 ASD 비율이 다르고, 222행으로 학습한 포레스트는 클래스 간 차이의 29%를 라벨의 기관 평균에서 얻는다(부록 D.5의 "ABIDE II 안" 행 .294, `results/route_split_note.md`). 이 곡선에서는 ABIDE II의 누수 칸도 지우지 않았다(부록 F.2에 이미 있던 문장).
 - **4.5와 부록 K의 "처음 보는 기관 19곳".** 19곳 가운데 11곳(KKI_1, KUL_3, NYU_1, NYU_2, OHSU_1, OILH_2, SDSU_1, SU_2, TCD_1, UCLA_1, USM_1)은 ABIDE I에도 참여한 10개 기관(KKI, Leuven, NYU, OHSU, Olin, SDSU, Stanford, Trinity, UCLA, USM)에서 왔다. 기관 코드는 ABIDE I과 하나도 겹치지 않으므로 처음 보는 기관으로 다룬 것은 그대로 두고, "처음 보는"은 기관 코드와 피험자가 처음이라는 뜻이라고 적었다. OILH_2는 품질 지표 파일의 ONRC_2와 같은 곳이다(`data_abide2/README.md`).
 - **부록 H.2의 Brier.** "유병률 3.2%에서 Brier .228, 보정 기울기 1.51"을 두 문장으로 나눴다. Brier와 기울기는 validation(ASD가 절반쯤)에서 잰 값이다(myeonghee 브랜치 `scripts/nb_builders/build_nb_generalization_sth.py`의 `calib_stats`, 사전확률 이동 없음). 유병률 3.2%의 값은 양성 예측도, 양성 수, 결정 곡선이다.
-- **컴파일.** 이 PC의 TeX Live 2026(`C:	exlive6`, pdfLaTeX)으로 컴파일했다: `TINYTEX_BIN=/c/texlive/2026/bin/windows bash scripts/build_report.sh both`. 오류, 풀리지 않은 참조와 인용, BibTeX 경고가 없다.
+- **컴파일.** 이 PC의 TeX Live 2026(`C:\texlive\2026`, pdfLaTeX)으로 컴파일했다: `TINYTEX_BIN=/c/texlive/2026/bin/windows bash scripts/build_report.sh both`. 오류, 풀리지 않은 참조와 인용, BibTeX 경고가 없다.
   - 영어판 22쪽. 본문과 개별 기여는 6쪽 오른쪽 단 중간에서 끝나고 참고문헌이 6쪽에서 시작한다.
   - 한국어판 22쪽(부록이 늘어 21쪽에서 22쪽이 됐다). 본문과 개별 기여는 6쪽 오른쪽 단 위에서 끝나고 참고문헌이 6쪽에서 시작한다.
   - 쪽마다 잉크가 닿는 범위를 쟀다. 고치기 전 PDF와 같은 범위이고 여백을 넘는 쪽이 없다.

@@ -7,7 +7,7 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `report/` | 보고서 LaTeX 원본 (CVPR 양식). `main_en.tex`는 영어판, `main_ko.tex`는 한국어판이다. 컴파일한 PDF도 여기 있다: `final_report_en.pdf`(영어판, 22쪽), `final_report_ko.pdf`(한국어판, 22쪽). 두 판 모두 본문과 개별 기여가 6쪽에서 끝난다 |
+| `report/` | 보고서 LaTeX 원본 (CVPR 양식). `main_en.tex`는 영어판, `main_ko.tex`는 한국어판이다. 제출하는 PDF는 `final_report_en.pdf`(영어판, 22쪽)이고 본문과 개별 기여가 6쪽에서 끝난다. 영어판을 내기로 해서(12-08) 한국어판 PDF는 뺐다. 한국어판은 `main_ko.tex`를 컴파일하면 나오고(22쪽), `soyeon` 브랜치에 `final_report_ko.pdf`로 있다 |
 | `code/` | 소스 코드 (`.py`, `.ipynb`, 실행 스크립트 `.sh`, `.sbatch`). 데이터셋과 결과 파일은 넣지 않았다 |
 | `code/SOURCES.txt` | 파일마다 어느 브랜치에서 가져왔는지 적은 목록 |
 | `code/requirements.txt` | 파이썬 패키지 목록. 최종 모델과 보고서 그림에는 이것으로 충분하다 |
@@ -33,7 +33,7 @@
 
 ## 제출 전에 할 일
 
-1. 영어판과 한국어판 가운데 어느 PDF를 낼지 정한다. 내지 않는 PDF는 zip에서 뺀다.
+1. 영어판을 낸다(12-08 결정). 한국어판 PDF는 이 브랜치에서 뺐다.
 2. 보고서를 더 고쳤으면 다시 컴파일해서 `report/`의 PDF를 바꾼다. Overleaf에서는 `report/`를 올리고 pdfLaTeX로 컴파일한다. `soyeon` 브랜치의 `scripts/build_report.sh`는 TinyTeX가 있는 PC에서 두 판을 만든다. 본문이 참고문헌 앞까지 6쪽 이내인지 확인한다.
 3. `report/`의 PDF와 `code/`를 zip 하나로 묶어 제출한다.
 
