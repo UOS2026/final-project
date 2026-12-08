@@ -32,6 +32,56 @@ def sg(x):
     return '–' if pd.isna(x) else f'{x:+.3f}'.replace('+0.', '+.').replace('-0.', '−.')
 
 
+A2_PAIRS = [('L4 (c) S+T+H, per-subject', 'L3 (a) S+T, per-subject'),
+            ('L4 (c) S+T+H, per-subject', 'L2 (b) final-RF recipe'),
+            ('L4 (c) S+T+H, per-subject', 'L5 quadratic GLM (7 coefficients)'),
+            ('L9 chance-corrected site-penalty forest, mu=4', 'L8 plain forest'),
+            ('L6 PCF (fractional descent)', 'L8 plain forest'),
+            ('L7 PC-GLM (strict pairs)', 'L5 quadratic GLM (7 coefficients)')]
+
+
+def abide2_tables(r):
+    """Tables of the ABIDE II external test (results/final_test/abide2_external.csv)."""
+    base = 'L1 baseline (zero fill + MLP)'
+    ms = lambda v: f'{f3(v.mean())} ± {f3(v.std())}'
+    for inp in ('main', 'cellblank'):
+        t = r[r.inputs == inp]
+        b = t[t.model == base].set_index('seed')
+        print(f'\n[ABIDE II, {inp}]')
+        print('| 모델 | ABIDE I val | ABIDE I 테스트 | ABIDE II AUROC | 기관 안 AUROC | 두 기관 제외 | 정확도 | ABIDE II − 기준선 (높은 seed, p) |')
+        print('|---|---|---|---|---|---|---|---|')
+        for m in dict.fromkeys(t.model):
+            g = t[t.model == m].set_index('seed')
+            cell = '–'
+            if m != base:
+                d = g.auc - b.auc
+                cell = f'{sg(d.mean())} ({int((d > 0).sum())}/5, p {stats.ttest_1samp(d, 0).pvalue:.4f})'
+            print(f'| {m} | {f3(g.abide1_val_auc.mean())} | {f3(g.abide1_test_auc.mean())} | **{f3(g.auc.mean())}** ± '
+                  f'{f3(g.auc.std())} | {ms(g.within_site_auc)} | {ms(g.auc_excl_asd_only_sites)} | '
+                  f'{"–" if g.acc.isna().all() else ms(g.acc)} | {cell} |')
+        print('\n| 모델 | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 |')
+        print('|---|---|---|---|---|---|')
+        for m in dict.fromkeys(t.model):
+            g = t[t.model == m].set_index('seed')
+            print(f'| {m} | ' + ' | '.join(f3(g.auc[s]) for s in range(5)) + ' |')
+        print('\n| 비교 (A − B) | ABIDE II 차이 | A가 높은 seed | 짝지은 p | 기관 안 차이 |')
+        print('|---|---|---|---|---|')
+        for a, c in A2_PAIRS:
+            A, B = t[t.model == a].set_index('seed'), t[t.model == c].set_index('seed')
+            d, dw = A.auc - B.auc, A.within_site_auc - B.within_site_auc
+            print(f'| {a} − {c} | {sg(d.mean())} | {int((d > 0).sum())}/5 | {stats.ttest_1samp(d, 0).pvalue:.3f} | {sg(dw.mean())} |')
+        v = t.groupby('model', sort=False)[['abide1_val_auc', 'abide1_test_auc', 'auc', 'within_site_auc']].mean()
+        w = v.dropna()
+        print(f'\n{inp}: ABIDE II minus ABIDE I test, models with a test value (n = {len(w)}): mean '
+              f'{(w.auc - w.abide1_test_auc).mean():+.4f}, range {(w.auc - w.abide1_test_auc).min():+.4f} to '
+              f'{(w.auc - w.abide1_test_auc).max():+.4f}; Spearman of mean ABIDE I test and mean ABIDE II AUROC '
+              f'{stats.spearmanr(w.abide1_test_auc, w.auc).statistic:.3f}; of ABIDE I val and ABIDE II (n = {len(v)}) '
+              f'{stats.spearmanr(v.abide1_val_auc, v.auc).statistic:.3f}')
+    m_, c_ = (r[r.inputs == k].set_index(['model', 'seed']).auc for k in ('main', 'cellblank'))
+    d = (c_ - m_).groupby('model', sort=False).mean()
+    print('\ncellblank minus main, pooled AUROC per model: ' + ', '.join(f'{k.split(",")[0][:28]} {v:+.4f}' for k, v in d.items()))
+
+
 def main():
     out = sys.argv[1]
     res = pd.read_csv(os.path.join(out, 'final_test_results.csv'))
@@ -74,6 +124,10 @@ def main():
     print(f'\nleak-free models: n = {len(lf)}, Spearman rank correlation of mean val and mean test AUROC = '
           f'{rho.statistic:.3f}; test minus val: mean {np.mean(v.test_auc - v.val_auc):+.4f}, '
           f'range {np.min(v.test_auc - v.val_auc):+.4f} to {np.max(v.test_auc - v.val_auc):+.4f}')
+
+    a2 = os.path.join(out, 'abide2_external.csv')
+    if os.path.exists(a2):
+        abide2_tables(pd.read_csv(a2))
 
     ct = os.path.join(out, 'final_test_conformal_triage.csv')
     if os.path.exists(ct):

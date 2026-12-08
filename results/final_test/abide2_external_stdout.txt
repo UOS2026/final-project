@@ -1,0 +1,72 @@
+versions: python 3.12.10 numpy 2.5.5 pandas 3.1.1 sklearn 1.9.1 | predict_only=False | 2026-12-08 15:17:47
+ABIDE II: 1114 subjects, 19 sites, SUB_ID 28675-30256; subjects that share a SUB_ID with ABIDE I (the 38 longitudinal re-scans would): 0
+[gate 1 PASS] S+T+H member glm (predictions): ABIDE I val AUROC 0.6699 vs 0.6699, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] S+T+H member pat (predictions): ABIDE I val AUROC 0.6760 vs 0.6760, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] S+T+H member rf (predictions): ABIDE I val AUROC 0.6590 vs 0.6590, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] S+T+H member H (predictions): ABIDE I val AUROC 0.6776 vs 0.6776, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L2 (b) final-RF recipe: ABIDE I val AUROC 0.6588 vs 0.6588
+[gate 1 PASS] L3 (a) S+T, per-subject: ABIDE I val AUROC 0.6783 vs 0.6783
+[gate 1 PASS] L3 (a) S+T, team rank average: ABIDE I val AUROC 0.6801 vs 0.6801
+[gate 1 PASS] L4 (c) S+T+H, per-subject: ABIDE I val AUROC 0.6829 vs 0.6829
+[gate 1 PASS] L4 (c) S+T+H, team rank average: ABIDE I val AUROC 0.6852 vs 0.6852
+[gate 1 PASS] L1 baseline (zero fill + MLP): ABIDE I val AUROC 0.5640 vs 0.5640, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L5 quadratic GLM (7 coefficients): ABIDE I val AUROC 0.6746 vs 0.6746, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L6 PCF (fractional descent): ABIDE I val AUROC 0.6565 vs 0.6565, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L7 PC-GLM (strict pairs): ABIDE I val AUROC 0.6729 vs 0.6729, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] ref RF (scikit-learn, nm_harness.ref_rf): ABIDE I val AUROC 0.6497 vs 0.6497
+[gate 1 PASS] L8 plain forest: ABIDE I val AUROC 0.6440 vs 0.6440, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L9 chance-corrected site-penalty forest, mu=4: ABIDE I val AUROC 0.6688 vs 0.6688, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L10 typicality distance (IQ3, label-free): ABIDE I val AUROC 0.6357 vs 0.6357, largest difference to the stored ABIDE I predictions 0.00e+00
+
+new-site handling, checked in the fits (per seed):
+ seed  cells_in_rule  abide2_values_emptied_by_rule  site_dummies_nonzero_in_abide2  H_max_abs_offset_at_new_sites  H_new_site_covariances_identical
+    0             13                              0                               0                            0.0                              True
+    1             11                              0                               0                            0.0                              True
+    2             12                              0                               0                            0.0                              True
+    3             35                              0                               0                            0.0                              True
+    4             31                              0                               0                            0.0                              True
+site one-hot entries that are non-zero in the ABIDE II rows of the harness inputs: [0, 0, 0, 0, 0]
+[gate 2 PASS] L5 quadratic GLM (7 coefficients) (main): ABIDE II AUROC 0.6307 vs repository 0.6307 (largest per-seed difference 0.0000)
+[gate 2 PASS] ref RF (scikit-learn, nm_harness.ref_rf) (main): ABIDE II AUROC 0.6397 vs repository 0.6397 (largest per-seed difference 0.0000)
+[gate 2 PASS] L6 PCF (fractional descent) (main): ABIDE II AUROC 0.6488 vs repository 0.6488 (largest per-seed difference 0.0000)
+[gate 2 PASS] L7 PC-GLM (strict pairs) (main): ABIDE II AUROC 0.6261 vs repository 0.6261 (largest per-seed difference 0.0000)
+[gate 2 PASS] L8 plain forest (main): ABIDE II AUROC 0.6431 vs repository 0.6431 (largest per-seed difference 0.0000)
+[gate 2 PASS] L8 plain forest (cellblank): ABIDE II AUROC 0.6429 vs repository 0.6429 (largest per-seed difference 0.0000)
+
+ABIDE II, main table: mean over seeds 0-4
+                                         model  abide1_val_auc_mean  abide1_test_auc_mean  auc_mean  auc_sd  within_site_auc_mean  auc_excl_asd_only_sites_mean  acc_mean  auc_minus_baseline  auc_seeds_above
+                        L2 (b) final-RF recipe               0.6588                0.6924    0.6462  0.0148                0.6494                        0.6500    0.5932              0.0975              5.0
+                       L3 (a) S+T, per-subject               0.6783                0.7047    0.6482  0.0180                0.6553                        0.6546    0.6041              0.0995              5.0
+                 L3 (a) S+T, team rank average               0.6801                0.7047    0.6482  0.0182                0.6556                        0.6547       NaN              0.0995              5.0
+                     L4 (c) S+T+H, per-subject               0.6829                0.7037    0.6474  0.0126                0.6591                        0.6516    0.6070              0.0987              5.0
+               L4 (c) S+T+H, team rank average               0.6852                0.7032    0.6472  0.0134                0.6591                        0.6515       NaN              0.0985              5.0
+member S (average of 12 quadratic GLMs), alone               0.6699                   NaN    0.6406  0.0208                0.6519                        0.6498       NaN              0.0919              5.0
+           member T (pattern submodels), alone               0.6760                   NaN    0.6311  0.0251                0.6403                        0.6371       NaN              0.0824              4.0
+  member H (site-hierarchical Gaussian), alone               0.6776                   NaN    0.6066  0.0161                0.6318                        0.6055       NaN              0.0579              4.0
+                 L1 baseline (zero fill + MLP)               0.5640                0.5495    0.5487  0.0546                0.5860                        0.5506    0.5309                 NaN              NaN
+             L5 quadratic GLM (7 coefficients)               0.6746                0.6885    0.6307  0.0202                0.6466                        0.6338    0.6120              0.0820              5.0
+                   L6 PCF (fractional descent)               0.6565                0.6855    0.6488  0.0157                0.6583                        0.6573       NaN              0.1001              5.0
+                      L7 PC-GLM (strict pairs)               0.6729                0.6844    0.6261  0.0169                0.6427                        0.6377       NaN              0.0774              4.0
+      ref RF (scikit-learn, nm_harness.ref_rf)               0.6497                   NaN    0.6397  0.0161                0.6425                        0.6400       NaN              0.0910              5.0
+                               L8 plain forest               0.6440                0.6762    0.6431  0.0134                0.6425                        0.6465    0.6032              0.0943              5.0
+ L9 chance-corrected site-penalty forest, mu=4               0.6688                0.6899    0.6355  0.0176                0.6411                        0.6413    0.6088              0.0868              5.0
+     L10 typicality distance (IQ3, label-free)               0.6357                0.6510    0.5820  0.0142                0.5812                        0.5793       NaN              0.0333              4.0
+
+ABIDE II, cellblank table: mean over seeds 0-4
+                                         model  abide1_val_auc_mean  abide1_test_auc_mean  auc_mean  auc_sd  within_site_auc_mean  auc_excl_asd_only_sites_mean  acc_mean  auc_minus_baseline  auc_seeds_above
+                        L2 (b) final-RF recipe               0.6588                0.6924    0.6490  0.0167                0.6516                        0.6530    0.5953              0.1002              5.0
+                       L3 (a) S+T, per-subject               0.6783                0.7047    0.6492  0.0181                0.6587                        0.6556    0.6063              0.1003              5.0
+                 L3 (a) S+T, team rank average               0.6801                0.7047    0.6493  0.0185                0.6585                        0.6557       NaN              0.1004              5.0
+                     L4 (c) S+T+H, per-subject               0.6829                0.7037    0.6484  0.0131                0.6625                        0.6527    0.6063              0.0995              5.0
+               L4 (c) S+T+H, team rank average               0.6852                0.7032    0.6479  0.0141                0.6618                        0.6522       NaN              0.0990              5.0
+member S (average of 12 quadratic GLMs), alone               0.6699                   NaN    0.6387  0.0205                0.6523                        0.6475       NaN              0.0899              5.0
+           member T (pattern submodels), alone               0.6760                   NaN    0.6303  0.0243                0.6432                        0.6361       NaN              0.0814              4.0
+  member H (site-hierarchical Gaussian), alone               0.6776                   NaN    0.6070  0.0196                0.6330                        0.6064       NaN              0.0581              4.0
+                 L1 baseline (zero fill + MLP)               0.5640                0.5495    0.5489  0.0557                0.5907                        0.5521    0.5307                 NaN              NaN
+             L5 quadratic GLM (7 coefficients)               0.6746                0.6885    0.6195  0.0202                0.6322                        0.6201    0.6074              0.0706              4.0
+                   L6 PCF (fractional descent)               0.6565                0.6855    0.6479  0.0147                0.6601                        0.6566       NaN              0.0990              5.0
+                      L7 PC-GLM (strict pairs)               0.6729                0.6844    0.6248  0.0128                0.6403                        0.6361       NaN              0.0759              4.0
+      ref RF (scikit-learn, nm_harness.ref_rf)               0.6497                   NaN    0.6374  0.0159                0.6425                        0.6368       NaN              0.0885              4.0
+                               L8 plain forest               0.6440                0.6762    0.6429  0.0149                0.6451                        0.6467    0.6000              0.0941              5.0
+ L9 chance-corrected site-penalty forest, mu=4               0.6688                0.6899    0.6378  0.0192                0.6487                        0.6439    0.6088              0.0889              5.0
+     L10 typicality distance (IQ3, label-free)               0.6357                0.6510    0.5877  0.0140                0.5842                        0.5855       NaN              0.0388              4.0

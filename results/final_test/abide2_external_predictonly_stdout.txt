@@ -1,0 +1,32 @@
+﻿versions: python 3.12.10 numpy 2.5.5 pandas 3.1.1 sklearn 1.9.1 | predict_only=True | 2026-12-08 15:16:23
+ABIDE II: 1114 subjects, 19 sites, SUB_ID 28675-30256; subjects that share a SUB_ID with ABIDE I (the 38 longitudinal re-scans would): 0
+45 prediction jobs on 14 workers
+predictions done in 73 s
+[gate 1 PASS] S+T+H member glm (predictions): ABIDE I val AUROC 0.6699 vs 0.6699, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] S+T+H member pat (predictions): ABIDE I val AUROC 0.6760 vs 0.6760, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] S+T+H member rf (predictions): ABIDE I val AUROC 0.6590 vs 0.6590, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] S+T+H member H (predictions): ABIDE I val AUROC 0.6776 vs 0.6776, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L2 (b) final-RF recipe: ABIDE I val AUROC 0.6588 vs 0.6588
+[gate 1 PASS] L3 (a) S+T, per-subject: ABIDE I val AUROC 0.6783 vs 0.6783
+[gate 1 PASS] L3 (a) S+T, team rank average: ABIDE I val AUROC 0.6801 vs 0.6801
+[gate 1 PASS] L4 (c) S+T+H, per-subject: ABIDE I val AUROC 0.6829 vs 0.6829
+[gate 1 PASS] L4 (c) S+T+H, team rank average: ABIDE I val AUROC 0.6852 vs 0.6852
+[gate 1 PASS] L1 baseline (zero fill + MLP): ABIDE I val AUROC 0.5640 vs 0.5640, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L5 quadratic GLM (7 coefficients): ABIDE I val AUROC 0.6746 vs 0.6746, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L6 PCF (fractional descent): ABIDE I val AUROC 0.6565 vs 0.6565, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L7 PC-GLM (strict pairs): ABIDE I val AUROC 0.6729 vs 0.6729, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] ref RF (scikit-learn, nm_harness.ref_rf): ABIDE I val AUROC 0.6497 vs 0.6497
+[gate 1 PASS] L8 plain forest: ABIDE I val AUROC 0.6440 vs 0.6440, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L9 chance-corrected site-penalty forest, mu=4: ABIDE I val AUROC 0.6688 vs 0.6688, largest difference to the stored ABIDE I predictions 0.00e+00
+[gate 1 PASS] L10 typicality distance (IQ3, label-free): ABIDE I val AUROC 0.6357 vs 0.6357, largest difference to the stored ABIDE I predictions 0.00e+00
+
+new-site handling, checked in the fits (per seed):
+ seed  cells_in_rule  abide2_values_emptied_by_rule  site_dummies_nonzero_in_abide2  H_max_abs_offset_at_new_sites  H_new_site_covariances_identical
+    0             13                              0                               0                            0.0                              True
+    1             11                              0                               0                            0.0                              True
+    2             12                              0                               0                            0.0                              True
+    3             35                              0                               0                            0.0                              True
+    4             31                              0                               0                            0.0                              True
+site one-hot entries that are non-zero in the ABIDE II rows of the harness inputs: [0, 0, 0, 0, 0]
+
+predict-only run: no ABIDE II label was read.
