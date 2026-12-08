@@ -9,7 +9,8 @@ measure it: every model family loses .02--.06 validation AUROC (the course basel
 on the original table takes 25\% of its class separation from the measurement process (8\% after
 removal). On leak-free inputs a quadratic GLM with seven coefficients (.675) matches or beats
 forests, deep tabular models and pretrained tabular models; an equal-weight rank average of four
-simple models reaches .685 (baseline .564). We explain the ceiling: a label-free distance from
+simple models reaches .685 (baseline .564); on the held-out test set, scored once, it gives .703
+(baseline .550). We explain the ceiling: a label-free distance from
 controls already gives .636, the group difference is a shift and a 1.7--1.9$\times$ variance
 inflation of IQ, and flexible models are data-starved at 222 rows. Site-aware tree formulas help
 inside ABIDE~I but do not transfer to ABIDE~II. We report all attempts, including the failed ones.
@@ -207,6 +208,15 @@ $+.001$, all 25 families give $-.033$. (b) Learned weights are worse than equal 
 .681). (c) Reseeding the same model moves it within .682--.689, so its margin over S+T ($+.005$)
 is noise; among models within .02 AUROC of the best, 25\% of subjects change label at a fixed cutoff.
 We therefore present S+T+H as one representative of a set of equivalent models.
+\paragraph{Test.} Each model in Table~\ref{tab:main} was scored on the 668 test subjects once, after
+the list and the settings were fixed and pushed. S+T+H gives test AUROC .703 $\pm$ .017 (accuracy
+.645) against .550 for the baseline ($+.154$, 5/5 seeds, $p<.001$). The broad order of validation
+is kept (baseline $<$ typicality distance $<$ single models $<$ rank averages), but five single
+models lie within .01 of each other (.684--.692), and S+T (.705) equals S+T+H (.703), as the
+multiplicity analysis predicted. Except for the baseline, test scores are .01--.03 above
+validation and their seed spread is smaller (668 vs.\ 222 subjects), so selecting on validation
+did not inflate the validation numbers. On the original
+inputs the final RF gives .703; on leak-free inputs .692.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -335,8 +345,8 @@ clinical referrals rather than case--control samples.
 \section{Conclusion}
 On the ABIDE~I phenotype table, part of the reported accuracy comes from how sites measured
 subjects. After removing it, seven coefficients on IQ and head motion match every larger model at
-222 rows, and an equal-weight average of four simple models gives validation AUROC .685 against
-a baseline of .564. The remaining signal is distance from typical controls, which most autistic
+222 rows, and an equal-weight average of four simple models gives validation AUROC .685 and test AUROC .703 against
+a baseline of .564 and .550. The remaining signal is distance from typical controls, which most autistic
 subjects in this table do not show. Site-aware formulas improved ABIDE~I and did not transfer to
 ABIDE~II. The practical conclusion is to audit the measurement process before modelling.
 
