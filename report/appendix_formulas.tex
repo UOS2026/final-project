@@ -25,10 +25,11 @@ $u=F+f$:}{트리 하나를 학습 행 $n$개로 키운다. $F_i$는 이 트리 �
 $h_i$는 $F_i$에서 로지스틱 손실의 1차, 2차 미분, $n_s$는 기관 $s$의 행 수다.
 XGBoost~\cite{chen2016xgboost}의 2차 근사 목적함수에 점수 $u=F+f$의 기관 평균에 대한 벌점을 더한다.}
 \begin{equation}\label{eq:f-obj}
-J(f)=\sum_i\Bigl(g_if_i+\tfrac12h_if_i^2\Bigr)+\frac{\mu}{2}\,u^{\top}Ku+\frac{\lambda}{2}\,\Omega(f),
-\qquad
+\begin{gathered}
+J(f)=\sum_i\Bigl(g_if_i+\tfrac12h_if_i^2\Bigr)+\frac{\mu}{2}\,u^{\top}Ku+\frac{\lambda}{2}\,\Omega(f),\\[2pt]
 u^{\top}Ku=\sum_s n_s\,(\bar u_s-\bar u)^2,\qquad
 K=B\,\mathrm{diag}(n_s)^{-1}B^{\top}-\tfrac1n\mathbf{1}\mathbf{1}^{\top}.
+\end{gathered}
 \end{equation}
 \bi{$B$ is the row-by-site indicator matrix, $\bar u_s$ and $\bar u$ are the site mean and the
 overall mean of $u$, and $\Omega(f)$ is the sum of the squared child increments. $K\mathbf{1}=0$,
@@ -241,10 +242,12 @@ $\psi_{ik}$는 정의된 학습 행에서 중심화하고, 정의되지 않은 �
 없다. 기관 $s$의 학습 피험자가 ASD $n_{s1}$명, TC $n_{s0}$명이면 그 기관의 ASD 피험자 $i$와 TC 피험자
 $i'$의 모든 쌍이 쌍별 가능도~\cite{liang2000pairwise}에 들어간다.}
 \begin{equation}\label{eq:f-pcglm}
+\begin{gathered}
 \ell(\beta)=\sum_s\sum_{(i,i')}\log\sigma\bigl(\kappa_s\,\beta^{\top}\Delta\psi_{ii'}\bigr),\qquad
-\Delta\psi_{ii',k}=o_{ik}\,o_{i'k}\,(\psi_{ik}-\psi_{i'k}),\qquad
+\Delta\psi_{ii',k}=o_{ik}\,o_{i'k}\,(\psi_{ik}-\psi_{i'k}),\\[2pt]
 \kappa_s=\sqrt{\frac{n_{s1}+n_{s0}}{n_{s1}\,n_{s0}}},\qquad
 \mathrm{score}(x)=\beta^{\top}\psi(x) .
+\end{gathered}
 \end{equation}
 \bi{$\sigma$ is the logistic function. There is no intercept, no site term and in effect no
 penalty; a site intercept would cancel in $\Delta\psi_{ii'}$. The factor $o_{ik}o_{i'k}$
