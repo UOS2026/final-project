@@ -5,7 +5,7 @@ We classify autism (ASD) versus typical controls (TC) from the ABIDE~I phenotypi
 table with 222 labeled subjects per split. Our main finding is not a model but a property of the
 table: \emph{how} a site measured a subject (which IQ test, whether a score exists) follows the
 diagnosis. We define this process leakage, remove it with a rule fit on training rows only, and
-measure it: every model family loses .02--.06 validation AUROC (the course baseline .074), and a forest trained
+measure it: every model family loses .02--.06 validation AUROC (the course baseline loses .074), and a forest trained
 on the original table takes 25\% of its class separation from the measurement process (8\% after
 removal). On leak-free inputs a quadratic GLM with seven coefficients (.675) matches or beats
 forests, deep tabular models and pretrained tabular models; an equal-weight rank average of four
@@ -41,8 +41,8 @@ ABIDE~I table (Sec.~\ref{sec:leak}).
 validation only, with a seven-coefficient model at the top (Sec.~\ref{sec:models}).
 (iii) An explanation of the ceiling by a label-free typicality analysis, variance ratios and
 learning curves (Sec.~\ref{sec:ceiling}).
-(iv) Site-aware split criteria for forests and leak-immune ``process-conditional'' models, with an
-honest negative transfer result (Sec.~\ref{sec:site}).
+(iv) Site-aware split criteria for forests and leak-immune ``process-conditional'' models, with a
+negative transfer result (Sec.~\ref{sec:site}).
 (v) An evaluation of the final model under confound matching, added missingness, realistic
 prevalence and abstention (Sec.~\ref{sec:clinical}).
 We do not claim a new learning principle; Sec.~\ref{sec:discussion} states what is and is not new.
@@ -58,7 +58,7 @@ Sec.~\ref{sec:modeldefs}. Numbers are validation AUROC (mean of 5 seeds).
 We first show what this dataset allows. With no tuning, validation AUROC rises from .658 to .965,
 .996 and 1.000 as raw columns are added (Table~\ref{tab:leak}, top).
 The added columns are raw columns that the course inputs exclude. The subject ID alone nearly solves the task, because IDs were assigned in diagnosis
-blocks. With the diagnostic instruments and the DSM subtype the validation AUROC is 1.000, and so is the test AUROC. This is known to the team and shown as an upper bound, not as a model (stages, single signals and the test read-out: Appendix~\ref{app:ladder}).
+blocks. With the diagnostic instruments and the DSM subtype the validation AUROC is 1.000, and so is the test AUROC. We report it only as an upper bound, not as a model (stages, single signals and the test read-out: Appendix~\ref{app:ladder}).
 A score of 1.000 says nothing about autism. It says that the table records \emph{how} each
 subject was handled, and that the handling follows the diagnosis. These columns are outside the
 course inputs, so the question is whether the same mechanism also exists inside the 49 course
@@ -229,9 +229,9 @@ and $+.026$, on 4/5 seeds, with $p=.08$ and $.11$. S+T+H is therefore not shown 
 than a tuned standard model; against TabPFN v2 the difference is $+.042$ (5/5 seeds). Including our models in Appendix~\ref{app:test}, the broad order of validation
 is kept (baseline $<$ typicality distance $<$ single models $<$ rank averages), but five of our single
 models lie within .01 of each other (.684--.692), and S+T (.705) equals S+T+H (.703), as the
-multiplicity analysis predicted. Except for the baseline, test scores are .01--.03 above
+multiplicity analysis predicted. For our models, test scores are .01--.03 above
 validation and their seed spread is smaller (668 vs.\ 222 subjects), so selecting on validation
-did not inflate the validation numbers. On the original
+did not inflate their validation numbers; the baseline, the MLP and FT-Transformer score lower on test. On the original
 inputs the final RF gives .703; on leak-free inputs .692. Appendix~\ref{app:test} has the full test table.
 
 \begin{table}[t]
@@ -299,7 +299,7 @@ the small model wins; we do not claim that more data would not help. Tables: App
 forest as a weighted graph over training subjects, same-site neighbours carry 4$\times$ the
 chance weight, same-label neighbours 1.05$\times$. Removing the site column does not change this.
 \paragraph{Handling it helps inside ABIDE~I.} Published methods give no gain (ComBat$\to$RF .643,
-MERF .652, GPBoost .609; RF .650). Our site term in the split gain gives $+.025$ [$+.010$,
+MERF .652, GPBoost .609; the reference RF with median imputation and no site handling .650). Our site term in the split gain gives $+.025$ [$+.010$,
 $+.039$] over the plain forest, a shuffled-site control removes the effect, and on held-out sites
 of ABIDE~I the chance-corrected version gives $+.021$ [$+.004$, $+.038$]. Centring training
 labels within site gives the same value on the official split.
@@ -308,7 +308,7 @@ forest scores .643 and the chance-corrected one .627. The simplest forest (input
 twice the chance level, and the penalty hurts ($-.045$). The gain is specific to a cohort in which
 site and diagnosis are unrelated.
 \paragraph{External test of the final model.} The leak-free models were also scored once on
-ABIDE~II (1{,}114 subjects, 19 unseen sites; evaluation only). S+T+H gives .647 against .704 on
+ABIDE~II (1{,}114 subjects, 19 unseen sites; evaluation only). S+T+H gives .647 against .703 on
 the ABIDE~I test and stays above the baseline (.549, $+.099$, 5/5 seeds). Its lead over the plain
 forest (.643) shrinks from .027 to .004, and the simplest forest above (.668) is higher than S+T+H, so the ranking of our models is not confirmed outside ABIDE~I
 (Appendix~\ref{app:abide2ext}).
@@ -328,7 +328,7 @@ same for motion removes 20\%. Motion is unrelated to symptom severity within ASD
 The model reads ``IQ below same-site controls'' plus head motion.
 \paragraph{Who it misses.} 37\% of ASD subjects are missed. They are over-represented among
 VIQ$\ge$115 ($z{=}+5.7$), low motion and adults; false alarms are controls with high motion or
-PIQ$<$85. Site AUROC rises with the site's ASD--TC IQ gap ($\rho{=}.56$, $p{=}.024$).
+PIQ$<$85. Across 16 sites, site AUROC tends to rise with the site's ASD--TC IQ gap (S+T+H $\rho{=}.47$, $p{=}.068$; a forest given no IQ column $\rho{=}.56$, $p{=}.024$), so this is not only an effect of reading IQ.
 \paragraph{Use at real prevalence.} At 3.2\% prevalence~\cite{shaw2025addm} the positive
 predictive value is .044 (23 positives per true case), and the decision-curve gain is at most 7.2
 per 1{,}000. With class-wise conformal prediction at $\alpha{=}.10$, coverage holds (.930) but only

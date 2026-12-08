@@ -11,9 +11,9 @@ that sit in an exclusive (site, column) cell, and score the column alone.}{열�
 있는 피험자 수(학습 + validation 444명 중, 5 seed 평균)를 세고, 그 열 하나만으로 AUROC를 구했다.}
 
 \begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{0.24\linewidth}cp{0.36\linewidth}cl@{}}
+\begin{tabular}{@{}p{0.24\linewidth}cp{0.30\linewidth}cl@{}}
 \toprule
-\bi{Column}{열} & \bi{Subjects in exclusive cells}{배타적 칸의 피험자 수} & \bi{Where}{위치} & \bi{AUROC alone}{단독 AUROC} & \bi{Verdict}{결론} \\
+\bi{Column}{열} & \bi{Subjects}{피험자 수} & \bi{Where}{위치} & \bi{AUROC alone}{단독 AUROC} & \bi{Verdict}{결론} \\
 \midrule
 \bi{VIQ / PIQ / FIQ test name}{VIQ / PIQ / FIQ 검사 이름} & 27 / 29 / 21 & \bi{UCLA\_1, UCLA\_2 (WISC-IV for ASD), UM\_1 (DAS-II for ASD), SBL (GIT for ASD), UM\_2 (WASI for TC)}{UCLA\_1, UCLA\_2 (ASD만 WISC-IV), UM\_1 (ASD만 DAS-II), SBL (ASD만 GIT), UM\_2 (TC만 WASI)} & .61 / .60 / .54 & \bi{process leak}{과정 누수} \\
 \bi{FIQ, VIQ, PIQ, BMI: measured or not}{FIQ, VIQ, PIQ, BMI: 측정 여부} & 2--5 & \bi{SBL: measured for ASD only}{SBL: ASD만 측정} & \bi{values .57 / .60 / .56}{값 .57 / .60 / .56} & \bi{process leak at SBL}{SBL의 과정 누수} \\
