@@ -1,0 +1,267 @@
+% Appendix L: the formulas behind Sec. 2.3 (route split) and Sec. 4.3 (site term, PCF, PC-GLM).
+% Shared by both language versions; \bi{English}{Korean} picks the language, the equations are common.
+% Sources: results/hg_boost_note.md, results/cc_trees_note.md, results/route_split_note.md,
+% results/new_models_note.md. Checked numerically by scripts/check_appendix_formulas.py (synthetic data).
+% Symbols are local to each subsection (a few letters of the main text are reused and redefined here).
+
+\section{\bi{Formulas}{수식}}\label{app:formulas}
+\bi{The main text gives the site term, the route split, PCF and PC-GLM in words
+(Secs.~\ref{sec:leakdef} and \ref{sec:method-site}). Here are the formulas as implemented. None of
+these models is the final model (scores: Appendices~\ref{app:attempts}, \ref{app:pcf},
+\ref{app:test}, \ref{app:site}). The principles are known; what we did not find in our search is
+listed in Appendix~\ref{app:novelty}. Symbols are defined again in each subsection.}{본문은 기관 항,
+경로 분해, PCF, PC-GLM을 말로만 적었다(\ref{sec:leakdef}절, \ref{sec:method-site}절). 여기에 구현한
+그대로의 식을 적는다. 이 모델들은 최종 모델이 아니다(점수: 부록~\ref{app:attempts}, \ref{app:pcf},
+\ref{app:test}, \ref{app:site}). 원리는 모두 알려진 것이다. 검색에서 찾지 못한 부분은
+부록~\ref{app:novelty}에 적었다. 기호는 소절마다 다시 정의한다.}
+
+%--------------------------------------------------------------------------------------------
+\subsection{\bi{Site term inside the split gain}{분기 이득 안의 기관 항}}\label{app:f-site}
+\bi{A tree is grown on $n$ training rows. $F_i$ is the score of row $i$ before the tree, $f_i$ the
+output of the tree, $g_i$ and $h_i$ the first and second derivatives of the logistic loss at
+$F_i$, and $n_s$ the number of rows at site $s$. To the second-order objective of
+XGBoost~\cite{chen2016xgboost} we add a penalty on the site means of the score
+$u=F+f$:}{트리 하나를 학습 행 $n$개로 키운다. $F_i$는 이 트리 전의 점수, $f_i$는 트리의 출력, $g_i$와
+$h_i$는 $F_i$에서 로지스틱 손실의 1차, 2차 미분, $n_s$는 기관 $s$의 행 수다.
+XGBoost~\cite{chen2016xgboost}의 2차 근사 목적함수에 점수 $u=F+f$의 기관 평균에 대한 벌점을 더한다.}
+\begin{equation}\label{eq:f-obj}
+J(f)=\sum_i\Bigl(g_if_i+\tfrac12h_if_i^2\Bigr)+\frac{\mu}{2}\,u^{\top}Ku+\frac{\lambda}{2}\,\Omega(f),
+\qquad
+u^{\top}Ku=\sum_s n_s\,(\bar u_s-\bar u)^2,\qquad
+K=B\,\mathrm{diag}(n_s)^{-1}B^{\top}-\tfrac1n\mathbf{1}\mathbf{1}^{\top}.
+\end{equation}
+\bi{$B$ is the row-by-site indicator matrix, $\bar u_s$ and $\bar u$ are the site mean and the
+overall mean of $u$, and $\Omega(f)$ is the sum of the squared child increments. $K\mathbf{1}=0$,
+so the overall level of the score is not penalised. This is the penalty of
+Sec.~\ref{sec:method-site} with the usual factor $\tfrac12$.}{$B$는 행과 기관의 소속 행렬,
+$\bar u_s$와 $\bar u$는 $u$의 기관 평균과 전체 평균, $\Omega(f)$는 자식 증분의 제곱합이다.
+$K\mathbf{1}=0$이므로 점수의 전체 수준은 벌점을 받지 않는다. \ref{sec:method-site}절의 벌점에
+관례대로 $\tfrac12$을 붙인 것이다.}
+
+\paragraph{\bi{One split.}{분기 하나.}}
+\bi{Take a node and a column. $A$ is the set of rows of the node whose value in this column is
+measured. A cut sends $n_L$ of them to the left ($A_L$) and $n_R$ to the right ($A_R$). Two rules
+fix the form of the update: (i) a row whose value is missing receives no increment; (ii) the
+increments sum to zero over $A$. The update is then $\delta\,v$ with one free number $\delta$,
+where $v_i=n_R$ for $i\in A_L$, $v_i=-n_L$ for $i\in A_R$ and $v_i=0$ for $i\notin A$. Let $t_i$ be
+the value that the tree has given row $i$ so far. Putting $f=t+\delta\,v$ into \eqref{eq:f-obj}
+gives $J=\mathrm{const}+a\,\delta+\tfrac12c\,\delta^2$ with}{노드 하나와 열 하나를 잡는다. $A$는 그
+노드의 행 가운데 이 열이 측정된 행의 집합이다. 분기점은 그중 $n_L$개를 왼쪽($A_L$)으로, $n_R$개를
+오른쪽($A_R$)으로 보낸다. 두 규칙이 갱신의 꼴을 정한다. (i) 값이 결측인 행은 증분을 받지 않는다.
+(ii) 증분의 합은 $A$에서 0이다. 그러면 갱신은 자유로운 수 $\delta$ 하나로 $\delta\,v$가 된다. 여기서
+$i\in A_L$이면 $v_i=n_R$, $i\in A_R$이면 $v_i=-n_L$, $i\notin A$이면 $v_i=0$이다. $t_i$를 이 트리가
+지금까지 행 $i$에 준 값이라 하자. $f=t+\delta\,v$를 \eqref{eq:f-obj}에 넣으면
+$J=\mathrm{const}+a\,\delta+\tfrac12c\,\delta^2$이 된다.}
+\begin{equation}\label{eq:f-gain}
+a=v^{\top}\tilde g,\quad \tilde g=g+h\circ t+\mu K(F+t),\qquad
+c=n_R^2(H_L+\lambda)+n_L^2(H_R+\lambda)+\mu\,v^{\top}Kv,\qquad
+\delta^{\ast}=-\frac{a}{c},\quad \mathrm{Gain}=\frac{a^2}{2c}.
+\end{equation}
+\bi{$H_L$ and $H_R$ are the sums of $h_i$ over $A_L$ and $A_R$, and $\circ$ is the elementwise
+product. The left rows receive $n_R\delta^{\ast}$ and the right rows $-n_L\delta^{\ast}$. Because
+the sites are disjoint and $\mathbf{1}^{\top}v=0$,}{$H_L$과 $H_R$은 $A_L$과 $A_R$에서 $h_i$의 합이고,
+$\circ$는 원소별 곱이다. 왼쪽 행은 $n_R\delta^{\ast}$를, 오른쪽 행은 $-n_L\delta^{\ast}$를 받는다.
+기관은 서로 겹치지 않고 $\mathbf{1}^{\top}v=0$이므로}
+\begin{equation}\label{eq:f-S}
+v^{\top}Kv=\sum_s\frac{\bigl(n_R\,n_{sL}-n_L\,n_{sR}\bigr)^2}{n_s},
+\end{equation}
+\bi{where $n_{sL}$ and $n_{sR}$ count the rows of site $s$ in $A_L$ and $A_R$. The site term needs
+only a running count per site along the sorted column.}{여기서 $n_{sL}$과 $n_{sR}$은 $A_L$과 $A_R$에
+있는 기관 $s$의 행 수다. 기관 항은 정렬된 열을 따라가며 기관별 누적 개수만 세면 계산된다.}
+
+\paragraph{\bi{Special case and the random forest.}{특수한 경우와 랜덤 포레스트.}}
+\bi{Take a node that holds all $n$ rows, with no missing value, constant $h$ and $\lambda=0$. Then
+$v^{\top}Kv=n_Ln_R\,\chi^2$, where $\chi^2$ is the Pearson statistic of the site-by-side table.
+With $\phi^2=\chi^2/n\in[0,1]$,}{노드가 $n$개 행을 모두 갖고, 결측이 없고, $h$가 상수이고
+$\lambda=0$인 경우를 보자. 이때 $v^{\top}Kv=n_Ln_R\,\chi^2$이다. $\chi^2$은 기관 $\times$ 좌우 분할표의
+Pearson 통계량이다. $\phi^2=\chi^2/n\in[0,1]$로 쓰면}
+\begin{equation}\label{eq:f-discount}
+\mathrm{Gain}=\mathrm{Gain}_0\cdot\frac{h}{h+\mu\,\phi^2},\qquad
+\mathrm{Gain}_0=\frac{a^2}{2\,h\,n\,n_Ln_R}.
+\end{equation}
+\bi{If also $g=p_0-y$ with a constant $p_0$ (a forest tree started from the prior), then
+$\mathrm{Gain}_0=n\,\Delta_{\mathrm{Gini}}/(4h)$, where
+$\Delta_{\mathrm{Gini}}=2\,(n_Ln_R/n^2)\,(\bar y_L-\bar y_R)^2$ is the Gini decrease. So the split
+rule of a random forest~\cite{breiman2001rf} is the case $\mu=0$, and the site term multiplies it
+by $h/(h+\mu\phi^2)$: a split whose two sides follow site is discounted, and a split that cuts
+every site in the same proportion is not. The first runs (row ``Site term in split gain'' of
+Appendix~\ref{app:attempts}) keep the term in both $\tilde g$ and $c$. The chance-corrected
+forests of Appendix~\ref{app:site}, including the site-penalty forest of Appendix~\ref{app:test},
+keep it in $c$ only ($\tilde g=g+h\circ t$).}{여기에 더해 $g=p_0-y$이고 $p_0$가 상수이면(사전확률에서
+시작한 포레스트 트리) $\mathrm{Gain}_0=n\,\Delta_{\mathrm{Gini}}/(4h)$이다.
+$\Delta_{\mathrm{Gini}}=2\,(n_Ln_R/n^2)\,(\bar y_L-\bar y_R)^2$은 Gini 감소량이다. 따라서 랜덤
+포레스트~\cite{breiman2001rf}의 분기 규칙은 $\mu=0$인 경우이고, 기관 항은 여기에
+$h/(h+\mu\phi^2)$을 곱한다. 좌우가 기관을 따라 갈리는 분기는 깎이고, 모든 기관을 같은 비율로 자르는
+분기는 깎이지 않는다. 처음 실험(부록~\ref{app:attempts}의 ``분기 이득 안의 기관 항'' 행)은 이 항을
+$\tilde g$와 $c$ 양쪽에 둔다. 부록~\ref{app:site}의 우연 보정 포레스트와 부록~\ref{app:test}의 기관
+벌점 포레스트는 $c$에만 둔다($\tilde g=g+h\circ t$).}
+
+%--------------------------------------------------------------------------------------------
+\subsection{\bi{Chance correction of the site term}{기관 항의 우연 보정}}\label{app:f-cc}
+\bi{Any split has $\phi^2>0$ by chance, and more so in a small node, so the uncorrected term
+charges deep splits that have nothing to do with site. The corrected version subtracts the mean
+of $v^{\top}Kv$ over all splits of $A$ with the same sizes. With $m=n_L+n_R$ and $K_A$ the block
+of $K$ for the rows of $A$,}{어떤 분기든 우연만으로 $\phi^2>0$이고, 작은 노드일수록 더 크다. 그래서
+보정하지 않은 항은 기관과 관계없는 깊은 분기에도 벌점을 준다. 보정한 판은 크기가 같은 $A$의 모든 분기에
+대한 $v^{\top}Kv$의 평균을 뺀다. $m=n_L+n_R$이고 $K_A$를 $K$에서 $A$의 행에 해당하는 블록이라 하면}
+\begin{equation}\label{eq:f-cc}
+c=n_R^2(H_L+\lambda)+n_L^2(H_R+\lambda)+\mu\,\max\bigl(v^{\top}Kv-E_0,\;0\bigr),\qquad
+E_0=\frac{n_Ln_R}{m-1}\Bigl(m\,\operatorname{tr}K_A-\mathbf{1}^{\top}K_A\mathbf{1}\Bigr).
+\end{equation}
+\bi{\emph{Derivation.} Let $q\in\{0,1\}^m$ mark the left rows, so that $v=m\,q-n_L\mathbf{1}$ on
+$A$. If the $n_L$ left rows are drawn at random without replacement, $\mathbb{E}[q_i]=n_L/m$ and
+$\mathbb{E}[q_iq_j]=n_L(n_L-1)/(m(m-1))$ for $i\neq j$. Hence}{\emph{유도.} $q\in\{0,1\}^m$이 왼쪽
+행을 표시한다고 하면 $A$ 위에서 $v=m\,q-n_L\mathbf{1}$이다. 왼쪽 행 $n_L$개를 비복원으로 무작위로 뽑으면
+$\mathbb{E}[q_i]=n_L/m$이고, $i\neq j$일 때 $\mathbb{E}[q_iq_j]=n_L(n_L-1)/(m(m-1))$이다. 따라서}
+\begin{align}
+\mathbb{E}\bigl[q^{\top}K_Aq\bigr]&=\frac{n_L}{m}\operatorname{tr}K_A
++\frac{n_L(n_L-1)}{m(m-1)}\Bigl(\mathbf{1}^{\top}K_A\mathbf{1}-\operatorname{tr}K_A\Bigr),
+\qquad
+\mathbb{E}\bigl[q^{\top}K_A\mathbf{1}\bigr]=\frac{n_L}{m}\,\mathbf{1}^{\top}K_A\mathbf{1},
+\label{eq:f-moments}\\
+\mathbb{E}\bigl[v^{\top}Kv\bigr]&=m^2\,\mathbb{E}\bigl[q^{\top}K_Aq\bigr]
+-2\,m\,n_L\,\mathbb{E}\bigl[q^{\top}K_A\mathbf{1}\bigr]+n_L^2\,\mathbf{1}^{\top}K_A\mathbf{1}=E_0 .
+\label{eq:f-e0}
+\end{align}
+\bi{The result is exact and holds for any symmetric $K$. At a node that holds all rows,
+$\operatorname{tr}K=E-1$ and $K\mathbf{1}=0$, where $E$ is the number of sites, and
+\eqref{eq:f-discount} becomes}{이 결과는 근사가 아니고 어떤 대칭 행렬 $K$에도 성립한다. 노드가 모든 행을
+가지면 $\operatorname{tr}K=E-1$, $K\mathbf{1}=0$이다($E$는 기관 수). 이때 \eqref{eq:f-discount}은
+다음이 된다.}
+\begin{equation}\label{eq:f-ccdiscount}
+\mathrm{Gain}=\mathrm{Gain}_0\cdot\frac{h}{h+\mu\,\max\Bigl(\phi^2-\dfrac{E-1}{m-1},\;0\Bigr)} .
+\end{equation}
+\bi{$(E-1)/(m-1)$ is the expected $\phi^2$ of a random split. A split is penalised only for
+following site more than chance.}{$(E-1)/(m-1)$은 무작위 분기의 $\phi^2$ 기대값이다. 분기는 우연보다 더
+기관을 따라갈 때만 벌점을 받는다.}
+
+%--------------------------------------------------------------------------------------------
+\subsection{\bi{Route split identity}{경로 분해 항등식}}\label{app:f-route}
+\bi{The forest is an ordinary regression forest on $y\in\{0,1\}$ in which a row with a missing
+split value follows a default direction learned at that split, so missingness can be used. Let
+$\bar y_\nu$ be the mean training label in node $\nu$ and $\nu_0\to\nu_1\to\dots\to\nu_k$ the path
+of a subject $x$ in one tree. The prediction telescopes:}{포레스트는 $y\in\{0,1\}$에 대한 보통의 회귀
+포레스트다. 분기 변수가 결측인 행은 그 분기에서 학습한 기본 방향으로 간다. 그래서 결측 여부를 쓸 수
+있다. $\bar y_\nu$를 노드 $\nu$의 학습 라벨 평균, $\nu_0\to\nu_1\to\dots\to\nu_k$를 한 트리에서 피험자
+$x$가 지나는 경로라 하자. 예측은 차례로 더한 꼴이 된다.}
+\begin{equation}\label{eq:f-path}
+F(x)=\bar y_{\nu_0}+\sum_{j=1}^{k}\bigl(\bar y_{\nu_j}-\bar y_{\nu_{j-1}}\bigr).
+\end{equation}
+\bi{We split this sum in two ways. \emph{Query side:} increment $j$ is assigned to a route $r$ by
+how $x$ was sent at the split of $\nu_{j-1}$: \emph{value} (a measured value in an ordinary
+column), \emph{missing} (no value; default direction), \emph{site column} or \emph{tool column}
+(the split is on a site or test-name indicator). \emph{Label side:} every $\bar y_\nu$ is a mean
+of training labels, so with the trees fixed $F$ is linear in the label vector. For a training row
+$i$ at site $s(i)$,}{이 합을 두 방향으로 나눈다. \emph{질의 쪽:} 증분 $j$는 $\nu_{j-1}$의 분기에서
+$x$가 어떻게 보내졌는지에 따라 경로 $r$에 배정한다. \emph{값}(보통 열의 측정값), \emph{결측}(값이 없어
+기본 방향), \emph{기관 열}, \emph{검사 도구 열}(분기 변수가 기관 또는 검사 이름 표시 열)이다.
+\emph{라벨 쪽:} 모든 $\bar y_\nu$는 학습 라벨의 평균이다. 그러므로 트리를 고정하면 $F$는 라벨 벡터에
+대해 선형이다. 기관 $s(i)$의 학습 행 $i$에 대해}
+\begin{equation}\label{eq:f-label}
+y_i=\bar y+b_i+e_i,\qquad b_i=\bar y_{s(i)}-\bar y,\qquad e_i=y_i-\bar y_{s(i)} ,
+\end{equation}
+\bi{with $\bar y$ the overall mean, $b$ the site deviation and $e$ the within-site residual. The
+overall mean cancels in every increment, so each increment is a $b$ part plus an $e$ part.
+Together,}{$\bar y$는 전체 평균, $b$는 기관 평균의 편차, $e$는 기관 안 잔차다. 전체 평균은 모든
+증분에서 상쇄된다. 그래서 각 증분은 $b$ 부분과 $e$ 부분의 합이다. 둘을 합치면}
+\begin{equation}\label{eq:f-cells}
+F(x)=\mathrm{const}+\sum_{r}\bigl(F_{r,b}(x)+F_{r,e}(x)\bigr),\qquad
+D=\sum_{r}\bigl(D_{r,b}+D_{r,e}\bigr),\qquad
+\text{\bi{process share}{과정 몫}}=1-\frac{D_{\mathrm{value},e}}{D} .
+\end{equation}
+\bi{The first identity has $4\times2$ cells and is exact for every subject (largest error
+$2\times10^{-15}$ over 30 forests). $D$, the mean score of ASD minus that of TC on the evaluation
+rows, is linear in $F$ and splits into the same cells. Only the cell (value, $e$) uses a measured
+value together with a label contrast inside a site; $D_{\mathrm{value},e}$ is the
+$D_{\mathrm{val}}$ of Sec.~\ref{sec:leakdef}. In the \emph{strict} version an increment counts as
+value route only if no earlier split on the path sent $x$ by a missing value, a site column or a
+tool column. The shares are parts of a mean difference, not of a variance, and can be
+negative.}{첫 식은 $4\times2$칸이고 모든 피험자에서 정확히 성립한다(포레스트 30개에서 최대 오차
+$2\times10^{-15}$). $D$는 평가 행에서 ASD의 평균 점수에서 TC의 평균 점수를 뺀 값이다. $F$에 대해
+선형이므로 같은 칸으로 나뉜다. (값, $e$) 칸만 측정값과 기관 안 라벨 차이를 함께 쓴다.
+$D_{\mathrm{value},e}$가 \ref{sec:leakdef}절의 $D_{\mathrm{val}}$이다. \emph{엄격} 판에서는 경로의
+앞선 분기 가운데 결측, 기관 열, 검사 도구 열로 $x$를 보낸 분기가 하나도 없을 때만 그 증분을 값 경로로
+센다. 이 몫은 분산이 아니라 평균 차이를 나눈 것이므로 음수가 될 수 있다.}
+
+%--------------------------------------------------------------------------------------------
+\subsection{\bi{PCF and PC-GLM}{PCF와 PC-GLM}}\label{app:f-pc}
+\bi{\emph{PCF, split statistic.} The strata are the sites; the site is never an input column. At a
+node and for one column, only the rows $A$ with a measured value are used. In stratum $z$ there
+are $n_z$ rows of $A$, $r_z$ of them ASD. A cut sends $n_{zL}$ of them to the left, $r_{zL}$ of
+them ASD. The split statistic is the Cochran--Mantel--Haenszel
+chi-square~\cite{mantel1959}}{\emph{PCF, 분기 통계량.} 층은 기관이다. 기관은 입력 열로 쓰지 않는다. 노드와
+열 하나에 대해 값이 측정된 행 $A$만 쓴다. 층 $z$에는 $A$의 행이 $n_z$개 있고 그중 $r_z$개가 ASD다.
+분기점은 그중 $n_{zL}$개를 왼쪽으로 보내고, 그 가운데 $r_{zL}$개가 ASD다. 분기 통계량은
+Cochran--Mantel--Haenszel 카이제곱~\cite{mantel1959}이다.}
+\begin{equation}\label{eq:f-cmh}
+\chi^2_{\mathrm{CMH}}=\frac{\Bigl[\sum_z\bigl(r_{zL}-n_{zL}\,r_z/n_z\bigr)\Bigr]^2}
+{\sum_z n_{zL}\,(n_z-n_{zL})\,r_z\,(n_z-r_z)\,/\,\bigl(n_z^2\,(n_z-1)\bigr)} ,
+\end{equation}
+\bi{where both sums run over the strata with $n_z\ge2$. A stratum in which only one class has a
+measured value ($r_z=0$ or $r_z=n_z$) adds zero to the numerator and to the denominator, so it
+cannot influence the choice of the split. \emph{Increments and missing values.} The children
+$C\in\{A_L,A_R\}$ receive increments centred within stratum, and a subject is scored by the
+recursion}{두 합은 $n_z\ge2$인 층에 대한 것이다. 한 클래스만 측정된 층($r_z=0$ 또는 $r_z=n_z$)은 분자와
+분모에 모두 0을 더한다. 그래서 그런 층은 분기 선택에 영향을 주지 못한다. \emph{증분과 결측.} 자식
+$C\in\{A_L,A_R\}$은 층 안에서 중심화한 증분을 받고, 피험자의 점수는 다음 재귀식으로 구한다.}
+\begin{equation}\label{eq:f-pcf}
+w_C=\frac{1}{|C|}\sum_{i\in C}\bigl(y_i-\bar y^{A}_{z(i)}\bigr),\qquad
+V_\nu(x)=\begin{cases}
+w_{A_L}+V_{L}(x) & x_j\le\theta\\
+w_{A_R}+V_{R}(x) & x_j>\theta\\
+\pi_\nu V_{L}(x)+(1-\pi_\nu)V_{R}(x) & x_j\ \text{\bi{missing}{결측}},
+\end{cases}
+\qquad \pi_\nu=\frac{n_L}{n_L+n_R} .
+\end{equation}
+\bi{$\bar y^{A}_{z}$ is the mean label of stratum $z$ among the rows of $A$, $(j,\theta)$ the split
+of node $\nu$, and $V_L,V_R$ the values of the two subtrees ($V=0$ below a leaf). Hence
+$n_Lw_{A_L}+n_Rw_{A_R}=0$. A training row with a missing value is not passed down. The score is
+the mean of $V_{\mathrm{root}}$ over 300 trees. Being unmeasured thus gives a subject no increment
+of its own; it only averages the two subtrees (fractional descent). This is the sense of ``a
+missing value cannot move the score'' in Sec.~\ref{sec:method-site}.}{$\bar y^{A}_{z}$는 $A$의 행
+가운데 층 $z$의 라벨 평균, $(j,\theta)$는 노드 $\nu$의 분기, $V_L,V_R$은 두 부분 트리의 값이다(잎
+아래에서 $V=0$). 따라서 $n_Lw_{A_L}+n_Rw_{A_R}=0$이다. 값이 결측인 학습 행은 아래로 내려보내지 않는다.
+점수는 트리 300그루의 $V_{\mathrm{root}}$ 평균이다. 즉 측정되지 않았다는 사실은 피험자에게 자기 몫의
+증분을 주지 않고, 두 부분 트리를 평균할 뿐이다(분수 하강). \ref{sec:method-site}절의 ``결측은 점수를
+움직이지 못한다''는 이 뜻이다.}
+
+\bi{\emph{PC-GLM.} The terms are those of the quadratic GLM of Sec.~\ref{sec:modeldefs} without the
+intercept (VIQ, FIQ, PIQ, mean FD, VIQ$^2$, FIQ$^2$, VIQ$\times$FIQ), computed from columns
+standardised on the measured training rows. Let $o_{ik}=1$ if every column of term $k$ is
+measured for subject $i$, and $0$ otherwise. The term value $\psi_{ik}$ is centred on the training
+rows where it is defined and set to $0$ where it is not: no imputed value and no missing
+indicator. For site $s$ with $n_{s1}$ ASD and $n_{s0}$ TC training subjects, every pair of an ASD
+subject $i$ and a TC subject $i'$ of the site enters a pairwise
+likelihood~\cite{liang2000pairwise}:}{\emph{PC-GLM.} 항은 \ref{sec:modeldefs}절 2차식 GLM의 항에서
+절편을 뺀 것이다(VIQ, FIQ, PIQ, 평균 FD, VIQ$^2$, FIQ$^2$, VIQ$\times$FIQ). 측정된 학습 행으로 표준화한
+열로 계산한다. 피험자 $i$에서 항 $k$의 열이 모두 측정되면 $o_{ik}=1$, 아니면 $0$이다. 항의 값
+$\psi_{ik}$는 정의된 학습 행에서 중심화하고, 정의되지 않은 곳에서는 $0$으로 둔다. 대체값도 결측 표시도
+없다. 기관 $s$의 학습 피험자가 ASD $n_{s1}$명, TC $n_{s0}$명이면 그 기관의 ASD 피험자 $i$와 TC 피험자
+$i'$의 모든 쌍이 쌍별 가능도~\cite{liang2000pairwise}에 들어간다.}
+\begin{equation}\label{eq:f-pcglm}
+\ell(\beta)=\sum_s\sum_{(i,i')}\log\sigma\bigl(\kappa_s\,\beta^{\top}\Delta\psi_{ii'}\bigr),\qquad
+\Delta\psi_{ii',k}=o_{ik}\,o_{i'k}\,(\psi_{ik}-\psi_{i'k}),\qquad
+\kappa_s=\sqrt{\frac{n_{s1}+n_{s0}}{n_{s1}\,n_{s0}}},\qquad
+\mathrm{score}(x)=\beta^{\top}\psi(x) .
+\end{equation}
+\bi{$\sigma$ is the logistic function. There is no intercept, no site term and in effect no
+penalty; a site intercept would cancel in $\Delta\psi_{ii'}$. The factor $o_{ik}o_{i'k}$
+(\emph{strict pairs}) compares two subjects only on what was measured for both, so a site where a
+column was measured for one class only contributes nothing to the terms of that column.
+$\kappa_s$ keeps a large site, which has many pairs, from dominating. Known limit: a pair that
+masks some terms fits a model with fewer terms, so the coefficients are exactly comparable only
+within one missingness pattern.}{$\sigma$는 로지스틱 함수다. 절편, 기관 항이 없고 벌점도 사실상 없다.
+기관 절편은 $\Delta\psi_{ii'}$에서 상쇄된다. 인수 $o_{ik}o_{i'k}$(\emph{엄격한 쌍})는 두 피험자를 둘 다
+측정된 것으로만 비교한다. 그래서 어떤 열이 한 클래스에서만 측정된 기관은 그 열의 항에 아무것도 기여하지
+않는다. $\kappa_s$는 쌍이 많은 큰 기관이 가능도를 지배하지 않게 한다. 알려진 한계: 일부 항이 가려진 쌍은
+항이 적은 모형을 맞추는 셈이다. 그래서 계수는 같은 결측 패턴 안에서만 정확히 비교된다.}
+
+\paragraph{\bi{Numerical checks.}{수치 검산.}}
+\bi{\texttt{python scripts/check\_appendix\_formulas.py} checks \eqref{eq:f-gain}--\eqref{eq:f-e0},
+\eqref{eq:f-ccdiscount}, \eqref{eq:f-cmh}, the zero-sum property in \eqref{eq:f-pcf} and that the
+PC-GLM code maximises \eqref{eq:f-pcglm}, on synthetic data (no ABIDE row is needed). The route
+identity \eqref{eq:f-cells} is checked inside \texttt{scripts/run\_route\_split.py} on the fitted
+forests.}{\texttt{python scripts/check\_appendix\_formulas.py}는 \eqref{eq:f-gain}--\eqref{eq:f-e0},
+\eqref{eq:f-ccdiscount}, \eqref{eq:f-cmh}, \eqref{eq:f-pcf}의 합이 0인 성질, 그리고 PC-GLM 코드가
+\eqref{eq:f-pcglm}을 최대화한다는 것을 합성 데이터로 확인한다(ABIDE 행은 필요하지 않다). 경로 항등식
+\eqref{eq:f-cells}은 \texttt{scripts/run\_route\_split.py} 안에서 학습한 포레스트로 확인한다.}

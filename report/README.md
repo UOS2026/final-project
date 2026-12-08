@@ -10,6 +10,7 @@ Claude가 네 브랜치(soyeon, dongyun, myeonghee, kmj)의 노트와 커밋 기
 | `appendix.tex` | 공통 부록 A–C: 모든 시도 표, 심은 누수 실험, ABIDE II 점검. 표 항목은 `\bi{영어}{한국어}`로 두 언어를 함께 적었다 |
 | `appendix_more.tex` | 공통 부록 D–J: 누수 연구 전체 표(누수 사다리 포함), 테스트 전체 표(기존 방법 23개 포함), 작은 모델이 이기는 이유, 기관 연구, 최종 모델 평가, 11월 작업, 문헌 확인. 설명 문장과 표 항목을 모두 `\bi{영어}{한국어}`로 두 언어를 함께 적었다 |
 | `appendix_abide2ext.tex` | 공통 부록 K: ABIDE II 외부 테스트. `results/final_test/abide2_external_summary.csv`(3568202)에서 옮겼다 |
+| `appendix_formulas.tex` | 공통 부록 L: 수식. 분기 이득 안의 기관 항, 우연 보정($E_0$)의 유도, 경로 분해 항등식, PCF와 PC-GLM의 식. 식은 두 언어가 같이 쓰고 설명만 `\bi{영어}{한국어}`다. `python scripts/check_appendix_formulas.py`가 합성 데이터로 검산한다(12-08, 14개 항목 통과) |
 | `leak_ladder_test.tex` | 누수 사다리의 테스트 결과. `results/final_test/leak_ladder_test_summary.csv`(c30911d)에서 채웠다 |
 | `test_numbers.tex` | 본문 결과표에서 우리 모델의 테스트 칸. `results/final_test/final_test_summary.csv`에서 채웠다. 기존 방법의 테스트 칸은 본문 파일에 직접 적었다 |
 | `main.bib` | 참고문헌 59개. 링크는 2026-12-08에 모두 확인했다 |
@@ -56,4 +57,4 @@ Overleaf에 이 폴더를 통째로 올리고 `main_en.tex` 또는 `main_ko.tex`
 - **수치의 출처.** 테스트 수치는 결과 파일과 대조했다. 그 밖의 본문 수치는 `results/*.md`와 팀원 브랜치의 노트에서 옮겼다. 노트 42개는 보조 에이전트가 읽어 정리한 것을 옮겼으므로, 제출 전에 표의 수치를 노트와 한 번 대조해야 한다.
 - **참고문헌의 내용.** 링크와 제목만 확인했다. 본문이 각 논문에 붙인 설명이 원문과 맞는지는 대조하지 않았다. 팀 문헌 노트에 나온 다른 논문(후보 426편)은 아직 참고문헌에 넣지 않았다.
 - **개별 기여.** 저장소의 커밋 기록만 보고 썼다. 김명준의 "보고서 작성과 규칙 점검"은 진행 보고서의 계획에서 가져온 것이다. 각자 확인해야 한다.
-- **분기 이득 안의 기관 항.** 본문에는 벌점의 형태만 적었다. 닫힌 식 전체는 `results/hg_boost_note.md`, `results/cc_trees_note.md`에 있다.
+- **부록 L(수식).** 12-08에 추가했다. 식은 `scripts/check_appendix_formulas.py`와 두 스크립트의 `--selftest`로 검산했다. 컴파일은 하지 않았다. 식 번호, `cases`와 `align` 환경, 본문 6쪽 제한(본문에 "수식: 부록 L" 한 구절을 더했다)을 컴파일로 확인해야 한다.

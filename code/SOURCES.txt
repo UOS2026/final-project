@@ -54,6 +54,7 @@ scripts/abide2_leak_audit.py	soyeon
 scripts/abide2_prep.py	soyeon
 scripts/abide_lab.py	soyeon
 scripts/build_notebook.py	soyeon
+scripts/check_appendix_formulas.py	soyeon
 scripts/check_baseline.py	soyeon
 scripts/combine_families.py	soyeon
 scripts/combine_stats_rf.py	soyeon
