@@ -8,23 +8,23 @@ validation과 같다.}
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llcccc@{}}
 \toprule
-Stage & Model & val AUROC & test AUROC & val acc & test acc \\
+\bi{Stage}{단계} & \bi{Model}{모델} & val AUROC & test AUROC & \bi{val acc}{val 정확도} & \bi{test acc}{test 정확도} \\
 \midrule
-T0 course inputs & RF & .658{\scriptsize$\pm$.026} & .681{\scriptsize$\pm$.028} & .613 & .627 \\
-T0 & mean of 5 & .645{\scriptsize$\pm$.027} & .679{\scriptsize$\pm$.018} & .597 & .618 \\
-T1 + process-leak encoding & RF & .657{\scriptsize$\pm$.021} & .663{\scriptsize$\pm$.020} & .605 & .612 \\
-T1 & mean of 5 & .648{\scriptsize$\pm$.031} & .668{\scriptsize$\pm$.021} & .597 & .617 \\
-T2 + subject ID, row order & XGBoost & .965{\scriptsize$\pm$.023} & .960{\scriptsize$\pm$.007} & .896 & .881 \\
-T2 & mean of 5 & .963{\scriptsize$\pm$.026} & .960{\scriptsize$\pm$.007} & .894 & .884 \\
-T3a + instruments, medication & mean of 5 & .996{\scriptsize$\pm$.003} & .995{\scriptsize$\pm$.003} & .979 & .971 \\
-T3b + DSM-IV-TR subtype & HGB & 1.000{\scriptsize$\pm$.001} & 1.000{\scriptsize$\pm$.000} & .995 & .996 \\
-T3b & mean of 5 & 1.000{\scriptsize$\pm$.001} & 1.000{\scriptsize$\pm$.000} & .994 & .996 \\
+\bi{T0 course inputs}{T0 수업 입력} & RF & .658{\scriptsize$\pm$.026} & .681{\scriptsize$\pm$.028} & .613 & .627 \\
+T0 & \bi{mean of 5}{5개 평균} & .645{\scriptsize$\pm$.027} & .679{\scriptsize$\pm$.018} & .597 & .618 \\
+\bi{T1 + process-leak encoding}{T1 + 과정 누수 인코딩} & RF & .657{\scriptsize$\pm$.021} & .663{\scriptsize$\pm$.020} & .605 & .612 \\
+T1 & \bi{mean of 5}{5개 평균} & .648{\scriptsize$\pm$.031} & .668{\scriptsize$\pm$.021} & .597 & .617 \\
+\bi{T2 + subject ID, row order}{T2 + 피험자 ID, 행 순서} & XGBoost & .965{\scriptsize$\pm$.023} & .960{\scriptsize$\pm$.007} & .896 & .881 \\
+T2 & \bi{mean of 5}{5개 평균} & .963{\scriptsize$\pm$.026} & .960{\scriptsize$\pm$.007} & .894 & .884 \\
+\bi{T3a + instruments, medication}{T3a + 진단 도구, 약물} & \bi{mean of 5}{5개 평균} & .996{\scriptsize$\pm$.003} & .995{\scriptsize$\pm$.003} & .979 & .971 \\
+\bi{T3b + DSM-IV-TR subtype}{T3b + DSM-IV-TR 하위유형} & HGB & 1.000{\scriptsize$\pm$.001} & 1.000{\scriptsize$\pm$.000} & .995 & .996 \\
+T3b & \bi{mean of 5}{5개 평균} & 1.000{\scriptsize$\pm$.001} & 1.000{\scriptsize$\pm$.000} & .994 & .996 \\
 \midrule
-Single signal: process-leak score & -- & .584{\scriptsize$\pm$.043} & .561{\scriptsize$\pm$.013} & -- & -- \\
-Single signal: adjacent subject IDs & -- & .943{\scriptsize$\pm$.032} & .938{\scriptsize$\pm$.009} & -- & -- \\
-Single signal: 3 nearest subject IDs & -- & .938{\scriptsize$\pm$.041} & .927{\scriptsize$\pm$.013} & -- & -- \\
-Single signal: ADOS measured or not & -- & .828{\scriptsize$\pm$.020} & .827{\scriptsize$\pm$.015} & -- & -- \\
-Single signal: DSM-IV-TR $>$ 0 & -- & .945{\scriptsize$\pm$.016} & .950{\scriptsize$\pm$.006} & -- & -- \\
+\bi{Single signal: process-leak score}{단일 신호: 과정 누수 점수} & -- & .584{\scriptsize$\pm$.043} & .561{\scriptsize$\pm$.013} & -- & -- \\
+\bi{Single signal: adjacent subject IDs}{단일 신호: 인접한 피험자 ID} & -- & .943{\scriptsize$\pm$.032} & .938{\scriptsize$\pm$.009} & -- & -- \\
+\bi{Single signal: 3 nearest subject IDs}{단일 신호: 가장 가까운 피험자 ID 3개} & -- & .938{\scriptsize$\pm$.041} & .927{\scriptsize$\pm$.013} & -- & -- \\
+\bi{Single signal: ADOS measured or not}{단일 신호: ADOS 측정 여부} & -- & .828{\scriptsize$\pm$.020} & .827{\scriptsize$\pm$.015} & -- & -- \\
+\bi{Single signal: DSM-IV-TR $>$ 0}{단일 신호: DSM-IV-TR $>$ 0} & -- & .945{\scriptsize$\pm$.016} & .950{\scriptsize$\pm$.006} & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}

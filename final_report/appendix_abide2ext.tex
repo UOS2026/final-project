@@ -28,25 +28,25 @@ scored once.}{계획은 테스트 계획서에 추가해 채점 전에 푸시했
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
- & \multicolumn{2}{c}{ABIDE I} & \multicolumn{5}{c}{ABIDE II (1{,}114 subjects, 19 unseen sites)} \\
+ & \multicolumn{2}{c}{ABIDE I} & \multicolumn{5}{c}{\bi{ABIDE II (1{,}114 subjects, 19 unseen sites)}{ABIDE II (1{,}114명, 처음 보는 기관 19곳)}} \\
 \cmidrule(lr){2-3}\cmidrule(l){4-8}
-Model & val & test & AUROC & within-site & accuracy & $-$ baseline & seeds, $p$ \\
+\bi{Model}{모델} & val & test & AUROC & \bi{within-site}{기관 안} & \bi{accuracy}{정확도} & \bi{$-$ baseline}{$-$ 기준선} & \bi{seeds, $p$}{seed 수, $p$} \\
 \midrule
-Baseline (zero-fill MLP) & .564 & .550 & .549{\scriptsize$\pm$.055} & .586 & .531 & -- & -- \\
-Final RF recipe & .659 & .692 & .646{\scriptsize$\pm$.015} & .649 & .593 & $+.097$ & 5/5, .023 \\
-S+T, per-subject & .678 & .705 & .648{\scriptsize$\pm$.018} & .655 & .604 & $+.099$ & 5/5, .020 \\
-S+T+H, per-subject (final) & .683 & .704 & .647{\scriptsize$\pm$.013} & .659 & .607 & $+.099$ & 5/5, .018 \\
-S+T+H, rank average & .685 & .703 & .647{\scriptsize$\pm$.013} & .659 & -- & $+.099$ & 5/5, .019 \\
-\quad member S alone & .670 & -- & .641{\scriptsize$\pm$.021} & .652 & -- & $+.092$ & 5/5, .025 \\
-\quad member T alone & .676 & -- & .631{\scriptsize$\pm$.025} & .640 & -- & $+.082$ & 4/5, .048 \\
-\quad member H alone & .678 & -- & .607{\scriptsize$\pm$.016} & .632 & -- & $+.058$ & 4/5, .055 \\
-Quadratic GLM (7 coef.) & .675 & .688 & .631{\scriptsize$\pm$.020} & .647 & .612 & $+.082$ & 5/5, .030 \\
+\bi{Baseline (zero-fill MLP)}{기준선 (0 채움 MLP)} & .564 & .550 & .549{\scriptsize$\pm$.055} & .586 & .531 & -- & -- \\
+\bi{Final RF recipe}{최종 RF 방식} & .659 & .692 & .646{\scriptsize$\pm$.015} & .649 & .593 & $+.097$ & 5/5, .023 \\
+\bi{S+T, per-subject}{S+T, 피험자 단위} & .678 & .705 & .648{\scriptsize$\pm$.018} & .655 & .604 & $+.099$ & 5/5, .020 \\
+\bi{S+T+H, per-subject (final)}{S+T+H, 피험자 단위 (최종)} & .683 & .704 & .647{\scriptsize$\pm$.013} & .659 & .607 & $+.099$ & 5/5, .018 \\
+\bi{S+T+H, rank average}{S+T+H, 순위 평균} & .685 & .703 & .647{\scriptsize$\pm$.013} & .659 & -- & $+.099$ & 5/5, .019 \\
+\quad \bi{member S alone}{멤버 S 단독} & .670 & -- & .641{\scriptsize$\pm$.021} & .652 & -- & $+.092$ & 5/5, .025 \\
+\quad \bi{member T alone}{멤버 T 단독} & .676 & -- & .631{\scriptsize$\pm$.025} & .640 & -- & $+.082$ & 4/5, .048 \\
+\quad \bi{member H alone}{멤버 H 단독} & .678 & -- & .607{\scriptsize$\pm$.016} & .632 & -- & $+.058$ & 4/5, .055 \\
+\bi{Quadratic GLM (7 coef.)}{2차식 GLM (계수 7개)} & .675 & .688 & .631{\scriptsize$\pm$.020} & .647 & .612 & $+.082$ & 5/5, .030 \\
 PCF & .657 & .685 & .649{\scriptsize$\pm$.016} & .658 & -- & $+.100$ & 5/5, .021 \\
 PC-GLM & .673 & .684 & .626{\scriptsize$\pm$.017} & .643 & -- & $+.077$ & 4/5, .049 \\
-Plain forest & .644 & .676 & .643{\scriptsize$\pm$.013} & .642 & .603 & $+.094$ & 5/5, .022 \\
-Site-penalty forest, $\mu{=}4$ & .669 & .690 & .636{\scriptsize$\pm$.018} & .641 & .609 & $+.087$ & 5/5, .026 \\
-Typicality distance (label-free) & .636 & .651 & .582{\scriptsize$\pm$.014} & .581 & -- & $+.033$ & 4/5, .21 \\
-RF (scikit-learn reference) & .650 & -- & .640{\scriptsize$\pm$.016} & .642 & -- & $+.091$ & 5/5, .028 \\
+\bi{Plain forest}{보통 포레스트} & .644 & .676 & .643{\scriptsize$\pm$.013} & .642 & .603 & $+.094$ & 5/5, .022 \\
+\bi{Site-penalty forest, $\mu{=}4$}{기관 벌점 포레스트, $\mu{=}4$} & .669 & .690 & .636{\scriptsize$\pm$.018} & .641 & .609 & $+.087$ & 5/5, .026 \\
+\bi{Typicality distance (label-free)}{전형성 거리 (라벨 없음)} & .636 & .651 & .582{\scriptsize$\pm$.014} & .581 & -- & $+.033$ & 4/5, .21 \\
+\bi{RF (scikit-learn reference)}{RF (scikit-learn 기준 모델)} & .650 & -- & .640{\scriptsize$\pm$.016} & .642 & -- & $+.091$ & 5/5, .028 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -56,7 +56,7 @@ size-weighted mean AUROC over the 17 sites that have at least three subjects of 
 Accuracy uses the ABIDE~I threshold. The last two columns give the paired difference to the
 baseline, the number of seeds above it and the paired $p$-value. The three members and the
 reference RF were not in the ABIDE~I test plan, so they have no ABIDE~I test value.}{값은 seed 0--4의
-평균($\pm$ 표준편차)이다. ``within-site''는 두 집단이 3명 이상씩 있는 기관 17곳의 AUROC를 표본 수로
+평균($\pm$ 표준편차)이다. ``기관 안''은 두 집단이 3명 이상씩 있는 기관 17곳의 AUROC를 표본 수로
 가중 평균한 값이다. 정확도는 ABIDE~I에서 정한 문턱값을 그대로 썼다. 마지막 두 열은 기준선과의 짝지은
 차이, 기준선보다 높은 seed 수, 짝지은 $p$값이다. 멤버 셋과 RF 기준 모델은 ABIDE~I 테스트 계획에 없었으므로
 ABIDE~I 테스트 값이 없다.}

@@ -13,15 +13,15 @@ that sit in an exclusive (site, column) cell, and score the column alone.}{열�
 \begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}p{0.24\linewidth}cp{0.36\linewidth}cl@{}}
 \toprule
-Column & Subjects in exclusive cells & Where & AUROC alone & Verdict \\
+\bi{Column}{열} & \bi{Subjects in exclusive cells}{배타적 칸의 피험자 수} & \bi{Where}{위치} & \bi{AUROC alone}{단독 AUROC} & \bi{Verdict}{결론} \\
 \midrule
-VIQ / PIQ / FIQ test name & 27 / 29 / 21 & UCLA\_1, UCLA\_2 (WISC-IV for ASD), UM\_1 (DAS-II for ASD), SBL (GIT for ASD), UM\_2 (WASI for TC) & .61 / .60 / .54 & process leak \\
-FIQ, VIQ, PIQ, BMI: measured or not & 2--5 & SBL: measured for ASD only & values .57 / .60 / .56 & process leak at SBL \\
-Age at MPRAGE, QC metrics: missing & 1--2 & UCLA\_1: missing for ASD only & $\approx$.50 & small process leak \\
-Motion columns & $\approx$1 & -- & .54--.57 & confound, not leak \\
-QC rater verdicts & 2--9 & YALE, LEUVEN\_2 & .48--.52 & weak selection variable \\
-Site, eye status, age, sex, handedness & 0--3 & -- & .49--.52 & legitimate \\
-WISC-IV subscores (95\% missing) & 0 & -- & $\approx$.50 & legitimate \\
+\bi{VIQ / PIQ / FIQ test name}{VIQ / PIQ / FIQ 검사 이름} & 27 / 29 / 21 & \bi{UCLA\_1, UCLA\_2 (WISC-IV for ASD), UM\_1 (DAS-II for ASD), SBL (GIT for ASD), UM\_2 (WASI for TC)}{UCLA\_1, UCLA\_2 (ASD만 WISC-IV), UM\_1 (ASD만 DAS-II), SBL (ASD만 GIT), UM\_2 (TC만 WASI)} & .61 / .60 / .54 & \bi{process leak}{과정 누수} \\
+\bi{FIQ, VIQ, PIQ, BMI: measured or not}{FIQ, VIQ, PIQ, BMI: 측정 여부} & 2--5 & \bi{SBL: measured for ASD only}{SBL: ASD만 측정} & \bi{values .57 / .60 / .56}{값 .57 / .60 / .56} & \bi{process leak at SBL}{SBL의 과정 누수} \\
+\bi{Age at MPRAGE, QC metrics: missing}{MPRAGE 촬영 나이, QC 지표: 결측} & 1--2 & \bi{UCLA\_1: missing for ASD only}{UCLA\_1: ASD만 결측} & $\approx$.50 & \bi{small process leak}{작은 과정 누수} \\
+\bi{Motion columns}{움직임 열} & $\approx$1 & -- & .54--.57 & \bi{confound, not leak}{교란 변수 (누수 아님)} \\
+\bi{QC rater verdicts}{QC 평가자 판정} & 2--9 & YALE, LEUVEN\_2 & .48--.52 & \bi{weak selection variable}{약한 선택 변수} \\
+\bi{Site, eye status, age, sex, handedness}{기관, 눈 상태, 나이, 성별, 손잡이} & 0--3 & -- & .49--.52 & \bi{legitimate}{정당} \\
+\bi{WISC-IV subscores (95\% missing)}{WISC-IV 소검사 (95\% 결측)} & 0 & -- & $\approx$.50 & \bi{legitimate}{정당} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -43,25 +43,25 @@ have in this form; they are an upper bound, not a model candidate.}{각 단계�
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llccc@{}}
 \toprule
-Stage & Adds & Best model: val AUROC & val acc & Mean of 5 models \\
+\bi{Stage}{단계} & \bi{Adds}{더한 정보} & \bi{Best model: val AUROC}{최고 모델: val AUROC} & \bi{val acc}{val 정확도} & \bi{Mean of 5 models}{모델 5개 평균} \\
 \midrule
-T0 & course inputs as given & RF .658{\scriptsize$\pm$.026} & .613 & .645{\scriptsize$\pm$.027} \\
-T1 & process-leak encoding per (site, state) & RF .657{\scriptsize$\pm$.021} & .605 & .648{\scriptsize$\pm$.031} \\
-T2 & subject ID, row number, nearest-ID training label & XGBoost .965{\scriptsize$\pm$.023} & .896 & .963{\scriptsize$\pm$.026} \\
-T3a & diagnostic instruments, medication & mean .996{\scriptsize$\pm$.003} & .979 & .996{\scriptsize$\pm$.003} \\
-T3b & DSM-IV-TR subtype & HGB 1.000{\scriptsize$\pm$.001} & .995 & 1.000{\scriptsize$\pm$.001} \\
+T0 & \bi{course inputs as given}{수업 입력 그대로} & RF .658{\scriptsize$\pm$.026} & .613 & .645{\scriptsize$\pm$.027} \\
+T1 & \bi{process-leak encoding per (site, state)}{(기관, 상태)별 과정 누수 인코딩} & RF .657{\scriptsize$\pm$.021} & .605 & .648{\scriptsize$\pm$.031} \\
+T2 & \bi{subject ID, row number, nearest-ID training label}{피험자 ID, 행 번호, ID가 가장 가까운 학습 피험자의 라벨} & XGBoost .965{\scriptsize$\pm$.023} & .896 & .963{\scriptsize$\pm$.026} \\
+T3a & \bi{diagnostic instruments, medication}{진단 도구, 약물} & \bi{mean .996{\scriptsize$\pm$.003}}{평균 .996{\scriptsize$\pm$.003}} & .979 & .996{\scriptsize$\pm$.003} \\
+T3b & \bi{DSM-IV-TR subtype}{DSM-IV-TR 하위유형} & HGB 1.000{\scriptsize$\pm$.001} & .995 & 1.000{\scriptsize$\pm$.001} \\
 \bottomrule
 \end{tabular}
 
 \vspace{4pt}
 \begin{tabular}{@{}lc@{}}
 \toprule
-Single signal & val AUROC \\
+\bi{Single signal}{단일 신호} & val AUROC \\
 \midrule
-Process-leak score (sum of T1 encodings) & .584{\scriptsize$\pm$.043} \\
-Label mean of the adjacent training subject IDs & .943{\scriptsize$\pm$.032} \\
-Label mean of the 3 nearest training subject IDs & .938{\scriptsize$\pm$.041} \\
-ADOS measured or not & .828{\scriptsize$\pm$.020} \\
+\bi{Process-leak score (sum of T1 encodings)}{과정 누수 점수 (T1 인코딩의 합)} & .584{\scriptsize$\pm$.043} \\
+\bi{Label mean of the adjacent training subject IDs}{ID가 인접한 학습 피험자의 라벨 평균} & .943{\scriptsize$\pm$.032} \\
+\bi{Label mean of the 3 nearest training subject IDs}{ID가 가장 가까운 학습 피험자 3명의 라벨 평균} & .938{\scriptsize$\pm$.041} \\
+\bi{ADOS measured or not}{ADOS 측정 여부} & .828{\scriptsize$\pm$.020} \\
 DSM-IV-TR $>$ 0 & .945{\scriptsize$\pm$.016} \\
 \bottomrule
 \end{tabular}
@@ -72,14 +72,14 @@ DSM-IV-TR $>$ 0 & .945{\scriptsize$\pm$.016} \\
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccl@{}}
 \toprule
-Variant & Features & Final RF & Baseline & RF $-$ baseline \\
+\bi{Variant}{변형} & \bi{Features}{피쳐 수} & \bi{Final RF}{최종 RF} & \bi{Baseline}{기준선} & \bi{RF $-$ baseline}{RF $-$ 기준선} \\
 \midrule
-Original (as specified) & 168 / 118 & .680{\scriptsize$\pm$.026} & .638{\scriptsize$\pm$.028} & $+.042$ (4/5, $p{=}.10$) \\
-No test-name columns & 131 / 80 & .655{\scriptsize$\pm$.030} & .566{\scriptsize$\pm$.033} & $+.088$ (5/5, $p{=}.023$) \\
-Exclusive cells blanked only & 162 / 112 & .658{\scriptsize$\pm$.029} & .577{\scriptsize$\pm$.032} & $+.081$ (5/5, $p{=}.029$) \\
-\textbf{Leak-free} (both) & 131 / 80 & .659{\scriptsize$\pm$.028} & .564{\scriptsize$\pm$.033} & $+.095$ (5/5, $p{=}.017$) \\
-Blanked, no QC columns & 113 & .656{\scriptsize$\pm$.052} & -- & -- \\
-Strict (leak-free, no QC) & 82 & .625{\scriptsize$\pm$.043} & -- & -- \\
+\bi{Original (as specified)}{원래 입력 (수업이 정한 대로)} & 168 / 118 & .680{\scriptsize$\pm$.026} & .638{\scriptsize$\pm$.028} & $+.042$ (4/5, $p{=}.10$) \\
+\bi{No test-name columns}{검사 이름 열 제외} & 131 / 80 & .655{\scriptsize$\pm$.030} & .566{\scriptsize$\pm$.033} & $+.088$ (5/5, $p{=}.023$) \\
+\bi{Exclusive cells blanked only}{배타적 칸만 비움} & 162 / 112 & .658{\scriptsize$\pm$.029} & .577{\scriptsize$\pm$.032} & $+.081$ (5/5, $p{=}.029$) \\
+\bi{\textbf{Leak-free} (both)}{\textbf{누수 제거} (둘 다)} & 131 / 80 & .659{\scriptsize$\pm$.028} & .564{\scriptsize$\pm$.033} & $+.095$ (5/5, $p{=}.017$) \\
+\bi{Blanked, no QC columns}{칸 비움, QC 열 제외} & 113 & .656{\scriptsize$\pm$.052} & -- & -- \\
+\bi{Strict (leak-free, no QC)}{엄격 (누수 제거, QC 제외)} & 82 & .625{\scriptsize$\pm$.043} & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -91,30 +91,30 @@ Strict (leak-free, no QC) & 82 & .625{\scriptsize$\pm$.043} & -- & -- \\
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrccc@{}}
 \toprule
-Family & configs & mean of configs & plain-average ensemble & best config (val-chosen) \\
+\bi{Family}{계열} & \bi{configs}{설정 수} & \bi{mean of configs}{설정 평균} & \bi{plain-average ensemble}{단순 평균 앙상블} & \bi{best config (val-chosen)}{최고 설정 (val로 선택)} \\
 \midrule
 CatBoost & 351 & .660 $\to$ .619 & .697 $\to$ .659 & .687 $\to$ .654 \\
 LightGBM & 288 & .647 $\to$ .630 & .684 $\to$ .663 & .682 $\to$ .660 \\
 XGBoost & 468 & .646 $\to$ .631 & .683 $\to$ .663 & .673 $\to$ .658 \\
-Random forest & 426 & .653 $\to$ .620 & .677 $\to$ .641 & .673 $\to$ .648 \\
+\bi{Random forest}{랜덤 포레스트} & 426 & .653 $\to$ .620 & .677 $\to$ .641 & .673 $\to$ .648 \\
 ExtraTrees & 228 & .646 $\to$ .591 & .658 $\to$ .600 & .666 $\to$ .629 \\
 TabPFN v2 & 18 & .653 $\to$ .618 & .669 $\to$ .633 & .669 $\to$ .643 \\
 TabICL v2 & 18 & .660 $\to$ .620 & .676 $\to$ .634 & .673 $\to$ .641 \\
 MLP & 195 & .633 $\to$ .577 & .653 $\to$ .593 & .657 $\to$ .606 \\
-Logistic regression & 135 & .615 $\to$ .576 & .642 $\to$ .592 & .651 $\to$ .624 \\
-GRAPE classifier & 48 & .658 $\to$ .601 & .671 $\to$ .617 & .680 $\to$ .627 \\
+\bi{Logistic regression}{로지스틱 회귀} & 135 & .615 $\to$ .576 & .642 $\to$ .592 & .651 $\to$ .624 \\
+\bi{GRAPE classifier}{GRAPE 분류기} & 48 & .658 $\to$ .601 & .671 $\to$ .617 & .680 $\to$ .627 \\
 SVM / GP / kNN / LDA / TabM-lite & 6--24 & .624--.643 $\to$ .586--.610 & .640--.656 $\to$ .598--.624 & .641--.660 $\to$ .605--.631 \\
-Boosters + kNN / mean imputers & 96--144 & .638--.660 $\to$ .624--.632 & .665--.689 $\to$ .656--.658 & .658--.683 $\to$ .651--.657 \\
-Boosters + GRAPE / diffusion imputers & 96--168 & .647--.655 $\to$ .617--.626 & .682--.690 $\to$ .657--.660 & .669--.679 $\to$ .650--.652 \\
+\bi{Boosters + kNN / mean imputers}{부스팅 + kNN / 평균 대체기} & 96--144 & .638--.660 $\to$ .624--.632 & .665--.689 $\to$ .656--.658 & .658--.683 $\to$ .651--.657 \\
+\bi{Boosters + GRAPE / diffusion imputers}{부스팅 + GRAPE / 확산 대체기} & 96--168 & .647--.655 $\to$ .617--.626 & .682--.690 $\to$ .657--.660 & .669--.679 $\to$ .650--.652 \\
 TabM (TabM\_D) & 6 & .676 $\to$ .633 & .691 $\to$ .645 & .692 $\to$ .653 \\
 FT-Transformer & 6 & .659 $\to$ .627 & .676 $\to$ .643 & .678 $\to$ .648 \\
 MLP-PLR & 6 & .654 $\to$ .627 & .674 $\to$ .646 & .675 $\to$ .654 \\
 RealTabR & 6 & .642 $\to$ .610 & .660 $\to$ .630 & .659 $\to$ .632 \\
 RealMLP & 6 & .646 $\to$ .612 & .672 $\to$ .632 & .658 $\to$ .618 \\
 xRFM & 6 & .643 $\to$ .596 & .653 $\to$ .606 & .649 $\to$ .611 \\
-HGNN, inductive & 48 & .598 $\to$ .564 & .637 $\to$ .592 & .661 $\to$ .614 \\
+\bi{HGNN, inductive}{HGNN, 귀납적} & 48 & .598 $\to$ .564 & .637 $\to$ .592 & .661 $\to$ .614 \\
 \midrule
-Pooled ensemble, all families & 3{,}831 & & .683 $\to$ .639 & \\
+\bi{Pooled ensemble, all families}{모든 계열을 합친 앙상블} & 3{,}831 & & .683 $\to$ .639 & \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -136,16 +136,16 @@ below a process split as process.}{포레스트의 집단 분리량 $D$에서 �
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Setting & missing route & site / tool columns & site-deviation label & process share [95\% CI] & strict \\
+\bi{Setting}{조건} & \bi{missing route}{결측 경로} & \bi{site / tool columns}{기관 / 검사 도구 열} & \bi{site-deviation label}{라벨의 기관 평균 편차} & \bi{process share [95\% CI]}{과정 몫 [95\% 신뢰구간]} & \bi{strict}{엄격} \\
 \midrule
-ABIDE~I original $\to$ val & .026 & .195 & .057 & .248 [.157, .329] & .526 \\
-ABIDE~I leak-free $\to$ val & .037 & .001 & .052 & .076 [$-$.099, .158] & .232 \\
-ABIDE~I leak-free + derived columns $\to$ val & .017 & .001 & .065 & .075 [$-$.012, .128] & .206 \\
-ABIDE~I original $\to$ ABIDE~II & $-$.035 & $-$.001 & .111 & .077 [$-$.024, .142] & .416 \\
-ABIDE~I leak-free $\to$ ABIDE~II & .026 & $-$.002 & .103 & .126 [.088, .157] & .421 \\
-Inside ABIDE~II & .013 & .000 & .294 & .305 [.281, .326] & .389 \\
-Planted leak, strength .2 $\to$ val & .258 & .002 & .067 & .302 [.215, .397] & .415 \\
-Planted leak, strength .5 $\to$ val & .486 & .002 & .076 & .525 [.485, .572] & .617 \\
+\bi{ABIDE~I original $\to$ val}{ABIDE~I 원래 입력 $\to$ val} & .026 & .195 & .057 & .248 [.157, .329] & .526 \\
+\bi{ABIDE~I leak-free $\to$ val}{ABIDE~I 누수 제거 $\to$ val} & .037 & .001 & .052 & .076 [$-$.099, .158] & .232 \\
+\bi{ABIDE~I leak-free + derived columns $\to$ val}{ABIDE~I 누수 제거 + 파생 열 $\to$ val} & .017 & .001 & .065 & .075 [$-$.012, .128] & .206 \\
+\bi{ABIDE~I original $\to$ ABIDE~II}{ABIDE~I 원래 입력 $\to$ ABIDE~II} & $-$.035 & $-$.001 & .111 & .077 [$-$.024, .142] & .416 \\
+\bi{ABIDE~I leak-free $\to$ ABIDE~II}{ABIDE~I 누수 제거 $\to$ ABIDE~II} & .026 & $-$.002 & .103 & .126 [.088, .157] & .421 \\
+\bi{Inside ABIDE~II}{ABIDE~II 안} & .013 & .000 & .294 & .305 [.281, .326] & .389 \\
+\bi{Planted leak, strength .2 $\to$ val}{심은 누수, 세기 .2 $\to$ val} & .258 & .002 & .067 & .302 [.215, .397] & .415 \\
+\bi{Planted leak, strength .5 $\to$ val}{심은 누수, 세기 .5 $\to$ val} & .486 & .002 & .076 & .525 [.485, .572] & .617 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -161,51 +161,51 @@ $\to$ ABIDE~II .655 $\to$ .667($+.012$ [$+.005$, $+.018$]), ABIDE~II 안 .721 $\
 \bi{The list of models and their settings was committed before any test row was scored. Each model
 reproduced its validation number within .0003 and was then scored on the 668 test subjects of each
 seed once. In total 19 planned read-outs and the leak ladder (Appendix~\ref{app:ladder}) were scored; none failed the validation check. For the val-chosen rows and the grand ensemble the difference to the baseline is a difference of means (no paired test). Later, 18 further existing methods were added as comparison baselines; their plan was also committed before scoring, each uses the configuration with the best validation AUROC in its family (so their validation values are optimistic), and each was scored on test once. Rows marked $^{\ast}$ are our own small implementations, not the official code. The comparison baselines were not run on the original inputs or on ABIDE~II. The grand ensemble rows average the 2{,}109 configurations of the November grid (leak-free validation .640). Appendices~\ref{app:attempts} and~\ref{app:nov} call the same ensemble ``2{,}001 configurations''; the stored predictions hold 2{,}109 distinct configurations. The pooled ensemble of all families in Appendix~\ref{app:leak} (3{,}831 configurations, .683 $\to$ .639) is a different ensemble.}{모델 목록과 설정은 테스트 행을 채점하기 전에 커밋했다. 모델마다
-validation 수치를 .0003 안에서 재현한 뒤, seed마다 테스트 668명에서 한 번만 채점했다. 계획한 판독 19개와 누수 사다리(부록~\ref{app:ladder})를 모두 채점했고, validation 확인에서 떨어진 것은 없다. val-chosen 행과 전체 앙상블의 기준선 대비 차이는 평균의 차이다(짝지은 검정 없음). 이후 기존 방법 18개를 비교군으로 추가했다. 이들의 계획도 채점 전에 커밋했다. 계열마다 validation AUROC가 가장 높은 설정 하나를 썼고(따라서 validation 값은 낙관적이다), 테스트는 한 번씩 채점했다. $^{\ast}$ 표시는 공식 코드가 아니라 우리가 짠 간이 구현이다. 비교군은 원래 입력과 ABIDE~II에서는 돌리지 않았다. 전체 앙상블 행은 11월 탐색의 설정 2{,}109개를 평균한 것이다(누수 제거 validation .640). 부록~\ref{app:attempts}와 부록~\ref{app:nov}는 같은 앙상블을 ``설정 2{,}001개''라고 부른다. 저장된 예측에서 중복을 빼고 세면 2{,}109개다. 부록~\ref{app:leak}의 모든 계열 앙상블(설정 3{,}831개, .683 $\to$ .639)은 다른 앙상블이다.}
+validation 수치를 .0003 안에서 재현한 뒤, seed마다 테스트 668명에서 한 번만 채점했다. 계획한 판독 19개와 누수 사다리(부록~\ref{app:ladder})를 모두 채점했고, validation 확인에서 떨어진 것은 없다. ``val로 선택'' 행과 전체 앙상블의 기준선 대비 차이는 평균의 차이다(짝지은 검정 없음). 이후 기존 방법 18개를 비교군으로 추가했다. 이들의 계획도 채점 전에 커밋했다. 계열마다 validation AUROC가 가장 높은 설정 하나를 썼고(따라서 validation 값은 낙관적이다), 테스트는 한 번씩 채점했다. $^{\ast}$ 표시는 공식 코드가 아니라 우리가 짠 간이 구현이다. 비교군은 원래 입력과 ABIDE~II에서는 돌리지 않았다. 전체 앙상블 행은 11월 탐색의 설정 2{,}109개를 평균한 것이다(누수 제거 validation .640). 부록~\ref{app:attempts}와 부록~\ref{app:nov}는 같은 앙상블을 ``설정 2{,}001개''라고 부른다. 저장된 예측에서 중복을 빼고 세면 2{,}109개다. 부록~\ref{app:leak}의 모든 계열 앙상블(설정 3{,}831개, .683 $\to$ .639)은 다른 앙상블이다.}
 
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-Model & Input & val AUROC & test AUROC & val acc & test acc & test $-$ baseline & $p$ \\
+\bi{Model}{모델} & \bi{Input}{입력} & val AUROC & test AUROC & \bi{val acc}{val 정확도} & \bi{test acc}{test 정확도} & \bi{test $-$ baseline}{test $-$ 기준선} & $p$ \\
 \midrule
-Baseline (zero-fill MLP) & L & .564{\scriptsize$\pm$.033} & .550{\scriptsize$\pm$.032} & .570 & .546 & -- & -- \\
-Final RF recipe & L & .659{\scriptsize$\pm$.028} & .692{\scriptsize$\pm$.024} & .586 & .612 & $+.143$ & $<.001$ \\
-S+T, per-subject & L & .678{\scriptsize$\pm$.036} & .705{\scriptsize$\pm$.019} & .625 & .650 & $+.155$ & $<.001$ \\
-S+T, rank average & L & .680{\scriptsize$\pm$.035} & .705{\scriptsize$\pm$.018} & -- & -- & $+.155$ & $<.001$ \\
-S+T+H, per-subject & L & .683{\scriptsize$\pm$.034} & .704{\scriptsize$\pm$.018} & .627 & .645 & $+.154$ & $<.001$ \\
-S+T+H, rank average & L & .685{\scriptsize$\pm$.034} & .703{\scriptsize$\pm$.017} & -- & -- & $+.154$ & $<.001$ \\
-Quadratic GLM (7 coef.) & L & .675{\scriptsize$\pm$.051} & .688{\scriptsize$\pm$.013} & .636 & .640 & $+.139$ & $<.001$ \\
+\bi{Baseline (zero-fill MLP)}{기준선 (0 채움 MLP)} & L & .564{\scriptsize$\pm$.033} & .550{\scriptsize$\pm$.032} & .570 & .546 & -- & -- \\
+\bi{Final RF recipe}{최종 RF 방식} & L & .659{\scriptsize$\pm$.028} & .692{\scriptsize$\pm$.024} & .586 & .612 & $+.143$ & $<.001$ \\
+\bi{S+T, per-subject}{S+T, 피험자 단위} & L & .678{\scriptsize$\pm$.036} & .705{\scriptsize$\pm$.019} & .625 & .650 & $+.155$ & $<.001$ \\
+\bi{S+T, rank average}{S+T, 순위 평균} & L & .680{\scriptsize$\pm$.035} & .705{\scriptsize$\pm$.018} & -- & -- & $+.155$ & $<.001$ \\
+\bi{S+T+H, per-subject}{S+T+H, 피험자 단위} & L & .683{\scriptsize$\pm$.034} & .704{\scriptsize$\pm$.018} & .627 & .645 & $+.154$ & $<.001$ \\
+\bi{S+T+H, rank average}{S+T+H, 순위 평균} & L & .685{\scriptsize$\pm$.034} & .703{\scriptsize$\pm$.017} & -- & -- & $+.154$ & $<.001$ \\
+\bi{Quadratic GLM (7 coef.)}{2차식 GLM (계수 7개)} & L & .675{\scriptsize$\pm$.051} & .688{\scriptsize$\pm$.013} & .636 & .640 & $+.139$ & $<.001$ \\
 PCF & L & .657{\scriptsize$\pm$.036} & .685{\scriptsize$\pm$.017} & -- & -- & $+.136$ & $<.001$ \\
 PC-GLM & L & .673{\scriptsize$\pm$.048} & .684{\scriptsize$\pm$.014} & -- & -- & $+.135$ & .001 \\
-Plain forest & L & .644{\scriptsize$\pm$.030} & .676{\scriptsize$\pm$.022} & .607 & .630 & $+.127$ & $<.001$ \\
-Site-penalty forest, $\mu{=}4$ & L & .669{\scriptsize$\pm$.032} & .690{\scriptsize$\pm$.014} & .633 & .650 & $+.140$ & $<.001$ \\
-Typicality distance (label-free) & L & .636{\scriptsize$\pm$.048} & .651{\scriptsize$\pm$.008} & -- & -- & $+.101$ & .002 \\
-MLP (scikit-learn), val-chosen & L & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} & -- & -- & $+.039$ & -- \\
-FT-Transformer, val-chosen & L & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} & -- & -- & $+.090$ & -- \\
-TabPFN v2, val-chosen & L & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} & -- & -- & $+.112$ & -- \\
-GRAPE, val-chosen & L & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} & -- & -- & $+.109$ & -- \\
-CatBoost, val-chosen & L & .654{\scriptsize$\pm$.030} & .680{\scriptsize$\pm$.030} & .598 & .633 & $+.131$ & -- \\
-Random forest (scikit-learn), val-chosen & L & .648{\scriptsize$\pm$.027} & .678{\scriptsize$\pm$.032} & .605 & .625 & $+.129$ & -- \\
-TabICL v2, val-chosen & L & .641{\scriptsize$\pm$.021} & .673{\scriptsize$\pm$.022} & .601 & .630 & $+.123$ & -- \\
-XGBoost, val-chosen & L & .658{\scriptsize$\pm$.039} & .672{\scriptsize$\pm$.028} & .609 & .639 & $+.122$ & -- \\
-LightGBM, val-chosen & L & .660{\scriptsize$\pm$.030} & .668{\scriptsize$\pm$.022} & .614 & .627 & $+.119$ & -- \\
-MLP-PLR, val-chosen & L & .654{\scriptsize$\pm$.018} & .665{\scriptsize$\pm$.026} & .632 & .628 & $+.116$ & -- \\
-TabM, val-chosen & L & .653{\scriptsize$\pm$.008} & .662{\scriptsize$\pm$.021} & .618 & .630 & $+.112$ & -- \\
-ExtraTrees, val-chosen & L & .629{\scriptsize$\pm$.035} & .656{\scriptsize$\pm$.027} & .600 & .617 & $+.107$ & -- \\
-TabM-style MLP ensemble$^{\ast}$, val-chosen & L & .630{\scriptsize$\pm$.011} & .646{\scriptsize$\pm$.017} & .592 & .613 & $+.097$ & -- \\
-Logistic regression, val-chosen & L & .624{\scriptsize$\pm$.015} & .644{\scriptsize$\pm$.022} & .592 & .615 & $+.095$ & -- \\
-kNN, val-chosen & L & .617{\scriptsize$\pm$.028} & .643{\scriptsize$\pm$.011} & .586 & .610 & $+.093$ & -- \\
-RealTabR, val-chosen & L & .632{\scriptsize$\pm$.025} & .643{\scriptsize$\pm$.024} & .603 & .604 & $+.093$ & -- \\
-SVM (RBF), val-chosen & L & .623{\scriptsize$\pm$.041} & .635{\scriptsize$\pm$.017} & .593 & .604 & $+.086$ & -- \\
-LDA, val-chosen & L & .605{\scriptsize$\pm$.048} & .630{\scriptsize$\pm$.031} & .577 & .604 & $+.081$ & -- \\
-Gaussian process classifier, val-chosen & L & .612{\scriptsize$\pm$.038} & .630{\scriptsize$\pm$.023} & .577 & .602 & $+.080$ & -- \\
-RealMLP, val-chosen & L & .618{\scriptsize$\pm$.035} & .621{\scriptsize$\pm$.028} & .580 & .577 & $+.071$ & -- \\
-xRFM, val-chosen & L & .611{\scriptsize$\pm$.053} & .618{\scriptsize$\pm$.032} & .587 & .582 & $+.069$ & -- \\
-HGNN, inductive$^{\ast}$, val-chosen & L & .614{\scriptsize$\pm$.026} & .609{\scriptsize$\pm$.020} & .577 & .585 & $+.059$ & -- \\
-Grand ensemble (2{,}109 configs) & L & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} & -- & -- & $+.122$ & -- \\
-Grand ensemble (2{,}109 configs) & O & .685{\scriptsize$\pm$.013} & .706{\scriptsize$\pm$.015} & -- & -- & -- & -- \\
-Final RF (saved models) & O & .680{\scriptsize$\pm$.026} & .703{\scriptsize$\pm$.021} & .631 & .652 & -- & -- \\
-Baseline (course notebook) & O & .638{\scriptsize$\pm$.028} & .632{\scriptsize$\pm$.035} & .622 & .585 & -- & -- \\
+\bi{Plain forest}{보통 포레스트} & L & .644{\scriptsize$\pm$.030} & .676{\scriptsize$\pm$.022} & .607 & .630 & $+.127$ & $<.001$ \\
+\bi{Site-penalty forest, $\mu{=}4$}{기관 벌점 포레스트, $\mu{=}4$} & L & .669{\scriptsize$\pm$.032} & .690{\scriptsize$\pm$.014} & .633 & .650 & $+.140$ & $<.001$ \\
+\bi{Typicality distance (label-free)}{전형성 거리 (라벨 없음)} & L & .636{\scriptsize$\pm$.048} & .651{\scriptsize$\pm$.008} & -- & -- & $+.101$ & .002 \\
+\bi{MLP (scikit-learn), val-chosen}{MLP (scikit-learn), val로 선택} & L & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} & -- & -- & $+.039$ & -- \\
+\bi{FT-Transformer, val-chosen}{FT-Transformer, val로 선택} & L & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} & -- & -- & $+.090$ & -- \\
+\bi{TabPFN v2, val-chosen}{TabPFN v2, val로 선택} & L & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} & -- & -- & $+.112$ & -- \\
+\bi{GRAPE, val-chosen}{GRAPE, val로 선택} & L & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} & -- & -- & $+.109$ & -- \\
+\bi{CatBoost, val-chosen}{CatBoost, val로 선택} & L & .654{\scriptsize$\pm$.030} & .680{\scriptsize$\pm$.030} & .598 & .633 & $+.131$ & -- \\
+\bi{Random forest (scikit-learn), val-chosen}{랜덤 포레스트 (scikit-learn), val로 선택} & L & .648{\scriptsize$\pm$.027} & .678{\scriptsize$\pm$.032} & .605 & .625 & $+.129$ & -- \\
+\bi{TabICL v2, val-chosen}{TabICL v2, val로 선택} & L & .641{\scriptsize$\pm$.021} & .673{\scriptsize$\pm$.022} & .601 & .630 & $+.123$ & -- \\
+\bi{XGBoost, val-chosen}{XGBoost, val로 선택} & L & .658{\scriptsize$\pm$.039} & .672{\scriptsize$\pm$.028} & .609 & .639 & $+.122$ & -- \\
+\bi{LightGBM, val-chosen}{LightGBM, val로 선택} & L & .660{\scriptsize$\pm$.030} & .668{\scriptsize$\pm$.022} & .614 & .627 & $+.119$ & -- \\
+\bi{MLP-PLR, val-chosen}{MLP-PLR, val로 선택} & L & .654{\scriptsize$\pm$.018} & .665{\scriptsize$\pm$.026} & .632 & .628 & $+.116$ & -- \\
+\bi{TabM, val-chosen}{TabM, val로 선택} & L & .653{\scriptsize$\pm$.008} & .662{\scriptsize$\pm$.021} & .618 & .630 & $+.112$ & -- \\
+\bi{ExtraTrees, val-chosen}{ExtraTrees, val로 선택} & L & .629{\scriptsize$\pm$.035} & .656{\scriptsize$\pm$.027} & .600 & .617 & $+.107$ & -- \\
+\bi{TabM-style MLP ensemble$^{\ast}$, val-chosen}{TabM 방식 MLP 앙상블$^{\ast}$, val로 선택} & L & .630{\scriptsize$\pm$.011} & .646{\scriptsize$\pm$.017} & .592 & .613 & $+.097$ & -- \\
+\bi{Logistic regression, val-chosen}{로지스틱 회귀, val로 선택} & L & .624{\scriptsize$\pm$.015} & .644{\scriptsize$\pm$.022} & .592 & .615 & $+.095$ & -- \\
+\bi{kNN, val-chosen}{kNN, val로 선택} & L & .617{\scriptsize$\pm$.028} & .643{\scriptsize$\pm$.011} & .586 & .610 & $+.093$ & -- \\
+\bi{RealTabR, val-chosen}{RealTabR, val로 선택} & L & .632{\scriptsize$\pm$.025} & .643{\scriptsize$\pm$.024} & .603 & .604 & $+.093$ & -- \\
+\bi{SVM (RBF), val-chosen}{SVM (RBF), val로 선택} & L & .623{\scriptsize$\pm$.041} & .635{\scriptsize$\pm$.017} & .593 & .604 & $+.086$ & -- \\
+\bi{LDA, val-chosen}{LDA, val로 선택} & L & .605{\scriptsize$\pm$.048} & .630{\scriptsize$\pm$.031} & .577 & .604 & $+.081$ & -- \\
+\bi{Gaussian process classifier, val-chosen}{가우시안 과정 분류기, val로 선택} & L & .612{\scriptsize$\pm$.038} & .630{\scriptsize$\pm$.023} & .577 & .602 & $+.080$ & -- \\
+\bi{RealMLP, val-chosen}{RealMLP, val로 선택} & L & .618{\scriptsize$\pm$.035} & .621{\scriptsize$\pm$.028} & .580 & .577 & $+.071$ & -- \\
+\bi{xRFM, val-chosen}{xRFM, val로 선택} & L & .611{\scriptsize$\pm$.053} & .618{\scriptsize$\pm$.032} & .587 & .582 & $+.069$ & -- \\
+\bi{HGNN, inductive$^{\ast}$, val-chosen}{HGNN, 귀납적$^{\ast}$, val로 선택} & L & .614{\scriptsize$\pm$.026} & .609{\scriptsize$\pm$.020} & .577 & .585 & $+.059$ & -- \\
+\bi{Grand ensemble (2{,}109 configs)}{전체 앙상블 (설정 2{,}109개)} & L & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} & -- & -- & $+.122$ & -- \\
+\bi{Grand ensemble (2{,}109 configs)}{전체 앙상블 (설정 2{,}109개)} & O & .685{\scriptsize$\pm$.013} & .706{\scriptsize$\pm$.015} & -- & -- & -- & -- \\
+\bi{Final RF (saved models)}{최종 RF (저장한 모델)} & O & .680{\scriptsize$\pm$.026} & .703{\scriptsize$\pm$.021} & .631 & .652 & -- & -- \\
+\bi{Baseline (course notebook)}{기준선 (수업 노트북)} & O & .638{\scriptsize$\pm$.028} & .632{\scriptsize$\pm$.035} & .622 & .585 & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -228,20 +228,20 @@ rule-out risk ratio of .43 on test (.38 on validation) and refers 75\% of subjec
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Model & val AUROC & transfer to ABIDE~II \\
+\bi{Model}{모델} & val AUROC & \bi{transfer to ABIDE~II}{ABIDE~II에 적용} \\
 \midrule
-Quadratic GLM (7 coefficients) & .675 & .631 \\
+\bi{Quadratic GLM (7 coefficients)}{2차식 GLM (계수 7개)} & .675 & .631 \\
 MLP & .58--.61 & -- \\
 FT-Transformer & .63--.65 & -- \\
 TabPFN v2 & .62--.64 & -- \\
-Random forest (scikit-learn) & .650 & .640 \\
-1D CNN over correlation-ordered columns & .617 & .603 \\
-ELM / RBF network / autoencoder features (4 columns) & .668 / .667 / .667 & -- \\
-Low-rank quadratic: 4 columns vs.\ all columns & .654 vs.\ .606 & .623 vs.\ .562 \\
-Shared filters: learned vs.\ fixed & .648 vs.\ .660 & .627 vs.\ .637 \\
-Rank average GLM + RF & .671 & .644 \\
-Within-site pair GLM + CMH forest & .682 & .647 \\
-Conditional-expectation model & .683 & .631 \\
+\bi{Random forest (scikit-learn)}{랜덤 포레스트 (scikit-learn)} & .650 & .640 \\
+\bi{1D CNN over correlation-ordered columns}{상관 순서로 놓은 열 위의 1D CNN} & .617 & .603 \\
+\bi{ELM / RBF network / autoencoder features (4 columns)}{ELM / RBF 신경망 / 오토인코더 피쳐 (4개 열)} & .668 / .667 / .667 & -- \\
+\bi{Low-rank quadratic: 4 columns vs.\ all columns}{저랭크 2차식: 4개 열 대 모든 열} & \bi{.654 vs.\ .606}{.654 대 .606} & \bi{.623 vs.\ .562}{.623 대 .562} \\
+\bi{Shared filters: learned vs.\ fixed}{공유 필터: 학습 대 고정} & \bi{.648 vs.\ .660}{.648 대 .660} & \bi{.627 vs.\ .637}{.627 대 .637} \\
+\bi{Rank average GLM + RF}{GLM + RF 순위 평균} & .671 & .644 \\
+\bi{Within-site pair GLM + CMH forest}{기관 안 쌍 GLM + CMH 포레스트} & .682 & .647 \\
+\bi{Conditional-expectation model}{조건부 기댓값 모델} & .683 & .631 \\
 S+T+H & .685 & -- \\
 \bottomrule
 \end{tabular}
@@ -251,11 +251,11 @@ S+T+H & .685 & -- \\
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-ABIDE~I, training rows & 55 & 111 & 166 & 222 \\
+\bi{ABIDE~I, training rows}{ABIDE~I, 학습 행 수} & 55 & 111 & 166 & 222 \\
 \midrule
-Linear logistic (4 columns) & .603 & .623 & .633 & .646 \\
-Quadratic GLM & .614 & .649 & .661 & .675 \\
-Random forest & .615 & .625 & .640 & .650 \\
+\bi{Linear logistic (4 columns)}{선형 로지스틱 (4개 열)} & .603 & .623 & .633 & .646 \\
+\bi{Quadratic GLM}{2차식 GLM} & .614 & .649 & .661 & .675 \\
+\bi{Random forest}{랜덤 포레스트} & .615 & .625 & .640 & .650 \\
 PCF & .616 & .642 & .655 & .653 \\
 \bottomrule
 \end{tabular}
@@ -263,11 +263,11 @@ PCF & .616 & .642 & .655 & .653 \\
 \vspace{4pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Inside ABIDE~II, training rows & 111 & 222 & 444 & 892 & within-site, 892 \\
+\bi{Inside ABIDE~II, training rows}{ABIDE~II 안, 학습 행 수} & 111 & 222 & 444 & 892 & \bi{within-site, 892}{기관 안, 892} \\
 \midrule
-Linear logistic (4 columns) & .635 & .647 & .647 & .648 & .678 \\
-Quadratic GLM & .624 & .637 & .641 & .647 & .672 \\
-Random forest & .682 & .716 & .730 & .755 & .720 \\
+\bi{Linear logistic (4 columns)}{선형 로지스틱 (4개 열)} & .635 & .647 & .647 & .648 & .678 \\
+\bi{Quadratic GLM}{2차식 GLM} & .624 & .637 & .641 & .647 & .672 \\
+\bi{Random forest}{랜덤 포레스트} & .682 & .716 & .730 & .755 & .720 \\
 PCF & .634 & .671 & .674 & .685 & .707 \\
 \bottomrule
 \end{tabular}
@@ -285,7 +285,7 @@ ABIDE~II curve.}{원래 입력(11월)에서는 트리 앙상블이 55 / 111 / 16
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llcccc@{}}
 \toprule
-Column & Cohort & var.\ ratio ASD/TC, pooled & within site & mean difference (SD) & between-site variance \\
+\bi{Column}{열} & \bi{Cohort}{코호트} & \bi{var.\ ratio ASD/TC, pooled}{분산비 ASD/TC, 전체} & \bi{within site}{기관 안} & \bi{mean difference (SD)}{평균 차이 (표준편차 단위)} & \bi{between-site variance}{기관 간 분산} \\
 \midrule
 VIQ & ABIDE~I / II & 1.92 / 1.65 & 1.84 / 1.49 & $-.35$ / $-.55$ & .58 / .07 \\
 FIQ & ABIDE~I / II & 1.88 / 1.76 & 1.74 / 1.69 & $-.33$ / $-.59$ & .33 / .07 \\
@@ -308,24 +308,24 @@ DVARS .516, 구조 영상 SNR .523. GLM에서 FD를 빼면 $-.020$ [$-.035$, $-.
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-Measures & label-free distance & same, correlations ignored & with ASD labels \\
+\bi{Measures}{측정값} & \bi{label-free distance}{라벨 없는 거리} & \bi{same, correlations ignored}{같은 거리, 상관 무시} & \bi{with ASD labels}{ASD 라벨 사용} \\
 \midrule
-3 IQ scores & .636{\scriptsize$\pm$.048} & .633 & .645{\scriptsize$\pm$.051} \\
-VIQ + PIQ + mean FD & .636{\scriptsize$\pm$.030} & .637 & .651{\scriptsize$\pm$.035} \\
-3 IQ + 3 motion & .634{\scriptsize$\pm$.037} & .624 & .649{\scriptsize$\pm$.034} \\
-16 scan metrics & .541{\scriptsize$\pm$.051} & .534 & .540 \\
-All 19 & .610{\scriptsize$\pm$.039} & .608 & .609 \\
+\bi{3 IQ scores}{IQ 점수 3개} & .636{\scriptsize$\pm$.048} & .633 & .645{\scriptsize$\pm$.051} \\
+\bi{VIQ + PIQ + mean FD}{VIQ + PIQ + 평균 FD} & .636{\scriptsize$\pm$.030} & .637 & .651{\scriptsize$\pm$.035} \\
+\bi{3 IQ + 3 motion}{IQ 3개 + 움직임 3개} & .634{\scriptsize$\pm$.037} & .624 & .649{\scriptsize$\pm$.034} \\
+\bi{16 scan metrics}{MRI 품질 지표 16개} & .541{\scriptsize$\pm$.051} & .534 & .540 \\
+\bi{All 19}{19개 모두} & .610{\scriptsize$\pm$.039} & .608 & .609 \\
 \bottomrule
 \end{tabular}
 
 \vspace{4pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Typical range (90\% of training controls) & TC outside & ASD outside & ASD rate outside & inside \\
+\bi{Typical range (90\% of training controls)}{전형 범위 (학습 대조군의 90\%)} & \bi{TC outside}{범위 밖 TC} & \bi{ASD outside}{범위 밖 ASD} & \bi{ASD rate outside}{범위 밖 ASD 비율} & \bi{inside}{범위 안 ASD 비율} \\
 \midrule
-3 IQ scores & 11.0\% & 25.0\% & .701 & .461 \\
-VIQ + PIQ + mean FD & 11.6\% & 25.8\% & .697 & .460 \\
-All 19 & 8.7\% & 14.4\% & .665 & .488 \\
+\bi{3 IQ scores}{IQ 점수 3개} & 11.0\% & 25.0\% & .701 & .461 \\
+\bi{VIQ + PIQ + mean FD}{VIQ + PIQ + 평균 FD} & 11.6\% & 25.8\% & .697 & .460 \\
+\bi{All 19}{19개 모두} & 8.7\% & 14.4\% & .665 & .488 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -348,28 +348,28 @@ the specialist is at chance (.49--.52).}{학습 행에서 ``깨진 관계''를 �
 {\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}rp{0.52\linewidth}p{0.36\linewidth}@{}}
 \toprule
-\# & Observation (ABIDE~I, leak-free, validation) & Numbers \\
+\# & \bi{Observation (ABIDE~I, leak-free, validation)}{관찰 (ABIDE~I, 누수 제거, validation)} & \bi{Numbers}{수치} \\
 \midrule
 \endhead
-1 & Site share of the label variance is at chance & .026--.061 per seed; chance $(S{-}1)/(n{-}1)=.043$ \\
-2 & Site share of a plain forest's score is large & .25--.30 \\
-3 & The graph a forest learns is a site graph & same-site neighbour weight .28 (chance .07); same-label .52 (chance .50) \\
-4 & Removing the site column changes nothing & forest .609 $\to$ .607 \\
-5 & Handling site raises discrimination & split penalty $+.018$ [$+.004$, $+.032$]; without derived columns $+.044$ [$+.024$, $+.064$] \\
-6 & Shuffled site labels remove the effect & $-.005$, $-.001$, $-.002$ (three methods) \\
-7 & The harm is not in who votes & removing same-site neighbours $-.008$ [$-.014$, $-.002$] \\
-8 & The harm enters through site means of the labels & centring labels within site $+.014$ [$+.007$, $+.022$] \\
-9 & The effect sits in the denominator of the split gain & split-only equals full ($+.002$ [$-.006$, $+.010$]); gradient-only diverges \\
-10 & The penalty raises tree strength, not diversity & strength .076 $\to$ .096; mean correlation .098 $\to$ .110 \\
-11 & Uncorrected penalty raises the site share on unseen sites & .22 $\to$ .36 ($\mu{=}4$), .62 ($\mu{=}16$) \\
-12 & Chance-corrected penalty also works on unseen sites & pooled AUROC $+.021$ [$+.004$, $+.038$] \\
-13 & With real prevalence differences between sites the penalty hurts within site & synthetic data: $-.02$ to $-.08$ \\
-14 & A rule that sets $\mu$ from the label site share avoids that case & synthetic: $-.005$ (fixed penalty $-.056$) \\
-15 & Train on ABIDE~I, score ABIDE~II: the penalty does not help & $-.003$ [$-.015$, $+.008$]; with derived columns $-.016$ [$-.023$, $-.008$] \\
-16 & Inside ABIDE~II the label site share is twice chance and the penalty hurts & labels .13--.19 (chance .08); penalty $-.026$ to $-.051$ \\
-17 & The automatic rule limits the loss there & $-.009$; unseen sites $+.002$ \\
-18 & Uncorrected penalty collapses on unseen ABIDE~II sites & .565 vs.\ corrected .620 (plain .641) \\
-19 & The simplest forest is best on ABIDE~II & plain forest .668 \\
+1 & \bi{Site share of the label variance is at chance}{라벨 분산의 기관 몫은 우연 수준이다} & \bi{.026--.061 per seed; chance $(S{-}1)/(n{-}1)=.043$}{seed별 .026--.061; 우연 $(S{-}1)/(n{-}1)=.043$} \\
+2 & \bi{Site share of a plain forest's score is large}{보통 포레스트 점수의 기관 몫은 크다} & .25--.30 \\
+3 & \bi{The graph a forest learns is a site graph}{포레스트가 배우는 그래프는 기관 그래프다} & \bi{same-site neighbour weight .28 (chance .07); same-label .52 (chance .50)}{같은 기관 이웃의 무게 .28 (우연 .07); 같은 라벨 .52 (우연 .50)} \\
+4 & \bi{Removing the site column changes nothing}{기관 열을 빼도 달라지지 않는다} & \bi{forest .609 $\to$ .607}{포레스트 .609 $\to$ .607} \\
+5 & \bi{Handling site raises discrimination}{기관을 다루면 변별력이 오른다} & \bi{split penalty $+.018$ [$+.004$, $+.032$]; without derived columns $+.044$ [$+.024$, $+.064$]}{분기 벌점 $+.018$ [$+.004$, $+.032$]; 파생 열 없이 $+.044$ [$+.024$, $+.064$]} \\
+6 & \bi{Shuffled site labels remove the effect}{기관 표시를 섞으면 효과가 사라진다} & \bi{$-.005$, $-.001$, $-.002$ (three methods)}{$-.005$, $-.001$, $-.002$ (세 방법)} \\
+7 & \bi{The harm is not in who votes}{해로움은 누가 투표하느냐에 있지 않다} & \bi{removing same-site neighbours $-.008$ [$-.014$, $-.002$]}{같은 기관 이웃 제거 $-.008$ [$-.014$, $-.002$]} \\
+8 & \bi{The harm enters through site means of the labels}{해로움은 라벨의 기관 평균을 통해 들어온다} & \bi{centring labels within site $+.014$ [$+.007$, $+.022$]}{라벨을 기관 안에서 중심화 $+.014$ [$+.007$, $+.022$]} \\
+9 & \bi{The effect sits in the denominator of the split gain}{효과는 분기 이득의 분모에 있다} & \bi{split-only equals full ($+.002$ [$-.006$, $+.010$]); gradient-only diverges}{분기에만 넣어도 전체와 같다 ($+.002$ [$-.006$, $+.010$]); 기울기에만 넣으면 발산한다} \\
+10 & \bi{The penalty raises tree strength, not diversity}{벌점은 다양성이 아니라 트리의 강도를 올린다} & \bi{strength .076 $\to$ .096; mean correlation .098 $\to$ .110}{강도 .076 $\to$ .096; 평균 상관 .098 $\to$ .110} \\
+11 & \bi{Uncorrected penalty raises the site share on unseen sites}{보정하지 않은 벌점은 처음 보는 기관에서 기관 몫을 올린다} & .22 $\to$ .36 ($\mu{=}4$), .62 ($\mu{=}16$) \\
+12 & \bi{Chance-corrected penalty also works on unseen sites}{우연 보정 벌점은 처음 보는 기관에서도 통한다} & \bi{pooled AUROC $+.021$ [$+.004$, $+.038$]}{합친 AUROC $+.021$ [$+.004$, $+.038$]} \\
+13 & \bi{With real prevalence differences between sites the penalty hurts within site}{기관 사이에 실제 유병률 차이가 있으면 벌점은 기관 안에서 해롭다} & \bi{synthetic data: $-.02$ to $-.08$}{합성 데이터: $-.02$에서 $-.08$} \\
+14 & \bi{A rule that sets $\mu$ from the label site share avoids that case}{라벨의 기관 몫으로 $\mu$를 정하는 규칙은 그 경우를 피한다} & \bi{synthetic: $-.005$ (fixed penalty $-.056$)}{합성 데이터: $-.005$ (고정 벌점 $-.056$)} \\
+15 & \bi{Train on ABIDE~I, score ABIDE~II: the penalty does not help}{ABIDE~I로 학습, ABIDE~II로 채점: 벌점은 도움이 되지 않는다} & \bi{$-.003$ [$-.015$, $+.008$]; with derived columns $-.016$ [$-.023$, $-.008$]}{$-.003$ [$-.015$, $+.008$]; 파생 열 포함 $-.016$ [$-.023$, $-.008$]} \\
+16 & \bi{Inside ABIDE~II the label site share is twice chance and the penalty hurts}{ABIDE~II 안에서는 라벨의 기관 몫이 우연의 두 배이고 벌점이 해롭다} & \bi{labels .13--.19 (chance .08); penalty $-.026$ to $-.051$}{라벨 .13--.19 (우연 .08); 벌점 $-.026$에서 $-.051$} \\
+17 & \bi{The automatic rule limits the loss there}{자동 규칙은 거기서 손실을 줄인다} & \bi{$-.009$; unseen sites $+.002$}{$-.009$; 처음 보는 기관 $+.002$} \\
+18 & \bi{Uncorrected penalty collapses on unseen ABIDE~II sites}{보정하지 않은 벌점은 처음 보는 ABIDE~II 기관에서 크게 떨어진다} & \bi{.565 vs.\ corrected .620 (plain .641)}{.565 대 보정 .620 (보통 .641)} \\
+19 & \bi{The simplest forest is best on ABIDE~II}{ABIDE~II에서는 가장 단순한 포레스트가 가장 높다} & \bi{plain forest .668}{보통 포레스트 .668} \\
 \bottomrule
 \end{longtable}}
 
@@ -377,21 +377,21 @@ the specialist is at chance (.49--.52).}{학습 행에서 ``깨진 관계''를 �
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccl@{}}
 \toprule
-Method (same forest, 500 trees) & official split & unseen sites & Known method? \\
+\bi{Method (same forest, 500 trees)}{방법 (같은 포레스트, 트리 500개)} & \bi{official split}{공식 분할} & \bi{unseen sites}{처음 보는 기관} & \bi{Known method?}{알려진 방법인가?} \\
 \midrule
-Nothing & .644 & .627 & \\
-Subtract site mean from scores (post hoc) & .651 & not applicable & known \\
-Centre inputs within site & .649 & .610 & known \\
-Centre labels within site & .659 & .635 & known (fixed effects) \\
-Split penalty, $\mu{=}4$ & .662 & .634 & closed form not found \\
-Chance-corrected penalty, $\mu{=}4$ / 16 & .669 / .666 & .646 / .648 & correction known; use in the gain not found \\
-Chance-corrected + label centring & .665 & .653 & \\
-Chance-corrected, $\mu$ from the rule & .665 & .648 & principle known (shrinkage) \\
+\bi{Nothing}{처리 없음} & .644 & .627 & \\
+\bi{Subtract site mean from scores (post hoc)}{점수에서 기관 평균을 뺌 (사후)} & .651 & \bi{not applicable}{해당 없음} & \bi{known}{알려짐} \\
+\bi{Centre inputs within site}{입력을 기관 안에서 중심화} & .649 & .610 & \bi{known}{알려짐} \\
+\bi{Centre labels within site}{라벨을 기관 안에서 중심화} & .659 & .635 & \bi{known (fixed effects)}{알려짐 (고정 효과)} \\
+\bi{Split penalty, $\mu{=}4$}{분기 벌점, $\mu{=}4$} & .662 & .634 & \bi{closed form not found}{닫힌 식은 찾지 못함} \\
+\bi{Chance-corrected penalty, $\mu{=}4$ / 16}{우연 보정 벌점, $\mu{=}4$ / 16} & .669 / .666 & .646 / .648 & \bi{correction known; use in the gain not found}{보정은 알려짐; 이득 안에서 쓴 것은 찾지 못함} \\
+\bi{Chance-corrected + label centring}{우연 보정 + 라벨 중심화} & .665 & .653 & \\
+\bi{Chance-corrected, $\mu$ from the rule}{우연 보정, $\mu$는 규칙으로} & .665 & .648 & \bi{principle known (shrinkage)}{원리는 알려짐 (수축)} \\
 \midrule
-ComBat $\to$ RF & .643 & -- & published \\
-MERF (with / without site effect) & .646 / .652 & -- & published \\
-GPBoost with site random intercept & .609 (booster .603) & -- & published \\
-Per-site logistic correction of scores (Nov.) & .614--.658 & -- & hurts ($p\le.03$) \\
+ComBat $\to$ RF & .643 & -- & \bi{published}{발표된 방법} \\
+\bi{MERF (with / without site effect)}{MERF (기관 효과 있음 / 없음)} & .646 / .652 & -- & \bi{published}{발표된 방법} \\
+\bi{GPBoost with site random intercept}{GPBoost, 기관 임의 절편} & \bi{.609 (booster .603)}{.609 (부스터만 .603)} & -- & \bi{published}{발표된 방법} \\
+\bi{Per-site logistic correction of scores (Nov.)}{기관별 로지스틱 점수 보정 (11월)} & .614--.658 & -- & \bi{hurts ($p\le.03$)}{해로움 ($p\le.03$)} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -547,20 +547,20 @@ abstracts, not exhaustive). ``Not found'' means not found in these searches.}{�
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}p{0.44\linewidth}p{0.50\linewidth}@{}}
 \toprule
-Item & Verdict \\
+\bi{Item}{항목} & \bi{Verdict}{결론} \\
 \midrule
-Penalising site means of the score & known (anchor regression, fairness penalties, mixed effects) \\
-Closed-form site term inside the split gain; its chance correction & not found; a new closed form inside a known family \\
-Forest output as an operator on training labels & known in a close form \\
-Site and label mixing diagnostics of the forest graph & not found; application level \\
-``Tree models use site far more than the labels do, and removing it helps'' as a measured observation & not found \\
-Exact value / process split of a forest's class separation & components known; this combination not found \\
-PCF: stratified splits on measured rows, no increment for missing rows & components known (stratified tests, abstaining trees); full design not found \\
-PC-GLM: term masking with a within-site pairwise likelihood & components known; term masking not found \\
-Typicality distance, normative deviation & known (normative modelling, Mahalanobis--Taguchi) \\
-Relation-violation scores per subject & known (sample-specific networks, cellwise outliers) \\
-Silent-ASD mixture & statistical skeleton known \\
-IQ test names and measurement status following diagnosis in the ABIDE table & not found \\
+\bi{Penalising site means of the score}{점수의 기관 평균에 벌점} & \bi{known (anchor regression, fairness penalties, mixed effects)}{알려짐 (앵커 회귀, 공정성 벌점, 혼합 효과)} \\
+\bi{Closed-form site term inside the split gain; its chance correction}{분기 이득 안의 닫힌 식 기관 항; 그 우연 보정} & \bi{not found; a new closed form inside a known family}{찾지 못함; 알려진 계열 안의 새 닫힌 식} \\
+\bi{Forest output as an operator on training labels}{포레스트 출력을 학습 라벨에 대한 연산자로 보기} & \bi{known in a close form}{가까운 형태로 알려짐} \\
+\bi{Site and label mixing diagnostics of the forest graph}{포레스트 그래프의 기관·라벨 섞임 진단} & \bi{not found; application level}{찾지 못함; 응용 수준} \\
+\bi{``Tree models use site far more than the labels do, and removing it helps'' as a measured observation}{``트리 모델은 라벨보다 기관을 훨씬 많이 쓰고, 이를 없애면 오른다''는 측정된 관찰} & \bi{not found}{찾지 못함} \\
+\bi{Exact value / process split of a forest's class separation}{포레스트 집단 분리량의 정확한 값 / 과정 분해} & \bi{components known; this combination not found}{구성 요소는 알려짐; 이 조합은 찾지 못함} \\
+\bi{PCF: stratified splits on measured rows, no increment for missing rows}{PCF: 측정된 행에서 층화 분기, 결측 행은 증분 없음} & \bi{components known (stratified tests, abstaining trees); full design not found}{구성 요소는 알려짐 (층화 검정, 기권하는 트리); 전체 설계는 찾지 못함} \\
+\bi{PC-GLM: term masking with a within-site pairwise likelihood}{PC-GLM: 항 가리기와 기관 안 쌍별 가능도} & \bi{components known; term masking not found}{구성 요소는 알려짐; 항 가리기는 찾지 못함} \\
+\bi{Typicality distance, normative deviation}{전형성 거리, 규준 편차} & \bi{known (normative modelling, Mahalanobis--Taguchi)}{알려짐 (규준 모델, Mahalanobis--Taguchi)} \\
+\bi{Relation-violation scores per subject}{피험자별 관계 어긋남 점수} & \bi{known (sample-specific networks, cellwise outliers)}{알려짐 (표본별 네트워크, 칸 단위 이상치)} \\
+\bi{Silent-ASD mixture}{조용한 ASD 혼합 모델} & \bi{statistical skeleton known}{통계적 뼈대는 알려짐} \\
+\bi{IQ test names and measurement status following diagnosis in the ABIDE table}{ABIDE 표에서 IQ 검사 이름과 측정 여부가 진단을 따라간다는 것} & \bi{not found}{찾지 못함} \\
 \bottomrule
 \end{tabular}
 \end{center}

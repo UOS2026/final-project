@@ -3,11 +3,16 @@
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \input{preamble}
 \kotrue
+% 한국어판의 고정 문구: 캡션 이름, 참고문헌 제목, 초록 제목 (cvpr.sty의 "Abstract"를 바꾼다. 실패해도 오류는 나지 않는다).
+\renewcommand{\tablename}{표}
+\renewcommand{\figurename}{그림}
+\renewcommand{\refname}{참고문헌}
+\patchcmd{\abstract}{Abstract}{초록}{}{}
 \title{표현형 표는 자폐를 얼마나 아는가:\\ ABIDE의 측정 과정 누수, 소표본 한계, 기관 효과}
 \author{김명준 \quad 김동윤 \quad 조명희 \quad 박소연\\
 서울시립대학교 인공지능실습 (40180-01) 최종 프로젝트, Option 3}
 \newcommand{\appAttemptsTitle}{모든 시도 목록}
-\newcommand{\appAttemptsIntro}{프로젝트에서 해 본 모든 방법을 진행 순서대로 적었다. 수치는 validation AUROC(5 seed 평균)이고 \texttt{results/}의 노트에서 옮겼다. n.s.는 기준과 유의하게 다르지 않다는 뜻이다. 표 안의 항목은 영어로 두었다.}
+\newcommand{\appAttemptsIntro}{프로젝트에서 해 본 모든 방법을 진행 순서대로 적었다. 수치는 validation AUROC(5 seed 평균)이고 \texttt{results/}의 노트에서 옮겼다. n.s.는 기준과 유의하게 다르지 않다는 뜻이다. 모델과 방법의 이름은 원래 이름 그대로 적었다.}
 \newcommand{\appLeakTitle}{PCF와 PC-GLM의 심은 누수 실험}
 \newcommand{\appLeakIntro}{누수 A는 모든 기관에서 ASD의 FIQ를 확률 .5로 지운다. 누수 B는 가장 큰 기관 4곳에서 대조군의 FIQ를 모두 지운다. 결측을 읽는 모델은 점수가 부풀고, 과정 조건부 모델은 부풀지 않아야 한다. 마지막 열은 다시 학습하지 않고 ABIDE~II에 적용한 값이다.}
 \newcommand{\appAbideTitle}{ABIDE II 점검}
