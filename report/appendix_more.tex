@@ -160,8 +160,8 @@ $\to$ ABIDE~II .655 $\to$ .667($+.012$ [$+.005$, $+.018$]), ABIDE~II 안 .721 $\
 \section{\bi{Test results: full table}{테스트 결과: 전체 표}}\label{app:test}
 \bi{The list of models and their settings was committed before any test row was scored. Each model
 reproduced its validation number within .0003 and was then scored on the 668 test subjects of each
-seed once. In total 19 planned read-outs and the leak ladder (Appendix~\ref{app:ladder}) were scored; none failed the validation check. For the last six rows the difference to the baseline is a difference of means (no paired test).}{모델 목록과 설정은 테스트 행을 채점하기 전에 커밋했다. 모델마다
-validation 수치를 .0003 안에서 재현한 뒤, seed마다 테스트 668명에서 한 번만 채점했다. 계획한 판독 19개와 누수 사다리(부록~\ref{app:ladder})를 모두 채점했고, validation 확인에서 떨어진 것은 없다. 마지막 6개 행의 기준선 대비 차이는 평균의 차이다(짝지은 검정 없음).}
+seed once. In total 19 planned read-outs and the leak ladder (Appendix~\ref{app:ladder}) were scored; none failed the validation check. For the val-chosen rows and the grand ensemble the difference to the baseline is a difference of means (no paired test). Later, 18 further existing methods were added as comparison baselines; their plan was also committed before scoring, each uses the configuration with the best validation AUROC in its family (so their validation values are optimistic), and each was scored on test once. Rows marked $^{\ast}$ are our own small implementations, not the official code. The comparison baselines were not run on the original inputs or on ABIDE~II.}{모델 목록과 설정은 테스트 행을 채점하기 전에 커밋했다. 모델마다
+validation 수치를 .0003 안에서 재현한 뒤, seed마다 테스트 668명에서 한 번만 채점했다. 계획한 판독 19개와 누수 사다리(부록~\ref{app:ladder})를 모두 채점했고, validation 확인에서 떨어진 것은 없다. val-chosen 행과 전체 앙상블의 기준선 대비 차이는 평균의 차이다(짝지은 검정 없음). 이후 기존 방법 18개를 비교군으로 추가했다. 이들의 계획도 채점 전에 커밋했다. 계열마다 validation AUROC가 가장 높은 설정 하나를 썼고(따라서 validation 값은 낙관적이다), 테스트는 한 번씩 채점했다. $^{\ast}$ 표시는 공식 코드가 아니라 우리가 짠 간이 구현이다. 비교군은 원래 입력과 ABIDE~II에서는 돌리지 않았다.}
 
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llcccccc@{}}
@@ -184,6 +184,24 @@ MLP (scikit-learn), val-chosen & L & .606{\scriptsize$\pm$.037} & .589{\scriptsi
 FT-Transformer, val-chosen & L & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} & -- & -- & $+.090$ & -- \\
 TabPFN v2, val-chosen & L & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} & -- & -- & $+.112$ & -- \\
 GRAPE, val-chosen & L & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} & -- & -- & $+.109$ & -- \\
+CatBoost, val-chosen & L & .654{\scriptsize$\pm$.030} & .680{\scriptsize$\pm$.030} & .598 & .633 & $+.131$ & -- \\
+Random forest (scikit-learn), val-chosen & L & .648{\scriptsize$\pm$.027} & .678{\scriptsize$\pm$.032} & .605 & .625 & $+.129$ & -- \\
+TabICL v2, val-chosen & L & .641{\scriptsize$\pm$.021} & .673{\scriptsize$\pm$.022} & .601 & .630 & $+.123$ & -- \\
+XGBoost, val-chosen & L & .658{\scriptsize$\pm$.039} & .672{\scriptsize$\pm$.028} & .609 & .639 & $+.122$ & -- \\
+LightGBM, val-chosen & L & .660{\scriptsize$\pm$.030} & .668{\scriptsize$\pm$.022} & .614 & .627 & $+.119$ & -- \\
+MLP-PLR, val-chosen & L & .654{\scriptsize$\pm$.018} & .665{\scriptsize$\pm$.026} & .632 & .628 & $+.116$ & -- \\
+TabM, val-chosen & L & .653{\scriptsize$\pm$.008} & .662{\scriptsize$\pm$.021} & .618 & .630 & $+.112$ & -- \\
+ExtraTrees, val-chosen & L & .629{\scriptsize$\pm$.035} & .656{\scriptsize$\pm$.027} & .600 & .617 & $+.107$ & -- \\
+TabM-style MLP ensemble$^{\ast}$, val-chosen & L & .630{\scriptsize$\pm$.011} & .646{\scriptsize$\pm$.017} & .592 & .613 & $+.097$ & -- \\
+Logistic regression, val-chosen & L & .624{\scriptsize$\pm$.015} & .644{\scriptsize$\pm$.022} & .592 & .615 & $+.095$ & -- \\
+kNN, val-chosen & L & .617{\scriptsize$\pm$.028} & .643{\scriptsize$\pm$.011} & .586 & .610 & $+.093$ & -- \\
+RealTabR, val-chosen & L & .632{\scriptsize$\pm$.025} & .643{\scriptsize$\pm$.024} & .603 & .604 & $+.093$ & -- \\
+SVM (RBF), val-chosen & L & .623{\scriptsize$\pm$.041} & .635{\scriptsize$\pm$.017} & .593 & .604 & $+.086$ & -- \\
+LDA, val-chosen & L & .605{\scriptsize$\pm$.048} & .630{\scriptsize$\pm$.031} & .577 & .604 & $+.081$ & -- \\
+Gaussian process classifier, val-chosen & L & .612{\scriptsize$\pm$.038} & .630{\scriptsize$\pm$.023} & .577 & .602 & $+.080$ & -- \\
+RealMLP, val-chosen & L & .618{\scriptsize$\pm$.035} & .621{\scriptsize$\pm$.028} & .580 & .577 & $+.071$ & -- \\
+xRFM, val-chosen & L & .611{\scriptsize$\pm$.053} & .618{\scriptsize$\pm$.032} & .587 & .582 & $+.069$ & -- \\
+HGNN, inductive$^{\ast}$, val-chosen & L & .614{\scriptsize$\pm$.026} & .609{\scriptsize$\pm$.020} & .577 & .585 & $+.059$ & -- \\
 Grand ensemble (2{,}109 configs) & L & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} & -- & -- & $+.122$ & -- \\
 Grand ensemble (2{,}109 configs) & O & .685{\scriptsize$\pm$.013} & .706{\scriptsize$\pm$.015} & -- & -- & -- & -- \\
 Final RF (saved models) & O & .680{\scriptsize$\pm$.026} & .703{\scriptsize$\pm$.021} & .631 & .652 & -- & -- \\
@@ -546,3 +564,5 @@ IQ test names and measurement status following diagnosis in the ABIDE table & no
 \bottomrule
 \end{tabular}
 \end{center}
+
+\input{appendix_abide2ext}

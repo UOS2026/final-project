@@ -186,6 +186,7 @@ scripts/run_val_groups.py	soyeon
 scripts/run_val_improve.py	soyeon
 scripts/save_final_rf.py	soyeon
 scripts/save_models.py	soyeon
+scripts/score_final_test_baselines.py	soyeon
 scripts/score_final_test_grid.py	soyeon
 scripts/summarize_grid.py	soyeon
 scripts/summarize_inductive.py	soyeon
@@ -196,6 +197,8 @@ ubai/cpu9.sbatch	soyeon
 ubai/diff_imp_cpu.sbatch	soyeon
 ubai/diff_smoke.sbatch	soyeon
 ubai/diff_tune.sbatch	soyeon
+ubai/final_test_baselines.sbatch	soyeon
+ubai/final_test_baselines_gpu.sbatch	soyeon
 ubai/final_test_cpu.sbatch	soyeon
 ubai/final_test_gpu.sbatch	soyeon
 ubai/gdiff_eval_cpu.sbatch	soyeon

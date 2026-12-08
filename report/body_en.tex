@@ -215,9 +215,12 @@ $+.001$, all 25 families give $-.033$. (b) Learned weights are worse than equal 
 .681). (c) Reseeding the same model moves it within .682--.689, so its margin over S+T ($+.005$)
 is noise; among models within .02 AUROC of the best, 25\% of subjects change label at a fixed cutoff.
 We therefore present S+T+H as one representative of a set of equivalent models.
-\paragraph{Test.} Each model in Table~\ref{tab:main} was scored on the 668 test subjects once, after
+\paragraph{Test.} Each model in Table~\ref{tab:main} and Appendix~\ref{app:test} was scored on the 668 test subjects once, after
 the list and the settings were fixed and pushed. S+T+H gives test AUROC .703 $\pm$ .017 (accuracy
-.645) against .550 for the baseline ($+.154$, 5/5 seeds, $p<.001$). The broad order of validation
+.645) against .550 for the baseline ($+.154$, 5/5 seeds, $p<.001$). The per-subject S+T+H score (.704) has a higher mean than all 23 existing methods we scored.
+The strongest are CatBoost (.680) and a standard random forest (.678): the difference is $+.024$
+and $+.026$, on 4/5 seeds, with $p=.08$ and $.11$. S+T+H is therefore not shown to be clearly better
+than a tuned standard model; against TabPFN v2 the difference is $+.042$ (5/5 seeds). The broad order of validation
 is kept (baseline $<$ typicality distance $<$ single models $<$ rank averages), but five single
 models lie within .01 of each other (.684--.692), and S+T (.705) equals S+T+H (.703), as the
 multiplicity analysis predicted. Except for the baseline, test scores are .01--.03 above
@@ -231,21 +234,29 @@ inputs the final RF gives .703; on leak-free inputs .692. Appendix~\ref{app:test
 \toprule
 Model (leak-free inputs) & val & test \\
 \midrule
-Baseline: zero-fill MLP & .564{\scriptsize$\pm$.033} & \tBase \\
-Final RF & .659{\scriptsize$\pm$.028} & \tRF \\
-Quadratic GLM, 7 coef.\ (S) & .675{\scriptsize$\pm$.051} & \tGLM \\
-Pattern submodels (T) & .676{\scriptsize$\pm$.043} & -- \\
-Site-hierarchical Gaussian (H) & .678{\scriptsize$\pm$.024} & -- \\
-S+T (GLM + pattern + RF) & .680{\scriptsize$\pm$.035} & \tST \\
-\textbf{S+T+H} (final) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
+\multicolumn{3}{@{}l}{\emph{Existing methods (configuration chosen on validation)}} \\
+Course baseline: zero-fill MLP & .564{\scriptsize$\pm$.033} & \tBase \\
+Logistic regression & .624{\scriptsize$\pm$.015} & .644{\scriptsize$\pm$.022} \\
+Random forest & .648{\scriptsize$\pm$.027} & .678{\scriptsize$\pm$.032} \\
+XGBoost & .658{\scriptsize$\pm$.039} & .672{\scriptsize$\pm$.028} \\
+LightGBM & .660{\scriptsize$\pm$.030} & .668{\scriptsize$\pm$.022} \\
+CatBoost & .654{\scriptsize$\pm$.030} & .680{\scriptsize$\pm$.030} \\
+MLP (scikit-learn) & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} \\
+FT-Transformer & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} \\
+TabM & .653{\scriptsize$\pm$.008} & .662{\scriptsize$\pm$.021} \\
+TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
+TabICL v2 & .641{\scriptsize$\pm$.021} & .673{\scriptsize$\pm$.022} \\
+GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
 \midrule
-Label-free typicality distance & .636{\scriptsize$\pm$.048} & \tTyp \\
-Plain forest / + site penalty$^\dagger$ & .644 / .669 & \tForest \\
-PCF / PC-GLM & .657 / .673 & \tPC \\
+\multicolumn{3}{@{}l}{\emph{Ours}} \\
+Quadratic GLM, 7 coef. & .675{\scriptsize$\pm$.051} & \tGLM \\
+RF recipe (ablation: forest only) & .659{\scriptsize$\pm$.028} & \tRF \\
+S+T (ablation: without H) & .680{\scriptsize$\pm$.035} & \tST \\
+\textbf{S+T+H} (final) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
 \bottomrule
 \end{tabular}
-\caption{Validation and test AUROC (5 seeds). Each model is scored on test once
-(\texttt{results/final\_test}). $^\dagger$chance-corrected, $\mu{=}4$ chosen on validation.}
+\caption{Validation and test AUROC (5 seeds), same splits and inputs for all rows. Each model is scored on test once
+(\texttt{results/final\_test}). The full list of 23 existing methods is in Appendix~\ref{app:test}; their validation values are the best of each family and are therefore optimistic. Members alone on validation: T .676, H .678. Our other models (PCF, PC-GLM, site-penalty forest, typicality distance) are in Appendix~\ref{app:test}.}
 \label{tab:main}
 \end{table}
 
@@ -290,6 +301,11 @@ labels within site gives the same value on the official split.
 forest scores .668 and the corrected one .627. Inside ABIDE~II the site share of the labels is
 twice the chance level, and the penalty hurts ($-.045$). The gain is specific to a cohort in which
 site and diagnosis are unrelated.
+\paragraph{External test of the final model.} The leak-free models were also scored once on
+ABIDE~II (1{,}114 subjects, 19 unseen sites; evaluation only). S+T+H gives .647 against .704 on
+the ABIDE~I test and stays above the baseline (.549, $+.099$, 5/5 seeds). Its lead over a plain
+forest shrinks from .027 to .004, so the ranking of our models is not confirmed outside ABIDE~I
+(Appendix~\ref{app:abide2ext}).
 \paragraph{Leak-immune models.} Under a planted missingness leak a median-imputed forest inflates
 from .645 to .768--.776 and the quadratic GLM by up to $+.070$; PCF stays at .651--.653 and PC-GLM
 moves by $-.012$/$+.009$. Their accuracy equals the RF (.657) and GLM (.673). They need no
@@ -355,7 +371,7 @@ subjects. After removing it, seven coefficients on IQ and head motion match ever
 222 rows, and an equal-weight average of four simple models gives validation AUROC .685 and test AUROC .703 against
 a baseline of .564 and .550. The remaining signal is distance from typical controls, which most autistic
 subjects in this table do not show. Site-aware formulas improved ABIDE~I and did not transfer to
-ABIDE~II. The practical conclusion is to audit the measurement process before modelling.
+ABIDE~II, where the final model scores .647 and no longer leads a plain forest. The practical conclusion is to audit the measurement process before modelling.
 
 \section*{Individual Contributions}
 \noindent\textbf{박소연.} Experiment pipeline and protocol; stages 2--13 (imputation $\times$ model

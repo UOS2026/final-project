@@ -196,9 +196,12 @@ $-.033$이다. (b) 학습한 가중치는 같은 가중치보다 나쁘다(.672 
 다시 학습하면 .682--.689 사이를 움직인다. S+T와의 차이($+.005$)는 잡음 안에 있다. 최고 모델과 AUROC가
 .02 이내인 모델들 사이에서, 같은 기준점에서 피험자의 25\%는 판정이 바뀐다. 그래서 S+T+H를 서로 같은
 수준인 모델 집합의 대표 하나로 제시한다.
-\paragraph{테스트.} 표~\ref{tab:main}의 모델은 목록과 설정을 고정해 저장소에 올린 뒤, 테스트 668명에서
+\paragraph{테스트.} 표~\ref{tab:main}과 부록~\ref{app:test}의 모델은 목록과 설정을 고정해 저장소에 올린 뒤, 테스트 668명에서
 한 번씩만 평가했다. S+T+H의 테스트 AUROC는 .703 $\pm$ .017(정확도 .645)이고 기준선은 .550이다
-($+.154$, 5/5 seed, $p<.001$). Validation의 큰 순서는 유지된다(기준선 $<$ 전형성 거리 $<$ 단일 모델 $<$ 순위 평균). 다만 단일 모델 5개는 서로 .01 안에 있고(.684--.692), S+T(.705)와 S+T+H(.703)는 같다. 다중성 분석이 예상한
+($+.154$, 5/5 seed, $p<.001$). 피험자 단위 S+T+H 점수(.704)는 채점한 기존 방법 23개 모두보다 평균이 높다.
+가장 강한 것은 CatBoost(.680)와 표준 랜덤 포레스트(.678)다. 차이는 $+.024$와 $+.026$이고, 5개 seed 중
+4개에서 높으며 $p$는 .08과 .11이다. 따라서 S+T+H가 잘 조정한 표준 모델보다 뚜렷이 낫다고는 할 수 없다.
+TabPFN v2와의 차이는 $+.042$다(5/5 seed). Validation의 큰 순서는 유지된다(기준선 $<$ 전형성 거리 $<$ 단일 모델 $<$ 순위 평균). 다만 단일 모델 5개는 서로 .01 안에 있고(.684--.692), S+T(.705)와 S+T+H(.703)는 같다. 다중성 분석이 예상한
 대로다. 기준선을 빼면 테스트 점수가 validation보다 .01--.03 높고 seed 간 편차는 더 작다(668명 대
 222명). Validation으로 고른 것이 validation 수치를 부풀리지는 않았다. 최종 RF는 원래
 입력에서 .703, 누수 제거 입력에서 .692다. 전체 테스트 표는 부록~\ref{app:test}에 있다.
@@ -209,21 +212,29 @@ $-.033$이다. (b) 학습한 가중치는 같은 가중치보다 나쁘다(.672 
 \toprule
 모델 (누수 제거 입력) & val & test \\
 \midrule
-기준선: 0 채움 MLP & .564{\scriptsize$\pm$.033} & \tBase \\
-최종 RF & .659{\scriptsize$\pm$.028} & \tRF \\
-2차식 GLM, 계수 7개 (S) & .675{\scriptsize$\pm$.051} & \tGLM \\
-패턴 부분모델 (T) & .676{\scriptsize$\pm$.043} & -- \\
-기관 계층 가우시안 (H) & .678{\scriptsize$\pm$.024} & -- \\
-S+T (GLM + 패턴 + RF) & .680{\scriptsize$\pm$.035} & \tST \\
-\textbf{S+T+H} (최종) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
+\multicolumn{3}{@{}l}{\emph{기존 방법 (설정은 validation으로 선택)}} \\
+수업 기준선: 0 채움 MLP & .564{\scriptsize$\pm$.033} & \tBase \\
+로지스틱 회귀 & .624{\scriptsize$\pm$.015} & .644{\scriptsize$\pm$.022} \\
+랜덤 포레스트 & .648{\scriptsize$\pm$.027} & .678{\scriptsize$\pm$.032} \\
+XGBoost & .658{\scriptsize$\pm$.039} & .672{\scriptsize$\pm$.028} \\
+LightGBM & .660{\scriptsize$\pm$.030} & .668{\scriptsize$\pm$.022} \\
+CatBoost & .654{\scriptsize$\pm$.030} & .680{\scriptsize$\pm$.030} \\
+MLP (scikit-learn) & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} \\
+FT-Transformer & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} \\
+TabM & .653{\scriptsize$\pm$.008} & .662{\scriptsize$\pm$.021} \\
+TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
+TabICL v2 & .641{\scriptsize$\pm$.021} & .673{\scriptsize$\pm$.022} \\
+GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
 \midrule
-라벨 없는 전형성 거리 & .636{\scriptsize$\pm$.048} & \tTyp \\
-보통 포레스트 / + 기관 벌점$^\dagger$ & .644 / .669 & \tForest \\
-PCF / PC-GLM & .657 / .673 & \tPC \\
+\multicolumn{3}{@{}l}{\emph{우리 모델}} \\
+2차식 GLM, 계수 7개 & .675{\scriptsize$\pm$.051} & \tGLM \\
+RF 방식 (절제: 포레스트만) & .659{\scriptsize$\pm$.028} & \tRF \\
+S+T (절제: H 제외) & .680{\scriptsize$\pm$.035} & \tST \\
+\textbf{S+T+H} (최종) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
 \bottomrule
 \end{tabular}
-\caption{Validation과 테스트 AUROC (5 seed). 모델마다 테스트는 한 번만 평가했다
-(\texttt{results/final\_test}). $^\dagger$우연 보정, $\mu{=}4$는 validation으로 골랐다.}
+\caption{Validation과 테스트 AUROC (5 seed). 모든 행이 같은 분할과 같은 입력을 쓴다. 모델마다 테스트는 한 번만 평가했다
+(\texttt{results/final\_test}). 기존 방법 23개 전체는 부록~\ref{app:test}에 있다. 기존 방법의 validation 값은 계열 안에서 가장 좋은 설정의 값이라 낙관적이다. 멤버 단독의 validation 값은 T .676, H .678이다. 우리의 다른 모델(PCF, PC-GLM, 기관 벌점 포레스트, 전형성 거리)은 부록~\ref{app:test}에 있다.}
 \label{tab:main}
 \end{table}
 
@@ -264,6 +275,10 @@ GPBoost .609, RF .650). 분기 이득에 넣은 기관 항은 보통 포레스�
 \paragraph{옮겨 가지 않는다.} ABIDE~I로 학습해 ABIDE~II 전체에 적용하면 보통 포레스트는 .668, 보정
 포레스트는 .627이다. ABIDE~II 안에서는 라벨의 기관 몫이 우연의 두 배이고 벌점이 해롭다($-.045$).
 이 이득은 기관과 진단이 무관한 코호트에서만 생긴다.
+\paragraph{최종 모델의 외부 테스트.} 누수 제거 모델들을 ABIDE~II(1{,}114명, 처음 보는 기관 19곳,
+평가 전용)에서도 한 번 채점했다. S+T+H는 .647이다. ABIDE~I 테스트의 .704보다 낮지만 기준선(.549)보다는
+높다($+.099$, seed 5개 중 5개). 보통 포레스트와의 차이는 .027에서 .004로 줄었다. 따라서 우리 모델들의
+순위는 ABIDE~I 밖에서 확인되지 않았다(부록~\ref{app:abide2ext}).
 \paragraph{누수에 영향받지 않는 모델.} 결측 누수를 심으면 중앙값 대체 포레스트는 .645에서
 .768--.776으로 부풀고 2차식 GLM은 최대 $+.070$ 부푼다. PCF는 .651--.653에 머물고 PC-GLM은
 $-.012$/$+.009$만 움직인다. 정확도는 RF(.657)와 GLM(.673) 수준이다. 칸을 지우는 전처리가 필요 없다.
@@ -321,7 +336,7 @@ ABIDE~I 표현형 표에서 보고되는 정확도의 일부는 기관이 피험
 222행에서는 IQ와 머리 움직임에 대한 계수 7개가 더 큰 모델들과 같은 수준이다. 단순한 모델 4개의 같은
 가중치 평균은 validation AUROC .685, 테스트 AUROC .703이고 기준선은 .564와 .550이다. 남은 신호는 전형적인 대조군과의 거리이고,
 이 표의 자폐 피험자 대부분은 그 거리가 크지 않다. 기관을 고려한 식은 ABIDE~I에서는 올랐고
-ABIDE~II로는 옮겨 가지 않았다. 실용적인 결론은, 모델을 만들기 전에 측정 과정을 점검해야 한다는 것이다.
+ABIDE~II로는 옮겨 가지 않았다. ABIDE~II에서 최종 모델은 .647이고 보통 포레스트보다 높지 않다. 실용적인 결론은, 모델을 만들기 전에 측정 과정을 점검해야 한다는 것이다.
 
 \section*{개별 기여 (Individual Contributions)}
 \noindent\textbf{박소연.} 실험 파이프라인과 규칙. 2--13단계(대체 $\times$ 모델 탐색, GRAPE, 확산·그래프
