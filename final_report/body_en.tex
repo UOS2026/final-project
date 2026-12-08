@@ -215,9 +215,11 @@ $+.001$, all 25 families give $-.033$. (b) Learned weights are worse than equal 
 .681). (c) Reseeding the same model moves it within .682--.689, so its margin over S+T ($+.005$)
 is noise; among models within .02 AUROC of the best, 25\% of subjects change label at a fixed cutoff.
 We therefore present S+T+H as one representative of a set of equivalent models.
-\paragraph{Test.} Each model in Table~\ref{tab:main} was scored on the 668 test subjects once, after
+\paragraph{Test.} Each model in Table~\ref{tab:main} and Appendix~\ref{app:test} was scored on the 668 test subjects once, after
 the list and the settings were fixed and pushed. S+T+H gives test AUROC .703 $\pm$ .017 (accuracy
-.645) against .550 for the baseline ($+.154$, 5/5 seeds, $p<.001$). The broad order of validation
+.645) against .550 for the baseline ($+.154$, 5/5 seeds, $p<.001$). Against the strongest existing method on test, TabPFN v2
+(.662), the per-subject S+T+H score (.704) is $+.042$ higher on 5/5 seeds; GRAPE $+.045$,
+FT-Transformer $+.064$, MLP $+.114$. The broad order of validation
 is kept (baseline $<$ typicality distance $<$ single models $<$ rank averages), but five single
 models lie within .01 of each other (.684--.692), and S+T (.705) equals S+T+H (.703), as the
 multiplicity analysis predicted. Except for the baseline, test scores are .01--.03 above
@@ -231,28 +233,23 @@ inputs the final RF gives .703; on leak-free inputs .692. Appendix~\ref{app:test
 \toprule
 Model (leak-free inputs) & val & test \\
 \midrule
-Baseline: zero-fill MLP & .564{\scriptsize$\pm$.033} & \tBase \\
-Final RF & .659{\scriptsize$\pm$.028} & \tRF \\
-Quadratic GLM, 7 coef.\ (S) & .675{\scriptsize$\pm$.051} & \tGLM \\
-Pattern submodels (T) & .676{\scriptsize$\pm$.043} & -- \\
-Site-hierarchical Gaussian (H) & .678{\scriptsize$\pm$.024} & -- \\
-S+T (GLM + pattern + RF) & .680{\scriptsize$\pm$.035} & \tST \\
-\textbf{S+T+H} (final) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Existing methods, configuration chosen on validation}} \\
+\multicolumn{3}{@{}l}{\emph{Existing methods (configuration chosen on validation)}} \\
+Course baseline: zero-fill MLP & .564{\scriptsize$\pm$.033} & \tBase \\
 MLP (scikit-learn) & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} \\
 FT-Transformer & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} \\
-TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
 GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
-Grand ensemble, 2{,}109 configs & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} \\
+TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
+Ensemble of 2{,}109 such configurations & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} \\
 \midrule
-Label-free typicality distance & .636{\scriptsize$\pm$.048} & \tTyp \\
-Plain forest / + site penalty$^\dagger$ & .644 / .669 & \tForest \\
-PCF / PC-GLM & .657 / .673 & \tPC \\
+\multicolumn{3}{@{}l}{\emph{Ours}} \\
+Quadratic GLM, 7 coef. & .675{\scriptsize$\pm$.051} & \tGLM \\
+RF recipe (ablation: forest only) & .659{\scriptsize$\pm$.028} & \tRF \\
+S+T (ablation: without H) & .680{\scriptsize$\pm$.035} & \tST \\
+\textbf{S+T+H} (final) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
 \bottomrule
 \end{tabular}
-\caption{Validation and test AUROC (5 seeds). Each model is scored on test once
-(\texttt{results/final\_test}). Existing methods are taken from the full test table (Appendix~\ref{app:test}). $^\dagger$chance-corrected, $\mu{=}4$ chosen on validation.}
+\caption{Validation and test AUROC (5 seeds), same splits and inputs for all rows. Each model is scored on test once
+(\texttt{results/final\_test}). Members alone on validation: T .676, H .678. Our other models (PCF, PC-GLM, site-penalty forest, typicality distance) are in Appendix~\ref{app:test}.}
 \label{tab:main}
 \end{table}
 

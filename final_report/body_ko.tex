@@ -196,9 +196,11 @@ $-.033$이다. (b) 학습한 가중치는 같은 가중치보다 나쁘다(.672 
 다시 학습하면 .682--.689 사이를 움직인다. S+T와의 차이($+.005$)는 잡음 안에 있다. 최고 모델과 AUROC가
 .02 이내인 모델들 사이에서, 같은 기준점에서 피험자의 25\%는 판정이 바뀐다. 그래서 S+T+H를 서로 같은
 수준인 모델 집합의 대표 하나로 제시한다.
-\paragraph{테스트.} 표~\ref{tab:main}의 모델은 목록과 설정을 고정해 저장소에 올린 뒤, 테스트 668명에서
+\paragraph{테스트.} 표~\ref{tab:main}과 부록~\ref{app:test}의 모델은 목록과 설정을 고정해 저장소에 올린 뒤, 테스트 668명에서
 한 번씩만 평가했다. S+T+H의 테스트 AUROC는 .703 $\pm$ .017(정확도 .645)이고 기준선은 .550이다
-($+.154$, 5/5 seed, $p<.001$). Validation의 큰 순서는 유지된다(기준선 $<$ 전형성 거리 $<$ 단일 모델 $<$ 순위 평균). 다만 단일 모델 5개는 서로 .01 안에 있고(.684--.692), S+T(.705)와 S+T+H(.703)는 같다. 다중성 분석이 예상한
+($+.154$, 5/5 seed, $p<.001$). 테스트에서 가장 강한 기존 방법은 TabPFN v2(.662)다. 피험자 단위 S+T+H
+점수(.704)는 이보다 $+.042$ 높고 5/5 seed에서 높다. GRAPE보다 $+.045$, FT-Transformer보다 $+.064$, MLP보다
+$+.114$ 높다. Validation의 큰 순서는 유지된다(기준선 $<$ 전형성 거리 $<$ 단일 모델 $<$ 순위 평균). 다만 단일 모델 5개는 서로 .01 안에 있고(.684--.692), S+T(.705)와 S+T+H(.703)는 같다. 다중성 분석이 예상한
 대로다. 기준선을 빼면 테스트 점수가 validation보다 .01--.03 높고 seed 간 편차는 더 작다(668명 대
 222명). Validation으로 고른 것이 validation 수치를 부풀리지는 않았다. 최종 RF는 원래
 입력에서 .703, 누수 제거 입력에서 .692다. 전체 테스트 표는 부록~\ref{app:test}에 있다.
@@ -209,28 +211,23 @@ $-.033$이다. (b) 학습한 가중치는 같은 가중치보다 나쁘다(.672 
 \toprule
 모델 (누수 제거 입력) & val & test \\
 \midrule
-기준선: 0 채움 MLP & .564{\scriptsize$\pm$.033} & \tBase \\
-최종 RF & .659{\scriptsize$\pm$.028} & \tRF \\
-2차식 GLM, 계수 7개 (S) & .675{\scriptsize$\pm$.051} & \tGLM \\
-패턴 부분모델 (T) & .676{\scriptsize$\pm$.043} & -- \\
-기관 계층 가우시안 (H) & .678{\scriptsize$\pm$.024} & -- \\
-S+T (GLM + 패턴 + RF) & .680{\scriptsize$\pm$.035} & \tST \\
-\textbf{S+T+H} (최종) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
-\midrule
 \multicolumn{3}{@{}l}{\emph{기존 방법 (설정은 validation으로 선택)}} \\
+수업 기준선: 0 채움 MLP & .564{\scriptsize$\pm$.033} & \tBase \\
 MLP (scikit-learn) & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} \\
 FT-Transformer & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} \\
-TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
 GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
-전체 앙상블 (설정 2{,}109개) & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} \\
+TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
+위 설정 2{,}109개의 앙상블 & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} \\
 \midrule
-라벨 없는 전형성 거리 & .636{\scriptsize$\pm$.048} & \tTyp \\
-보통 포레스트 / + 기관 벌점$^\dagger$ & .644 / .669 & \tForest \\
-PCF / PC-GLM & .657 / .673 & \tPC \\
+\multicolumn{3}{@{}l}{\emph{우리 모델}} \\
+2차식 GLM, 계수 7개 & .675{\scriptsize$\pm$.051} & \tGLM \\
+RF 방식 (절제: 포레스트만) & .659{\scriptsize$\pm$.028} & \tRF \\
+S+T (절제: H 제외) & .680{\scriptsize$\pm$.035} & \tST \\
+\textbf{S+T+H} (최종) & \textbf{.685}{\scriptsize$\pm$.034} & \tSTH \\
 \bottomrule
 \end{tabular}
-\caption{Validation과 테스트 AUROC (5 seed). 모델마다 테스트는 한 번만 평가했다
-(\texttt{results/final\_test}). $^\dagger$우연 보정, $\mu{=}4$는 validation으로 골랐다.}
+\caption{Validation과 테스트 AUROC (5 seed). 모든 행이 같은 분할과 같은 입력을 쓴다. 모델마다 테스트는 한 번만 평가했다
+(\texttt{results/final\_test}). 멤버 단독의 validation 값은 T .676, H .678이다. 우리의 다른 모델(PCF, PC-GLM, 기관 벌점 포레스트, 전형성 거리)은 부록~\ref{app:test}에 있다.}
 \label{tab:main}
 \end{table}
 
