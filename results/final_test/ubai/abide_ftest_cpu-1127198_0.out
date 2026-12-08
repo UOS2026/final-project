@@ -1,0 +1,5 @@
+cpu: 2091 configurations, 135 tasks, 15 workers, leak-free=0
+[Parallel(n_jobs=15)]: Using backend LokyBackend with 15 concurrent workers.
+[Parallel(n_jobs=15)]: Done  42 tasks      | elapsed:  5.9min
+[Parallel(n_jobs=15)]: Done 135 out of 135 | elapsed: 11.2min finished
+cpu: 10455 prediction sets written to results/final_test/ubai/original_cpu.pkl in 673 s

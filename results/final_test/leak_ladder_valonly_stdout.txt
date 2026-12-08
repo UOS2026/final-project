@@ -1,0 +1,17 @@
+﻿versions: python 3.12.10 numpy 2.5.5 pandas 3.1.1 sklearn 1.9.1 xgboost 3.4.1 | val_only=True | 2026-12-08 14:09:35
+predictions for the validation and test rows: 33 s
+[gate PASS] T0 rf: val AUROC 0.6580 vs repo 0.6580 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] T0 mean5: val AUROC 0.6447 vs repo 0.6447 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] T1 rf: val AUROC 0.6571 vs repo 0.6571 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] T1 mean5: val AUROC 0.6483 vs repo 0.6483 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] T2 xgb: val AUROC 0.9646 vs repo 0.9646 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] T2 mean5: val AUROC 0.9634 vs repo 0.9634 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] T3a mean5: val AUROC 0.9957 vs repo 0.9957 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] T3b hgb: val AUROC 0.9997 vs repo 0.9997 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] T3b mean5: val AUROC 0.9996 vs repo 0.9996 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] signal leak_nb: val AUROC 0.5838 vs repo 0.5838 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] signal SUB_ID_nearest: val AUROC 0.9426 vs repo 0.9426 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] signal nb_k3: val AUROC 0.9380 vs repo 0.9380 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] signal has_ADOS: val AUROC 0.8278 vs repo 0.8278 (diff +0.0000, largest per-seed diff 0.0000)
+[gate PASS] signal DSM_IV_TR>0: val AUROC 0.9446 vs repo 0.9446 (diff +0.0000, largest per-seed diff 0.0000)
+val-only run: no test label was read.

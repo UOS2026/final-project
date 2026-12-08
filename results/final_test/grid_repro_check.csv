@@ -1,0 +1,20 @@
+model,family,n,exact,within_1e3,max_abs_diff
+"L13 stage-3 grand ensemble (2,109 configs)",cat,1755,1755,1755,0.0
+"L13 stage-3 grand ensemble (2,109 configs)",et,1140,1140,1140,0.0
+"L13 stage-3 grand ensemble (2,109 configs)",lgbm,1440,1440,1440,0.0
+"L13 stage-3 grand ensemble (2,109 configs)",lr,675,675,675,0.0
+"L13 stage-3 grand ensemble (2,109 configs)",mlp,975,975,975,0.0
+"L13 stage-3 grand ensemble (2,109 configs)",rf,2130,2130,2130,0.0
+"L13 stage-3 grand ensemble (2,109 configs)",tabpfn,90,90,90,0.0
+"L13 stage-3 grand ensemble (2,109 configs)",xgb,2340,2340,2340,0.0
+"O13 stage-3 grand ensemble (2,109 configs)",cat,1755,1755,1755,0.0
+"O13 stage-3 grand ensemble (2,109 configs)",et,1140,1140,1140,0.0
+"O13 stage-3 grand ensemble (2,109 configs)",lgbm,1440,1440,1440,0.0
+"O13 stage-3 grand ensemble (2,109 configs)",lr,675,675,675,0.0
+"O13 stage-3 grand ensemble (2,109 configs)",mlp,975,975,975,0.0
+"O13 stage-3 grand ensemble (2,109 configs)",rf,2130,2130,2130,0.0
+"O13 stage-3 grand ensemble (2,109 configs)",tabpfn,90,16,86,0.001695483922958374
+"O13 stage-3 grand ensemble (2,109 configs)",xgb,2340,2340,2340,0.0
+"L11a MLP (scikit-learn), chosen on validation",mlp,5,1,1,0.0
+"L11b FT-Transformer (pytabkit), chosen on validation",ftt,5,1,1,0.0
+"L11c TabPFN v2, chosen on validation",tabpfn,5,1,1,0.0

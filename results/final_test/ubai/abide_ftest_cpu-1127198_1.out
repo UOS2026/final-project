@@ -1,0 +1,282 @@
+cpu: 2091 configurations, 135 tasks, 15 workers, leak-free=1
+[Parallel(n_jobs=15)]: Using backend LokyBackend with 15 concurrent workers.
+[Parallel(n_jobs=15)]: Done  42 tasks      | elapsed:  7.5min
+[Parallel(n_jobs=15)]: Done 135 out of 135 | elapsed: 13.6min finished
+cpu: 10455 prediction sets written to results/final_test/ubai/leakfree_cpu.pkl in 816 s
+ftt: 1 configurations, 5 tasks, 5 workers, leak-free=1
+[Parallel(n_jobs=5)]: Using backend LokyBackend with 5 concurrent workers.
+RTDL classifier
+Using early stopping on cross-entropy loss
+[('epoch_timer', <skorch.callbacks.logging.EpochTimer object at 0x7f226cfaff80>), ('train_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f226d648cb0>), ('valid_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f226cd6f260>), ('valid_acc', <skorch.callbacks.scoring.EpochScoring object at 0x7f226edcf380>), ('print_log', <skorch.callbacks.logging.PrintLog object at 0x7f226cda75f0>)]
+Initializing UniquePrefixCheckpoint
+fn_prefix is 139785865163744
+A checkpoint was triggered in epoch 2.
+  epoch    train_accuracy    train_loss    valid_acc    valid_loss    cp     dur
+-------  ----------------  ------------  -----------  ------------  ----  ------
+      1            [36m0.5495[0m        [32m0.6911[0m       [35m0.5360[0m        [31m0.6858[0m     +  2.3248
+      2            0.5811        [32m0.6818[0m       0.4910        0.7024        1.9896
+A checkpoint was triggered in epoch 4.
+      3            [36m0.5315[0m        0.6910       [35m0.5811[0m        [31m0.6749[0m     +  2.0108
+      4            0.5991        [32m0.6755[0m       0.5676        0.6859        2.0894
+A checkpoint was triggered in epoch 6.
+      5            0.6171        [32m0.6638[0m       [35m0.6081[0m        [31m0.6707[0m     +  2.0305
+      6            0.6667        [32m0.6304[0m       0.5541        0.6880        1.9912
+      7            0.5946        0.6453       0.5811        0.6844        2.0722
+      8            0.6306        0.6311       0.5946        0.6761        2.0505
+      9            0.6577        0.6331       0.5856        0.6845        2.0763
+     10            0.6802        [32m0.6288[0m       [35m0.6171[0m        0.6861        2.1085
+     11            0.6441        0.6322       0.5901        0.6902        2.0658
+     12            0.6486        [32m0.6106[0m       0.5901        0.7013        2.0368
+     13            0.6396        0.6165       0.5811        0.7018        1.9469
+     14            0.6577        [32m0.5991[0m       0.6081        0.7021        1.9580
+     15            0.6622        0.6060       0.6126        0.7056        1.9812
+     16            0.6802        [32m0.5900[0m       0.5991        0.7072        1.9350
+     17            0.6802        0.5953       0.5991        0.7095        1.9721
+     18            0.6396        0.6036       0.6036        0.7111        1.9762
+     19            0.6396        0.6033       0.6036        0.7085        1.9888
+     20            0.6486        0.5989       0.6126        0.7045        2.0281
+train end
+Loading best checkpoint after training.
+removing ./rtdl_checkpoints/139785865163744params.pt
+F1 clean | missforest | ftt {} seed 0: 52 s
+RTDL classifier
+Using early stopping on cross-entropy loss
+[('epoch_timer', <skorch.callbacks.logging.EpochTimer object at 0x7f750fb75100>), ('train_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f750f367e90>), ('valid_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f750f2dda90>), ('valid_acc', <skorch.callbacks.scoring.EpochScoring object at 0x7f750f2ddcd0>), ('print_log', <skorch.callbacks.logging.PrintLog object at 0x7f750f890380>)]
+Initializing UniquePrefixCheckpoint
+fn_prefix is 140140901691184
+A checkpoint was triggered in epoch 2.
+  epoch    train_accuracy    train_loss    valid_acc    valid_loss    cp     dur
+-------  ----------------  ------------  -----------  ------------  ----  ------
+      1            [36m0.5225[0m        [32m0.7077[0m       [35m0.5000[0m        [31m0.7787[0m     +  2.3719
+A checkpoint was triggered in epoch 3.
+      2            [36m0.4910[0m        0.7545       [35m0.5225[0m        [31m0.6840[0m     +  1.9929
+      3            0.5315        [32m0.6906[0m       0.5000        0.6943        2.1174
+      4            0.5405        0.6932       0.5000        0.7010        2.1440
+A checkpoint was triggered in epoch 6.
+      5            0.5315        0.7005       [35m0.5315[0m        [31m0.6780[0m     +  2.0671
+A checkpoint was triggered in epoch 7.
+      6            0.5721        [32m0.6768[0m       [35m0.6126[0m        [31m0.6721[0m     +  1.9865
+      7            0.5946        [32m0.6761[0m       0.5360        0.6846        2.0634
+      8            0.5676        0.6829       0.5180        0.6910        2.0810
+      9            0.5405        0.6853       0.5360        0.6828        2.1177
+A checkpoint was triggered in epoch 11.
+     10            0.5541        [32m0.6758[0m       0.5901        [31m0.6718[0m     +  2.0997
+A checkpoint was triggered in epoch 12.
+     11            0.6351        [32m0.6684[0m       0.5991        [31m0.6688[0m     +  2.0811
+     12            0.6261        [32m0.6632[0m       0.5766        0.6720        2.0936
+     13            0.5991        0.6662       0.5811        0.6734        2.0366
+A checkpoint was triggered in epoch 15.
+     14            0.5766        0.6689       0.5856        [31m0.6679[0m     +  1.9426
+A checkpoint was triggered in epoch 16.
+     15            0.5856        [32m0.6560[0m       0.5856        [31m0.6620[0m     +  1.9730
+A checkpoint was triggered in epoch 17.
+     16            0.6577        [32m0.6371[0m       0.6126        [31m0.6617[0m     +  1.9791
+     17            0.6532        0.6475       0.6126        0.6643        1.9677
+     18            0.6577        0.6493       [35m0.6261[0m        0.6628        1.9782
+A checkpoint was triggered in epoch 20.
+     19            0.6261        0.6415       0.6126        [31m0.6583[0m     +  2.0215
+     20            0.6441        [32m0.6351[0m       0.6126        0.6597        2.0916
+     21            0.6396        [32m0.6279[0m       0.5946        0.6652        1.9990
+     22            0.6622        [32m0.6247[0m       0.5991        0.6641        2.0350
+     23            0.6216        0.6332       0.6036        0.6589        2.0386
+     24            0.6171        [32m0.6225[0m       0.6171        0.6607        1.9988
+     25            0.6396        [32m0.6136[0m       0.6171        0.6628        1.9115
+     26            0.6441        0.6202       0.6081        0.6615        1.8815
+     27            0.6802        [32m0.6129[0m       0.5946        0.6664        1.9691
+     28            0.7072        [32m0.6044[0m       0.5946        0.6731        1.9320
+     29            0.6757        0.6063       0.5946        0.6698        1.8979
+     30            0.6802        [32m0.5962[0m       [35m0.6351[0m        0.6673        1.8999
+     31            0.6757        0.6095       0.6351        0.6697        1.8968
+     32            0.6802        [32m0.5861[0m       [35m0.6396[0m        0.6705        1.8855
+     33            0.6847        [32m0.5810[0m       0.6081        0.6767        1.9279
+     34            0.6847        0.5977       0.6036        0.6787        1.9373
+train end
+Loading best checkpoint after training.
+removing ./rtdl_checkpoints/140140901691184params.pt
+F1 clean | missforest | ftt {} seed 3: 80 s
+[Parallel(n_jobs=5)]: Done   2 out of   5 | elapsed:  1.6min remaining:  2.3min
+RTDL classifier
+Using early stopping on cross-entropy loss
+[('epoch_timer', <skorch.callbacks.logging.EpochTimer object at 0x7f511a83a840>), ('train_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f511a83a3c0>), ('valid_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f511a83b2c0>), ('valid_acc', <skorch.callbacks.scoring.EpochScoring object at 0x7f511a83acf0>), ('print_log', <skorch.callbacks.logging.PrintLog object at 0x7f511a7ebcb0>)]
+Initializing UniquePrefixCheckpoint
+fn_prefix is 139986313915776
+A checkpoint was triggered in epoch 2.
+  epoch    train_accuracy    train_loss    valid_acc    valid_loss    cp     dur
+-------  ----------------  ------------  -----------  ------------  ----  ------
+      1            [36m0.5045[0m        [32m0.7254[0m       [35m0.4955[0m        [31m0.7632[0m     +  2.2799
+A checkpoint was triggered in epoch 3.
+      2            [36m0.5000[0m        0.7358       0.4955        [31m0.7152[0m     +  1.9494
+A checkpoint was triggered in epoch 4.
+      3            0.5225        [32m0.7009[0m       [35m0.5766[0m        [31m0.6836[0m     +  2.0486
+      4            0.5721        [32m0.6855[0m       0.5045        0.6989        2.0674
+      5            0.5090        0.7001       0.5000        0.6948        2.0154
+A checkpoint was triggered in epoch 7.
+      6            0.5360        0.6901       0.5541        [31m0.6799[0m     +  1.8953
+A checkpoint was triggered in epoch 8.
+      7            0.5586        [32m0.6761[0m       0.5721        [31m0.6765[0m     +  2.0379
+      8            0.6036        [32m0.6728[0m       0.5270        0.6834        1.9798
+      9            0.5405        0.6759       0.5225        0.6857        2.0743
+     10            0.5541        0.6823       0.5405        0.6785        2.0378
+A checkpoint was triggered in epoch 12.
+     11            0.5721        0.6729       [35m0.6081[0m        [31m0.6689[0m     +  2.0617
+A checkpoint was triggered in epoch 13.
+     12            0.6081        [32m0.6616[0m       [35m0.6171[0m        [31m0.6662[0m     +  2.0028
+     13            0.6712        [32m0.6499[0m       [35m0.6216[0m        0.6690        1.9695
+     14            0.6171        0.6569       0.6081        0.6689        1.9560
+A checkpoint was triggered in epoch 16.
+     15            0.6486        0.6537       0.6171        [31m0.6625[0m     +  1.9137
+A checkpoint was triggered in epoch 17.
+     16            0.6577        [32m0.6422[0m       [35m0.6396[0m        [31m0.6574[0m     +  1.9402
+     17            0.6577        [32m0.6390[0m       0.6171        0.6595        1.9363
+     18            0.6351        0.6420       0.5721        0.6630        1.9479
+     19            0.6126        0.6416       0.6081        0.6598        1.9003
+A checkpoint was triggered in epoch 21.
+     20            0.6351        [32m0.6258[0m       0.6216        [31m0.6560[0m     +  1.9839
+     21            0.6441        [32m0.6165[0m       0.6126        0.6608        2.0388
+     22            0.6622        0.6170       0.6036        0.6642        2.0214
+     23            0.6532        [32m0.6081[0m       0.6081        0.6659        2.0077
+     24            0.6261        0.6137       0.6036        0.6747        1.9710
+     25            0.6937        [32m0.5839[0m       0.5766        0.6839        1.8612
+     26            0.6937        0.5869       0.5766        0.6894        1.8419
+     27            0.6757        [32m0.5808[0m       0.5901        0.7008        1.8466
+     28            0.6577        [32m0.5789[0m       0.5811        0.7122        1.8628
+     29            0.6937        [32m0.5731[0m       0.5225        0.7285        1.8497
+     30            0.6937        [32m0.5713[0m       0.5315        0.7436        1.8558
+     31            0.7027        [32m0.5709[0m       0.5225        0.7528        1.8854
+     32            0.7117        [32m0.5563[0m       0.5405        0.7641        1.9397
+     33            0.6757        0.5684       0.5450        0.7734        1.9294
+     34            0.6577        0.5688       0.5450        0.7872        1.8971
+     35            0.6847        0.5665       0.5450        0.7951        1.9105
+train end
+Loading best checkpoint after training.
+removing ./rtdl_checkpoints/139986313915776params.pt
+F1 clean | missforest | ftt {} seed 1: 80 s
+RTDL classifier
+Using early stopping on cross-entropy loss
+[('epoch_timer', <skorch.callbacks.logging.EpochTimer object at 0x7f780407fb00>), ('train_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f7803cecd40>), ('valid_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f7803cecb00>), ('valid_acc', <skorch.callbacks.scoring.EpochScoring object at 0x7f780cf7f2c0>), ('print_log', <skorch.callbacks.logging.PrintLog object at 0x7f7803cbdd30>)]
+Initializing UniquePrefixCheckpoint
+fn_prefix is 140153589936208
+A checkpoint was triggered in epoch 2.
+  epoch    train_accuracy    train_loss    valid_acc    valid_loss    cp     dur
+-------  ----------------  ------------  -----------  ------------  ----  ------
+      1            [36m0.4820[0m        [32m0.7039[0m       [35m0.5270[0m        [31m0.6894[0m     +  2.2855
+      2            0.5450        [32m0.6800[0m       0.4820        0.7235        1.9457
+A checkpoint was triggered in epoch 4.
+      3            0.5000        0.7259       [35m0.6261[0m        [31m0.6821[0m     +  2.0434
+      4            0.5450        [32m0.6785[0m       0.5180        0.7126        2.0595
+      5            0.5225        0.7044       0.5180        0.7023        2.0308
+A checkpoint was triggered in epoch 7.
+      6            0.5405        0.6989       0.6126        [31m0.6820[0m     +  1.9577
+      7            0.5901        [32m0.6691[0m       0.5450        0.6886        1.9673
+      8            0.5405        0.6838       0.5045        0.6926        1.9525
+      9            0.5225        0.6909       0.5315        0.6825        2.0932
+A checkpoint was triggered in epoch 11.
+     10            0.5495        0.6817       0.5721        [31m0.6814[0m     +  2.0769
+     11            0.5631        0.6743       0.5180        0.6888        2.0596
+     12            0.5360        0.6811       0.5180        0.6896        2.0086
+     13            0.5676        0.6761       0.5676        0.6817        1.9670
+A checkpoint was triggered in epoch 15.
+     14            0.5631        0.6773       0.6081        [31m0.6765[0m     +  1.8688
+     15            0.5811        [32m0.6686[0m       0.5450        0.6788        1.9123
+     16            0.5721        0.6717       0.5450        0.6794        1.9079
+A checkpoint was triggered in epoch 18.
+     17            0.6351        [32m0.6658[0m       0.5901        [31m0.6757[0m     +  1.9941
+A checkpoint was triggered in epoch 19.
+     18            0.5856        0.6659       0.6171        [31m0.6748[0m     +  1.9654
+     19            0.6216        [32m0.6582[0m       0.5901        0.6773        1.9332
+     20            0.5991        0.6660       0.5946        0.6771        1.9847
+A checkpoint was triggered in epoch 22.
+     21            0.6171        [32m0.6560[0m       0.6126        [31m0.6732[0m     +  2.0493
+     22            0.6261        0.6571       0.5991        0.6734        2.0688
+     23            0.6261        [32m0.6481[0m       0.6081        0.6745        1.9949
+     24            0.6306        0.6538       0.6081        0.6734        1.9647
+     25            0.6577        [32m0.6415[0m       0.6036        0.6761        1.8658
+     26            0.6486        [32m0.6310[0m       0.5856        0.6819        1.9411
+     27            0.6216        0.6424       0.6126        0.6794        1.9638
+     28            0.6261        [32m0.6244[0m       0.6081        0.6801        1.9577
+     29            0.6486        0.6294       0.6126        0.6832        1.9563
+     30            0.6306        0.6458       0.5721        0.6909        1.9142
+     31            0.6441        0.6267       0.5631        0.6983        1.9292
+     32            0.6577        [32m0.6177[0m       0.5991        0.6971        1.8756
+     33            0.6577        [32m0.6104[0m       0.5811        0.7062        1.8713
+     34            0.6667        0.6139       0.5946        0.7144        1.8563
+     35            0.6532        [32m0.6047[0m       0.5495        0.7289        1.9166
+     36            0.6802        0.6070       0.5901        0.7282        1.9840
+train end
+Loading best checkpoint after training.
+removing ./rtdl_checkpoints/140153589936208params.pt
+F1 clean | missforest | ftt {} seed 4: 83 s
+RTDL classifier
+Using early stopping on cross-entropy loss
+[('epoch_timer', <skorch.callbacks.logging.EpochTimer object at 0x7f9c9833d220>), ('train_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f9c9833ddf0>), ('valid_loss', <skorch.callbacks.scoring.PassthroughScoring object at 0x7f9c98444d40>), ('valid_acc', <skorch.callbacks.scoring.EpochScoring object at 0x7f9c983ebd40>), ('print_log', <skorch.callbacks.logging.PrintLog object at 0x7f9c985387d0>)]
+Initializing UniquePrefixCheckpoint
+fn_prefix is 140310578557488
+A checkpoint was triggered in epoch 2.
+  epoch    train_accuracy    train_loss    valid_acc    valid_loss    cp     dur
+-------  ----------------  ------------  -----------  ------------  ----  ------
+      1            [36m0.5135[0m        [32m0.7160[0m       [35m0.5405[0m        [31m0.7099[0m     +  2.3430
+A checkpoint was triggered in epoch 3.
+      2            [36m0.4775[0m        0.7388       0.5405        [31m0.6837[0m     +  2.0263
+      3            0.5045        [32m0.6992[0m       0.4910        0.6916        2.0186
+      4            0.5541        [32m0.6897[0m       0.4595        0.7126        2.0912
+      5            0.5180        0.6984       0.4595        0.7103        2.0148
+      6            0.5225        0.6991       0.4910        0.6908        1.9809
+A checkpoint was triggered in epoch 8.
+      7            0.5811        [32m0.6877[0m       [35m0.6216[0m        [31m0.6754[0m     +  2.0762
+A checkpoint was triggered in epoch 9.
+      8            0.5631        [32m0.6826[0m       0.5901        [31m0.6700[0m     +  2.0873
+A checkpoint was triggered in epoch 10.
+      9            0.5405        0.6900       0.5856        [31m0.6680[0m     +  2.1511
+A checkpoint was triggered in epoch 11.
+     10            0.5721        [32m0.6807[0m       0.6081        [31m0.6665[0m     +  2.1192
+     11            0.5676        [32m0.6751[0m       [35m0.6486[0m        0.6692        2.1530
+     12            0.5991        0.6765       0.5631        0.6769        2.0995
+     13            0.5991        [32m0.6724[0m       0.5676        0.6814        2.0614
+     14            0.5991        [32m0.6660[0m       0.5676        0.6778        2.0207
+     15            0.6036        0.6753       0.6126        0.6679        1.9580
+A checkpoint was triggered in epoch 17.
+     16            0.6396        [32m0.6575[0m       0.6441        [31m0.6573[0m     +  2.0280
+A checkpoint was triggered in epoch 18.
+     17            0.6306        0.6596       0.6126        [31m0.6508[0m     +  2.0358
+A checkpoint was triggered in epoch 19.
+     18            0.5946        0.6639       0.6036        [31m0.6476[0m     +  1.9970
+A checkpoint was triggered in epoch 20.
+     19            0.6081        0.6607       0.6306        [31m0.6464[0m     +  2.0540
+     20            0.6306        [32m0.6511[0m       [35m0.6532[0m        0.6498        2.0799
+     21            0.6441        0.6516       0.6396        0.6542        2.0901
+     22            0.6712        [32m0.6456[0m       0.6486        0.6507        2.1206
+A checkpoint was triggered in epoch 24.
+     23            0.6532        [32m0.6411[0m       0.6396        [31m0.6405[0m     +  2.0119
+A checkpoint was triggered in epoch 25.
+     24            0.6351        [32m0.6349[0m       0.6171        [31m0.6330[0m     +  1.9722
+A checkpoint was triggered in epoch 26.
+     25            0.6532        [32m0.6297[0m       0.6216        [31m0.6303[0m     +  1.9960
+     26            0.6351        0.6336       0.6441        0.6309        1.9813
+     27            0.6667        [32m0.6256[0m       0.6532        0.6372        1.9846
+     28            0.6667        0.6293       0.6486        0.6412        1.9692
+     29            0.6757        [32m0.6120[0m       [35m0.6577[0m        0.6328        1.9434
+A checkpoint was triggered in epoch 31.
+     30            0.6486        0.6153       0.6441        [31m0.6284[0m     +  2.0093
+A checkpoint was triggered in epoch 32.
+     31            0.6667        [32m0.6093[0m       0.6396        [31m0.6280[0m     +  1.9631
+     32            0.6532        [32m0.6039[0m       0.6532        0.6309        1.9470
+     33            0.6892        [32m0.6033[0m       0.6486        0.6380        1.9843
+     34            0.7117        [32m0.5887[0m       0.6441        0.6329        2.0238
+     35            0.6847        0.5913       0.6261        0.6336        1.9790
+     36            0.6892        [32m0.5871[0m       0.6396        0.6372        1.9663
+     37            0.7027        [32m0.5736[0m       0.6351        0.6488        1.9945
+     38            0.7162        [32m0.5709[0m       0.6306        0.6465        1.9513
+     39            0.7117        [32m0.5646[0m       0.6261        0.6544        1.9327
+     40            0.7342        [32m0.5507[0m       0.6171        0.6569        1.9032
+     41            0.7207        [32m0.5368[0m       0.6306        0.6766        1.8955
+     42            0.7162        0.5593       0.6261        0.6760        1.8898
+     43            0.7162        [32m0.5367[0m       0.6216        0.6851        1.8643
+     44            0.7297        [32m0.5206[0m       0.6351        0.6947        1.9075
+     45            0.7342        0.5223       0.6216        0.7050        1.8950
+     46            0.7477        [32m0.4920[0m       0.5901        0.7352        1.9395
+train end
+Loading best checkpoint after training.
+removing ./rtdl_checkpoints/140310578557488params.pt
+F1 clean | missforest | ftt {} seed 2: 104 s
+[Parallel(n_jobs=5)]: Done   5 out of   5 | elapsed:  2.0min finished
+ftt: 5 prediction sets written to results/final_test/ubai/leakfree_ftt.pkl in 118 s

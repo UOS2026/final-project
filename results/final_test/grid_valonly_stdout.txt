@@ -1,0 +1,11 @@
+﻿score grid models | val_only=True | 2026-12-08 14:11:02
+L13 stage-3 grand ensemble (2,109 configs): refit validation predictions vs stored ones: 10545 of 10545 identical, 10545 within .001, largest difference 0.0000
+[gate PASS] L13 stage-3 grand ensemble (2,109 configs): val AUROC 0.6401 vs repo 0.6401 (diff +0.0000) | per-seed diff -0.0000 +0.0000 +0.0000 -0.0000 +0.0000
+O13 stage-3 grand ensemble (2,109 configs): refit validation predictions vs stored ones: 10471 of 10545 identical, 10541 within .001, largest difference 0.0017
+[gate PASS] O13 stage-3 grand ensemble (2,109 configs): val AUROC 0.6848 vs repo 0.6848 (diff +0.0000) | per-seed diff +0.0000 -0.0000 -0.0000 +0.0000 +0.0000
+L11a MLP (scikit-learn), chosen on validation: largest difference to the stored validation predictions 0.0000
+[gate PASS] L11a MLP (scikit-learn), chosen on validation: val AUROC 0.6057 vs repo 0.6057 (diff +0.0000) | per-seed diff +0.0000 +0.0000 -0.0000 +0.0000 +0.0000
+L11c TabPFN v2, chosen on validation: largest difference to the stored validation predictions 0.0000
+[gate PASS] L11c TabPFN v2, chosen on validation: val AUROC 0.6430 vs repo 0.6430 (diff -0.0000) | per-seed diff -0.0000 -0.0000 -0.0000 +0.0000 -0.0000
+[gate PASS] L11d GRAPE (g3), chosen on validation: val AUROC 0.6256 vs repo 0.6267 (diff -0.0011) | per-seed diff -0.0072 -0.0048 +0.0032 +0.0048 -0.0016
+[not scored] L11b FT-Transformer (pytabkit), chosen on validation: leakfree_ftt.pkl not found
