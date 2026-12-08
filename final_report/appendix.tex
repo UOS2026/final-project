@@ -54,7 +54,7 @@ TabM, FT-Transformer, MLP-PLR, RealTabR, RealMLP, xRFM & L & .611--.654 & RF .65
 \bi{Inductive HGNN}{귀납적 HGNN} & L & .614 & RF .659 & \bi{no gain}{이득 없음} \\
 \bi{Pattern submodels; RDA; fractional polynomials}{패턴 부분모델; RDA; 분수 다항식} & L & .676; .675; .660--.664 & RF .659 & \bi{helps (n.s.)}{도움 (n.s.)} \\
 \bi{S+T rank average; more families added}{S+T 순위 평균; 계열을 더 추가} & L & .680; .647--.681 & S+T & \bi{no gain beyond S+T}{S+T 이상의 이득 없음} \\
-\bi{Learned rank-average weights}{학습한 순위 평균 가중치} & L & .671--.672 & \bi{equal weights .681}{같은 가중치 .681} & \bi{hurts}{해로움} \\
+\bi{Learned rank-average weights (GLM, T, RF; from training OOF)}{학습한 순위 평균 가중치 (GLM, T, RF; 학습 행 out-of-fold로 선택)} & L & .671--.672 & \bi{equal weights .681 (same 3 members)}{같은 가중치 .681 (같은 구성원 3개)} & \bi{hurts}{해로움} \\
 \bi{Site-hierarchical Gaussian model H}{기관 계층 가우시안 모델 H} & L & \bi{.678 (no offset .661)}{.678 (오프셋 없으면 .661)} & RF .659 & \bi{helps (n.s.)}{도움 (n.s.)} \\
 \bi{S+T+H (final)}{S+T+H (최종)} & L & .685 & S+T $+.005$ & \bi{helps (n.s.)}{도움 (n.s.)} \\
 \bi{Clinical priors on a ridge logistic model}{ridge 로지스틱 모델에 임상 사전지식} & L & \bi{.572--.585 alone; $-.002$ to $-.006$ added}{단독 .572--.585; 추가하면 $-.002$에서 $-.006$} & S+T .680 & \bi{no gain}{이득 없음} \\
