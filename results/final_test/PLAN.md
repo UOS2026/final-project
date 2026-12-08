@@ -97,3 +97,60 @@ sbatch ubai/final_test_gpu.sbatch   # TabPFN v2, GRAPE
 - `results/final_test/final_test_summary.csv`: 평균 ± 표준편차, 기준선과의 짝지은 차이
 - `results/final_test/*_stdout.txt`: 실행 로그
 - `results/final_test_note.md`: 노트
+
+## 7. 추가 항목: 누수 사다리 (2026-12-08 추가)
+
+**이 절은 1부(L1–L10, O12)의 테스트 수치가 나온 뒤에 추가했다(1부 커밋 e07be6e).** 위 1–6절의 목록과 설정은 바꾸지 않았다. 이 절을 쓰고 푸시하는 시점에 사다리의 테스트 행은 한 번도 예측하거나 채점하지 않았다. 푸시한 뒤에 실행한다.
+
+- 이유: 사용자 요청(2026-12-08, "val1찍은 내용은 앞에 보고서 서두에 넣고 이거 테스트 결과도 appendix에 넣어줘"). 보고서 부록에 넣는다.
+- **최종 모델 후보가 아니다.** 누수를 일부러 쓰면 점수가 어디까지 오르는지 보이는 상한이다. T1 이상의 단계는 진단을 받지 않은 새 사람에게는 같은 형태로 없는 정보를 쓴다. 이 수치는 모델 비교나 모델 선택에 쓰지 않는다.
+
+### 규칙
+
+- 1절과 같다. ABIDE I, seed 0–4, 학습 행으로만 학습, 단위마다 테스트는 한 번이다.
+- 설정은 `scripts/run_leak_max.py`와 `results/leak_max_note.md` 그대로다. 튜닝하지 않는다. 단계 구성, 모델 설정, 난수 seed를 바꾸지 않는다.
+- 누수 정보(공정 누수 인코딩, SUB_ID가 가까운 학습 행의 라벨)는 각 seed의 학습 행 라벨로만 만든다. 테스트 행에는 val 행과 같은 방식으로, 학습 행 전체에서 만든 값을 넣는다. val 행의 라벨은 테스트 행의 특징에 쓰지 않는다.
+- 예측 단계에는 학습 행 밖의 라벨을 가린 배열을 넘긴다.
+- **val 재현 관문.** 단위마다 seed 5개 평균 val AUROC가 `results/leak_max/leak_max_val.csv`의 값과 .005 넘게 다르면 그 단위는 테스트를 채점하지 않고 "재현 실패"로 보고한다.
+- 정확도는 P(ASD)에 문턱 0.5다. 단일 신호는 정확도를 내지 않는다.
+
+### 채점할 단위
+
+단계마다 val에서 가장 좋았던 모델(노트 §2의 표)과 다섯 모델 평균(`mean5`)이다. 단일 신호 5개도 함께 채점한다. val 값은 `leak_max_summary.csv`의 seed 0–4 평균이고 괄호 안은 seed별 값이다.
+
+| 단계 | 모델 | val AUROC (저장소) |
+|---|---|---|
+| T0 노트북 입력 | rf | .658 (.635 / .626 / .689 / .673 / .667) |
+| T0 | mean5 | .645 (.641 / .615 / .650 / .687 / .630) |
+| T1 + 공정 누수 인코딩 | rf | .657 (.642 / .693 / .654 / .642 / .655) |
+| T1 | mean5 | .648 (.666 / .687 / .643 / .640 / .605) |
+| T2 + SUB_ID, 행 번호, SUB_ID 이웃 라벨 | xgb | .965 (.992 / .974 / .930 / .957 / .970) |
+| T2 | mean5 | .963 (.994 / .965 / .923 / .965 / .970) |
+| T3a + 진단 도구·약물 | mean5 (가장 좋은 모델과 같다) | .996 (.999 / .990 / .995 / .996 / .999) |
+| T3b + DSM_IV_TR | hgb | 1.000 (1.000 / 1.000 / .999 / 1.000 / 1.000) |
+| T3b | mean5 | 1.000 (1.000 / 1.000 / .998 / 1.000 / 1.000) |
+| 신호 | 공정 누수 점수 (`leak_nb`) | .584 (.652 / .576 / .569 / .587 / .535) |
+| 신호 | SUB_ID 바로 아래·위 학습 행의 라벨 평균 (`SUB_ID_nearest`) | .943 (.985 / .938 / .898 / .934 / .959) |
+| 신호 | SUB_ID가 가까운 학습 행 3개의 라벨 평균 (`nb_k3`) | .938 (.976 / .929 / .872 / .959 / .954) |
+| 신호 | ADOS 측정 여부 (`has_ADOS`) | .828 (.815 / .805 / .837 / .856 / .825) |
+| 신호 | DSM_IV_TR > 0 | .945 (.968 / .945 / .942 / .923 / .944) |
+
+- T0의 `mean5`는 모델 4개의 평균이다(T0에는 누수 열이 없어서 가중치 XGBoost가 없다).
+- 채점하지 않는 것: 가중치 XGBoost(`xgb_w5`), stack, 위 표에 없는 단일 모델. 이들은 지금처럼 val 수치만 둔다.
+
+### 실행
+
+```powershell
+.venv\Scripts\python -I scripts\run_leak_ladder_test.py data_option3\abide.csv results\final_test --val-only
+.venv\Scripts\python -I scripts\run_leak_ladder_test.py data_option3\abide.csv results\final_test
+```
+
+첫 줄은 예측을 만들고 val만 채점한다. 둘째 줄이 관문을 통과한 단위의 테스트를 한 번 채점한다.
+
+### 결과 파일
+
+- `results/final_test/leak_ladder_test.csv`: stage, model, seed, val_auc, test_auc, val_acc, test_acc
+- `results/final_test/leak_ladder_test_summary.csv`: 평균 ± 표준편차
+- `results/final_test/leak_ladder_gate.csv`: val 재현 관문 기록
+- `results/final_test/leak_ladder_*stdout.txt`: 실행 로그
+- `results/final_test_note.md`에 절을 추가한다.
