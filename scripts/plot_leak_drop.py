@@ -28,8 +28,8 @@ ROWS = [
     ('GRAPE', 'GRAPE', .680, .626, 'L11d GRAPE (g3), chosen on validation'),
     ('HGNN', 'HGNN', .661, .614, 'C18 HGNN, inductive (own lite implementation), chosen on validation'),
     ('Grand ensemble', '전체 앙상블', .685, .640, 'L13 stage-3 grand ensemble (2,109 configs)'),
-    ('Quadratic GLM (S)', '2차식 GLM (S)', .679, .675, 'L5 quadratic GLM (7 coefficients)'),
-    ('S+T+H', 'S+T+H', .694, .685, 'L4 (c) S+T+H, team rank average'),
+    ('Quadratic GLM (single)', '2차식 GLM (단일)', .679, .675, 'L5 quadratic GLM (7 coefficients)'),
+    ('S+T+R+H', 'S+T+R+H', .694, .685, 'L4 (c) S+T+H, team rank average'),
 ]
 ORIGINAL_IN_GATE = {'Final RF': 'O12 final RF (saved models)', 'Grand ensemble': 'O13 stage-3 grand ensemble (2,109 configs)'}
 

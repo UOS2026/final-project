@@ -1,4 +1,4 @@
-% Appendix L: the formulas behind Sec. 2.3 (route split) and Sec. 4.3 (site term, PCF, PC-GLM).
+% Appendix L: the formulas behind Sec. 3.4 (route split) and Sec. 4.4 (site term, PCF, PC-GLM).
 % Shared by both language versions; \bi{English}{Korean} picks the language, the equations are common.
 % Sources: results/hg_boost_note.md, results/cc_trees_note.md, results/route_split_note.md,
 % results/new_models_note.md. Checked numerically by scripts/check_appendix_formulas.py (synthetic data).
@@ -6,11 +6,11 @@
 
 \section{\bi{Formulas}{수식}}\label{app:formulas}
 \bi{The main text gives the site term, the route split, PCF and PC-GLM in words
-(Secs.~\ref{sec:leakdef} and \ref{sec:method-site}). Here are the formulas as implemented. None of
+(Secs.~\ref{sec:routesplit} and \ref{sec:site}). Here are the formulas as implemented. None of
 these models is the final model (scores: Appendices~\ref{app:attempts}, \ref{app:pcf},
 \ref{app:test}, \ref{app:site}). The principles are known; what we did not find in our search is
 listed in Appendix~\ref{app:novelty}. Symbols are defined again in each subsection.}{본문은 기관 항,
-경로 분해, PCF, PC-GLM을 말로만 적었다(\ref{sec:leakdef}절, \ref{sec:method-site}절). 여기에 구현한
+경로 분해, PCF, PC-GLM을 말로만 적었다(\ref{sec:routesplit}절, \ref{sec:site}절). 여기에 구현한
 그대로의 식을 적는다. 이 모델들은 최종 모델이 아니다(점수: 부록~\ref{app:attempts}, \ref{app:pcf},
 \ref{app:test}, \ref{app:site}). 원리는 모두 알려진 것이다. 검색에서 찾지 못한 부분은
 부록~\ref{app:novelty}에 적었다. 기호는 소절마다 다시 정의한다.}
@@ -34,9 +34,9 @@ K=B\,\mathrm{diag}(n_s)^{-1}B^{\top}-\tfrac1n\mathbf{1}\mathbf{1}^{\top}.
 \bi{$B$ is the row-by-site indicator matrix, $\bar u_s$ and $\bar u$ are the site mean and the
 overall mean of $u$, and $\Omega(f)$ is the sum of the squared child increments. $K\mathbf{1}=0$,
 so the overall level of the score is not penalised. This is the penalty of
-Sec.~\ref{sec:method-site} with the usual factor $\tfrac12$.}{$B$는 행과 기관의 소속 행렬,
+Sec.~\ref{sec:site} with the usual factor $\tfrac12$.}{$B$는 행과 기관의 소속 행렬,
 $\bar u_s$와 $\bar u$는 $u$의 기관 평균과 전체 평균, $\Omega(f)$는 자식 증분의 제곱합이다.
-$K\mathbf{1}=0$이므로 점수의 전체 수준은 벌점을 받지 않는다. \ref{sec:method-site}절의 벌점에
+$K\mathbf{1}=0$이므로 점수의 전체 수준은 벌점을 받지 않는다. \ref{sec:site}절의 벌점에
 관례대로 $\tfrac12$을 붙인 것이다.}
 
 \paragraph{\bi{One split.}{분기 하나.}}
@@ -174,13 +174,13 @@ D=\sum_{r}\bigl(D_{r,b}+D_{r,e}\bigr),\qquad
 $2\times10^{-15}$ over 30 forests). $D$, the mean score of ASD minus that of TC on the evaluation
 rows, is linear in $F$ and splits into the same cells. Only the cell (value, $e$) uses a measured
 value together with a label contrast inside a site; $D_{\mathrm{value},e}$ is the
-$D_{\mathrm{val}}$ of Sec.~\ref{sec:leakdef}. In the \emph{strict} version an increment counts as
+$D_{\mathrm{val}}$ of Sec.~\ref{sec:routesplit}. In the \emph{strict} version an increment counts as
 value route only if no earlier split on the path sent $x$ by a missing value, a site column or a
 tool column. The shares are parts of a mean difference, not of a variance, and can be
 negative.}{첫 식은 $4\times2$칸이고 모든 피험자에서 정확히 성립한다(포레스트 30개에서 최대 오차
 $2\times10^{-15}$). $D$는 평가 행에서 ASD의 평균 점수에서 TC의 평균 점수를 뺀 값이다. $F$에 대해
 선형이므로 같은 칸으로 나뉜다. (값, $e$) 칸만 측정값과 기관 안 라벨 차이를 함께 쓴다.
-$D_{\mathrm{value},e}$가 \ref{sec:leakdef}절의 $D_{\mathrm{val}}$이다. \emph{엄격} 판에서는 경로의
+$D_{\mathrm{value},e}$가 \ref{sec:routesplit}절의 $D_{\mathrm{val}}$이다. \emph{엄격} 판에서는 경로의
 앞선 분기 가운데 결측, 기관 열, 검사 도구 열로 $x$를 보낸 분기가 하나도 없을 때만 그 증분을 값 경로로
 센다. 이 몫은 분산이 아니라 평균 차이를 나눈 것이므로 음수가 될 수 있다.}
 
@@ -221,11 +221,11 @@ of node $\nu$, and $V_L,V_R$ the values of the two subtrees ($V=0$ below a leaf)
 $n_Lw_{A_L}+n_Rw_{A_R}=0$. A training row with a missing value is not passed down. The score is
 the mean of $V_{\mathrm{root}}$ over 300 trees. Being unmeasured thus gives a subject no increment
 of its own; it only averages the two subtrees (fractional descent). This is the sense of ``a
-missing value cannot move the score'' in Sec.~\ref{sec:method-site}.}{$\bar y^{A}_{z}$는 $A$의 행
+missing value cannot move the score'' in Sec.~\ref{sec:site}.}{$\bar y^{A}_{z}$는 $A$의 행
 가운데 층 $z$의 라벨 평균, $(j,\theta)$는 노드 $\nu$의 분기, $V_L,V_R$은 두 부분 트리의 값이다(잎
 아래에서 $V=0$). 따라서 $n_Lw_{A_L}+n_Rw_{A_R}=0$이다. 값이 결측인 학습 행은 아래로 내려보내지 않는다.
 점수는 트리 300그루의 $V_{\mathrm{root}}$ 평균이다. 즉 측정되지 않았다는 사실은 피험자에게 자기 몫의
-증분을 주지 않고, 두 부분 트리를 평균할 뿐이다(분수 하강). \ref{sec:method-site}절의 ``결측은 점수를
+증분을 주지 않고, 두 부분 트리를 평균할 뿐이다(분수 하강). \ref{sec:site}절의 ``결측은 점수를
 움직이지 못한다''는 이 뜻이다.}
 
 \bi{\emph{PC-GLM.} The terms are those of the quadratic GLM of Sec.~\ref{sec:modeldefs} without the

@@ -19,7 +19,7 @@
 \multicolumn{5}{@{}l}{\textbf{\bi{A. November: imputation and model search (original inputs)}{A. 11월: 결측 대체와 모델 탐색 (원래 입력)}}}\\
 \bi{Course baseline: zero-fill + MLP}{수업 기준선: 0 채움 + MLP} & O / L & \bi{.638 / .564 (test, original: .632)}{.638 / .564 (테스트, 원래 입력: .632)} & -- & \bi{reference}{기준} \\
 \bi{806-config grid (5 feature sets $\times$ 7 imputers $\times$ 5 models); RF + MICE-clip}{설정 806개 탐색 (피쳐 묶음 5 $\times$ 대체기 7 $\times$ 모델 5); RF + MICE(범위 제한)} & O & .673 & \bi{baseline .638}{기준선 .638} & \bi{helps}{도움} \\
-\bi{Grand ensemble, plain mean of 2{,}001 configs}{전체 앙상블, 설정 2{,}001개의 단순 평균} & O & .685 & \bi{baseline, $p{=}.024$}{기준선, $p{=}.024$} & \bi{helps}{도움} \\
+\bi{Grand ensemble, plain mean of 2{,}109 configs}{전체 앙상블, 설정 2{,}109개의 단순 평균} & O & .685 & \bi{baseline, $p{=}.024$}{기준선, $p{=}.024$} & \bi{helps}{도움} \\
 \bi{Validation-selected top-5 ensemble; best CatBoost}{validation으로 고른 상위 5개 앙상블; 최고 CatBoost} & O & .698; .687 & \bi{optimistic (OOF-chosen .669)}{낙관적 (out-of-fold로 고르면 .669)} & \bi{helps$^\ast$}{도움$^\ast$} \\
 TabPFN v2; TabICL v2 & O & .669; .673 & \bi{below trees}{트리보다 낮음} & \bi{no gain}{이득 없음} \\
 \bi{Stacking with logistic meta-learner}{로지스틱 메타 모델 스태킹} & O & .645--.687 & \bi{plain average .685}{단순 평균 .685} & \bi{hurts}{해로움} \\
@@ -42,7 +42,7 @@ TabPFN v2; TabICL v2 & O & .669; .673 & \bi{below trees}{트리보다 낮음} & 
 \bi{Label cleaning; per-site correction of scores}{라벨 정제; 기관별 점수 보정} & O & .665--.673; .614--.658 & .684 & \bi{hurts}{해로움} \\
 \bi{Column selection (univariate, permutation, stability, Boruta)}{열 선택 (단변량, 순열, 안정성, Boruta)} & O & .670--.684 & .684 & \bi{no gain}{이득 없음} \\
 \bi{Classical statistics (lasso, ridge, stepwise, GLMM, QDA, Firth, PLS, ...)}{고전 통계 (lasso, ridge, 단계적 선택, GLMM, QDA, Firth, PLS, ...)} & O & .599--.660 & \bi{trees}{트리} & \bi{no gain}{이득 없음} \\
-\bi{Quadratic GLM, 7 coefficients}{2차식 GLM, 계수 7개} & O / L & .679 / .675 & RF .680 / .659 & \bi{helps}{도움} \\
+\bi{Quadratic GLM (single variant), 7 terms}{2차식 GLM (단일 변형), 항 7개} & O / L & .679 / .675 & RF .680 / .659 & \bi{helps}{도움} \\
 \bi{RF focus sweep (288 configs), final RF}{RF 집중 탐색 (설정 288개), 최종 RF} & O / L & .680 / .659 & \bi{baseline}{기준선} & \bi{helps}{도움} \\
 \bi{Reproduction: IICN}{재현: IICN} & O & .615--.625 & \bi{baseline .638}{기준선 .638} & \bi{no gain}{이득 없음} \\
 \bi{Reproduction: Diff-Joint}{재현: Diff-Joint} & O & .652 & \bi{MICE-clip .667}{MICE(범위 제한) .667} & \bi{no gain}{이득 없음} \\
@@ -56,21 +56,21 @@ TabPFN v2; TabICL v2 & O & .669; .673 & \bi{below trees}{트리보다 낮음} & 
 TabM, FT-Transformer, MLP-PLR, RealTabR, RealMLP, xRFM & L & .611--.654 & RF .659 & \bi{no gain}{이득 없음} \\
 \bi{Inductive HGNN}{귀납적 HGNN} & L & .614 & RF .659 & \bi{no gain}{이득 없음} \\
 \bi{Pattern submodels; RDA; fractional polynomials}{패턴 부분모델; RDA; 분수 다항식} & L & .676; .675; .660--.664 & RF .659 & \bi{helps (n.s.)}{도움 (n.s.)} \\
-\bi{S+T rank average; more families added}{S+T 순위 평균; 계열을 더 추가} & L & .680; .647--.681 & S+T & \bi{no gain beyond S+T}{S+T 이상의 이득 없음} \\
+\bi{S+T+R rank average; more families added}{S+T+R 순위 평균; 계열을 더 추가} & L & .680; .647--.681 & S+T+R & \bi{no gain beyond S+T+R}{S+T+R 이상의 이득 없음} \\
 \bi{Learned rank-average weights (GLM, T, RF; from training OOF)}{학습한 순위 평균 가중치 (GLM, T, RF; 학습 행 out-of-fold로 선택)} & L & .671--.672 & \bi{equal weights .681 (same 3 members)}{같은 가중치 .681 (같은 구성원 3개)} & \bi{hurts}{해로움} \\
 \bi{Site-hierarchical Gaussian model H}{기관 계층 가우시안 모델 H} & L & \bi{.678 (no offset .661)}{.678 (오프셋 없으면 .661)} & RF .659 & \bi{helps (n.s.)}{도움 (n.s.)} \\
-\bi{S+T+H (final)}{S+T+H (최종)} & L & .685 & S+T $+.005$ & \bi{helps (n.s.)}{도움 (n.s.)} \\
-\bi{Clinical priors on a ridge logistic model}{ridge 로지스틱 모델에 임상 사전지식} & L & \bi{.572--.585 alone; $-.002$ to $-.006$ added}{단독 .572--.585; 추가하면 $-.002$에서 $-.006$} & S+T .680 & \bi{no gain}{이득 없음} \\
-\bi{LLM zero-shot rating; distilled student}{LLM 무학습 평정; 증류한 학생 모델} & L & .649; .671 & S+T+H .685 & \bi{no gain}{이득 없음} \\
+\bi{S+T+R+H (final)}{S+T+R+H (최종)} & L & .685 & S+T+R $+.005$ & \bi{helps (n.s.)}{도움 (n.s.)} \\
+\bi{Clinical priors on a ridge logistic model}{ridge 로지스틱 모델에 임상 사전지식} & L & \bi{.572--.585 alone; $-.002$ to $-.006$ added}{단독 .572--.585; 추가하면 $-.002$에서 $-.006$} & S+T+R .680 & \bi{no gain}{이득 없음} \\
+\bi{LLM zero-shot rating; distilled student}{LLM 무학습 평정; 증류한 학생 모델} & L & .649; .671 & S+T+R+H .685 & \bi{no gain}{이득 없음} \\
 \bi{Leak ladder (ID, instruments, DSM subtype)}{누수 사다리 (ID, 진단 도구, DSM 하위유형)} & \bi{raw}{원자료} & .965; .996; 1.000 & .658 & \bi{diagnostic}{진단용} \\
 \midrule
 \multicolumn{5}{@{}l}{\textbf{\bi{C. December: own model designs (leak-free inputs)}{C. 12월: 직접 설계한 모델 (누수 제거 입력)}}}\\
 \bi{Silent-ASD mixture vs.\ two Gaussians}{조용한 ASD 혼합 모델 대 가우시안 두 개} & L & \bi{.669 vs.\ .666}{.669 대 .666} & RF .659 & \bi{no gain}{이득 없음} \\
 \bi{Three zones + specialist for the ambiguous zone}{3구간 출력 + 애매한 구간 전용 모델} & L & .611 & .669, $p{=}.041$ & \bi{hurts}{해로움} \\
-\bi{Label-free typicality distance; with relations; with labels}{라벨 없는 전형성 거리; 관계 포함; 라벨 포함} & L & .633; .636; .645 & -- & \bi{diagnostic}{진단용} \\
+\bi{Typicality distance from training controls (no ASD subject in the fit); with relations; with ASD labels}{학습 대조군만으로 맞춘 전형성 거리 (ASD 피험자는 쓰지 않음); 관계 포함; ASD 라벨 포함} & L & .633; .636; .645 & -- & \bi{diagnostic}{진단용} \\
 \bi{Process-neutral boosting, soft / hard projection}{과정 중립 부스팅, 약한 / 강한 사영} & L & .634 / .576 & \bi{own XGB .610}{자체 구현 XGB .610} & \bi{helps; hurts}{도움; 해로움} \\
 \bi{Site term in split gain: boosting / forest}{분기 이득 안의 기관 항: 부스팅 / 포레스트} & L & .641 / .648 & .615 / .609 & \bi{helps}{도움} \\
-\bi{Feature ladder + site term (key-point trees)}{피쳐 사다리 + 기관 항 (key-point 트리)} & L & .665 & \bi{plain .644}{보통 .644} & \bi{helps}{도움} \\
+\bi{Tree formula with five findings built in: missing rows get no increment, site term, bagged rounds, interval splits, IQ-difference columns}{발견 다섯 가지를 넣은 트리 식: 결측 행은 증분 없음, 기관 항, 라운드마다 배깅, 구간 분기, IQ 차이 열} & L & .665 & \bi{plain .644}{보통 .644} & \bi{helps}{도움} \\
 \bi{Chance-corrected site term, $\mu{=}4$}{우연 보정 기관 항, $\mu{=}4$} & L & \bi{.669 (unseen sites $+.021$)}{.669 (처음 보는 기관 $+.021$)} & \bi{plain .644}{보통 .644} & \bi{helps}{도움} \\
 \bi{Label site-centring before a plain forest}{보통 포레스트 앞에서 라벨을 기관 안 중심화} & L & .659 & \bi{plain .644}{보통 .644} & \bi{helps}{도움} \\
 \bi{Same-site edge down-weighting; Newton steps on forest graph}{같은 기관 간선의 가중치 낮춤; 포레스트 그래프 위의 뉴턴 단계} & L & .636; .627 & .644 & \bi{hurts}{해로움} \\
@@ -78,13 +78,15 @@ TabM, FT-Transformer, MLP-PLR, RealTabR, RealMLP, xRFM & L & .611--.654 & RF .65
 \bi{Published site baselines: ComBat$\to$RF, MERF, GPBoost}{발표된 기관 보정 방법: ComBat$\to$RF, MERF, GPBoost} & L & .643; .652; .609 & RF .650 & \bi{no gain}{이득 없음} \\
 \bi{Site formulas on ABIDE~II (train I, score II)}{ABIDE~II에서의 기관 식 (I로 학습, II로 채점)} & L$\to$II & \bi{plain .668; corrected .627}{보통 .668; 보정 .627} & -- & \bi{hurts}{해로움} \\
 \bi{Row trees (trees over subjects)}{행 트리 (피험자 위의 트리)} & L & \bi{best .613}{최고 .613} & \bi{forest .644}{포레스트 .644} & \bi{no gain}{이득 없음} \\
-\bi{Hyperedge / table-bin rewrite of the split gain}{분기 이득을 하이퍼에지 / 표 구간으로 다시 쓴 식} & L & .627 & \bi{forest .644}{포레스트 .644} & \bi{no gain}{이득 없음} \\
+\bi{Split gain rewritten for overlapping row sets (hyperedges) and table bins instead of tree leaves}{분기 이득을 트리 잎 대신 겹치는 행 집합(하이퍼에지)과 표 구간에 대해 다시 쓴 식} & L & .627 & \bi{forest .644}{포레스트 .644} & \bi{no gain}{이득 없음} \\
 \bi{Route split (value vs.\ process)}{경로 분해 (값 대 과정)} & O / L & \bi{share 25\% / 8\%}{과정 몫 25\% / 8\%} & -- & \bi{diagnostic}{진단용} \\
 \bi{Site-balanced forest; within-site pair GLM}{기관 균형 포레스트; 기관 안 쌍 GLM} & L & .663; .677 & RF .650; GLM .675 & \bi{no gain}{이득 없음} \\
 \bi{CMH forest}{CMH 포레스트} & L & .669 & RF $+.019$ & \bi{helps (ABIDE~I only)}{도움 (ABIDE~I에서만)} \\
 \bi{PCF; PC-GLM; PC ensemble}{PCF; PC-GLM; PC 앙상블} & L & .657; .673; .673 & RF .650; GLM .675 & \bi{leak-immune}{누수에 영향 없음} \\
 \bi{Conditional-expectation model}{조건부 기댓값 모델} & L & .683 & GLM $+.008$ n.s. & \bi{no gain}{이득 없음} \\
-SEP, SCAD, ICS, SOOB, MTF, DEP, PCB, SUB, PROP, HINGE & L & .617--.669 & GLM .675 & \bi{no gain}{이득 없음} \\
+\bi{Deviation from controls: summary of the few most deviating values; learned difference from same-site controls; synthetic ASD made by perturbing controls}{대조군 기준 편차: 가장 튀는 값 몇 개의 요약; 같은 기관 대조군과의 차이 학습; 대조군을 흔들어 만든 가짜 ASD} & L & .669; .617; .646 & GLM .675 & \bi{no gain}{이득 없음} \\
+\bi{Site handling: only trees that never saw the site vote; training with other sites' missing patterns overlaid; correction for class dependence within a site}{기관 처리: 그 기관을 본 적 없는 트리만 투표; 다른 기관의 결측 패턴을 덮어씌워 학습; 기관 안 클래스 의존 보정} & L & .630; .639; .661 & GLM .675 & \bi{no gain}{이득 없음} \\
+\bi{Boosted PCF; ASD subtype labels at training only; mean-shift + variance-inflation Gaussian; sign-constrained model on both IQ tails}{PCF의 부스팅 판; 학습 때만 쓰는 ASD 하위유형 라벨; 평균 이동 + 분산 팽창 가우시안; IQ 양쪽 꼬리의 부호 제약 모델} & L & .632; .657; .618; .656 & GLM .675 & \bi{no gain}{이득 없음} \\
 \bi{1D CNN, shared filters, low-rank quadratic}{1D CNN, 공유 필터, 저랭크 2차식} & L & .606--.660 & GLM .675 & \bi{no gain}{이득 없음} \\
 \bi{Autoencoders, RBF net, LVQ, RBM, ELM, GMDH}{오토인코더, RBF 신경망, LVQ, RBM, ELM, GMDH} & L & .507--.668 & GLM .675 & \bi{no gain}{이득 없음} \\
 \bi{Interval splits; site as an input; two weak columns}{구간 분기; 기관을 입력으로; 약한 열 두 개} & L & .616--.631; .650; .660--.668 & -- & \bi{no gain}{이득 없음} \\
@@ -92,7 +94,7 @@ SEP, SCAD, ICS, SOOB, MTF, DEP, PCB, SUB, PROP, HINGE & L & .617--.669 & GLM .67
 \bi{Transductive variants (analysis only)}{전이적(transductive) 변형 (분석 전용)} & L & \bi{$-.002$ to $+.018$}{$-.002$에서 $+.018$} & \bi{inductive}{귀납적} & \bi{no gain}{이득 없음} \\
 \midrule
 \multicolumn{5}{@{}l}{\textbf{\bi{D. Evaluation and training-method studies of the final model}{D. 최종 모델의 평가와 학습 방법 실험}}}\\
-\bi{Added missingness, 9 settings (E2)}{추가 결측, 조건 9개 (E2)} & L & \bi{S+T+H .648 vs.\ baseline .550}{S+T+H .648 대 기준선 .550} & -- & \bi{robust}{강건} \\
+\bi{Added missingness, 9 settings (E2)}{추가 결측, 조건 9개 (E2)} & L & \bi{S+T+R+H .648 vs.\ baseline .550}{S+T+R+H .648 대 기준선 .550} & -- & \bi{robust}{강건} \\
 \bi{Group DRO for the worst subgroup}{가장 나쁜 하위집단을 위한 Group DRO} & O & \bi{worst group $+.037$}{가장 나쁜 집단 $+.037$} & -- & \bi{helps}{도움} \\
 \bi{Token (Fightin' Words) classifier}{토큰 (Fightin' Words) 분류기} & L & .602 & -- & \bi{diagnostic}{진단용} \\
 \bi{Selective prediction at 50\% coverage}{선택적 예측, 포함 비율 50\%} & L & \bi{acc .714 vs.\ .555}{정확도 .714 대 .555} & -- & \bi{helps}{도움} \\
@@ -100,7 +102,7 @@ SEP, SCAD, ICS, SOOB, MTF, DEP, PCB, SUB, PROP, HINGE & L & .617--.669 & GLM .67
 \bi{Confound-matched evaluation; mediation}{교란 변수 매칭 평가; 매개 분석} & L & \bi{.628 / .612 / .582; IQ path 94\%}{.628 / .612 / .582; IQ 경로 94\%} & .683 & \bi{diagnostic}{진단용} \\
 \bi{Three-tier triage at 3.2\% prevalence}{3단계 분류, 유병률 3.2\%} & L & \bi{rule-out risk ratio .38}{배제 구간 위험비 .38} & -- & \bi{diagnostic}{진단용} \\
 \bi{Predictive multiplicity}{예측 다중성} & L & \bi{11--36\% ambiguous}{11--36\%가 판정이 바뀜} & -- & \bi{diagnostic}{진단용} \\
-\bi{Integer point score (5 items)}{정수 점수표 (5문항)} & L & .642 & S+T+H $-.041$ & \bi{no gain}{이득 없음} \\
+\bi{Integer point score (5 items)}{정수 점수표 (5문항)} & L & .642 & S+T+R+H $-.041$ & \bi{no gain}{이득 없음} \\
 \bi{Within-site pair boosting}{기관 안 쌍 부스팅} & L & .626 & .618, $p{=}.54$ & \bi{no gain}{이득 없음} \\
 \bi{Counterfactual motion augmentation}{움직임 반사실 증강} & L & .655--.659 & .673 & \bi{hurts}{해로움} \\
 \bi{Gated specialist for ambiguous subjects}{애매한 피험자 전용 모델 (게이트)} & L & \bi{.463--.505 in zone}{그 구간에서 .463--.505} & .597 & \bi{hurts}{해로움} \\

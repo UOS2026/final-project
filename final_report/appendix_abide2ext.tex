@@ -34,18 +34,18 @@ scored once.}{계획은 테스트 계획서에 추가해 채점 전에 푸시했
 \midrule
 \bi{Baseline (zero-fill MLP)}{기준선 (0 채움 MLP)} & .564 & .550 & .549{\scriptsize$\pm$.055} & .586 & .531 & -- & -- \\
 \bi{Final RF recipe}{최종 RF 방식} & .659 & .692 & .646{\scriptsize$\pm$.015} & .649 & .593 & $+.097$ & 5/5, .023 \\
-\bi{S+T, per-subject}{S+T, 피험자 단위} & .678 & .705 & .648{\scriptsize$\pm$.018} & .655 & .604 & $+.099$ & 5/5, .020 \\
-\bi{S+T+H, per-subject (final)}{S+T+H, 피험자 단위 (최종)} & .683 & .704 & .647{\scriptsize$\pm$.013} & .659 & .607 & $+.099$ & 5/5, .018 \\
-\bi{S+T+H, rank average}{S+T+H, 순위 평균} & .685 & .703 & .647{\scriptsize$\pm$.013} & .659 & -- & $+.099$ & 5/5, .019 \\
+\bi{S+T+R, per-subject}{S+T+R, 피험자 단위} & .678 & .705 & .648{\scriptsize$\pm$.018} & .655 & .604 & $+.099$ & 5/5, .020 \\
+\bi{S+T+R+H, per-subject}{S+T+R+H, 피험자 단위} & .683 & .704 & .647{\scriptsize$\pm$.013} & .659 & .607 & $+.099$ & 5/5, .018 \\
+\bi{S+T+R+H, rank average (final)}{S+T+R+H, 순위 평균 (최종)} & .685 & .703 & .647{\scriptsize$\pm$.013} & .659 & -- & $+.099$ & 5/5, .019 \\
 \quad \bi{member S alone}{멤버 S 단독} & .670 & -- & .641{\scriptsize$\pm$.021} & .652 & -- & $+.092$ & 5/5, .025 \\
 \quad \bi{member T alone}{멤버 T 단독} & .676 & -- & .631{\scriptsize$\pm$.025} & .640 & -- & $+.082$ & 4/5, .048 \\
 \quad \bi{member H alone}{멤버 H 단독} & .678 & -- & .607{\scriptsize$\pm$.016} & .632 & -- & $+.058$ & 4/5, .055 \\
-\bi{Quadratic GLM (7 coef.)}{2차식 GLM (계수 7개)} & .675 & .688 & .631{\scriptsize$\pm$.020} & .647 & .612 & $+.082$ & 5/5, .030 \\
+\bi{Quadratic GLM (single, 7 terms)}{2차식 GLM (단일, 항 7개)} & .675 & .688 & .631{\scriptsize$\pm$.020} & .647 & .612 & $+.082$ & 5/5, .030 \\
 PCF & .657 & .685 & .649{\scriptsize$\pm$.016} & .658 & -- & $+.100$ & 5/5, .021 \\
 PC-GLM & .673 & .684 & .626{\scriptsize$\pm$.017} & .643 & -- & $+.077$ & 4/5, .049 \\
 \bi{Plain forest}{보통 포레스트} & .644 & .676 & .643{\scriptsize$\pm$.013} & .642 & .603 & $+.094$ & 5/5, .022 \\
 \bi{Site-penalty forest, $\mu{=}4$}{기관 벌점 포레스트, $\mu{=}4$} & .669 & .690 & .636{\scriptsize$\pm$.018} & .641 & .609 & $+.087$ & 5/5, .026 \\
-\bi{Typicality distance (label-free)}{전형성 거리 (라벨 없음)} & .636 & .651 & .582{\scriptsize$\pm$.014} & .581 & -- & $+.033$ & 4/5, .21 \\
+\bi{Typicality distance (controls only)}{전형성 거리 (대조군만으로 맞춤)} & .636 & .651 & .582{\scriptsize$\pm$.014} & .581 & -- & $+.033$ & 4/5, .21 \\
 \bi{RF (scikit-learn reference)}{RF (scikit-learn 기준 모델)} & .650 & -- & .640{\scriptsize$\pm$.016} & .642 & -- & $+.091$ & 5/5, .028 \\
 \bottomrule
 \end{tabular}
@@ -63,33 +63,33 @@ ABIDE~I 테스트 값이 없다.}
 
 \paragraph{\bi{Reading.}{해석.}}
 \bi{(1) \emph{The models transfer in part.} Every learned model stays above the baseline on
-ABIDE~II (by .08 to .10; five of five seeds for most). The final model scores .647, against .704
-on the ABIDE~I test: a loss of .057.
+ABIDE~II (by .08 to .10; five of five seeds for most). The final model scores .647, against .703
+on the ABIDE~I test: a loss of .056.
 (2) \emph{The ranking does not transfer.} On ABIDE~II the final model (.647), the RF recipe
 (.646), PCF (.649) and a plain forest (.643) are within .006 of each other, which is smaller than
-the seed standard deviation. The advantage of S+T+H over a plain forest was .027 on the ABIDE~I
+the seed standard deviation. The advantage of S+T+R+H over a plain forest was .027 on the ABIDE~I
 test and is .004 here. The choices that separated our models inside ABIDE~I are therefore not
 shown to matter in a second cohort.
 (3) \emph{Parts that use the site, or the shape of the ABIDE~I distribution, lose most.} Member H
 alone falls from .678 (validation) to .607; one reading is that at an unseen site its site-level
 estimate reduces to the global one. The quadratic GLM (.631) and PC-GLM (.626) fall below the forests, in line with
-the sign change of the quadratic terms (Appendix~\ref{app:abide2}). The site-penalty forest (.636)
+the sign change of the quadratic terms (Sec.~\ref{sec:discussion}). The site-penalty forest (.636)
 is below the plain forest (.643), as in Appendix~\ref{app:site}.
-(4) \emph{Distance from controls is weaker in ABIDE~II.} The label-free typicality distance gives
+(4) \emph{Distance from controls is weaker in ABIDE~II.} The control-only typicality distance gives
 .582 and is not reliably above the baseline ($p=.21$). In ABIDE~I it reached most of the
 achievable score; in ABIDE~II it does not.
 (5) \emph{The baseline does not change} (.550 and .549); it is near chance in both cohorts.}{(1)
 \emph{모델은 부분적으로 옮겨 간다.} 학습한 모델은 모두 ABIDE~II에서 기준선보다 높다(.08--.10, 대부분
-seed 5개 중 5개). 최종 모델은 .647이다. ABIDE~I 테스트의 .704보다 .057 낮다.
+seed 5개 중 5개). 최종 모델은 .647이다. ABIDE~I 테스트의 .703보다 .056 낮다.
 (2) \emph{순위는 옮겨 가지 않는다.} ABIDE~II에서 최종 모델(.647), RF 방식(.646), PCF(.649), 보통
-포레스트(.643)는 서로 .006 안에 있다. seed 표준편차보다 작은 차이다. S+T+H가 보통 포레스트보다 높았던
+포레스트(.643)는 서로 .006 안에 있다. seed 표준편차보다 작은 차이다. S+T+R+H가 보통 포레스트보다 높았던
 폭은 ABIDE~I 테스트에서 .027이었고 여기서는 .004다. 따라서 ABIDE~I 안에서 우리 모델들을 갈랐던 선택이
 두 번째 코호트에서도 의미가 있다는 것은 보이지 못했다.
 (3) \emph{기관 정보나 ABIDE~I 분포의 모양을 쓰는 부분이 가장 많이 떨어진다.} 멤버 H 단독은
 .678(validation)에서 .607로 떨어진다. 처음 보는 기관에서는 기관별 추정이 전체 추정으로 돌아가기 때문으로 읽을 수 있다.
-2차식 GLM(.631)과 PC-GLM(.626)은 포레스트보다 낮다. 2차항의 부호가 바뀐 것과 맞는다(부록~\ref{app:abide2}).
+2차식 GLM(.631)과 PC-GLM(.626)은 포레스트보다 낮다. 2차항의 부호가 바뀐 것과 맞는다(\ref{sec:discussion}절).
 기관 벌점 포레스트(.636)는 보통 포레스트(.643)보다 낮고, 이는 부록~\ref{app:site}와 같다.
-(4) \emph{대조군에서 먼 정도는 ABIDE~II에서 더 약한 신호다.} 라벨 없는 전형성 거리는 .582이고 기준선보다
+(4) \emph{대조군에서 먼 정도는 ABIDE~II에서 더 약한 신호다.} 대조군만으로 맞춘 전형성 거리는 .582이고 기준선보다
 확실히 높지 않다($p=.21$). ABIDE~I에서는 이 거리만으로 도달 가능한 점수의 대부분이 나왔지만 ABIDE~II에서는
 그렇지 않다.
 (5) \emph{기준선은 변하지 않는다}(.550과 .549). 두 코호트 모두에서 우연에 가깝다.}
