@@ -10,10 +10,17 @@
 \ifXeTeX
   \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
     ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
-  \setmainhangulfont{Batang}
+  % Hangul font: the first one that exists on this system. "Batang" alone exists only on Windows, so Overleaf
+  % (Linux) could not find it. If none of the names is found, kotex keeps its own default font.
+  % (No TeX conditionals in this block: it is skipped as a whole under pdfLaTeX.)
+  \IfFontExistsTF{Noto Serif CJK KR}{\setmainhangulfont[AutoFakeSlant=.17]{Noto Serif CJK KR}}{%
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont[AutoFakeSlant=.17]{NanumMyeongjo}}{%
+  \IfFontExistsTF{UnBatang}{\setmainhangulfont[AutoFakeSlant=.17]{UnBatang}}{%
+  \IfFontExistsTF{Batang}{\setmainhangulfont[AutoFakeSlant=.17]{Batang}}{%
+  \IfFontExistsTF{UnBatang.ttf}{\setmainhangulfont[BoldFont=UnBatangBold.ttf, AutoFakeSlant=.17]{UnBatang.ttf}}{}}}}}
 \fi
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
-\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\usepackage[unicode,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 \def\paperID{*****}
 \def\confName{CVPR}
 \def\confYear{2026}
