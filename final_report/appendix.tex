@@ -78,7 +78,7 @@ TabM, FT-Transformer, MLP-PLR, RealTabR, RealMLP, xRFM & L & .611--.654 & RF .65
 \bi{Published site baselines: ComBat$\to$RF, MERF, GPBoost}{발표된 기관 보정 방법: ComBat$\to$RF, MERF, GPBoost} & L & .643; .652; .609 & RF .650 & \bi{no gain}{이득 없음} \\
 \bi{Site formulas on ABIDE~II (train I, score II)}{ABIDE~II에서의 기관 식 (I로 학습, II로 채점)} & L$\to$II & \bi{plain .668; corrected .627}{보통 .668; 보정 .627} & -- & \bi{hurts}{해로움} \\
 \bi{Row trees (trees over subjects)}{행 트리 (피험자 위의 트리)} & L & \bi{best .613}{최고 .613} & \bi{forest .644}{포레스트 .644} & \bi{no gain}{이득 없음} \\
-\bi{Split gain rewritten for overlapping row sets (hyperedges) and table bins instead of tree leaves}{분기 이득을 트리 잎 대신 겹치는 행 집합(하이퍼에지)과 표 구간에 대해 다시 쓴 식} & L & .627 & \bi{forest .644}{포레스트 .644} & \bi{no gain}{이득 없음} \\
+\bi{Split gain rewritten for overlapping row sets (hyperedges) and table bins instead of tree leaves (Appendix~\ref{app:f-hyper})}{분기 이득을 트리 잎 대신 겹치는 행 집합(하이퍼에지)과 표 구간에 대해 다시 쓴 식 (부록~\ref{app:f-hyper})} & L & .627 & \bi{forest .644}{포레스트 .644} & \bi{no gain}{이득 없음} \\
 \bi{Route split (value vs.\ process)}{경로 분해 (값 대 과정)} & O / L & \bi{share 25\% / 8\%}{과정 몫 25\% / 8\%} & -- & \bi{diagnostic}{진단용} \\
 \bi{Site-balanced forest; within-site pair GLM}{기관 균형 포레스트; 기관 안 쌍 GLM} & L & .663; .677 & RF .650; GLM .675 & \bi{no gain}{이득 없음} \\
 \bi{CMH forest}{CMH 포레스트} & L & .669 & RF $+.019$ & \bi{helps (ABIDE~I only)}{도움 (ABIDE~I에서만)} \\
