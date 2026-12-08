@@ -68,7 +68,7 @@ $1-D_{\mathrm{val}}/D$다.
 SBL에서는 ASD만 IQ를 쟀다. 입력 49개를 모두 점검하니 검사 이름 열마다 444명 중 21--29명이 배타적
 칸에 있었다. 열 하나만으로는 .54--.61이라서, 피쳐를 하나씩 보는 방법으로는 이 누수가 보이지 않는다.
 \paragraph{얼마나 클 수 있는가.} 표~\ref{tab:leak}(위)는 수업 입력에서 빠져 있는 원자료 열을 일부러
-더한 것이다. 피험자 ID만으로 과제가 거의 풀린다. ID가 진단 묶음 단위로 매겨졌기 때문이다. 진단 도구와 DSM 하위유형까지 넣으면 validation AUROC가 1.000이다. 팀은 이
+더한 것이다. 피험자 ID만으로 과제가 거의 풀린다. ID가 진단 묶음 단위로 매겨졌기 때문이다. 진단 도구와 DSM 하위유형까지 넣으면 validation AUROC가 1.000이고 테스트 AUROC도 1.000이다. 팀은 이
 사실을 알고 있었고, 여기서는 모델이 아니라 상한으로 보인다(단계, 단일 신호, 테스트 결과는 부록~\ref{app:ladder}).
 \paragraph{지우면 얼마나 잃는가.} 표~\ref{tab:leak}(아래)는 모든 계열을 누수 제거 입력에서 다시 돌린
 것이다. 모든 계열이 .02--.06을 잃고 기준선은 .074를 잃는다. 설정 3{,}831개를 합친 앙상블은 .683에서
@@ -81,14 +81,14 @@ SBL에서는 ASD만 IQ를 쟀다. 입력 49개를 모두 점검하니 검사 이
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-입력 (누수 사다리, 튜닝 없음) & val AUROC \\
+입력 (누수 사다리, 튜닝 없음) & val & test \\
 \midrule
-수업 입력 & .658 \\
-+ 피험자 ID, 행 순서 & .965 \\
-+ 진단 도구, 약물 & .996 \\
-+ DSM-IV-TR 하위유형 & 1.000 \\
+수업 입력 & .658 & .681 \\
++ 피험자 ID, 행 순서 & .965 & .960 \\
++ 진단 도구, 약물 & .996 & .995 \\
++ DSM-IV-TR 하위유형 & 1.000 & 1.000 \\
 \bottomrule
 \end{tabular}
 
@@ -110,7 +110,7 @@ HGNN~\cite{feng2019hgnn} & .661 & .614 & $-.047$ \\
 S+T+H & .694 & .685 & $-.009$ \\
 \bottomrule
 \end{tabular}
-\caption{위: 누수 열을 일부러 더했을 때의 validation AUROC. 아래: 같은 모델의 누수 제거 전과 후.}
+\caption{위: 누수 열을 일부러 더했을 때의 validation과 테스트 AUROC(단계마다 테스트는 한 번 채점). 아래: 같은 모델의 누수 제거 전과 후.}
 \label{tab:leak}
 \end{table}
 

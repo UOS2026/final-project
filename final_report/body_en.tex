@@ -80,7 +80,7 @@ for each test-name column; each column alone gives only .54--.61, so the leak is
 single-feature screening.
 \paragraph{How large it can be.} Table~\ref{tab:leak} (top) adds raw columns that the course inputs
 exclude. The subject ID alone nearly solves the task, because IDs were assigned in diagnosis
-blocks. With the diagnostic instruments and the DSM subtype the validation AUROC is 1.000. This is known to the team and shown as an upper bound, not as a model (stages, single signals and the test read-out: Appendix~\ref{app:ladder}).
+blocks. With the diagnostic instruments and the DSM subtype the validation AUROC is 1.000, and so is the test AUROC. This is known to the team and shown as an upper bound, not as a model (stages, single signals and the test read-out: Appendix~\ref{app:ladder}).
 \paragraph{What removal costs.} Table~\ref{tab:leak} (bottom) reruns every family on leak-free
 inputs. Every family loses .02--.06 and the baseline .074; the pooled ensemble of 3{,}831 configurations falls from .683
 to .639. Models that use only IQ values and motion lose almost nothing (quadratic GLM $-.004$).
@@ -92,14 +92,14 @@ With a planted leak of known strength the measure rises to 30\% and 53\%, as it 
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-Inputs (leak ladder, untuned) & val AUROC \\
+Inputs (leak ladder, untuned) & val & test \\
 \midrule
-Course inputs & .658 \\
-+ subject ID, row order & .965 \\
-+ diagnostic instruments, medication & .996 \\
-+ DSM-IV-TR subtype & 1.000 \\
+Course inputs & .658 & .681 \\
++ subject ID, row order & .965 & .960 \\
++ diagnostic instruments, medication & .996 & .995 \\
++ DSM-IV-TR subtype & 1.000 & 1.000 \\
 \bottomrule
 \end{tabular}
 
@@ -121,7 +121,7 @@ Quadratic GLM (S) & .679 & .675 & $-.004$ \\
 S+T+H & .694 & .685 & $-.009$ \\
 \bottomrule
 \end{tabular}
-\caption{Top: validation AUROC when leaking columns are added on purpose. Bottom: the same models
+\caption{Top: validation and test AUROC when leaking columns are added on purpose (each stage scored on test once). Bottom: the same models
 before and after leak removal.}
 \label{tab:leak}
 \end{table}

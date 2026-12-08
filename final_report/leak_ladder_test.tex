@@ -1,2 +1,30 @@
-% Test read-out of the leak ladder. Filled from results/final_test/leak_ladder_test.csv when the run finishes.
-\bi{The test read-out of the ladder (each stage scored on the test rows once) is being run; this paragraph will hold the numbers.}{사다리의 테스트 결과(단계마다 테스트 행에서 한 번 채점)는 실행 중이다. 수치가 나오면 이 문단에 넣는다.}
+% Test read-out of the leak ladder, from results/final_test/leak_ladder_test_summary.csv (commit c30911d).
+\bi{Test read-out. The plan for the ladder was committed before any ladder test row was scored; each
+stage reproduced its validation number and was then scored on the test rows once. The leak is as
+large on test as on validation.}{테스트 결과. 사다리의 테스트 계획은 테스트 행을 채점하기 전에
+커밋했다. 단계마다 validation 수치를 재현한 뒤 테스트 행에서 한 번만 채점했다. 누수의 크기는 테스트에서도
+validation과 같다.}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Stage & Model & val AUROC & test AUROC & val acc & test acc \\
+\midrule
+T0 course inputs & RF & .658{\scriptsize$\pm$.026} & .681{\scriptsize$\pm$.028} & .613 & .627 \\
+T0 & mean of 5 & .645{\scriptsize$\pm$.027} & .679{\scriptsize$\pm$.018} & .597 & .618 \\
+T1 + process-leak encoding & RF & .657{\scriptsize$\pm$.021} & .663{\scriptsize$\pm$.020} & .605 & .612 \\
+T1 & mean of 5 & .648{\scriptsize$\pm$.031} & .668{\scriptsize$\pm$.021} & .597 & .617 \\
+T2 + subject ID, row order & XGBoost & .965{\scriptsize$\pm$.023} & .960{\scriptsize$\pm$.007} & .896 & .881 \\
+T2 & mean of 5 & .963{\scriptsize$\pm$.026} & .960{\scriptsize$\pm$.007} & .894 & .884 \\
+T3a + instruments, medication & mean of 5 & .996{\scriptsize$\pm$.003} & .995{\scriptsize$\pm$.003} & .979 & .971 \\
+T3b + DSM-IV-TR subtype & HGB & 1.000{\scriptsize$\pm$.001} & 1.000{\scriptsize$\pm$.000} & .995 & .996 \\
+T3b & mean of 5 & 1.000{\scriptsize$\pm$.001} & 1.000{\scriptsize$\pm$.000} & .994 & .996 \\
+\midrule
+Single signal: process-leak score & -- & .584{\scriptsize$\pm$.043} & .561{\scriptsize$\pm$.013} & -- & -- \\
+Single signal: adjacent subject IDs & -- & .943{\scriptsize$\pm$.032} & .938{\scriptsize$\pm$.009} & -- & -- \\
+Single signal: 3 nearest subject IDs & -- & .938{\scriptsize$\pm$.041} & .927{\scriptsize$\pm$.013} & -- & -- \\
+Single signal: ADOS measured or not & -- & .828{\scriptsize$\pm$.020} & .827{\scriptsize$\pm$.015} & -- & -- \\
+Single signal: DSM-IV-TR $>$ 0 & -- & .945{\scriptsize$\pm$.016} & .950{\scriptsize$\pm$.006} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{center}

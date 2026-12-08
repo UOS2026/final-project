@@ -160,10 +160,8 @@ $\to$ ABIDE~II .655 $\to$ .667($+.012$ [$+.005$, $+.018$]), ABIDE~II 안 .721 $\
 \section{\bi{Test results: full table}{테스트 결과: 전체 표}}\label{app:test}
 \bi{The list of models and their settings was committed before any test row was scored. Each model
 reproduced its validation number within .0003 and was then scored on the 668 test subjects of each
-seed once. Six further models (TabPFN v2, FT-Transformer, GRAPE, MLP, two ensembles) run on the
-cluster and are not scored yet.}{모델 목록과 설정은 테스트 행을 채점하기 전에 커밋했다. 모델마다
-validation 수치를 .0003 안에서 재현한 뒤, seed마다 테스트 668명에서 한 번만 채점했다. 나머지 6개
-모델(TabPFN v2, FT-Transformer, GRAPE, MLP, 앙상블 2개)은 클러스터에서 돌고 있어 아직 채점하지 않았다.}
+seed once. In total 19 planned read-outs and the leak ladder (Appendix~\ref{app:ladder}) were scored; none failed the validation check. For the last six rows the difference to the baseline is a difference of means (no paired test).}{모델 목록과 설정은 테스트 행을 채점하기 전에 커밋했다. 모델마다
+validation 수치를 .0003 안에서 재현한 뒤, seed마다 테스트 668명에서 한 번만 채점했다. 계획한 판독 19개와 누수 사다리(부록~\ref{app:ladder})를 모두 채점했고, validation 확인에서 떨어진 것은 없다. 마지막 6개 행의 기준선 대비 차이는 평균의 차이다(짝지은 검정 없음).}
 
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llcccccc@{}}
@@ -182,6 +180,12 @@ PC-GLM & L & .673{\scriptsize$\pm$.048} & .684{\scriptsize$\pm$.014} & -- & -- &
 Plain forest & L & .644{\scriptsize$\pm$.030} & .676{\scriptsize$\pm$.022} & .607 & .630 & $+.127$ & $<.001$ \\
 Site-penalty forest, $\mu{=}4$ & L & .669{\scriptsize$\pm$.032} & .690{\scriptsize$\pm$.014} & .633 & .650 & $+.140$ & $<.001$ \\
 Typicality distance (label-free) & L & .636{\scriptsize$\pm$.048} & .651{\scriptsize$\pm$.008} & -- & -- & $+.101$ & .002 \\
+MLP (scikit-learn), val-chosen & L & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} & -- & -- & $+.039$ & -- \\
+FT-Transformer, val-chosen & L & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} & -- & -- & $+.090$ & -- \\
+TabPFN v2, val-chosen & L & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} & -- & -- & $+.112$ & -- \\
+GRAPE, val-chosen & L & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} & -- & -- & $+.109$ & -- \\
+Grand ensemble (2{,}109 configs) & L & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} & -- & -- & $+.122$ & -- \\
+Grand ensemble (2{,}109 configs) & O & .685{\scriptsize$\pm$.013} & .706{\scriptsize$\pm$.015} & -- & -- & -- & -- \\
 Final RF (saved models) & O & .680{\scriptsize$\pm$.026} & .703{\scriptsize$\pm$.021} & .631 & .652 & -- & -- \\
 Baseline (course notebook) & O & .638{\scriptsize$\pm$.028} & .632{\scriptsize$\pm$.035} & .622 & .585 & -- & -- \\
 \bottomrule
