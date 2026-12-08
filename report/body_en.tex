@@ -226,8 +226,8 @@ RF (.659; its 12-variant average, .670, is $+.011$ above the RF, $p{=}.56$), eve
 models. Nothing differs significantly from the RF; every row in Table~\ref{tab:main} is above the baseline on validation on 5/5 seeds, except XGBoost and FT-Transformer (4/5).
 The rank average S+T+H reaches .685 $\pm$ .034 (per-subject scoring .683, accuracy .627). Three
 observations limit this number. (a) More families do not help: adding boosters to S+T gives
-$+.001$, all 25 families give $-.033$. (b) Learned weights are worse than equal weights (.672 vs.\
-.681). (c) Reseeding the same model moves it within .682--.689, so its margin over S+T ($+.005$)
+$+.001$, all 25 families give $-.033$. (b) Learned weights are worse than equal weights: on the three members of S+T (one GLM variant), weights chosen
+by out-of-fold AUROC on the training rows give .672 against .681. (c) Reseeding the same model moves it within .682--.689, so its margin over S+T ($+.005$)
 is noise; among models within .02 AUROC of the best, 25\% of subjects change label at a fixed cutoff.
 We therefore present S+T+H as one representative of a set of equivalent models.
 \paragraph{Test.} Each model in Table~\ref{tab:main} and Appendix~\ref{app:test} was scored on the 668 test subjects once, after
