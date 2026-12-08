@@ -1,4 +1,4 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -7,5 +7,3 @@ __pycache__/
 models/**/*.joblib
 models/zips/
 
-# regenerable caches of the new-model harness
-results/new_models/cache/
