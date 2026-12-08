@@ -1,4 +1,9 @@
-"""Figure and tables for run_nm_learning_curve.py."""
+"""Figure and tables for run_nm_learning_curve.py.
+
+With the argument "ko" the figure gets Korean labels and is saved as fig_nm_learning_curve_ko (for the Korean report).
+"""
+import sys
+
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -6,6 +11,13 @@ import numpy as np
 import pandas as pd
 
 import nm_harness as H
+
+KO = len(sys.argv) > 1 and sys.argv[1] == 'ko'
+if KO:
+    matplotlib.rcParams.update({'font.family': 'Malgun Gothic', 'axes.unicode_minus': False, 'pdf.fonttype': 42})
+NAME = {'linear logistic (4 columns)': '선형 로지스틱 (4개 열)', 'quadratic-IQ GLM': '2차식 GLM', 'RF': 'RF',
+        'PCF (fractional)': 'PCF (분수 하강)'}
+TITLE = {'ABIDE I': 'ABIDE I (누수 제거 입력, val 222)', 'inside ABIDE II': 'ABIDE II 안 (부록, val 222)'}
 
 r = pd.concat([pd.read_csv(H.os.path.join(H.OUT, f'learning_curve_{k}.csv')) for k in ('1', '2')])
 ps = r.groupby(['table', 'model', 'n', 'seed'])[['auc', 'within']].mean().reset_index()
@@ -22,15 +34,15 @@ style = {'linear logistic (4 columns)': ('#7f7f7f', 'o', '--'), 'quadratic-IQ GL
 for k, tab in enumerate(('ABIDE I', 'inside ABIDE II')):
     for m, (c, mk, ls) in style.items():
         q = ps[(ps.table == tab) & (ps.model == m)].groupby('n').auc.agg(['mean', 'std'])
-        ax[k].errorbar(q.index, q['mean'], yerr=q['std'] / np.sqrt(5), color=c, marker=mk, ls=ls, capsize=2, lw=1.4, ms=4, label=m)
+        ax[k].errorbar(q.index, q['mean'], yerr=q['std'] / np.sqrt(5), color=c, marker=mk, ls=ls, capsize=2, lw=1.4, ms=4, label=NAME[m] if KO else m)
     ax[k].set_xscale('log', base=2)
     ax[k].set_xticks(sorted(ps[ps.table == tab].n.unique()))
     ax[k].get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
-    ax[k].set_xlabel('training subjects')
-    ax[k].set_title(tab + (' (leak-free inputs, val 222)' if k == 0 else ' (appendix, val 222)'), fontsize=9)
+    ax[k].set_xlabel('학습 피험자 수' if KO else 'training subjects')
+    ax[k].set_title(TITLE[tab] if KO else tab + (' (leak-free inputs, val 222)' if k == 0 else ' (appendix, val 222)'), fontsize=9)
     ax[k].grid(alpha=.3)
-ax[0].set_ylabel('validation AUROC (mean of 5 seeds, +- s.e.)')
+ax[0].set_ylabel('validation AUROC (5 seed 평균, ± 표준오차)' if KO else 'validation AUROC (mean of 5 seeds, +- s.e.)')
 ax[1].legend(fontsize=7, loc='upper left')
 fig.tight_layout()
 for ext in ('png', 'pdf'):
-    fig.savefig(H.os.path.join(H.pn.ROOT, 'figures', f'fig_nm_learning_curve.{ext}'), dpi=200)
+    fig.savefig(H.os.path.join(H.pn.ROOT, 'figures', f'fig_nm_learning_curve{"_ko" if KO else ""}.{ext}'), dpi=200)
