@@ -217,9 +217,10 @@ is noise; among models within .02 AUROC of the best, 25\% of subjects change lab
 We therefore present S+T+H as one representative of a set of equivalent models.
 \paragraph{Test.} Each model in Table~\ref{tab:main} and Appendix~\ref{app:test} was scored on the 668 test subjects once, after
 the list and the settings were fixed and pushed. S+T+H gives test AUROC .703 $\pm$ .017 (accuracy
-.645) against .550 for the baseline ($+.154$, 5/5 seeds, $p<.001$). Against the strongest existing method on test, TabPFN v2
-(.662), the per-subject S+T+H score (.704) is $+.042$ higher on 5/5 seeds; GRAPE $+.045$,
-FT-Transformer $+.064$, MLP $+.114$. The broad order of validation
+.645) against .550 for the baseline ($+.154$, 5/5 seeds, $p<.001$). The per-subject S+T+H score (.704) has a higher mean than all 23 existing methods we scored.
+The strongest are CatBoost (.680) and a standard random forest (.678): the difference is $+.024$
+and $+.026$, on 4/5 seeds, with $p=.08$ and $.11$. S+T+H is therefore not shown to be clearly better
+than a tuned standard model; against TabPFN v2 the difference is $+.042$ (5/5 seeds). The broad order of validation
 is kept (baseline $<$ typicality distance $<$ single models $<$ rank averages), but five single
 models lie within .01 of each other (.684--.692), and S+T (.705) equals S+T+H (.703), as the
 multiplicity analysis predicted. Except for the baseline, test scores are .01--.03 above
@@ -235,11 +236,17 @@ Model (leak-free inputs) & val & test \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Existing methods (configuration chosen on validation)}} \\
 Course baseline: zero-fill MLP & .564{\scriptsize$\pm$.033} & \tBase \\
+Logistic regression & .624{\scriptsize$\pm$.015} & .644{\scriptsize$\pm$.022} \\
+Random forest & .648{\scriptsize$\pm$.027} & .678{\scriptsize$\pm$.032} \\
+XGBoost & .658{\scriptsize$\pm$.039} & .672{\scriptsize$\pm$.028} \\
+LightGBM & .660{\scriptsize$\pm$.030} & .668{\scriptsize$\pm$.022} \\
+CatBoost & .654{\scriptsize$\pm$.030} & .680{\scriptsize$\pm$.030} \\
 MLP (scikit-learn) & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} \\
 FT-Transformer & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} \\
-GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
+TabM & .653{\scriptsize$\pm$.008} & .662{\scriptsize$\pm$.021} \\
 TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
-Ensemble of 2{,}109 such configurations & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} \\
+TabICL v2 & .641{\scriptsize$\pm$.021} & .673{\scriptsize$\pm$.022} \\
+GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Ours}} \\
 Quadratic GLM, 7 coef. & .675{\scriptsize$\pm$.051} & \tGLM \\
@@ -249,7 +256,7 @@ S+T (ablation: without H) & .680{\scriptsize$\pm$.035} & \tST \\
 \bottomrule
 \end{tabular}
 \caption{Validation and test AUROC (5 seeds), same splits and inputs for all rows. Each model is scored on test once
-(\texttt{results/final\_test}). Members alone on validation: T .676, H .678. Our other models (PCF, PC-GLM, site-penalty forest, typicality distance) are in Appendix~\ref{app:test}.}
+(\texttt{results/final\_test}). The full list of 23 existing methods is in Appendix~\ref{app:test}; their validation values are the best of each family and are therefore optimistic. Members alone on validation: T .676, H .678. Our other models (PCF, PC-GLM, site-penalty forest, typicality distance) are in Appendix~\ref{app:test}.}
 \label{tab:main}
 \end{table}
 

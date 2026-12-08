@@ -198,9 +198,10 @@ $-.033$이다. (b) 학습한 가중치는 같은 가중치보다 나쁘다(.672 
 수준인 모델 집합의 대표 하나로 제시한다.
 \paragraph{테스트.} 표~\ref{tab:main}과 부록~\ref{app:test}의 모델은 목록과 설정을 고정해 저장소에 올린 뒤, 테스트 668명에서
 한 번씩만 평가했다. S+T+H의 테스트 AUROC는 .703 $\pm$ .017(정확도 .645)이고 기준선은 .550이다
-($+.154$, 5/5 seed, $p<.001$). 테스트에서 가장 강한 기존 방법은 TabPFN v2(.662)다. 피험자 단위 S+T+H
-점수(.704)는 이보다 $+.042$ 높고 5/5 seed에서 높다. GRAPE보다 $+.045$, FT-Transformer보다 $+.064$, MLP보다
-$+.114$ 높다. Validation의 큰 순서는 유지된다(기준선 $<$ 전형성 거리 $<$ 단일 모델 $<$ 순위 평균). 다만 단일 모델 5개는 서로 .01 안에 있고(.684--.692), S+T(.705)와 S+T+H(.703)는 같다. 다중성 분석이 예상한
+($+.154$, 5/5 seed, $p<.001$). 피험자 단위 S+T+H 점수(.704)는 채점한 기존 방법 23개 모두보다 평균이 높다.
+가장 강한 것은 CatBoost(.680)와 표준 랜덤 포레스트(.678)다. 차이는 $+.024$와 $+.026$이고, 5개 seed 중
+4개에서 높으며 $p$는 .08과 .11이다. 따라서 S+T+H가 잘 조정한 표준 모델보다 뚜렷이 낫다고는 할 수 없다.
+TabPFN v2와의 차이는 $+.042$다(5/5 seed). Validation의 큰 순서는 유지된다(기준선 $<$ 전형성 거리 $<$ 단일 모델 $<$ 순위 평균). 다만 단일 모델 5개는 서로 .01 안에 있고(.684--.692), S+T(.705)와 S+T+H(.703)는 같다. 다중성 분석이 예상한
 대로다. 기준선을 빼면 테스트 점수가 validation보다 .01--.03 높고 seed 간 편차는 더 작다(668명 대
 222명). Validation으로 고른 것이 validation 수치를 부풀리지는 않았다. 최종 RF는 원래
 입력에서 .703, 누수 제거 입력에서 .692다. 전체 테스트 표는 부록~\ref{app:test}에 있다.
@@ -213,11 +214,17 @@ $+.114$ 높다. Validation의 큰 순서는 유지된다(기준선 $<$ 전형성
 \midrule
 \multicolumn{3}{@{}l}{\emph{기존 방법 (설정은 validation으로 선택)}} \\
 수업 기준선: 0 채움 MLP & .564{\scriptsize$\pm$.033} & \tBase \\
+로지스틱 회귀 & .624{\scriptsize$\pm$.015} & .644{\scriptsize$\pm$.022} \\
+랜덤 포레스트 & .648{\scriptsize$\pm$.027} & .678{\scriptsize$\pm$.032} \\
+XGBoost & .658{\scriptsize$\pm$.039} & .672{\scriptsize$\pm$.028} \\
+LightGBM & .660{\scriptsize$\pm$.030} & .668{\scriptsize$\pm$.022} \\
+CatBoost & .654{\scriptsize$\pm$.030} & .680{\scriptsize$\pm$.030} \\
 MLP (scikit-learn) & .606{\scriptsize$\pm$.037} & .589{\scriptsize$\pm$.048} \\
 FT-Transformer & .648{\scriptsize$\pm$.032} & .640{\scriptsize$\pm$.029} \\
-GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
+TabM & .653{\scriptsize$\pm$.008} & .662{\scriptsize$\pm$.021} \\
 TabPFN v2 & .643{\scriptsize$\pm$.025} & .662{\scriptsize$\pm$.021} \\
-위 설정 2{,}109개의 앙상블 & .640{\scriptsize$\pm$.013} & .672{\scriptsize$\pm$.020} \\
+TabICL v2 & .641{\scriptsize$\pm$.021} & .673{\scriptsize$\pm$.022} \\
+GRAPE & .626{\scriptsize$\pm$.029} & .659{\scriptsize$\pm$.020} \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{우리 모델}} \\
 2차식 GLM, 계수 7개 & .675{\scriptsize$\pm$.051} & \tGLM \\
@@ -227,7 +234,7 @@ S+T (절제: H 제외) & .680{\scriptsize$\pm$.035} & \tST \\
 \bottomrule
 \end{tabular}
 \caption{Validation과 테스트 AUROC (5 seed). 모든 행이 같은 분할과 같은 입력을 쓴다. 모델마다 테스트는 한 번만 평가했다
-(\texttt{results/final\_test}). 멤버 단독의 validation 값은 T .676, H .678이다. 우리의 다른 모델(PCF, PC-GLM, 기관 벌점 포레스트, 전형성 거리)은 부록~\ref{app:test}에 있다.}
+(\texttt{results/final\_test}). 기존 방법 23개 전체는 부록~\ref{app:test}에 있다. 기존 방법의 validation 값은 계열 안에서 가장 좋은 설정의 값이라 낙관적이다. 멤버 단독의 validation 값은 T .676, H .678이다. 우리의 다른 모델(PCF, PC-GLM, 기관 벌점 포레스트, 전형성 거리)은 부록~\ref{app:test}에 있다.}
 \label{tab:main}
 \end{table}
 
