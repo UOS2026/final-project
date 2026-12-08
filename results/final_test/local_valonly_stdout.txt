@@ -1,0 +1,16 @@
+﻿versions: python 3.12.10 numpy 2.5.5 pandas 3.1.1 sklearn 1.9.1 | val_only=True | 2026-12-08 13:52:47
+65 prediction jobs on 14 workers
+predictions done in 140 s
+[gate PASS] L1 baseline (zero fill + MLP): val AUROC 0.5640 vs repo 0.5640 (diff -0.0000) | per-seed diff -0.0000 +0.0000 -0.0000 -0.0000 +0.0000
+[gate PASS] L2 (b) final-RF recipe: val AUROC 0.6588 vs repo 0.6590 (diff -0.0002)
+[gate PASS] L3 (a) S+T, per-subject: val AUROC 0.6783 vs repo 0.6780 (diff +0.0003)
+[gate PASS] L3 (a) S+T, team rank average: val AUROC 0.6801 vs repo 0.6800 (diff +0.0001) | per-seed diff +0.0003 -0.0000 -0.0003 +0.0002 +0.0003
+[gate PASS] L4 (c) S+T+H, per-subject: val AUROC 0.6829 vs repo 0.6829 (diff -0.0000) | per-seed diff -0.0000 -0.0000 -0.0000 -0.0000 +0.0000
+[gate PASS] L4 (c) S+T+H, team rank average: val AUROC 0.6852 vs repo 0.6852 (diff -0.0000) | per-seed diff +0.0000 -0.0000 +0.0000 -0.0000 -0.0000
+[gate PASS] L5 quadratic GLM (7 coefficients): val AUROC 0.6746 vs repo 0.6746 (diff -0.0000) | per-seed diff +0.0000 -0.0000 -0.0000 +0.0000 -0.0000
+[gate PASS] L6 PCF (fractional descent): val AUROC 0.6565 vs repo 0.6565 (diff -0.0000) | per-seed diff +0.0000 -0.0000 +0.0000 -0.0000 -0.0000
+[gate PASS] L7 PC-GLM (strict pairs): val AUROC 0.6729 vs repo 0.6728 (diff +0.0000) | per-seed diff +0.0000 +0.0000 +0.0000 -0.0000 +0.0000
+[gate PASS] L8 plain forest: val AUROC 0.6440 vs repo 0.6440 (diff -0.0000) | per-seed diff +0.0000 +0.0000 -0.0000 -0.0000 -0.0000
+[gate PASS] L9 chance-corrected site-penalty forest, mu=4: val AUROC 0.6688 vs repo 0.6688 (diff +0.0000) | per-seed diff -0.0000 +0.0000 +0.0000 +0.0000 +0.0000
+[gate PASS] L10 typicality distance (IQ3, label-free): val AUROC 0.6357 vs repo 0.6357 (diff +0.0000) | per-seed diff +0.0000 +0.0000 -0.0000 +0.0000 +0.0000
+[gate PASS] O12 final RF (saved models): val AUROC 0.6803 vs repo 0.6803 (diff +0.0000) | per-seed diff -0.0000 +0.0000 +0.0000 -0.0000 -0.0000

@@ -1,0 +1,72 @@
+﻿versions: python 3.12.10 numpy 2.5.5 pandas 3.1.1 sklearn 1.9.1 | val_only=False | 2026-12-08 13:55:43
+[gate PASS] L1 baseline (zero fill + MLP): val AUROC 0.5640 vs repo 0.5640 (diff -0.0000) | per-seed diff -0.0000 +0.0000 -0.0000 -0.0000 +0.0000
+[test] L1 baseline (zero fill + MLP): val 0.5640 �� 0.0335 | TEST AUROC 0.5495 �� 0.0321 | acc val 0.5703 test 0.5461
+[gate PASS] L2 (b) final-RF recipe: val AUROC 0.6588 vs repo 0.6590 (diff -0.0002)
+[test] L2 (b) final-RF recipe: val 0.6588 �� 0.0276 | TEST AUROC 0.6924 �� 0.0241 | acc val 0.5856 test 0.6123
+[gate PASS] L3 (a) S+T, per-subject: val AUROC 0.6783 vs repo 0.6780 (diff +0.0003)
+[test] L3 (a) S+T, per-subject: val 0.6783 �� 0.0357 | TEST AUROC 0.7047 �� 0.0185 | acc val 0.6252 test 0.6500
+[gate PASS] L3 (a) S+T, team rank average: val AUROC 0.6801 vs repo 0.6800 (diff +0.0001) | per-seed diff +0.0003 -0.0000 -0.0003 +0.0002 +0.0003
+[test] L3 (a) S+T, team rank average: val 0.6801 �� 0.0350 | TEST AUROC 0.7047 �� 0.0181
+[gate PASS] L4 (c) S+T+H, per-subject: val AUROC 0.6829 vs repo 0.6829 (diff -0.0000) | per-seed diff -0.0000 -0.0000 -0.0000 -0.0000 +0.0000
+[test] L4 (c) S+T+H, per-subject: val 0.6829 �� 0.0338 | TEST AUROC 0.7037 �� 0.0181 | acc val 0.6270 test 0.6446
+[gate PASS] L4 (c) S+T+H, team rank average: val AUROC 0.6852 vs repo 0.6852 (diff -0.0000) | per-seed diff +0.0000 -0.0000 +0.0000 -0.0000 -0.0000
+[test] L4 (c) S+T+H, team rank average: val 0.6852 �� 0.0339 | TEST AUROC 0.7032 �� 0.0171
+[gate PASS] L5 quadratic GLM (7 coefficients): val AUROC 0.6746 vs repo 0.6746 (diff -0.0000) | per-seed diff +0.0000 -0.0000 -0.0000 +0.0000 -0.0000
+[test] L5 quadratic GLM (7 coefficients): val 0.6746 �� 0.0505 | TEST AUROC 0.6885 �� 0.0130 | acc val 0.6360 test 0.6395
+[gate PASS] L6 PCF (fractional descent): val AUROC 0.6565 vs repo 0.6565 (diff -0.0000) | per-seed diff +0.0000 -0.0000 +0.0000 -0.0000 -0.0000
+[test] L6 PCF (fractional descent): val 0.6565 �� 0.0356 | TEST AUROC 0.6855 �� 0.0170
+[gate PASS] L7 PC-GLM (strict pairs): val AUROC 0.6729 vs repo 0.6728 (diff +0.0000) | per-seed diff +0.0000 +0.0000 +0.0000 -0.0000 +0.0000
+[test] L7 PC-GLM (strict pairs): val 0.6729 �� 0.0480 | TEST AUROC 0.6844 �� 0.0140
+[gate PASS] L8 plain forest: val AUROC 0.6440 vs repo 0.6440 (diff -0.0000) | per-seed diff +0.0000 +0.0000 -0.0000 -0.0000 -0.0000
+[test] L8 plain forest: val 0.6440 �� 0.0299 | TEST AUROC 0.6762 �� 0.0218 | acc val 0.6072 test 0.6302
+[gate PASS] L9 chance-corrected site-penalty forest, mu=4: val AUROC 0.6688 vs repo 0.6688 (diff +0.0000) | per-seed diff -0.0000 +0.0000 +0.0000 +0.0000 +0.0000
+[test] L9 chance-corrected site-penalty forest, mu=4: val 0.6688 �� 0.0317 | TEST AUROC 0.6899 �� 0.0137 | acc val 0.6333 test 0.6500
+[gate PASS] L10 typicality distance (IQ3, label-free): val AUROC 0.6357 vs repo 0.6357 (diff +0.0000) | per-seed diff +0.0000 +0.0000 -0.0000 +0.0000 +0.0000
+[test] L10 typicality distance (IQ3, label-free): val 0.6357 �� 0.0481 | TEST AUROC 0.6510 �� 0.0078
+[gate PASS] O12 final RF (saved models): val AUROC 0.6803 vs repo 0.6803 (diff +0.0000) | per-seed diff -0.0000 +0.0000 +0.0000 -0.0000 -0.0000
+[test] O12 final RF (saved models): val 0.6803 �� 0.0262 | TEST AUROC 0.7029 �� 0.0207 | acc val 0.6306 test 0.6524
+
+(c) conformal alpha=.10 (class-conditional) and triage 10%/10% at prevalence 3.2%, mean over seeds
+split                            val      test
+conformal_coverage            0.9297    0.9266
+conformal_cov_ASD             0.9447    0.9293
+conformal_cov_TC              0.9152    0.9242
+conformal_decided             0.2847    0.3030
+conformal_refer               0.7153    0.6970
+conformal_empty               0.0000    0.0000
+conformal_acc_decided         0.7545    0.7630
+triage_cut_rule_out           0.3487    0.3487
+triage_cut_high               0.6245    0.6245
+triage_rate_ASD_rule-out      0.0553    0.0707
+triage_rate_TC_rule-out       0.1500    0.1681
+triage_n_rule-out           146.9919  164.9373
+triage_asd_rule-out           1.7705    2.2640
+triage_rate_ASD_refer         0.6652    0.6315
+triage_rate_TC_refer          0.7651    0.7561
+triage_n_refer              761.9311  752.1432
+triage_asd_refer             21.2868   20.2090
+triage_rate_ASD_high          0.2795    0.2977
+triage_rate_TC_high           0.0848    0.0758
+triage_n_high                91.0770   82.9195
+triage_asd_high               8.9427    9.5270
+triage_P_ASD_rule-out         0.0120    0.0137
+triage_risk_ratio_rule-out    0.3762    0.4286
+triage_P_ASD_high             0.1003    0.1237
+triage_risk_ratio_high        3.1350    3.8655
+
+summary (mean over seeds 0-4)
+                                              input_setting  n_seeds  val_auc_mean  val_auc_sd  test_auc_mean  test_auc_sd  val_acc_mean  val_acc_sd  test_acc_mean  test_acc_sd  val_auc_minus_baseline  val_auc_seeds_above  val_auc_paired_p  test_auc_minus_baseline  test_auc_seeds_above  test_auc_paired_p
+model                                                                                                                                                                                                                                                                                                            
+L1 baseline (zero fill + MLP)                     leak-free        5        0.5640      0.0335         0.5495       0.0321        0.5703      0.0246         0.5461       0.0200                     NaN                  NaN               NaN                      NaN                   NaN                NaN
+L2 (b) final-RF recipe                            leak-free        5        0.6588      0.0276         0.6924       0.0241        0.5856      0.0507         0.6123       0.0476                  0.0948                  5.0            0.0168                   0.1429                   5.0             0.0001
+L3 (a) S+T, per-subject                           leak-free        5        0.6783      0.0357         0.7047       0.0185        0.6252      0.0421         0.6500       0.0180                  0.1143                  5.0            0.0196                   0.1551                   5.0             0.0005
+L3 (a) S+T, team rank average                     leak-free        5        0.6801      0.0350         0.7047       0.0181           NaN         NaN            NaN          NaN                  0.1161                  5.0            0.0179                   0.1551                   5.0             0.0005
+L4 (c) S+T+H, per-subject                         leak-free        5        0.6829      0.0338         0.7037       0.0181        0.6270      0.0239         0.6446       0.0181                  0.1189                  5.0            0.0154                   0.1542                   5.0             0.0009
+L4 (c) S+T+H, team rank average                   leak-free        5        0.6852      0.0339         0.7032       0.0171           NaN         NaN            NaN          NaN                  0.1212                  5.0            0.0148                   0.1536                   5.0             0.0009
+L5 quadratic GLM (7 coefficients)                 leak-free        5        0.6746      0.0505         0.6885       0.0130        0.6360      0.0322         0.6395       0.0103                  0.1107                  5.0            0.0364                   0.1389                   5.0             0.0004
+L6 PCF (fractional descent)                       leak-free        5        0.6565      0.0356         0.6855       0.0170           NaN         NaN            NaN          NaN                  0.0925                  4.0            0.0317                   0.1359                   5.0             0.0001
+L7 PC-GLM (strict pairs)                          leak-free        5        0.6729      0.0480         0.6844       0.0140           NaN         NaN            NaN          NaN                  0.1089                  5.0            0.0334                   0.1349                   5.0             0.0015
+L8 plain forest                                   leak-free        5        0.6440      0.0299         0.6762       0.0218        0.6072      0.0368         0.6302       0.0142                  0.0800                  5.0            0.0340                   0.1267                   5.0             0.0001
+L9 chance-corrected site-penalty forest, mu=4     leak-free        5        0.6688      0.0317         0.6899       0.0137        0.6333      0.0333         0.6500       0.0127                  0.1049                  5.0            0.0164                   0.1404                   5.0             0.0001
+L10 typicality distance (IQ3, label-free)         leak-free        5        0.6357      0.0481         0.6510       0.0078           NaN         NaN            NaN          NaN                  0.0718                  4.0            0.0938                   0.1014                   5.0             0.0023
+O12 final RF (saved models)                        original        5        0.6803      0.0262         0.7029       0.0207        0.6306      0.0249         0.6524       0.0164                     NaN                  NaN               NaN                      NaN                   NaN                NaN
