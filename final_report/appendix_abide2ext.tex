@@ -12,15 +12,20 @@ calibration or thresholds. The final model was not changed after this read-out.}
 \bi{The plan was added to the test plan and pushed before scoring. For each seed 0--4 a model was
 fit once on the ABIDE~I training rows with the settings of the ABIDE~I test, and the same fit
 scored ABIDE~I validation, ABIDE~I test and ABIDE~II. ABIDE~II has 1{,}114 subjects (521 ASD, 593
-TC) at 19 sites; all sites are treated as unseen. The 38 longitudinal subjects are excluded, and no
+TC) at 19 sites; all sites are treated as unseen, since no ABIDE~II site code occurs in ABIDE~I.
+Eleven of them (KKI\_1, KUL\_3, NYU\_1, NYU\_2, OHSU\_1, OILH\_2, SDSU\_1, SU\_2, TCD\_1, UCLA\_1,
+USM\_1) come from ten institutions that also contributed to ABIDE~I, so ``unseen'' means unseen site
+codes and subjects, not new institutions. The 38 longitudinal subjects are excluded, and no
 subject ID overlaps with ABIDE~I. The 27 columns that ABIDE~II does not have are left missing and
 imputed by the imputer fit on ABIDE~I training rows. Scaling ranges, dummy columns and missingness
 indicators are those of ABIDE~I. Before any ABIDE~II label was read, the ABIDE~I predictions were
 checked to be identical to those saved at test time (largest difference 0). ABIDE~II was then
 scored once.}{계획은 테스트 계획서에 추가해 채점 전에 푸시했다. seed 0--4마다 ABIDE~I 학습 행으로 한 번
 학습했고 설정은 ABIDE~I 테스트와 같다. 같은 학습 결과로 ABIDE~I validation, ABIDE~I 테스트, ABIDE~II를
-함께 예측했다. ABIDE~II는 1{,}114명(ASD 521, TC 593), 기관 19곳이고, 모든 기관을 처음 보는 기관으로
-다뤘다. 종단 피험자 38명은 제외했고 ABIDE~I과 겹치는 피험자 번호는 없다. ABIDE~II에 없는 열 27개는
+함께 예측했다. ABIDE~II는 1{,}114명(ASD 521, TC 593), 기관 19곳이고, ABIDE~II의 기관 코드는
+ABIDE~I에 하나도 없으므로 모든 기관을 처음 보는 기관으로 다뤘다. 다만 그중 11곳(KKI\_1, KUL\_3, NYU\_1,
+NYU\_2, OHSU\_1, OILH\_2, SDSU\_1, SU\_2, TCD\_1, UCLA\_1, USM\_1)은 ABIDE~I에도 참여한 10개 기관에서
+왔다. 여기서 ``처음 보는''은 기관 코드와 피험자가 처음이라는 뜻이고, 새로운 기관이라는 뜻은 아니다. 종단 피험자 38명은 제외했고 ABIDE~I과 겹치는 피험자 번호는 없다. ABIDE~II에 없는 열 27개는
 결측으로 두고 ABIDE~I 학습 행에서 맞춘 대체기로 채웠다. 스케일 범위, 더미 열, 결측 표시 열은 ABIDE~I의
 것을 그대로 썼다. ABIDE~II 라벨을 읽기 전에, ABIDE~I 예측이 테스트 때 저장한 예측과 같은지 확인했다(최대
 차이 0). 그다음 ABIDE~II를 한 번 채점했다.}
