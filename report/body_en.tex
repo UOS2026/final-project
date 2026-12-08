@@ -100,8 +100,9 @@ fit on $\mathcal{T}_k$ only, and a new subject is scored from its own row. Label
 follows the course notebook and uses all rows (min--max ranges, one-hot levels). Configurations are
 chosen by mean validation AUROC. Each compared model is scored on $\mathcal{E}_k$ once.
 \paragraph{Assumptions and simplifications.} (a) Splits are random, so validation sites are seen in
-training; unseen-site numbers are reported separately. (b) The five seeds share subjects and we
-made many comparisons without correction, so paired $p$-values are exploratory. (c)
+training; unseen-site numbers are reported separately. (b) The five seeds share subjects: 59--62\% of each seed's test rows are validation rows of
+another seed, so a configuration chosen by the mean over seeds has seen the labels of part of every
+test set. We made many comparisons without correction, so paired $p$-values are exploratory. (c)
 ABIDE~II~\cite{dimartino2017abide2} is used only to check
 transfer, never to train or select the ABIDE~I model; its 38 longitudinal subjects are excluded.
 
@@ -304,7 +305,10 @@ are. A mixture model that lets a fraction of ASD subjects be control-like scores
 fraction is not identifiable at this sample size (all bootstrap intervals reach zero).
 \paragraph{Two limits, not one.} Fig.~\ref{fig:lc} shows learning curves. Four-column models are at
 an \emph{information} limit: inside ABIDE~II they stop at .65 from 222 rows on. All-column forests
-are at a \emph{sample} limit: they keep rising to 892 rows (.755; within-site .720). At 222 rows
+are at a \emph{sample} limit: they keep rising to 892 rows (.755; within-site .720). Part of the .755 may come
+from site: ABIDE~II sites differ in ASD share, a 222-row forest there takes 29\% of its class
+separation through site means of the labels (Appendix~\ref{app:leak}), and the ABIDE~II leak cells
+were not blanked for this curve. At 222 rows
 the small model wins; we do not claim that more data would not help. Tables: Appendix~\ref{app:ceiling}.
 
 \begin{figure}[t]
@@ -365,7 +369,8 @@ predictive value is .044 (23 positives per true case). With abstention, class-wi
 prediction at $\alpha{=}.10$ keeps coverage (.930) but gives a single label to only
 28.5\% of subjects, and a three-tier rule must refer 76\% (Appendix~\ref{app:eval}).
 \paragraph{A second cohort.} The leak-free models were also scored once on
-ABIDE~II (1{,}114 subjects, 19 unseen sites; evaluation only). S+T+R+H gives .647 against .703 on
+ABIDE~II (1{,}114 subjects at 19 sites absent from training, 11 of them from ten institutions
+that also took part in ABIDE~I with other subjects; evaluation only). S+T+R+H gives .647 against .703 on
 the ABIDE~I test and stays above the baseline (.549, $+.099$, 5/5 seeds). Its lead over the plain
 forest (.643) shrinks from .027 to .004, and the simplest forest of Sec.~\ref{sec:site} (.668) is higher, so the ranking of our models is not confirmed outside ABIDE~I
 (Appendix~\ref{app:abide2ext}).

@@ -445,8 +445,9 @@ columns. Site-grouped cross-validation is .021 $\pm$ .015 more pessimistic than 
 cross-validation. Subgroups (pooled over seeds; sex is included because diagnosis is biased towards males and the female phenotype can be camouflaged~\cite{cruz2025,hull2020}): all sex $\times$ age groups are at least .64
 (female children .768, male adults .645); the worst group per seed averages .561 $\pm$ .099 for
 S+T+R+H and .430 for the baseline. Group DRO~\cite{sagawa2020groupdro} raised the worst group by $+.037$ (5/5 seeds,
-$p{=}.011$) for a boosting model on the original inputs. At 3.2\% prevalence (calibration measures as recommended in~\cite{vancalster2019calib}): Brier score .228,
-calibration slope 1.51 $\pm$ .82, positive predictive value .044, 23 positives per true case,
+$p{=}.011$) for a boosting model on the original inputs. Calibration on validation, with the ABIDE case mix of about half ASD (measures as recommended
+in~\cite{vancalster2019calib}): Brier score .228, calibration slope 1.51 $\pm$ .82. At 3.2\% prevalence:
+positive predictive value .044, 23 positives per true case,
 decision-curve gain at most 7.2 per 1{,}000 at threshold .04. A 24-token ``Fightin' Words''
 classifier~\cite{monroe2008fightin} gives .602; its tokens follow the literature, e.g.\ a verbal--performance IQ gap of 15 or more~\cite{joseph2002}, whose direction changes with age~\cite{mayes2003}, and left-handedness~\cite{markou2017handedness} from the Edinburgh score~\cite{oldfield1971}. Additions that did not help S+T+R+H: a token model
 as fifth member ($-.007$), other GLMs (within $\pm.005$), stacking (.656). Missed ASD subjects
@@ -456,7 +457,7 @@ IQ 차이: IQ 열을 뺀 RF에서도 $\rho{=}.56$($p{=}.024$)이다. 기관 단�
 .021 $\pm$ .015 낮게 나온다. 하위집단(seed를 합친 값. 진단이 남성 쪽으로 치우치고 여성의 표현형은 가려질 수 있어 성별을 넣었다~\cite{cruz2025,hull2020}): 성별 $\times$ 나이 집단이 모두 .64
 이상이다(여자 아동 .768, 남자 성인 .645). seed별 가장 나쁜 집단의 평균은 S+T+R+H .561 $\pm$ .099,
 기준선 .430이다. Group DRO~\cite{sagawa2020groupdro}는 원래 입력의 부스팅 모델에서 가장 나쁜 집단을 $+.037$ 올렸다(5/5 seed,
-$p{=}.011$). 유병률 3.2\%에서(보정 지표는~\cite{vancalster2019calib}의 권고를 따랐다): Brier 점수 .228, 보정 기울기 1.51 $\pm$ .82, 양성 예측도 .044, 실제 한
+$p{=}.011$). 보정은 ASD가 절반쯤인 ABIDE 구성 그대로 validation에서 쟀다(지표는~\cite{vancalster2019calib}의 권고를 따랐다): Brier 점수 .228, 보정 기울기 1.51 $\pm$ .82. 유병률 3.2\%에서는 양성 예측도 .044, 실제 한
 명당 양성 23명, 결정 곡선 이득은 기준 .04에서 1{,}000명당 최대 7.2명이다. 24개 토큰 ``Fightin'
 Words'' 분류기~\cite{monroe2008fightin}는 .602다. 토큰은 문헌을 따랐다. 예를 들어 언어성--동작성 IQ 차이 15 이상~\cite{joseph2002}(방향은 나이에 따라 달라진다~\cite{mayes2003}), Edinburgh 점수~\cite{oldfield1971}로 본 왼손잡이~\cite{markou2017handedness}다. S+T+R+H에 더해도 오르지 않은 것: 다섯째 구성원으로
 토큰 모델($-.007$), 다른 GLM($\pm.005$ 이내), 스태킹(.656). 놓친 ASD(559명 중 207명)는

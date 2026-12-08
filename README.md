@@ -7,7 +7,7 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `report/` | 보고서 LaTeX 원본 (CVPR 양식). `main_en.tex`는 영어판, `main_ko.tex`는 한국어판이다. 컴파일한 PDF도 여기 있다: `final_report_en.pdf`(영어판, 22쪽), `final_report_ko.pdf`(한국어판, 21쪽). 두 판 모두 본문과 개별 기여가 6쪽에서 끝난다 |
+| `report/` | 보고서 LaTeX 원본 (CVPR 양식). `main_en.tex`는 영어판, `main_ko.tex`는 한국어판이다. 컴파일한 PDF도 여기 있다: `final_report_en.pdf`(영어판, 22쪽), `final_report_ko.pdf`(한국어판, 22쪽). 두 판 모두 본문과 개별 기여가 6쪽에서 끝난다 |
 | `code/` | 소스 코드 (`.py`, `.ipynb`, 실행 스크립트 `.sh`, `.sbatch`). 데이터셋과 결과 파일은 넣지 않았다 |
 | `code/SOURCES.txt` | 파일마다 어느 브랜치에서 가져왔는지 적은 목록 |
 | `code/requirements.txt` | 파이썬 패키지 목록. 최종 모델과 보고서 그림에는 이것으로 충분하다 |
