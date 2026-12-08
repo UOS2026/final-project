@@ -54,39 +54,45 @@ The protocol (five random 222/222/668 splits, everything fit on training rows on
 validation) is given in Sec.~\ref{sec:protocol}; the models named here are defined in
 Sec.~\ref{sec:modeldefs}. Numbers are validation AUROC (mean of 5 seeds).
 
-\subsection{Definition and removal rule}\label{sec:leakdef}
-A column leaks if its value, \emph{or whether and how it was measured}, depends on the diagnosis
+\subsection{Observation: validation AUROC can reach 1.000}
+We first show what this dataset allows. With no tuning, validation AUROC rises from .658 to .965,
+.996 and 1.000 as raw columns are added (Table~\ref{tab:leak}, top).
+The added columns are raw columns that the course inputs exclude. The subject ID alone nearly solves the task, because IDs were assigned in diagnosis
+blocks. With the diagnostic instruments and the DSM subtype the validation AUROC is 1.000, and so is the test AUROC. This is known to the team and shown as an upper bound, not as a model (stages, single signals and the test read-out: Appendix~\ref{app:ladder}).
+A score of 1.000 says nothing about autism. It says that the table records \emph{how} each
+subject was handled, and that the handling follows the diagnosis. These columns are outside the
+course inputs, so the question is whether the same mechanism also exists inside the 49 course
+inputs. It does.
+
+\subsection{The dataset problem: the measurement process follows the diagnosis}
+Following the course material, we looked for important features in
+order to group subjects into a graph. The top features were IQ test names and missing flags. At
+UCLA and UM, for example, ASD and TC subjects were given different IQ tests, and at SBL IQ was
+measured for ASD only. An audit of all 49 inputs found 21--29 subjects (of 444) in exclusive cells
+for each test-name column; each column alone gives only .54--.61, so the leak is invisible to
+single-feature screening.
+\paragraph{Definition.} A column leaks if its value, \emph{or whether and how it was measured}, depends on the diagnosis
 through the recruitment or measurement procedure of a site. We call a (site, column) pair
 \emph{exclusive} if a process state (measured vs.\ missing, or a test name) occurs in at least two
 training subjects of one group and in none of the other.
-The leak-free input is built per seed: (1) every exclusive (site, column) pair found in
+
+\subsection{Removing the leak and measuring what remains}\label{sec:leakdef}
+\paragraph{Removal rule.} The leak-free input is built per seed: (1) every exclusive (site, column) pair found in
 $\mathcal{T}_k$ is blanked for all subjects of that site, in training, validation and test;
 (2) the three IQ test-name columns and their missing flags are dropped. The rule was fixed before
 any validation score was seen. It blanks 11--35 cells per seed.
-
+\paragraph{What removal costs.} Table~\ref{tab:leak} (bottom) reruns every family on leak-free
+inputs. Every family loses .02--.06 and the baseline .074; the pooled ensemble of 3{,}831 configurations falls from .683
+to .639. Models that use only IQ values and motion lose almost nothing (quadratic GLM $-.004$).
+The gain of our RF over the baseline grows from $+.042$ ($p{=}.10$) to $+.095$ (5/5 seeds,
+$p{=}.017$): the baseline depended on the leak more than we did.
 \paragraph{Route split.} To measure what remains, we decompose a forest exactly. A forest score is
 a sum over the cells a subject passes; each increment belongs to a value route (a split on a
 measured value), a missing route, a site column or a tool column. With
 $D=\bar f_{\mathrm{ASD}}-\bar f_{\mathrm{TC}}$ and $D_{\mathrm{val}}$ the same difference using only
 value-route increments and training labels centred within site, the \emph{process share} is
 $1-D_{\mathrm{val}}/D$.
-
-\subsection{Findings}
-\paragraph{How we found it.} Following the course material, we looked for important features in
-order to group subjects into a graph. The top features were IQ test names and missing flags. At
-UCLA and UM, for example, ASD and TC subjects were given different IQ tests, and at SBL IQ was
-measured for ASD only. An audit of all 49 inputs found 21--29 subjects (of 444) in exclusive cells
-for each test-name column; each column alone gives only .54--.61, so the leak is invisible to
-single-feature screening.
-\paragraph{How large it can be.} Table~\ref{tab:leak} (top) adds raw columns that the course inputs
-exclude. The subject ID alone nearly solves the task, because IDs were assigned in diagnosis
-blocks. With the diagnostic instruments and the DSM subtype the validation AUROC is 1.000, and so is the test AUROC. This is known to the team and shown as an upper bound, not as a model (stages, single signals and the test read-out: Appendix~\ref{app:ladder}).
-\paragraph{What removal costs.} Table~\ref{tab:leak} (bottom) reruns every family on leak-free
-inputs. Every family loses .02--.06 and the baseline .074; the pooled ensemble of 3{,}831 configurations falls from .683
-to .639. Models that use only IQ values and motion lose almost nothing (quadratic GLM $-.004$).
-The gain of our RF over the baseline grows from $+.042$ ($p{=}.10$) to $+.095$ (5/5 seeds,
-$p{=}.017$): the baseline depended on the leak more than we did.
-\paragraph{Route split.} On the original inputs, 25\% [16, 33] of the forest's class separation
+On the original inputs, 25\% [16, 33] of the forest's class separation
 comes from the process, mostly through test-name columns. After removal it is 8\% [$-10$, 16].
 With a planted leak of known strength the measure rises to 30\% and 53\%, as it should. The audit of every column, all rule variants, all families and the full route-split table are in Appendix~\ref{app:leak}.
 
