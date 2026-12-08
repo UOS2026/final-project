@@ -48,51 +48,13 @@ prevalence and abstention (Sec.~\ref{sec:clinical}).
 We do not claim a new learning principle; Sec.~\ref{sec:discussion} states what is and is not new.
 
 %--------------------------------------------------------------------------------------------
-\section{Related Work}
-\paragraph{ABIDE classification.} Deep models on functional connectivity reach about 70\%
-accuracy~\cite{heinsfeld2018}, and a large challenge found that imaging biomarkers lose accuracy on
-external samples~\cite{traut2022}. Population-graph models add phenotypes as graph
-edges~\cite{parisot2018popgraph}. Head motion produces spurious group
-differences~\cite{power2012motion}, and scan quality differs by diagnosis across ABIDE~II
-sites~\cite{goncalves2026motion}.
-\paragraph{Missing values.} Classical imputers are kNN~\cite{troyanskaya2001},
-MICE~\cite{vanbuuren2011mice} and MissForest~\cite{stekhoven2012missforest}; missingness is MCAR,
-MAR or MNAR~\cite{little2019}. GRAPE~\cite{you2020grape} imputes and predicts on a subject--feature
-graph, feature propagation diffuses known values on a graph~\cite{rossi2022fp}, and diffusion
-models impute by denoising~\cite{tashiro2021csdi}. Pattern submodels fit one model per missingness
-pattern~\cite{mercaldo2020pattern}. We reproduced four recent joint imputation--classification
-methods~\cite{iicn2026,diffjoint2026,gnnmim2026,augmask2026}.
-\paragraph{Tabular learners.} We compare random forests~\cite{breiman2001rf}, gradient
-boosting~\cite{chen2016xgboost,ke2017lightgbm,prokhorenkova2018catboost}, deep tabular
-models~\cite{gorishniy2021revisiting,gorishniy2025tabm}, pretrained tabular
-models~\cite{hollmann2025tabpfn,qu2025tabicl} and hypergraph networks~\cite{feng2019hgnn}.
-\paragraph{Leakage, sites and study design.} Kapoor and Narayanan~\cite{kapoor2023leakage} list
-leakage types; ours is closest to a feature that is a proxy for the outcome. Case--control designs
-overestimate diagnostic accuracy~\cite{lijmer1999,rutjes2006}. Site effects are handled by
-ComBat~\cite{johnson2007combat}, mixed-effects forests~\cite{hajjem2014merf}, GPBoost~\cite{sigrist2022gpboost},
-anchor regression~\cite{rothenhausler2021anchor} and stratified tests~\cite{mantel1959}; within-stratum
-pairwise likelihoods remove stratum effects~\cite{liang2000pairwise}. Normative
-models~\cite{marquand2016normative} score a subject by deviation from controls, and cellwise
-outlier detection uses relations between columns~\cite{rousseeuw2018ddc}.
-\paragraph{Evaluation.} We follow TRIPOD+AI~\cite{collins2024tripodai} for calibration and subgroup
-reporting, decision curves~\cite{vickers2006dca}, prior shift correction~\cite{saerens2002prior},
-confound-matched evaluation~\cite{chyzhyk2022confounds} and conformal prediction~\cite{vovk2005conformal}.
+\section{Dataset and Leakage Study (Q1)}\label{sec:leak}
+We start with the data, because what we found in it decides how every later number must be read.
+The protocol (five random 222/222/668 splits, everything fit on training rows only, selection on
+validation) is given in Sec.~\ref{sec:protocol}; the models named here are defined in
+Sec.~\ref{sec:modeldefs}. Numbers are validation AUROC (mean of 5 seeds).
 
-%--------------------------------------------------------------------------------------------
-\section{Methodology}
-\subsection{Problem and protocol}
-$X\in\mathbb{R}^{N\times d}$ is the table, $M$ the observation mask, $y\in\{0,1\}^N$ the diagnosis
-(ASD$=1$), and $s(i)$ the site of subject $i$. For each seed $k\in\{0,\dots,4\}$ the course
-function \texttt{random\_split} gives $(\mathcal{T}_k,\mathcal{V}_k,\mathcal{E}_k)$ of sizes
-222/222/668. The setting is \emph{inductive}: imputers, scalers, the leak rule and classifiers are
-fit on $\mathcal{T}_k$ only, and a new subject is scored from its own row. Configurations are
-chosen by mean validation AUROC. Each compared model is scored on $\mathcal{E}_k$ once.
-\paragraph{Assumptions and simplifications.} (a) Splits are random, so validation sites are seen in
-training; unseen-site numbers are reported separately. (b) The five seeds share subjects, so
-paired $p$-values are indicative. (c) ABIDE~II~\cite{dimartino2017abide2} is used only to check
-transfer, never to train or select the ABIDE~I model; its 38 longitudinal subjects are excluded.
-
-\subsection{Process leakage and leak-free inputs}\label{sec:leakdef}
+\subsection{Definition and removal rule}\label{sec:leakdef}
 A column leaks if its value, \emph{or whether and how it was measured}, depends on the diagnosis
 through the recruitment or measurement procedure of a site. We call a (site, column) pair
 \emph{exclusive} if a process state (measured vs.\ missing, or a test name) occurs in at least two
@@ -109,41 +71,7 @@ $D=\bar f_{\mathrm{ASD}}-\bar f_{\mathrm{TC}}$ and $D_{\mathrm{val}}$ the same d
 value-route increments and training labels centred within site, the \emph{process share} is
 $1-D_{\mathrm{val}}/D$.
 
-\subsection{Models}
-\paragraph{S: quadratic GLM.} With $v,f,p$ the verbal, full-scale and performance IQ and $m$ the
-mean framewise displacement,
-\begin{equation}
-\mathrm{logit}\,P(y{=}1)=\beta_0+\beta_1 v+\beta_2 f+\beta_3 p+\beta_4 m+\beta_5 v^2+\beta_6 f^2+\beta_7 vf .
-\end{equation}
-The team model uses the average of 12 variants (2 feature sets $\times$ 3 imputers $\times$ ComBat on/off).
-\paragraph{T: pattern submodels.} One GLM per IQ-missingness pattern~\cite{mercaldo2020pattern}.
-\paragraph{RF.} MissForest imputation, IQ-deviation features (VIQ$-$PIQ, FIQ$-$mean), 1{,}000 trees.
-\paragraph{H: site-hierarchical generative model.} Each class is a Gaussian on $(v,f,p,\log m)$
-with a site offset shrunk towards zero; missing values are integrated out. The shrinkage weight is
-chosen by 5-fold cross-validation inside $\mathcal{T}_k$.
-\paragraph{S+T+H (final model).} The four scores are converted to ranks and averaged with equal
-weights. No weight is learned, because learned weights were worse (Sec.~\ref{sec:models}).
-
-\subsection{Site-aware and process-conditional models}\label{sec:method-site}
-\paragraph{Site term in the split gain.} We add a quadratic penalty $\mu\sum_s n_s(\bar f_s-\bar f)^2$
-on site means of the score to the second-order objective of a tree. It enters the denominator of
-the split gain in closed form, with the Gini forest as a special case. The \emph{chance-corrected}
-version subtracts the expectation of the site term under a random split, so a split is penalised
-only for following site more than chance.
-\paragraph{PCF and PC-GLM.} The process-conditional forest splits with a site-stratified
-Cochran--Mantel--Haenszel statistic~\cite{mantel1959} on measured rows only, uses increments
-centred within stratum, and gives a subject no increment at a node whose variable it lacks.
-PC-GLM is the quadratic GLM with each term defined only where measured, fit with a within-site
-pairwise likelihood~\cite{liang2000pairwise}. By construction, a missing value cannot move the score.
-\paragraph{Typicality distance.} Each measure is regressed on age and sex in training controls;
-the Mahalanobis distance of a subject's observed residuals from controls is a score that uses no
-ASD label.
-
-%--------------------------------------------------------------------------------------------
-\section{Experimental Results}
-All numbers are validation AUROC (mean of 5 seeds) unless marked as test.
-
-\subsection{Process leakage (Q1)}\label{sec:leak}
+\subsection{Findings}
 \paragraph{How we found it.} Following the course material, we looked for important features in
 order to group subjects into a graph. The top features were IQ test names and missing flags. At
 UCLA and UM, for example, ASD and TC subjects were given different IQ tests, and at SBL IQ was
@@ -152,7 +80,7 @@ for each test-name column; each column alone gives only .54--.61, so the leak is
 single-feature screening.
 \paragraph{How large it can be.} Table~\ref{tab:leak} (top) adds raw columns that the course inputs
 exclude. The subject ID alone nearly solves the task, because IDs were assigned in diagnosis
-blocks. This is known to the team and shown as an upper bound, not as a model.
+blocks. With the diagnostic instruments and the DSM subtype the validation AUROC is 1.000. This is known to the team and shown as an upper bound, not as a model (stages, single signals and the test read-out: Appendix~\ref{app:ladder}).
 \paragraph{What removal costs.} Table~\ref{tab:leak} (bottom) reruns every family on leak-free
 inputs. Every family loses .02--.06 and the baseline .074; the pooled ensemble of 3{,}831 configurations falls from .683
 to .639. Models that use only IQ values and motion lose almost nothing (quadratic GLM $-.004$).
@@ -160,7 +88,7 @@ The gain of our RF over the baseline grows from $+.042$ ($p{=}.10$) to $+.095$ (
 $p{=}.017$): the baseline depended on the leak more than we did.
 \paragraph{Route split.} On the original inputs, 25\% [16, 33] of the forest's class separation
 comes from the process, mostly through test-name columns. After removal it is 8\% [$-10$, 16].
-With a planted leak of known strength the measure rises to 30\% and 53\%, as it should.
+With a planted leak of known strength the measure rises to 30\% and 53\%, as it should. The audit of every column, all rule variants, all families and the full route-split table are in Appendix~\ref{app:leak}.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -198,6 +126,85 @@ before and after leak removal.}
 \label{tab:leak}
 \end{table}
 
+%--------------------------------------------------------------------------------------------
+\section{Related Work}
+\paragraph{ABIDE classification.} Deep models on functional connectivity reach about 70\%
+accuracy~\cite{heinsfeld2018}, and a large challenge found that imaging biomarkers lose accuracy on
+external samples~\cite{traut2022}. Population-graph models add phenotypes as graph
+edges~\cite{parisot2018popgraph}. Head motion produces spurious group
+differences~\cite{power2012motion}, and scan quality differs by diagnosis across ABIDE~II
+sites~\cite{goncalves2026motion}.
+\paragraph{Missing values.} Classical imputers are kNN~\cite{troyanskaya2001},
+MICE~\cite{vanbuuren2011mice} and MissForest~\cite{stekhoven2012missforest}; missingness is MCAR,
+MAR or MNAR~\cite{little2019}. GRAPE~\cite{you2020grape} imputes and predicts on a subject--feature
+graph, feature propagation diffuses known values on a graph~\cite{rossi2022fp}, and diffusion
+models impute by denoising~\cite{tashiro2021csdi}. Pattern submodels fit one model per missingness
+pattern~\cite{mercaldo2020pattern}. We reproduced four recent joint imputation--classification
+methods~\cite{iicn2026,diffjoint2026,gnnmim2026,augmask2026}.
+\paragraph{Tabular learners.} We compare random forests~\cite{breiman2001rf}, gradient
+boosting~\cite{chen2016xgboost,ke2017lightgbm,prokhorenkova2018catboost}, deep tabular
+models~\cite{gorishniy2021revisiting,gorishniy2025tabm}, pretrained tabular
+models~\cite{hollmann2025tabpfn,qu2025tabicl} and hypergraph networks~\cite{feng2019hgnn}.
+\paragraph{Leakage, sites and study design.} Kapoor and Narayanan~\cite{kapoor2023leakage} list
+leakage types; ours is closest to a feature that is a proxy for the outcome. Case--control designs
+overestimate diagnostic accuracy~\cite{lijmer1999,rutjes2006}. Site effects are handled by
+ComBat~\cite{johnson2007combat}, mixed-effects forests~\cite{hajjem2014merf}, GPBoost~\cite{sigrist2022gpboost},
+anchor regression~\cite{rothenhausler2021anchor} and stratified tests~\cite{mantel1959}; within-stratum
+pairwise likelihoods remove stratum effects~\cite{liang2000pairwise}. Normative
+models~\cite{marquand2016normative} score a subject by deviation from controls, and cellwise
+outlier detection uses relations between columns~\cite{rousseeuw2018ddc}.
+\paragraph{Evaluation.} We follow TRIPOD+AI~\cite{collins2024tripodai} for calibration and subgroup
+reporting, decision curves~\cite{vickers2006dca}, prior shift correction~\cite{saerens2002prior},
+confound-matched evaluation~\cite{chyzhyk2022confounds} and conformal prediction~\cite{vovk2005conformal}.
+
+%--------------------------------------------------------------------------------------------
+\section{Methodology}
+\subsection{Problem and protocol}\label{sec:protocol}
+$X\in\mathbb{R}^{N\times d}$ is the table, $M$ the observation mask, $y\in\{0,1\}^N$ the diagnosis
+(ASD$=1$), and $s(i)$ the site of subject $i$. For each seed $k\in\{0,\dots,4\}$ the course
+function \texttt{random\_split} gives $(\mathcal{T}_k,\mathcal{V}_k,\mathcal{E}_k)$ of sizes
+222/222/668. The setting is \emph{inductive}: imputers, scalers, the leak rule and classifiers are
+fit on $\mathcal{T}_k$ only, and a new subject is scored from its own row. Configurations are
+chosen by mean validation AUROC. Each compared model is scored on $\mathcal{E}_k$ once.
+\paragraph{Assumptions and simplifications.} (a) Splits are random, so validation sites are seen in
+training; unseen-site numbers are reported separately. (b) The five seeds share subjects, so
+paired $p$-values are indicative. (c) ABIDE~II~\cite{dimartino2017abide2} is used only to check
+transfer, never to train or select the ABIDE~I model; its 38 longitudinal subjects are excluded.
+
+\subsection{Models}\label{sec:modeldefs}
+\paragraph{S: quadratic GLM.} With $v,f,p$ the verbal, full-scale and performance IQ and $m$ the
+mean framewise displacement,
+\begin{equation}
+\mathrm{logit}\,P(y{=}1)=\beta_0+\beta_1 v+\beta_2 f+\beta_3 p+\beta_4 m+\beta_5 v^2+\beta_6 f^2+\beta_7 vf .
+\end{equation}
+The team model uses the average of 12 variants (2 feature sets $\times$ 3 imputers $\times$ ComBat on/off).
+\paragraph{T: pattern submodels.} One GLM per IQ-missingness pattern~\cite{mercaldo2020pattern}.
+\paragraph{RF.} MissForest imputation, IQ-deviation features (VIQ$-$PIQ, FIQ$-$mean), 1{,}000 trees.
+\paragraph{H: site-hierarchical generative model.} Each class is a Gaussian on $(v,f,p,\log m)$
+with a site offset shrunk towards zero; missing values are integrated out. The shrinkage weight is
+chosen by 5-fold cross-validation inside $\mathcal{T}_k$.
+\paragraph{S+T+H (final model).} The four scores are converted to ranks and averaged with equal
+weights. No weight is learned, because learned weights were worse (Sec.~\ref{sec:models}).
+
+\subsection{Site-aware and process-conditional models}\label{sec:method-site}
+\paragraph{Site term in the split gain.} We add a quadratic penalty $\mu\sum_s n_s(\bar f_s-\bar f)^2$
+on site means of the score to the second-order objective of a tree. It enters the denominator of
+the split gain in closed form, with the Gini forest as a special case. The \emph{chance-corrected}
+version subtracts the expectation of the site term under a random split, so a split is penalised
+only for following site more than chance.
+\paragraph{PCF and PC-GLM.} The process-conditional forest splits with a site-stratified
+Cochran--Mantel--Haenszel statistic~\cite{mantel1959} on measured rows only, uses increments
+centred within stratum, and gives a subject no increment at a node whose variable it lacks.
+PC-GLM is the quadratic GLM with each term defined only where measured, fit with a within-site
+pairwise likelihood~\cite{liang2000pairwise}. By construction, a missing value cannot move the score.
+\paragraph{Typicality distance.} Each measure is regressed on age and sex in training controls;
+the Mahalanobis distance of a subject's observed residuals from controls is a score that uses no
+ASD label.
+
+%--------------------------------------------------------------------------------------------
+\section{Experimental Results}
+All numbers are validation AUROC (mean of 5 seeds) unless marked as test.
+
 \subsection{Model comparison at 222 rows (Q2)}\label{sec:models}
 Table~\ref{tab:main} gives the leak-free comparison. The seven-coefficient GLM (.675) is above the
 RF (.659; its 12-variant average, .670, is $+.011$ above the RF, $p{=}.56$), every deep model and both pretrained
@@ -216,7 +223,7 @@ models lie within .01 of each other (.684--.692), and S+T (.705) equals S+T+H (.
 multiplicity analysis predicted. Except for the baseline, test scores are .01--.03 above
 validation and their seed spread is smaller (668 vs.\ 222 subjects), so selecting on validation
 did not inflate the validation numbers. On the original
-inputs the final RF gives .703; on leak-free inputs .692.
+inputs the final RF gives .703; on leak-free inputs .692. Appendix~\ref{app:test} has the full test table.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -259,7 +266,7 @@ fraction is not identifiable at this sample size (all bootstrap intervals reach 
 \paragraph{Two limits, not one.} Fig.~\ref{fig:lc} shows learning curves. Four-column models are at
 an \emph{information} limit: inside ABIDE~II they stop at .65 from 222 rows on. All-column forests
 are at a \emph{sample} limit: they keep rising to 892 rows (.755; within-site .720). At 222 rows
-the small model wins; we do not claim that more data would not help.
+the small model wins; we do not claim that more data would not help. Tables: Appendix~\ref{app:ceiling}.
 
 \begin{figure}[t]
 \centering
@@ -286,7 +293,7 @@ site and diagnosis are unrelated.
 \paragraph{Leak-immune models.} Under a planted missingness leak a median-imputed forest inflates
 from .645 to .768--.776 and the quadratic GLM by up to $+.070$; PCF stays at .651--.653 and PC-GLM
 moves by $-.012$/$+.009$. Their accuracy equals the RF (.657) and GLM (.673). They need no
-cell-blanking step, but a leak in the \emph{values} is blocked only if the instrument is recorded.
+cell-blanking step, but a leak in the \emph{values} is blocked only if the instrument is recorded. All 19 site observations and the ABIDE~II numbers are in Appendix~\ref{app:site}; the planted-leak table is in Appendix~\ref{app:pcf}.
 
 \subsection{What the final model can and cannot do}\label{sec:clinical}
 \paragraph{Robustness to more missingness.} With 20--60\% of observed cells hidden under MCAR,
@@ -304,7 +311,7 @@ PIQ$<$85. Site AUROC rises with the site's ASD--TC IQ gap ($\rho{=}.56$, $p{=}.0
 predictive value is .044 (23 positives per true case), and the decision-curve gain is at most 7.2
 per 1{,}000. With class-wise conformal prediction at $\alpha{=}.10$, coverage holds (.930) but only
 28.5\% of subjects receive a single label (accuracy .755). A three-tier rule can rule out 15\% of
-subjects at a risk ratio of .38 and must refer 76\%.
+subjects at a risk ratio of .38 and must refer 76\%. Full results: Appendix~\ref{app:eval}.
 
 %--------------------------------------------------------------------------------------------
 \section{Discussion}\label{sec:discussion}
@@ -329,7 +336,7 @@ conditional likelihoods, mixed effects, anchor-type penalties, normative deviati
 not find is (a) a report that IQ test names and measurement status follow diagnosis in the ABIDE
 table, (b) the closed-form site term inside the split gain and its chance correction, and (c) the
 exact value-versus-process split of a forest's class separation. We state these as ``not found in
-our search'', not as firsts.
+our search'', not as firsts (Appendix~\ref{app:novelty}).
 
 \paragraph{Negative results.} Appendix~\ref{app:attempts} lists every attempt. Diffusion and graph
 imputers, synthetic rows, SMOTE, normative features, monotone constraints, stacking, label

@@ -42,47 +42,13 @@ ABIDE~I~\cite{dimartino2014abide}은 17개 기관(기관 코드 20개)의 1{,}11
 새 학습 원리를 주장하지 않는다. 무엇이 새롭고 무엇이 아닌지는 \ref{sec:discussion}절에 적었다.
 
 %--------------------------------------------------------------------------------------------
-\section{관련 연구}
-\paragraph{ABIDE 분류.} 기능 연결성을 쓴 딥러닝 모델은 정확도 약 70\%다~\cite{heinsfeld2018}. 대규모
-챌린지에서는 영상 바이오마커가 외부 표본에서 정확도를 잃었다~\cite{traut2022}. 집단 그래프 모델은
-표현형을 그래프의 간선으로 쓴다~\cite{parisot2018popgraph}. 머리 움직임은 가짜 집단 차이를
-만든다~\cite{power2012motion}. ABIDE~II에서도 촬영 품질이 진단에 따라 다르다~\cite{goncalves2026motion}.
-\paragraph{결측값.} 고전적 대체 방법은 kNN~\cite{troyanskaya2001}, MICE~\cite{vanbuuren2011mice},
-MissForest~\cite{stekhoven2012missforest}다. 결측 기제는 MCAR, MAR, MNAR로 나뉜다~\cite{little2019}.
-GRAPE~\cite{you2020grape}는 피험자--피쳐 그래프에서 대체와 예측을 함께 한다. 피쳐 전파는 알려진 값을
-그래프 위로 퍼뜨린다~\cite{rossi2022fp}. 확산 모델은 잡음 제거로 대체한다~\cite{tashiro2021csdi}.
-패턴 부분모델은 결측 패턴마다 모델을 하나씩 맞춘다~\cite{mercaldo2020pattern}. 최근의 대체--분류 결합
-방법 4개를 재현했다~\cite{iicn2026,diffjoint2026,gnnmim2026,augmask2026}.
-\paragraph{표 데이터 모델.} 랜덤 포레스트~\cite{breiman2001rf}, 그래디언트
-부스팅~\cite{chen2016xgboost,ke2017lightgbm,prokhorenkova2018catboost}, 딥러닝 표
-모델~\cite{gorishniy2021revisiting,gorishniy2025tabm}, 사전학습 표
-모델~\cite{hollmann2025tabpfn,qu2025tabicl}, 하이퍼그래프 신경망~\cite{feng2019hgnn}을 비교한다.
-\paragraph{누수, 기관, 연구 설계.} Kapoor와 Narayanan~\cite{kapoor2023leakage}은 누수의 종류를
-정리했다. 우리 경우는 결과의 대리 변수가 피쳐로 들어간 유형에 가장 가깝다. 환자--대조군 설계는 진단
-정확도를 높게 추정한다~\cite{lijmer1999,rutjes2006}. 기관 효과를 다루는 방법으로는
-ComBat~\cite{johnson2007combat}, 혼합효과 포레스트~\cite{hajjem2014merf}, GPBoost~\cite{sigrist2022gpboost},
-앵커 회귀~\cite{rothenhausler2021anchor}, 층화 검정~\cite{mantel1959}이 있다. 층 안의 쌍별 가능도는 층
-효과를 없앤다~\cite{liang2000pairwise}. 규준 모델~\cite{marquand2016normative}은 대조군에서 벗어난
-정도로 사람을 점수화한다. 칸 단위 이상치 탐지는 열 사이의 관계를 쓴다~\cite{rousseeuw2018ddc}.
-\paragraph{평가.} 보정과 하위집단 보고는 TRIPOD+AI~\cite{collins2024tripodai}를 따랐다. 결정
-곡선~\cite{vickers2006dca}, 사전확률 이동 보정~\cite{saerens2002prior}, 교란 변수 매칭
-평가~\cite{chyzhyk2022confounds}, 컨포멀 예측~\cite{vovk2005conformal}을 썼다.
+\section{데이터셋과 누수 연구 (Q1)}\label{sec:leak}
+데이터부터 다룬다. 여기서 찾은 것이 뒤에 나오는 모든 수치를 읽는 방법을 정하기 때문이다.
+실험 규칙(무작위 222/222/668 분할 5개, 모든 것을 학습 행으로만 맞춤, validation으로 선택)은
+\ref{sec:protocol}절에, 여기서 이름이 나오는 모델의 정의는 \ref{sec:modeldefs}절에 있다.
+수치는 validation AUROC(5 seed 평균)다.
 
-%--------------------------------------------------------------------------------------------
-\section{방법}
-\subsection{문제와 실험 규칙}
-$X\in\mathbb{R}^{N\times d}$는 표, $M$은 관측 마스크, $y\in\{0,1\}^N$은 진단(ASD$=1$), $s(i)$는
-피험자 $i$의 기관이다. seed $k\in\{0,\dots,4\}$마다 수업의 \texttt{random\_split} 함수가 크기
-222/222/668의 $(\mathcal{T}_k,\mathcal{V}_k,\mathcal{E}_k)$를 준다. 설정은 \emph{귀납적}이다. 대체기,
-스케일러, 누수 규칙, 분류기를 모두 $\mathcal{T}_k$로만 맞추고, 새 피험자는 자기 행만으로 점수를
-받는다. 설정은 validation AUROC 평균으로 고른다. 비교하는 모델마다 $\mathcal{E}_k$에서 한 번만
-평가한다.
-\paragraph{가정과 단순화.} (a) 분할이 무작위라서 validation의 기관은 학습에서 본 기관이다. 처음 보는
-기관에서의 수치는 따로 보고한다. (b) 5개 seed는 피험자가 겹친다. 짝지은 $p$값은 참고용이다.
-(c) ABIDE~II~\cite{dimartino2017abide2}는 전이를 확인하는 데만 썼다. ABIDE~I 모델의 학습과 선택에는
-쓰지 않았다. ABIDE~II의 종단 피험자 38명은 제외했다.
-
-\subsection{측정 과정 누수와 누수 제거 입력}\label{sec:leakdef}
+\subsection{정의와 제거 규칙}\label{sec:leakdef}
 어떤 열의 값, 또는 \emph{그 열을 쟀는지와 어떻게 쟀는지}가 기관의 모집·측정 절차를 통해 진단에
 따라 달라지면 그 열은 누수다. (기관, 열) 쌍에서 어떤 과정 상태(측정됨/결측, 또는 검사 이름)가 한
 집단의 학습 피험자 2명 이상에게 있고 다른 집단에는 한 명도 없으면, 그 쌍을 \emph{배타적}이라고 부른다.
@@ -96,45 +62,14 @@ $X\in\mathbb{R}^{N\times d}$는 표, $M$은 관측 마스크, $y\in\{0,1\}^N$은
 기관 안에서 중심화한 학습 라벨만으로 구한 같은 차이를 $D_{\mathrm{val}}$이라 하면, \emph{과정 몫}은
 $1-D_{\mathrm{val}}/D$다.
 
-\subsection{모델}
-\paragraph{S: 2차식 GLM.} $v,f,p$를 언어성, 전체, 동작성 IQ, $m$을 평균 프레임 변위라 하면
-\begin{equation}
-\mathrm{logit}\,P(y{=}1)=\beta_0+\beta_1 v+\beta_2 f+\beta_3 p+\beta_4 m+\beta_5 v^2+\beta_6 f^2+\beta_7 vf .
-\end{equation}
-팀 모델은 12개 변형(피쳐 묶음 2 $\times$ 대체기 3 $\times$ ComBat 유무)의 평균을 쓴다.
-\paragraph{T: 패턴 부분모델.} IQ 결측 패턴마다 GLM을 하나씩 맞춘다~\cite{mercaldo2020pattern}.
-\paragraph{RF.} MissForest 대체, IQ 편차 피쳐(VIQ$-$PIQ, FIQ$-$평균), 나무 1{,}000그루.
-\paragraph{H: 기관 계층 생성 모델.} 클래스마다 $(v,f,p,\log m)$의 가우시안을 두고, 0 쪽으로 수축한
-기관 오프셋을 더한다. 결측값은 적분해서 없앤다. 수축 세기는 $\mathcal{T}_k$ 안의 5-fold 교차검증으로
-고른다.
-\paragraph{S+T+H (최종 모델).} 네 점수를 순위로 바꿔 같은 가중치로 평균한다. 가중치는 학습하지
-않는다. 학습한 가중치가 더 나빴기 때문이다(\ref{sec:models}절).
-
-\subsection{기관을 고려한 모델과 과정 조건부 모델}\label{sec:method-site}
-\paragraph{분기 이득 안의 기관 항.} 트리의 2차 목적함수에 점수의 기관 평균에 대한 2차 벌점
-$\mu\sum_s n_s(\bar f_s-\bar f)^2$을 더한다. 이 항은 분기 이득의 분모에 닫힌 식으로 들어가고, Gini
-포레스트가 특수한 경우가 된다. \emph{우연 보정} 판은 무작위 분기에서 이 기관 항이 갖는 기대값을
-뺀다. 그래서 분기는 우연보다 더 기관을 따라갈 때만 벌을 받는다.
-\paragraph{PCF와 PC-GLM.} 과정 조건부 포레스트(PCF)는 측정된 행만으로 기관 층화
-Cochran--Mantel--Haenszel 통계량~\cite{mantel1959}을 구해 분기한다. 증분은 층 안에서 중심화한다.
-분기 변수가 없는 피험자는 그 노드에서 증분을 받지 않는다. PC-GLM은 2차식 GLM의 각 항을 측정된
-곳에서만 정의하고, 기관 안 쌍별 가능도~\cite{liang2000pairwise}로 맞춘다. 구조상 결측은 점수를
-움직이지 못한다.
-\paragraph{전형성 거리.} 학습 대조군에서 각 항목을 나이와 성별에 회귀한다. 피험자의 관측된 잔차가
-대조군에서 떨어진 Mahalanobis 거리를 점수로 쓴다. ASD 라벨을 쓰지 않는다.
-
-%--------------------------------------------------------------------------------------------
-\section{실험 결과}
-따로 표시하지 않은 수치는 모두 validation AUROC(5 seed 평균)다.
-
-\subsection{측정 과정 누수 (Q1)}\label{sec:leak}
+\subsection{결과}
 \paragraph{발견 과정.} 수업 자료를 따라, 피험자를 그래프로 묶을 중요한 피쳐를 찾았다. 상위 피쳐는 IQ
 검사 이름과 결측 표시였다. 예를 들어 UCLA와 UM에서는 ASD와 TC가 서로 다른 IQ 검사를 받았고,
 SBL에서는 ASD만 IQ를 쟀다. 입력 49개를 모두 점검하니 검사 이름 열마다 444명 중 21--29명이 배타적
 칸에 있었다. 열 하나만으로는 .54--.61이라서, 피쳐를 하나씩 보는 방법으로는 이 누수가 보이지 않는다.
 \paragraph{얼마나 클 수 있는가.} 표~\ref{tab:leak}(위)는 수업 입력에서 빠져 있는 원자료 열을 일부러
-더한 것이다. 피험자 ID만으로 과제가 거의 풀린다. ID가 진단 묶음 단위로 매겨졌기 때문이다. 팀은 이
-사실을 알고 있었고, 여기서는 모델이 아니라 상한으로 보인다.
+더한 것이다. 피험자 ID만으로 과제가 거의 풀린다. ID가 진단 묶음 단위로 매겨졌기 때문이다. 진단 도구와 DSM 하위유형까지 넣으면 validation AUROC가 1.000이다. 팀은 이
+사실을 알고 있었고, 여기서는 모델이 아니라 상한으로 보인다(단계, 단일 신호, 테스트 결과는 부록~\ref{app:ladder}).
 \paragraph{지우면 얼마나 잃는가.} 표~\ref{tab:leak}(아래)는 모든 계열을 누수 제거 입력에서 다시 돌린
 것이다. 모든 계열이 .02--.06을 잃고 기준선은 .074를 잃는다. 설정 3{,}831개를 합친 앙상블은 .683에서
 .639로 내려간다. IQ 값과 움직임만 쓰는 모델은 거의 잃지 않는다(2차식 GLM $-.004$). 우리 RF가
@@ -142,7 +77,7 @@ SBL에서는 ASD만 IQ를 쟀다. 입력 49개를 모두 점검하니 검사 이
 누수에 더 기대고 있었다.
 \paragraph{경로 분해.} 원래 입력에서는 포레스트의 집단 간 점수 차이 가운데 25\% [16, 33]가 과정에서
 온다. 대부분 검사 이름 열을 거친다. 지운 뒤에는 8\% [$-10$, 16]이다. 세기를 아는 누수를 심으면 이
-값이 30\%, 53\%로 오른다. 측정이 기대대로 움직인다.
+값이 30\%, 53\%로 오른다. 측정이 기대대로 움직인다. 열별 점검, 규칙의 변형, 모든 계열, 경로 분해 전체 표는 부록~\ref{app:leak}에 있다.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -179,6 +114,78 @@ S+T+H & .694 & .685 & $-.009$ \\
 \label{tab:leak}
 \end{table}
 
+%--------------------------------------------------------------------------------------------
+\section{관련 연구}
+\paragraph{ABIDE 분류.} 기능 연결성을 쓴 딥러닝 모델은 정확도 약 70\%다~\cite{heinsfeld2018}. 대규모
+챌린지에서는 영상 바이오마커가 외부 표본에서 정확도를 잃었다~\cite{traut2022}. 집단 그래프 모델은
+표현형을 그래프의 간선으로 쓴다~\cite{parisot2018popgraph}. 머리 움직임은 가짜 집단 차이를
+만든다~\cite{power2012motion}. ABIDE~II에서도 촬영 품질이 진단에 따라 다르다~\cite{goncalves2026motion}.
+\paragraph{결측값.} 고전적 대체 방법은 kNN~\cite{troyanskaya2001}, MICE~\cite{vanbuuren2011mice},
+MissForest~\cite{stekhoven2012missforest}다. 결측 기제는 MCAR, MAR, MNAR로 나뉜다~\cite{little2019}.
+GRAPE~\cite{you2020grape}는 피험자--피쳐 그래프에서 대체와 예측을 함께 한다. 피쳐 전파는 알려진 값을
+그래프 위로 퍼뜨린다~\cite{rossi2022fp}. 확산 모델은 잡음 제거로 대체한다~\cite{tashiro2021csdi}.
+패턴 부분모델은 결측 패턴마다 모델을 하나씩 맞춘다~\cite{mercaldo2020pattern}. 최근의 대체--분류 결합
+방법 4개를 재현했다~\cite{iicn2026,diffjoint2026,gnnmim2026,augmask2026}.
+\paragraph{표 데이터 모델.} 랜덤 포레스트~\cite{breiman2001rf}, 그래디언트
+부스팅~\cite{chen2016xgboost,ke2017lightgbm,prokhorenkova2018catboost}, 딥러닝 표
+모델~\cite{gorishniy2021revisiting,gorishniy2025tabm}, 사전학습 표
+모델~\cite{hollmann2025tabpfn,qu2025tabicl}, 하이퍼그래프 신경망~\cite{feng2019hgnn}을 비교한다.
+\paragraph{누수, 기관, 연구 설계.} Kapoor와 Narayanan~\cite{kapoor2023leakage}은 누수의 종류를
+정리했다. 우리 경우는 결과의 대리 변수가 피쳐로 들어간 유형에 가장 가깝다. 환자--대조군 설계는 진단
+정확도를 높게 추정한다~\cite{lijmer1999,rutjes2006}. 기관 효과를 다루는 방법으로는
+ComBat~\cite{johnson2007combat}, 혼합효과 포레스트~\cite{hajjem2014merf}, GPBoost~\cite{sigrist2022gpboost},
+앵커 회귀~\cite{rothenhausler2021anchor}, 층화 검정~\cite{mantel1959}이 있다. 층 안의 쌍별 가능도는 층
+효과를 없앤다~\cite{liang2000pairwise}. 규준 모델~\cite{marquand2016normative}은 대조군에서 벗어난
+정도로 사람을 점수화한다. 칸 단위 이상치 탐지는 열 사이의 관계를 쓴다~\cite{rousseeuw2018ddc}.
+\paragraph{평가.} 보정과 하위집단 보고는 TRIPOD+AI~\cite{collins2024tripodai}를 따랐다. 결정
+곡선~\cite{vickers2006dca}, 사전확률 이동 보정~\cite{saerens2002prior}, 교란 변수 매칭
+평가~\cite{chyzhyk2022confounds}, 컨포멀 예측~\cite{vovk2005conformal}을 썼다.
+
+%--------------------------------------------------------------------------------------------
+\section{방법}
+\subsection{문제와 실험 규칙}\label{sec:protocol}
+$X\in\mathbb{R}^{N\times d}$는 표, $M$은 관측 마스크, $y\in\{0,1\}^N$은 진단(ASD$=1$), $s(i)$는
+피험자 $i$의 기관이다. seed $k\in\{0,\dots,4\}$마다 수업의 \texttt{random\_split} 함수가 크기
+222/222/668의 $(\mathcal{T}_k,\mathcal{V}_k,\mathcal{E}_k)$를 준다. 설정은 \emph{귀납적}이다. 대체기,
+스케일러, 누수 규칙, 분류기를 모두 $\mathcal{T}_k$로만 맞추고, 새 피험자는 자기 행만으로 점수를
+받는다. 설정은 validation AUROC 평균으로 고른다. 비교하는 모델마다 $\mathcal{E}_k$에서 한 번만
+평가한다.
+\paragraph{가정과 단순화.} (a) 분할이 무작위라서 validation의 기관은 학습에서 본 기관이다. 처음 보는
+기관에서의 수치는 따로 보고한다. (b) 5개 seed는 피험자가 겹친다. 짝지은 $p$값은 참고용이다.
+(c) ABIDE~II~\cite{dimartino2017abide2}는 전이를 확인하는 데만 썼다. ABIDE~I 모델의 학습과 선택에는
+쓰지 않았다. ABIDE~II의 종단 피험자 38명은 제외했다.
+
+\subsection{모델}\label{sec:modeldefs}
+\paragraph{S: 2차식 GLM.} $v,f,p$를 언어성, 전체, 동작성 IQ, $m$을 평균 프레임 변위라 하면
+\begin{equation}
+\mathrm{logit}\,P(y{=}1)=\beta_0+\beta_1 v+\beta_2 f+\beta_3 p+\beta_4 m+\beta_5 v^2+\beta_6 f^2+\beta_7 vf .
+\end{equation}
+팀 모델은 12개 변형(피쳐 묶음 2 $\times$ 대체기 3 $\times$ ComBat 유무)의 평균을 쓴다.
+\paragraph{T: 패턴 부분모델.} IQ 결측 패턴마다 GLM을 하나씩 맞춘다~\cite{mercaldo2020pattern}.
+\paragraph{RF.} MissForest 대체, IQ 편차 피쳐(VIQ$-$PIQ, FIQ$-$평균), 나무 1{,}000그루.
+\paragraph{H: 기관 계층 생성 모델.} 클래스마다 $(v,f,p,\log m)$의 가우시안을 두고, 0 쪽으로 수축한
+기관 오프셋을 더한다. 결측값은 적분해서 없앤다. 수축 세기는 $\mathcal{T}_k$ 안의 5-fold 교차검증으로
+고른다.
+\paragraph{S+T+H (최종 모델).} 네 점수를 순위로 바꿔 같은 가중치로 평균한다. 가중치는 학습하지
+않는다. 학습한 가중치가 더 나빴기 때문이다(\ref{sec:models}절).
+
+\subsection{기관을 고려한 모델과 과정 조건부 모델}\label{sec:method-site}
+\paragraph{분기 이득 안의 기관 항.} 트리의 2차 목적함수에 점수의 기관 평균에 대한 2차 벌점
+$\mu\sum_s n_s(\bar f_s-\bar f)^2$을 더한다. 이 항은 분기 이득의 분모에 닫힌 식으로 들어가고, Gini
+포레스트가 특수한 경우가 된다. \emph{우연 보정} 판은 무작위 분기에서 이 기관 항이 갖는 기대값을
+뺀다. 그래서 분기는 우연보다 더 기관을 따라갈 때만 벌을 받는다.
+\paragraph{PCF와 PC-GLM.} 과정 조건부 포레스트(PCF)는 측정된 행만으로 기관 층화
+Cochran--Mantel--Haenszel 통계량~\cite{mantel1959}을 구해 분기한다. 증분은 층 안에서 중심화한다.
+분기 변수가 없는 피험자는 그 노드에서 증분을 받지 않는다. PC-GLM은 2차식 GLM의 각 항을 측정된
+곳에서만 정의하고, 기관 안 쌍별 가능도~\cite{liang2000pairwise}로 맞춘다. 구조상 결측은 점수를
+움직이지 못한다.
+\paragraph{전형성 거리.} 학습 대조군에서 각 항목을 나이와 성별에 회귀한다. 피험자의 관측된 잔차가
+대조군에서 떨어진 Mahalanobis 거리를 점수로 쓴다. ASD 라벨을 쓰지 않는다.
+
+%--------------------------------------------------------------------------------------------
+\section{실험 결과}
+따로 표시하지 않은 수치는 모두 validation AUROC(5 seed 평균)다.
+
 \subsection{222행에서의 모델 비교 (Q2)}\label{sec:models}
 표~\ref{tab:main}은 누수 제거 입력에서의 비교다. 계수 7개의 GLM(.675)이 RF(.659), 모든 딥러닝 모델,
 두 사전학습 모델보다 높다. 12개 변형 평균(.670)은 RF보다 $+.011$ 높고 $p{=}.56$이다. RF와 유의하게
@@ -194,7 +201,7 @@ $-.033$이다. (b) 학습한 가중치는 같은 가중치보다 나쁘다(.672 
 ($+.154$, 5/5 seed, $p<.001$). Validation의 큰 순서는 유지된다(기준선 $<$ 전형성 거리 $<$ 단일 모델 $<$ 순위 평균). 다만 단일 모델 5개는 서로 .01 안에 있고(.684--.692), S+T(.705)와 S+T+H(.703)는 같다. 다중성 분석이 예상한
 대로다. 기준선을 빼면 테스트 점수가 validation보다 .01--.03 높고 seed 간 편차는 더 작다(668명 대
 222명). Validation으로 고른 것이 validation 수치를 부풀리지는 않았다. 최종 RF는 원래
-입력에서 .703, 누수 제거 입력에서 .692다.
+입력에서 .703, 누수 제거 입력에서 .692다. 전체 테스트 표는 부록~\ref{app:test}에 있다.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -235,7 +242,7 @@ PCF / PC-GLM & .657 / .673 & \tPC \\
 \paragraph{한계는 두 가지다.} 그림~\ref{fig:lc}는 학습 곡선이다. 열 4개 모델은 \emph{정보}의 한계에
 있다. ABIDE~II 안에서 222행부터 .65에 멈춘다. 모든 열을 쓰는 포레스트는 \emph{표본}의 한계에 있다.
 892행까지 계속 오른다(.755, 기관 안 .720). 222행에서는 작은 모델이 이긴다. 데이터를 더 모아도 오르지
-않는다고 주장하지 않는다.
+않는다고 주장하지 않는다. 표는 부록~\ref{app:ceiling}에 있다.
 
 \begin{figure}[t]
 \centering
@@ -260,7 +267,7 @@ GPBoost .609, RF .650). 분기 이득에 넣은 기관 항은 보통 포레스�
 \paragraph{누수에 영향받지 않는 모델.} 결측 누수를 심으면 중앙값 대체 포레스트는 .645에서
 .768--.776으로 부풀고 2차식 GLM은 최대 $+.070$ 부푼다. PCF는 .651--.653에 머물고 PC-GLM은
 $-.012$/$+.009$만 움직인다. 정확도는 RF(.657)와 GLM(.673) 수준이다. 칸을 지우는 전처리가 필요 없다.
-다만 \emph{값} 자체에 든 누수는 검사 도구가 기록되어 있어야 막는다.
+다만 \emph{값} 자체에 든 누수는 검사 도구가 기록되어 있어야 막는다. 기관 관찰 19개와 ABIDE~II 수치는 부록~\ref{app:site}, 심은 누수 표는 부록~\ref{app:pcf}에 있다.
 
 \subsection{최종 모델이 할 수 있는 것과 없는 것}\label{sec:clinical}
 \paragraph{결측이 늘 때.} 관측 칸의 20--60\%를 MCAR, 기관 블록, MNAR 방식으로 더 가려도, S+T+H는 9개
@@ -277,7 +284,7 @@ $-.012$/$+.009$만 움직인다. 정확도는 RF(.657)와 GLM(.673) 수준이다
 \paragraph{실제 유병률에서.} 유병률 3.2\%~\cite{shaw2025addm}에서 양성 예측도는 .044다(실제 한 명당
 양성 23명). 결정 곡선의 이득은 1{,}000명당 최대 7.2명이다. 클래스별 컨포멀 예측($\alpha{=}.10$)은
 포함률을 지키지만(.930), 판정 하나를 받는 피험자는 28.5\%뿐이다(그 안의 정확도 .755). 3단계 규칙은
-15\%를 위험비 .38로 배제할 수 있고, 76\%는 추가 진료로 넘겨야 한다.
+15\%를 위험비 .38로 배제할 수 있고, 76\%는 추가 진료로 넘겨야 한다. 전체 결과는 부록~\ref{app:eval}에 있다.
 
 %--------------------------------------------------------------------------------------------
 \section{논의}\label{sec:discussion}
@@ -298,7 +305,7 @@ $-.012$/$+.009$만 움직인다. 정확도는 RF(.657)와 GLM(.673) 수준이다
 초록). 원리는 알려져 있다. 층화 검정, 쌍별 조건부 가능도, 혼합 효과, 앵커형 벌점, 규준 편차가 그렇다.
 찾지 못한 것은 (a) ABIDE 표에서 IQ 검사 이름과 측정 여부가 진단을 따라간다는 보고, (b) 분기 이득
 안의 닫힌 식 기관 항과 그 우연 보정, (c) 포레스트의 집단 분리량을 값과 과정으로 정확히 나누는
-분해다. ``최초''가 아니라 ``우리 검색에서 찾지 못했다''고 적는다.
+분해다. ``최초''가 아니라 ``우리 검색에서 찾지 못했다''고 적는다(부록~\ref{app:novelty}).
 
 \paragraph{실패한 시도.} 부록~\ref{app:attempts}에 모든 시도를 적었다. 확산·그래프 대체기, 합성 행,
 SMOTE, 규준 피쳐, 단조 제약, 스태킹, 라벨 정제, 재현한 논문 4편, 하이퍼그래프와 행 트리 모델, 애매한

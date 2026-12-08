@@ -1,0 +1,544 @@
+% Extended appendix: everything that did not fit in the main text. Shared by both language versions;
+% \bi{English}{Korean} picks the language. Numbers are copied from results/*.md, results/final_test/*.csv
+% and the teammates' notes on branches myeonghee and dongyun (validation AUROC, 5-seed mean, unless marked).
+
+%============================================================================================
+\section{\bi{Leakage study: full tables}{누수 연구: 전체 표}}\label{app:leak}
+
+\subsection{\bi{Audit of the 49 course inputs}{수업 입력 49개의 점검}}
+\bi{For each column we count the subjects (of the 444 training + validation subjects, mean of 5 seeds)
+that sit in an exclusive (site, column) cell, and score the column alone.}{열마다 배타적 (기관, 열) 칸에
+있는 피험자 수(학습 + validation 444명 중, 5 seed 평균)를 세고, 그 열 하나만으로 AUROC를 구했다.}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.24\linewidth}cp{0.36\linewidth}cl@{}}
+\toprule
+Column & Subjects in exclusive cells & Where & AUROC alone & Verdict \\
+\midrule
+VIQ / PIQ / FIQ test name & 27 / 29 / 21 & UCLA\_1, UCLA\_2 (WISC-IV for ASD), UM\_1 (DAS-II for ASD), SBL (GIT for ASD), UM\_2 (WASI for TC) & .61 / .60 / .54 & process leak \\
+FIQ, VIQ, PIQ, BMI: measured or not & 2--5 & SBL: measured for ASD only & values .57 / .60 / .56 & process leak at SBL \\
+Age at MPRAGE, QC metrics: missing & 1--2 & UCLA\_1: missing for ASD only & $\approx$.50 & small process leak \\
+Motion columns & $\approx$1 & -- & .54--.57 & confound, not leak \\
+QC rater verdicts & 2--9 & YALE, LEUVEN\_2 & .48--.52 & weak selection variable \\
+Site, eye status, age, sex, handedness & 0--3 & -- & .49--.52 & legitimate \\
+WISC-IV subscores (95\% missing) & 0 & -- & $\approx$.50 & legitimate \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Outside the course inputs (never used by any model): the subject ID alone gives .959; ADOS is
+missing for 94--100\% of controls; 134 of 136 medicated subjects are ASD; DSM-IV-TR is 0 for 538 of
+573 controls and 1--4 only for ASD subjects.}{수업 입력 밖(어떤 모델도 쓰지 않음): 피험자 ID 하나로
+.959가 나온다. ADOS는 대조군의 94--100\%에서 비어 있다. 약을 복용하는 136명 중 134명이 ASD다.
+DSM-IV-TR은 대조군 573명 중 538명이 0이고, 1--4는 ASD에만 있다.}
+
+\subsection{\bi{Leak ladder (the validation AUROC of 1.000)}{누수 사다리 (validation AUROC 1.000)}}\label{app:ladder}
+\bi{Each stage adds information to the previous one. Leak encodings are built from training labels
+only (out-of-fold inside the training rows). Five untuned models (HGB, XGBoost, weighted XGBoost, RF,
+LR) and their mean are scored. These stages use information that a new undiagnosed person would not
+have in this form; they are an upper bound, not a model candidate.}{각 단계는 앞 단계에 정보를 더한다.
+누수 인코딩은 학습 행 라벨로만 만든다(학습 행 안의 out-of-fold). 튜닝하지 않은 모델 5개(HGB, XGBoost,
+가중 XGBoost, RF, LR)와 그 평균을 평가한다. T1 이상의 단계는 진단받지 않은 새 사람에게는 이런 형태로
+없는 정보를 쓴다. 모델 후보가 아니라 상한이다.}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Stage & Adds & Best model: val AUROC & val acc & Mean of 5 models \\
+\midrule
+T0 & course inputs as given & RF .658{\scriptsize$\pm$.026} & .613 & .645{\scriptsize$\pm$.027} \\
+T1 & process-leak encoding per (site, state) & RF .657{\scriptsize$\pm$.021} & .605 & .648{\scriptsize$\pm$.031} \\
+T2 & subject ID, row number, nearest-ID training label & XGBoost .965{\scriptsize$\pm$.023} & .896 & .963{\scriptsize$\pm$.026} \\
+T3a & diagnostic instruments, medication & mean .996{\scriptsize$\pm$.003} & .979 & .996{\scriptsize$\pm$.003} \\
+T3b & DSM-IV-TR subtype & HGB 1.000{\scriptsize$\pm$.001} & .995 & 1.000{\scriptsize$\pm$.001} \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Single signal & val AUROC \\
+\midrule
+Process-leak score (sum of T1 encodings) & .584{\scriptsize$\pm$.043} \\
+Label mean of the adjacent training subject IDs & .943{\scriptsize$\pm$.032} \\
+Label mean of the 3 nearest training subject IDs & .938{\scriptsize$\pm$.041} \\
+ADOS measured or not & .828{\scriptsize$\pm$.020} \\
+DSM-IV-TR $>$ 0 & .945{\scriptsize$\pm$.016} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\input{leak_ladder_test}
+
+\subsection{\bi{Variants of the removal rule}{제거 규칙의 변형}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Variant & Features & Final RF & Baseline & RF $-$ baseline \\
+\midrule
+Original (as specified) & 168 / 118 & .680{\scriptsize$\pm$.026} & .638{\scriptsize$\pm$.028} & $+.042$ (4/5, $p{=}.10$) \\
+No test-name columns & 131 / 80 & .655{\scriptsize$\pm$.030} & .566{\scriptsize$\pm$.033} & $+.088$ (5/5, $p{=}.023$) \\
+Exclusive cells blanked only & 162 / 112 & .658{\scriptsize$\pm$.029} & .577{\scriptsize$\pm$.032} & $+.081$ (5/5, $p{=}.029$) \\
+\textbf{Leak-free} (both) & 131 / 80 & .659{\scriptsize$\pm$.028} & .564{\scriptsize$\pm$.033} & $+.095$ (5/5, $p{=}.017$) \\
+Blanked, no QC columns & 113 & .656{\scriptsize$\pm$.052} & -- & -- \\
+Strict (leak-free, no QC) & 82 & .625{\scriptsize$\pm$.043} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Removing the leak costs the RF .021 on every seed ($p<.001$) and the baseline .074 on every seed
+($p{=}.008$).}{누수를 지우면 RF는 모든 seed에서 .021을 잃고($p<.001$), 기준선은 모든 seed에서 .074를
+잃는다($p{=}.008$).}
+
+\subsection{\bi{Every family before and after removal}{모든 계열의 제거 전과 후}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Family & configs & mean of configs & plain-average ensemble & best config (val-chosen) \\
+\midrule
+CatBoost & 351 & .660 $\to$ .619 & .697 $\to$ .659 & .687 $\to$ .654 \\
+LightGBM & 288 & .647 $\to$ .630 & .684 $\to$ .663 & .682 $\to$ .660 \\
+XGBoost & 468 & .646 $\to$ .631 & .683 $\to$ .663 & .673 $\to$ .658 \\
+Random forest & 426 & .653 $\to$ .620 & .677 $\to$ .641 & .673 $\to$ .648 \\
+ExtraTrees & 228 & .646 $\to$ .591 & .658 $\to$ .600 & .666 $\to$ .629 \\
+TabPFN v2 & 18 & .653 $\to$ .618 & .669 $\to$ .633 & .669 $\to$ .643 \\
+TabICL v2 & 18 & .660 $\to$ .620 & .676 $\to$ .634 & .673 $\to$ .641 \\
+MLP & 195 & .633 $\to$ .577 & .653 $\to$ .593 & .657 $\to$ .606 \\
+Logistic regression & 135 & .615 $\to$ .576 & .642 $\to$ .592 & .651 $\to$ .624 \\
+GRAPE classifier & 48 & .658 $\to$ .601 & .671 $\to$ .617 & .680 $\to$ .627 \\
+SVM / GP / kNN / LDA / TabM-lite & 6--24 & .624--.643 $\to$ .586--.610 & .640--.656 $\to$ .598--.624 & .641--.660 $\to$ .605--.631 \\
+Boosters + kNN / mean imputers & 96--144 & .638--.660 $\to$ .624--.632 & .665--.689 $\to$ .656--.658 & .658--.683 $\to$ .651--.657 \\
+Boosters + GRAPE / diffusion imputers & 96--168 & .647--.655 $\to$ .617--.626 & .682--.690 $\to$ .657--.660 & .669--.679 $\to$ .650--.652 \\
+TabM (TabM\_D) & 6 & .676 $\to$ .633 & .691 $\to$ .645 & .692 $\to$ .653 \\
+FT-Transformer & 6 & .659 $\to$ .627 & .676 $\to$ .643 & .678 $\to$ .648 \\
+MLP-PLR & 6 & .654 $\to$ .627 & .674 $\to$ .646 & .675 $\to$ .654 \\
+RealTabR & 6 & .642 $\to$ .610 & .660 $\to$ .630 & .659 $\to$ .632 \\
+RealMLP & 6 & .646 $\to$ .612 & .672 $\to$ .632 & .658 $\to$ .618 \\
+xRFM & 6 & .643 $\to$ .596 & .653 $\to$ .606 & .649 $\to$ .611 \\
+HGNN, inductive & 48 & .598 $\to$ .564 & .637 $\to$ .592 & .661 $\to$ .614 \\
+\midrule
+Pooled ensemble, all families & 3{,}831 & & .683 $\to$ .639 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Statistical models and rank averages (original $\to$ leak-free): quadratic GLM best variant
+.679 $\to$ .675, its 12-variant average .671 $\to$ .670; pattern submodels .680 $\to$ .676; RDA
+.680 $\to$ .675; GLM average + RF .685 $\to$ .675; S+T .688 $\to$ .680; S+T+boosters .699 $\to$
+.681; all 25 families .687 $\to$ .647; H .685 $\to$ .678; S+T+H .694 $\to$ .685. Boosters lose
+least (about $-.02$); MLP, LR, ExtraTrees, SVM, GRAPE and TabICL lose most ($-.04$ to $-.06$).}{통계
+모델과 순위 평균(원래 $\to$ 누수 제거): 2차식 GLM 최고 변형 .679 $\to$ .675, 12개 변형 평균 .671 $\to$
+.670, 패턴 부분모델 .680 $\to$ .676, RDA .680 $\to$ .675, GLM 평균 + RF .685 $\to$ .675, S+T .688 $\to$
+.680, S+T+부스팅 .699 $\to$ .681, 25개 계열 전체 .687 $\to$ .647, H .685 $\to$ .678, S+T+H .694 $\to$
+.685. 부스팅이 가장 적게 잃고(약 $-.02$), MLP, LR, ExtraTrees, SVM, GRAPE, TabICL이 가장 많이
+잃는다($-.04$에서 $-.06$).}
+
+\subsection{\bi{Route split: full table}{경로 분해: 전체 표}}
+\bi{Shares of the class separation $D$ of a forest. ``Strict'' also counts value-route increments
+below a process split as process.}{포레스트의 집단 분리량 $D$에서 각 경로가 차지하는 몫이다. ``엄격''은
+과정 분기 아래에 있는 값 경로 증분도 과정으로 센다.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Setting & missing route & site / tool columns & site-deviation label & process share [95\% CI] & strict \\
+\midrule
+ABIDE~I original $\to$ val & .026 & .195 & .057 & .248 [.157, .329] & .526 \\
+ABIDE~I leak-free $\to$ val & .037 & .001 & .052 & .076 [$-$.099, .158] & .232 \\
+ABIDE~I leak-free + derived columns $\to$ val & .017 & .001 & .065 & .075 [$-$.012, .128] & .206 \\
+ABIDE~I original $\to$ ABIDE~II & $-$.035 & $-$.001 & .111 & .077 [$-$.024, .142] & .416 \\
+ABIDE~I leak-free $\to$ ABIDE~II & .026 & $-$.002 & .103 & .126 [.088, .157] & .421 \\
+Inside ABIDE~II & .013 & .000 & .294 & .305 [.281, .326] & .389 \\
+Planted leak, strength .2 $\to$ val & .258 & .002 & .067 & .302 [.215, .397] & .415 \\
+Planted leak, strength .5 $\to$ val & .486 & .002 & .076 & .525 [.485, .572] & .617 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Scoring with the value route only: original $\to$ val .646 $\to$ .626 ($-.020$ [$-.031$,
+$-.010$]); original $\to$ ABIDE~II .655 $\to$ .667 ($+.012$ [$+.005$, $+.018$]); inside ABIDE~II
+.721 $\to$ .732. The process part alone scores .588 on the original inputs and .528 after
+removal.}{값 경로만으로 점수를 내면: 원래 $\to$ val .646 $\to$ .626($-.020$ [$-.031$, $-.010$]), 원래
+$\to$ ABIDE~II .655 $\to$ .667($+.012$ [$+.005$, $+.018$]), ABIDE~II 안 .721 $\to$ .732. 과정 부분만의
+점수는 원래 입력에서 .588, 제거 뒤 .528이다.}
+
+%============================================================================================
+\section{\bi{Test results: full table}{테스트 결과: 전체 표}}\label{app:test}
+\bi{The list of models and their settings was committed before any test row was scored. Each model
+reproduced its validation number within .0003 and was then scored on the 668 test subjects of each
+seed once. Six further models (TabPFN v2, FT-Transformer, GRAPE, MLP, two ensembles) run on the
+cluster and are not scored yet.}{모델 목록과 설정은 테스트 행을 채점하기 전에 커밋했다. 모델마다
+validation 수치를 .0003 안에서 재현한 뒤, seed마다 테스트 668명에서 한 번만 채점했다. 나머지 6개
+모델(TabPFN v2, FT-Transformer, GRAPE, MLP, 앙상블 2개)은 클러스터에서 돌고 있어 아직 채점하지 않았다.}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Input & val AUROC & test AUROC & val acc & test acc & test $-$ baseline & $p$ \\
+\midrule
+Baseline (zero-fill MLP) & L & .564{\scriptsize$\pm$.033} & .550{\scriptsize$\pm$.032} & .570 & .546 & -- & -- \\
+Final RF recipe & L & .659{\scriptsize$\pm$.028} & .692{\scriptsize$\pm$.024} & .586 & .612 & $+.143$ & $<.001$ \\
+S+T, per-subject & L & .678{\scriptsize$\pm$.036} & .705{\scriptsize$\pm$.019} & .625 & .650 & $+.155$ & $<.001$ \\
+S+T, rank average & L & .680{\scriptsize$\pm$.035} & .705{\scriptsize$\pm$.018} & -- & -- & $+.155$ & $<.001$ \\
+S+T+H, per-subject & L & .683{\scriptsize$\pm$.034} & .704{\scriptsize$\pm$.018} & .627 & .645 & $+.154$ & $<.001$ \\
+S+T+H, rank average & L & .685{\scriptsize$\pm$.034} & .703{\scriptsize$\pm$.017} & -- & -- & $+.154$ & $<.001$ \\
+Quadratic GLM (7 coef.) & L & .675{\scriptsize$\pm$.051} & .688{\scriptsize$\pm$.013} & .636 & .640 & $+.139$ & $<.001$ \\
+PCF & L & .657{\scriptsize$\pm$.036} & .685{\scriptsize$\pm$.017} & -- & -- & $+.136$ & $<.001$ \\
+PC-GLM & L & .673{\scriptsize$\pm$.048} & .684{\scriptsize$\pm$.014} & -- & -- & $+.135$ & .001 \\
+Plain forest & L & .644{\scriptsize$\pm$.030} & .676{\scriptsize$\pm$.022} & .607 & .630 & $+.127$ & $<.001$ \\
+Site-penalty forest, $\mu{=}4$ & L & .669{\scriptsize$\pm$.032} & .690{\scriptsize$\pm$.014} & .633 & .650 & $+.140$ & $<.001$ \\
+Typicality distance (label-free) & L & .636{\scriptsize$\pm$.048} & .651{\scriptsize$\pm$.008} & -- & -- & $+.101$ & .002 \\
+Final RF (saved models) & O & .680{\scriptsize$\pm$.026} & .703{\scriptsize$\pm$.021} & .631 & .652 & -- & -- \\
+Baseline (course notebook) & O & .638{\scriptsize$\pm$.028} & .632{\scriptsize$\pm$.035} & .622 & .585 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{L = leak-free inputs, O = original inputs. All leak-free models beat the leak-free baseline on
+5/5 seeds on test. The original-input baseline was tested once in November.
+Rules fixed on training rows, applied to S+T+H on test: class-wise conformal prediction at
+$\alpha{=}.10$ gives coverage .927 (validation .930), 30.3\% of subjects with a single label
+(28.5\%) and accuracy .763 on them (.755). The three-tier rule (10\%/10\%) at 3.2\% prevalence gives a
+rule-out risk ratio of .43 on test (.38 on validation) and refers 75\% of subjects.}{L은 누수 제거
+입력, O는 원래 입력이다. 누수 제거 모델은 모두 테스트에서 5/5 seed로 누수 제거 기준선을 넘는다. 원래
+입력의 기준선은 11월에 한 번 테스트했다. 학습 행에서 고정한 규칙을 S+T+H의 테스트에 적용하면, 클래스별
+컨포멀 예측($\alpha{=}.10$)의 포함률은 .927(validation .930), 판정 하나를 받는 피험자는
+30.3\%(28.5\%), 그 안의 정확도는 .763(.755)이다. 3단계 규칙(10\%/10\%)은 유병률 3.2\%에서 배제 구간의
+위험비가 테스트 .43(validation .38)이고 75\%를 추가 진료로 넘긴다.}
+
+%============================================================================================
+\section{\bi{Why small models win: full tables}{작은 모델이 이기는 이유: 전체 표}}\label{app:ceiling}
+
+\subsection{\bi{Model families at 222 rows (leak-free)}{222행에서의 모델 계열 (누수 제거)}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Model & val AUROC & transfer to ABIDE~II \\
+\midrule
+Quadratic GLM (7 coefficients) & .675 & .631 \\
+MLP & .58--.61 & -- \\
+FT-Transformer & .63--.65 & -- \\
+TabPFN v2 & .62--.64 & -- \\
+Random forest (scikit-learn) & .650 & .640 \\
+1D CNN over correlation-ordered columns & .617 & .603 \\
+ELM / RBF network / autoencoder features (4 columns) & .668 / .667 / .667 & -- \\
+Low-rank quadratic: 4 columns vs.\ all columns & .654 vs.\ .606 & .623 vs.\ .562 \\
+Shared filters: learned vs.\ fixed & .648 vs.\ .660 & .627 vs.\ .637 \\
+Rank average GLM + RF & .671 & .644 \\
+Within-site pair GLM + CMH forest & .682 & .647 \\
+Conditional-expectation model & .683 & .631 \\
+S+T+H & .685 & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{\bi{Learning curves}{학습 곡선}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ABIDE~I, training rows & 55 & 111 & 166 & 222 \\
+\midrule
+Linear logistic (4 columns) & .603 & .623 & .633 & .646 \\
+Quadratic GLM & .614 & .649 & .661 & .675 \\
+Random forest & .615 & .625 & .640 & .650 \\
+PCF & .616 & .642 & .655 & .653 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Inside ABIDE~II, training rows & 111 & 222 & 444 & 892 & within-site, 892 \\
+\midrule
+Linear logistic (4 columns) & .635 & .647 & .647 & .648 & .678 \\
+Quadratic GLM & .624 & .637 & .641 & .647 & .672 \\
+Random forest & .682 & .716 & .730 & .755 & .720 \\
+PCF & .634 & .671 & .674 & .685 & .707 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{On the original inputs (November) the tree ensemble gave .623 / .650 / .658 / .683 and GRAPE .587
+/ .619 / .651 / .670 at 55 / 111 / 166 / 222 rows. Moving validation rows into training inside ABIDE~I
+(222 / 333 / 388 rows; analysis only, against the team rule): quadratic GLM .675 / .682 / .676, RF
+.649 / .673 / .683, PCF .653 / .675 / .678. The ABIDE~II leak cells were not blanked for the
+ABIDE~II curve.}{원래 입력(11월)에서는 트리 앙상블이 55 / 111 / 166 / 222행에서 .623 / .650 / .658 /
+.683, GRAPE가 .587 / .619 / .651 / .670이었다. ABIDE~I 안에서 validation 행을 학습으로 옮기면(222 / 333
+/ 388행, 분석 전용이고 팀 규칙에는 어긋난다) 2차식 GLM .675 / .682 / .676, RF .649 / .673 / .683, PCF
+.653 / .675 / .678이다. ABIDE~II 곡선에서는 ABIDE~II의 누수 칸을 지우지 않았다.}
+
+\subsection{\bi{Variance ratios and single columns}{분산비와 단일 열}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Column & Cohort & var.\ ratio ASD/TC, pooled & within site & mean difference (SD) & between-site variance \\
+\midrule
+VIQ & ABIDE~I / II & 1.92 / 1.65 & 1.84 / 1.49 & $-.35$ / $-.55$ & .58 / .07 \\
+FIQ & ABIDE~I / II & 1.88 / 1.76 & 1.74 / 1.69 & $-.33$ / $-.59$ & .33 / .07 \\
+PIQ & ABIDE~I / II & 1.86 / 1.58 & 1.73 / 1.63 & $-.19$ / $-.46$ & .19 / .05 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Single-column validation AUROC: VIQ .629, FIQ .605, PIQ .557, mean FD .618, motion ratio .631,
+DVARS .516, anatomical SNR .523. Dropping FD from the GLM costs $-.020$ [$-.035$, $-.004$]. Adding
+the one column pair whose correlation differs by class (functional quality and motion count) lowers
+the GLM to .656. Univariate effect sizes (November): VIQ $d\approx-.44$, FIQ $-.36$, head motion
+$+.31$; the IQ standard deviation is 15--18 in ASD and 11--13 in TC (Levene $p<.05$ in 14 of 15
+tests).}{열 하나만의 validation AUROC: VIQ .629, FIQ .605, PIQ .557, 평균 FD .618, 움직임 비율 .631,
+DVARS .516, 구조 영상 SNR .523. GLM에서 FD를 빼면 $-.020$ [$-.035$, $-.004$]이다. 클래스에 따라 상관이
+다른 유일한 열 쌍(기능 영상 품질과 움직임 횟수)을 더하면 GLM이 .656으로 내려간다. 단변량 효과
+크기(11월): VIQ $d\approx-.44$, FIQ $-.36$, 머리 움직임 $+.31$. IQ 표준편차는 ASD 15--18, TC
+11--13이다(Levene 검정 15번 중 14번 $p<.05$).}
+
+\subsection{\bi{Typicality analysis}{전형성 분석}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Measures & label-free distance & same, correlations ignored & with ASD labels \\
+\midrule
+3 IQ scores & .636{\scriptsize$\pm$.048} & .633 & .645{\scriptsize$\pm$.051} \\
+VIQ + PIQ + mean FD & .636{\scriptsize$\pm$.030} & .637 & .651{\scriptsize$\pm$.035} \\
+3 IQ + 3 motion & .634{\scriptsize$\pm$.037} & .624 & .649{\scriptsize$\pm$.034} \\
+16 scan metrics & .541{\scriptsize$\pm$.051} & .534 & .540 \\
+All 19 & .610{\scriptsize$\pm$.039} & .608 & .609 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Typical range (90\% of training controls) & TC outside & ASD outside & ASD rate outside & inside \\
+\midrule
+3 IQ scores & 11.0\% & 25.0\% & .701 & .461 \\
+VIQ + PIQ + mean FD & 11.6\% & 25.8\% & .697 & .460 \\
+All 19 & 8.7\% & 14.4\% & .665 & .488 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Training-row probe of ``broken relations'': strong control relations ($|r|\ge.3$) exist only
+inside the IQ block and inside the scan block; over 342 column pairs the violation of a relation is
+$-.001$ AUROC worse than the deviation of the value itself. Silent-ASD mixture: .669 $\pm$ .046
+against .666 for two plain Gaussians; the control-like fraction is estimated at .29 / .32 / .22 /
+.00 / .12 over seeds and every bootstrap interval reaches zero; leave-site-out .644. A three-zone
+output with a specialist model for the ambiguous zone lowers the whole score to .611 ($p{=}.041$);
+the specialist is at chance (.49--.52).}{학습 행에서 ``깨진 관계''를 확인했다. 대조군에서 강한
+관계($|r|\ge.3$)는 IQ 묶음 안과 촬영 지표 묶음 안에만 있다. 열 쌍 342개에서 관계의 어긋남은 값 자체의
+벗어남보다 AUROC가 .001 낮다. 조용한 ASD 혼합 모델은 .669 $\pm$ .046이고 가우시안 두 개는 .666이다.
+대조군과 같은 비율의 추정값은 seed별로 .29 / .32 / .22 / .00 / .12이고 부트스트랩 구간이 모두 0에
+닿는다. 기관을 통째로 뺀 평가는 .644다. 3구간 출력과 애매한 구간 전용 모델은 전체 점수를 .611로
+낮춘다($p{=}.041$). 전용 모델은 우연 수준이다(.49--.52).}
+
+%============================================================================================
+\section{\bi{Site study: full tables}{기관 연구: 전체 표}}\label{app:site}
+\subsection{\bi{Observations}{관찰}}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}rp{0.52\linewidth}p{0.36\linewidth}@{}}
+\toprule
+\# & Observation (ABIDE~I, leak-free, validation) & Numbers \\
+\midrule
+\endhead
+1 & Site share of the label variance is at chance & .026--.061 per seed; chance $(S{-}1)/(n{-}1)=.043$ \\
+2 & Site share of a plain forest's score is large & .25--.30 \\
+3 & The graph a forest learns is a site graph & same-site neighbour weight .28 (chance .07); same-label .52 (chance .50) \\
+4 & Removing the site column changes nothing & forest .609 $\to$ .607 \\
+5 & Handling site raises discrimination & split penalty $+.018$ [$+.004$, $+.032$]; without derived columns $+.044$ [$+.024$, $+.064$] \\
+6 & Shuffled site labels remove the effect & $-.005$, $-.001$, $-.002$ (three methods) \\
+7 & The harm is not in who votes & removing same-site neighbours $-.008$ [$-.014$, $-.002$] \\
+8 & The harm enters through site means of the labels & centring labels within site $+.014$ [$+.007$, $+.022$] \\
+9 & The effect sits in the denominator of the split gain & split-only equals full ($+.002$ [$-.006$, $+.010$]); gradient-only diverges \\
+10 & The penalty raises tree strength, not diversity & strength .076 $\to$ .096; mean correlation .098 $\to$ .110 \\
+11 & Uncorrected penalty raises the site share on unseen sites & .22 $\to$ .36 ($\mu{=}4$), .62 ($\mu{=}16$) \\
+12 & Chance-corrected penalty also works on unseen sites & pooled AUROC $+.021$ [$+.004$, $+.038$] \\
+13 & With real prevalence differences between sites the penalty hurts within site & synthetic data: $-.02$ to $-.08$ \\
+14 & A rule that sets $\mu$ from the label site share avoids that case & synthetic: $-.005$ (fixed penalty $-.056$) \\
+15 & Train on ABIDE~I, score ABIDE~II: the penalty does not help & $-.003$ [$-.015$, $+.008$]; with derived columns $-.016$ [$-.023$, $-.008$] \\
+16 & Inside ABIDE~II the label site share is twice chance and the penalty hurts & labels .13--.19 (chance .08); penalty $-.026$ to $-.051$ \\
+17 & The automatic rule limits the loss there & $-.009$; unseen sites $+.002$ \\
+18 & Uncorrected penalty collapses on unseen ABIDE~II sites & .565 vs.\ corrected .620 (plain .641) \\
+19 & The simplest forest is best on ABIDE~II & plain forest .668 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{\bi{Ways of handling site}{기관을 다루는 방법의 비교}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Method (same forest, 500 trees) & official split & unseen sites & Known method? \\
+\midrule
+Nothing & .644 & .627 & \\
+Subtract site mean from scores (post hoc) & .651 & not applicable & known \\
+Centre inputs within site & .649 & .610 & known \\
+Centre labels within site & .659 & .635 & known (fixed effects) \\
+Split penalty, $\mu{=}4$ & .662 & .634 & closed form not found \\
+Chance-corrected penalty, $\mu{=}4$ / 16 & .669 / .666 & .646 / .648 & correction known; use in the gain not found \\
+Chance-corrected + label centring & .665 & .653 & \\
+Chance-corrected, $\mu$ from the rule & .665 & .648 & principle known (shrinkage) \\
+\midrule
+ComBat $\to$ RF & .643 & -- & published \\
+MERF (with / without site effect) & .646 / .652 & -- & published \\
+GPBoost with site random intercept & .609 (booster .603) & -- & published \\
+Per-site logistic correction of scores (Nov.) & .614--.658 & -- & hurts ($p\le.03$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{ABIDE~II check. Train on ABIDE~I (222 rows), score all 1{,}114 ABIDE~II subjects: plain forest
+.668; with derived columns .643; label centring .642; penalty .638; chance-corrected .627; rule
+.629. Train inside ABIDE~II (222 rows), score the other 892: plain .735; rule .726; penalty .709;
+centring .696; chance-corrected .690. Unseen ABIDE~II site groups: plain .641; rule .643; corrected
+.620; penalty .565.}{ABIDE~II 확인. ABIDE~I(222행)로 학습해 ABIDE~II 1{,}114명 전체를 채점하면 보통
+포레스트 .668, 파생 열 포함 .643, 라벨 중심화 .642, 벌점 .638, 우연 보정 .627, 규칙 .629다. ABIDE~II
+안(222행)에서 학습해 나머지 892명을 채점하면 보통 .735, 규칙 .726, 벌점 .709, 중심화 .696, 우연 보정
+.690이다. ABIDE~II의 처음 보는 기관 묶음에서는 보통 .641, 규칙 .643, 보정 .620, 벌점 .565다.}
+
+%============================================================================================
+\section{\bi{Evaluation of the final model: full results}{최종 모델 평가: 전체 결과}}\label{app:eval}
+\bi{All numbers are validation unless marked.}{따로 표시하지 않은 수치는 validation이다.}
+
+\subsection{\bi{Robustness to added missingness (E2)}{추가 결측에 대한 강건성 (E2)}}
+\bi{Observed cells are hidden at rates .2 / .4 / .6 under MCAR, site-block and MNAR mechanisms; the
+leak rule is refit on the masked training rows. Unmasked: baseline .564, RF .659, H .678, S+T .681,
+S+T+H .686. Mean over the 9 settings: baseline .550, RF .621, S+T .644, S+T+H .648. S+T+H beats the
+baseline in all 9 settings ($p\le.035$), the RF by $+.027$ (40 of 45 seed--setting units,
+$p<.001$) and S+T by $+.004$ (28/45, $p{=}.017$). The leak rule blanks 20 cells without masking and
+70--79 under MCAR/MNAR. On the original inputs (November), MissForest + RF stayed above the baseline
+in all 9 settings and GRAPE fell from .659 to .628--.652 at rate .4.}{관측 칸을 MCAR, 기관 블록, MNAR
+방식으로 .2 / .4 / .6 비율로 가리고, 누수 규칙은 가려진 학습 행에서 다시 맞췄다. 가리지 않았을 때:
+기준선 .564, RF .659, H .678, S+T .681, S+T+H .686. 9개 조건 평균: 기준선 .550, RF .621, S+T .644,
+S+T+H .648. S+T+H는 9개 조건 모두에서 기준선을 넘고($p\le.035$), RF보다 $+.027$(45개 중 40개,
+$p<.001$), S+T보다 $+.004$(28/45, $p{=}.017$) 높다. 누수 규칙은 가리지 않으면 20칸, MCAR/MNAR에서는
+70--79칸을 지운다. 원래 입력(11월)에서는 MissForest + RF가 9개 조건 모두에서 기준선보다 높았고
+GRAPE는 비율 .4에서 .659에서 .628--.652로 내려갔다.}
+
+\subsection{\bi{Generalization, subgroups and prevalence}{일반화, 하위집단, 유병률}}
+\bi{Site AUROC against the site's IQ gap: $\rho{=}.56$ ($p{=}.024$) even for an RF without IQ
+columns. Site-grouped cross-validation is .021 $\pm$ .015 more pessimistic than random
+cross-validation. Subgroups (pooled over seeds): all sex $\times$ age groups are at least .64
+(female children .768, male adults .645); the worst group per seed averages .561 $\pm$ .099 for
+S+T+H and .430 for the baseline. Group DRO raised the worst group by $+.037$ (5/5 seeds,
+$p{=}.011$) for a boosting model on the original inputs. At 3.2\% prevalence: Brier score .228,
+calibration slope 1.51 $\pm$ .82, positive predictive value .044, 23 positives per true case,
+decision-curve gain at most 7.2 per 1{,}000 at threshold .04. A 24-token ``Fightin' Words''
+classifier~\cite{monroe2008fightin} gives .602. Additions that did not help S+T+H: a token model
+as fifth member ($-.007$), other GLMs (within $\pm.005$), stacking (.656). Missed ASD subjects
+(207 of 559) lean VIQ$\ge$115 ($z{=}+5.7$), FIQ$\ge$115 ($+5.0$), low motion ($+3.1$) and adult
+($+2.9$); false-alarm controls lean high motion ($+5.9$) and PIQ$<$85 ($+4.4$).}{기관별 AUROC와 그 기관의
+IQ 차이: IQ 열을 뺀 RF에서도 $\rho{=}.56$($p{=}.024$)이다. 기관 단위 교차검증은 무작위 교차검증보다
+.021 $\pm$ .015 낮게 나온다. 하위집단(seed를 합친 값): 성별 $\times$ 나이 집단이 모두 .64
+이상이다(여자 아동 .768, 남자 성인 .645). seed별 가장 나쁜 집단의 평균은 S+T+H .561 $\pm$ .099,
+기준선 .430이다. Group DRO는 원래 입력의 부스팅 모델에서 가장 나쁜 집단을 $+.037$ 올렸다(5/5 seed,
+$p{=}.011$). 유병률 3.2\%에서: Brier 점수 .228, 보정 기울기 1.51 $\pm$ .82, 양성 예측도 .044, 실제 한
+명당 양성 23명, 결정 곡선 이득은 기준 .04에서 1{,}000명당 최대 7.2명이다. 24개 토큰 ``Fightin'
+Words'' 분류기~\cite{monroe2008fightin}는 .602다. S+T+H에 더해도 오르지 않은 것: 다섯째 구성원으로
+토큰 모델($-.007$), 다른 GLM($\pm.005$ 이내), 스태킹(.656). 놓친 ASD(559명 중 207명)는
+VIQ$\ge$115($z{=}+5.7$), FIQ$\ge$115($+5.0$), 적은 움직임($+3.1$), 성인($+2.9$)에 몰려 있다. 잘못 잡은
+대조군은 많은 움직임($+5.9$), PIQ$<$85($+4.4$)에 몰려 있다.}
+
+\subsection{\bi{Abstention: selective and conformal prediction}{판단 보류: 선택적 예측과 컨포멀 예측}}
+\bi{Original inputs (November): at 50\% coverage the ensemble accuracy rises from .622 to .714
+(baseline .647; $+.067$, $p{=}.021$). Leak-free: S+T+H .714 against .555 for the baseline at 50\%
+coverage ($+.159$, 5/5, $p{=}.012$). Class-wise conformal prediction calibrated on training-row
+out-of-fold scores: $\alpha{=}.05$: 15.3\% labelled, accuracy .810; $\alpha{=}.10$: coverage .930
+(ASD .945, TC .915), 28.5\% labelled, accuracy .755; $\alpha{=}.20$: 54.8\% labelled, .711. Marginal
+conformal prediction under-covers female ASD subjects (.736 at target .80).}{원래 입력(11월): 포함
+비율 50\%에서 앙상블 정확도가 .622에서 .714로 오른다(기준선 .647, $+.067$, $p{=}.021$). 누수 제거:
+포함 비율 50\%에서 S+T+H .714, 기준선 .555($+.159$, 5/5, $p{=}.012$). 학습 행 out-of-fold 점수로
+보정한 클래스별 컨포멀 예측: $\alpha{=}.05$에서 15.3\%가 판정을 받고 정확도 .810, $\alpha{=}.10$에서
+포함률 .930(ASD .945, TC .915), 28.5\% 판정, 정확도 .755, $\alpha{=}.20$에서 54.8\% 판정, .711.
+주변(marginal) 컨포멀 예측은 여자 ASD에서 포함률이 모자란다(목표 .80에서 .736).}
+
+\subsection{\bi{Confound-matched evaluation and mediation}{교란 변수 매칭 평가와 매개 분석}}
+\bi{Validation subsamples matched on a confound~\cite{chyzhyk2022confounds}, 500 draws: full .683;
+motion-matched .628 $\pm$ .059 ($-.055$, $p{=}.04$); FIQ-matched .612 ($-.071$); both .582
+($-.101$); site-matched .680 ($-.002$, $p{=}.40$). S+T+H retrained without the three motion
+columns: .685 $\to$ .673 ($p{=}.40$), and .654 under motion matching. Grouped permutation
+importance: IQ .133 $\pm$ .034, motion .052 $\pm$ .039, every other group at most .004. Mediation
+by quantile mapping of ASD values onto the same-site control distribution: motion mapped .650
+(path share 20\%, $p{=}.056$); IQ mapped .513 (94\%, $p<.001$); both .465; placebo mappings $-.001$
+and $-.005$. Motion against ADOS total within ASD: $\rho{=}.02$. TreeSHAP on the original inputs
+(November): IQ 59\%, other MRI quality metrics 19\%, demographics 10\%, motion 7\%.}{교란 변수를 맞춘
+validation 부분표본~\cite{chyzhyk2022confounds}, 500번 추출: 전체 .683, 움직임 매칭 .628 $\pm$
+.059($-.055$, $p{=}.04$), FIQ 매칭 .612($-.071$), 둘 다 .582($-.101$), 기관 매칭 .680($-.002$,
+$p{=}.40$). 움직임 열 3개를 빼고 다시 학습한 S+T+H: .685 $\to$ .673($p{=}.40$), 움직임 매칭에서
+.654. 묶음별 순열 중요도: IQ .133 $\pm$ .034, 움직임 .052 $\pm$ .039, 나머지는 모두 .004 이하. ASD의
+값을 같은 기관 대조군 분포로 옮기는 분위수 매핑 매개 분석: 움직임을 옮기면 .650(경로 몫 20\%,
+$p{=}.056$), IQ를 옮기면 .513(94\%, $p<.001$), 둘 다 .465, 위약 매핑은 $-.001$과 $-.005$. ASD 안에서
+움직임과 ADOS 총점의 상관은 $\rho{=}.02$다. 원래 입력의 TreeSHAP(11월): IQ 59\%, 다른 MRI 품질 지표
+19\%, 인구통계 10\%, 움직임 7\%.}
+
+\subsection{\bi{Triage, multiplicity, point score}{3단계 분류, 다중성, 점수표}}
+\bi{Three-tier triage at 3.2\% prevalence, 10\%/10\% setting, per 1{,}000 people: rule out 147 (1.8
+ASD), refer 762, high risk 91; rule-out risk ratio .38 ($p{=}.003$); with 5\%/5\% the high-risk
+positive predictive value is .165. Predictive multiplicity at the sensitivity-.80 cutoff: 11.0\%
+$\pm$ 3.2 of subjects change label across 20 reseeded copies of S+T+H, 24.8\% $\pm$ 7.6 within the
+set of models at most .02 below the best, 35.8\% among candidates and members. A logistic model on
+FIQ and site alone gives .545. A greedy 5-item integer score card gives .642 $\pm$ .030 with
+clinical items and motion (S+T+H is $+.041$ above it, $p{=}.099$) and .618 with clinical items
+only; its first item is site-relative FIQ on all 5 seeds.}{유병률 3.2\%, 10\%/10\% 설정의 3단계
+분류(1{,}000명당): 배제 147명(ASD 1.8명), 추가 진료 762명, 고위험 91명. 배제 구간의 위험비는
+.38($p{=}.003$)이다. 5\%/5\% 설정에서는 고위험 구간의 양성 예측도가 .165다. 민감도 .80 기준점에서의
+예측 다중성: S+T+H를 seed만 바꿔 20번 학습하면 피험자의 11.0\% $\pm$ 3.2가 판정이 바뀌고, 최고
+모델보다 .02 이내인 모델 집합에서는 24.8\% $\pm$ 7.6, 후보와 구성원 전체에서는 35.8\%다. FIQ와
+기관만 쓴 로지스틱 모델은 .545다. 탐욕적으로 고른 5문항 정수 점수표는 임상 문항과 움직임을 쓰면
+.642 $\pm$ .030(S+T+H가 $+.041$ 높다, $p{=}.099$), 임상 문항만 쓰면 .618이다. 첫 문항은 5개 seed
+모두에서 기관 대비 FIQ다.}
+
+\subsection{\bi{Three further training methods (all negative)}{학습 방법 3가지 (모두 음성 결과)}}
+\bi{Within-site pair boosting: .626 $\pm$ .047 against .618 for logistic boosting ($p{=}.54$); as a
+fifth member of S+T+H .682. Counterfactual motion augmentation of S+T+H: .659 / .655, below simply
+removing the motion columns (.673). A gated specialist for ambiguous subjects: .463--.505 in that
+zone against .597 for S+T+H.}{기관 안 쌍 부스팅: .626 $\pm$ .047, 로지스틱 부스팅 .618($p{=}.54$).
+S+T+H의 다섯째 구성원으로 넣으면 .682. S+T+H의 움직임 반사실 증강: .659 / .655로, 움직임 열을 그냥
+빼는 것(.673)보다 낮다. 애매한 피험자 전용 모델: 그 구간에서 .463--.505이고 S+T+H는 .597이다.}
+
+%============================================================================================
+\section{\bi{November work on the original inputs}{11월 작업 (원래 입력)}}\label{app:nov}
+\bi{These results predate the leak audit and use the original inputs; Appendix~\ref{app:leak} shows
+how each changes after removal. (i) 806 configurations (5 feature sets $\times$ 7 imputers $\times$
+5 classifiers): zero-fill is the worst choice for every tree ensemble, because after scaling a
+missing IQ becomes the lowest IQ (median gap 68 points); clipped MICE + RF gives .673. (ii) The
+plain average of 2{,}001 configurations gives .685 (5/5 seeds above the baseline, $p{=}.024$);
+validation-selected ensembles reach .698 but are optimistic (a CatBoost chosen by out-of-fold score
+gives .669, not .687). (iii) Inductive GRAPE: .671 for the average of 48 configurations; pooling it
+with the trees leaves .685 unchanged. (iv) Signal sources: an RF on IQ alone gives .646 and dropping
+IQ costs $-.095$; quality and motion metrics alone give .564; site alone .499; missing flags alone
+.491. The homophily lift of subject groups is at most $+.027$ (FIQ quintile) and $\le0$ for site,
+sex and age, so a graph over these groups has no label structure to pass. (v) Reproductions on
+their own benchmarks and on ABIDE: IICN was not reproduced on its UCI benchmark and gives
+.615--.625 on ABIDE; Diff-Joint was reproduced on its synthetic benchmark (77.93 vs.\ 78.34) and
+gives .652; GNNmim was partly reproduced and its graph lowers the score against the same network
+without a graph ($-.017$, $p{=}.036$); AugMask's README numbers were reproduced within $\pm.5$ and
+its imputer gives .681. (vi) Columns of the full table by number of columns used, RF AUROC: 104
+columns 1.000; 103 (without DSM subtype) .996; 60 .812; 55 .642.}{이 결과들은 누수 점검 이전의 것이고
+원래 입력을 쓴다. 제거 뒤의 변화는 부록~\ref{app:leak}에 있다. (i) 설정 806개(피쳐 묶음 5 $\times$
+대체기 7 $\times$ 분류기 5): 0 채움은 모든 트리 앙상블에서 가장 나쁘다. 스케일링 뒤에 결측 IQ가 가장
+낮은 IQ가 되기 때문이다(중앙값 차이 68점). MICE(범위 제한) + RF는 .673이다. (ii) 설정 2{,}001개의
+단순 평균은 .685다(5/5 seed가 기준선 위, $p{=}.024$). Validation으로 고른 앙상블은 .698까지 가지만
+낙관적이다(out-of-fold 점수로 고른 CatBoost는 .687이 아니라 .669다). (iii) 귀납적 GRAPE: 설정 48개
+평균 .671. 트리와 합쳐도 .685에서 변하지 않는다. (iv) 신호의 출처: IQ만 쓴 RF는 .646이고 IQ를 빼면
+$-.095$다. 품질·움직임 지표만으로는 .564, 기관만으로는 .499, 결측 표시만으로는 .491이다. 피험자
+묶음의 동질성 향상은 최대 $+.027$(FIQ 5분위)이고 기관, 성별, 나이에서는 0 이하다. 이 묶음들로 만든
+그래프에는 전달할 라벨 구조가 없다. (v) 논문 재현(원 논문의 벤치마크와 ABIDE): IICN은 UCI
+벤치마크에서 재현되지 않았고 ABIDE에서 .615--.625다. Diff-Joint는 합성 벤치마크에서 재현됐고(77.93
+대 78.34) ABIDE에서 .652다. GNNmim은 일부만 재현됐고, 그래프를 넣으면 같은 신경망에서 그래프를 뺀
+것보다 낮다($-.017$, $p{=}.036$). AugMask는 README 수치가 $\pm.5$ 안에서 재현됐고 대체기는 .681이다.
+(vi) 전체 표에서 쓰는 열 수에 따른 RF AUROC: 104열 1.000, 103열(DSM 하위유형 제외) .996, 60열 .812,
+55열 .642.}
+
+%============================================================================================
+\section{\bi{What we searched for and did not find}{검색했지만 찾지 못한 것}}\label{app:novelty}
+\bi{For each own design we searched the literature (about 200 queries in total, mostly titles and
+abstracts, not exhaustive). ``Not found'' means not found in these searches.}{우리가 설계한 방법마다
+문헌을 검색했다(모두 합쳐 약 200건, 대부분 제목과 초록이고 전수 조사가 아니다). ``찾지 못함''은 이
+검색에서 찾지 못했다는 뜻이다.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.44\linewidth}p{0.50\linewidth}@{}}
+\toprule
+Item & Verdict \\
+\midrule
+Penalising site means of the score & known (anchor regression, fairness penalties, mixed effects) \\
+Closed-form site term inside the split gain; its chance correction & not found; a new closed form inside a known family \\
+Forest output as an operator on training labels & known in a close form \\
+Site and label mixing diagnostics of the forest graph & not found; application level \\
+``Tree models use site far more than the labels do, and removing it helps'' as a measured observation & not found \\
+Exact value / process split of a forest's class separation & components known; this combination not found \\
+PCF: stratified splits on measured rows, no increment for missing rows & components known (stratified tests, abstaining trees); full design not found \\
+PC-GLM: term masking with a within-site pairwise likelihood & components known; term masking not found \\
+Typicality distance, normative deviation & known (normative modelling, Mahalanobis--Taguchi) \\
+Relation-violation scores per subject & known (sample-specific networks, cellwise outliers) \\
+Silent-ASD mixture & statistical skeleton known \\
+IQ test names and measurement status following diagnosis in the ABIDE table & not found \\
+\bottomrule
+\end{tabular}
+\end{center}
