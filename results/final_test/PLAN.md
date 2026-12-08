@@ -244,3 +244,61 @@ sbatch ubai/final_test_gpu.sbatch   # TabPFN v2, GRAPE
 - `results/final_test/abide2_external_gate.csv`: 관문 기록
 - `results/final_test/abide2_external_*stdout.txt`: 실행 로그
 - `results/final_test_note.md`에 "ABIDE II 외부 테스트" 절을 추가한다.
+
+## 9. 추가 항목: 비교군 기준선 (2026-12-08 추가)
+
+**이 절은 1–8절의 수치가 나온 뒤에 추가했다(커밋 3568202 이후).** 위 목록과 설정은 바꾸지 않는다. 이 절을 쓰고 푸시한 뒤에 실행한다.
+
+- 이유: 사용자 요청(2026-12-08, "이런 task에서 사용하는 다른 모델 기준선 직접 추가해서 넣어"). 보고서 테스트 표의 비교군(남이 만든 방법)이 수업 기준선, MLP, FT-Transformer, TabPFN v2, GRAPE뿐이라서다.
+- 대상: 누수 제거 재실행(`results/leakfree_rerun_note.md` 2절)에서 val 수치가 있는 남의 방법 모델 계열 **전부**다. 이미 테스트한 네 계열(L11a–d)은 뺀다. 계열을 골라서 넣지 않는다.
+- 입력은 누수 제거 입력(주 설정)뿐이다. 원래 입력으로는 돌리지 않는다.
+- 설정은 계열마다 하나다. 저장된 누수 제거 val 결과에서 seed 0–4 평균 val AUROC가 가장 높은 설정이다. L11a–d와 같은 규칙이다. `results/leakfree/summary/family_summary.csv`의 `best_leak-free` 값과 같다. 아래 표로 고정한다. 테스트 수치를 보고 바꾸지 않는다.
+
+| # | 계열 | val로 고른 설정 | 저장소의 val AUROC (seed 0–4) | 계열 안 설정 수 |
+|---|---|---|---|---|
+| C1 | 로지스틱 회귀 | F3 + MissForest, C 0.003 | .624 (.650 / .619 / .610 / .620 / .620) | 135 |
+| C2 | 랜덤 포레스트 (scikit-learn) | F3 + MissForest, 나무 1000, leaf 8, sqrt | .648 (.631 / .613 / .651 / .661 / .684) | 426 |
+| C3 | ExtraTrees | F3 + MissForest, 나무 1000, leaf 5, sqrt | .629 (.642 / .569 / .652 / .632 / .653) | 228 |
+| C4 | XGBoost | F3 + MissForest, depth 1, min_child_weight 5, colsample 0.3 | .658 (.613 / .686 / .621 / .673 / .699) | 468 |
+| C5 | LightGBM | F3 + MICE, leaves 2, min_child_samples 10 | .660 (.625 / .700 / .679 / .641 / .657) | 288 |
+| C6 | CatBoost | F3 + MissForest, depth 3 | .654 (.623 / .643 / .633 / .681 / .690) | 351 |
+| C7 | SVM (RBF) | F3 + MissForest, C 1.0 | .623 (.677 / .563 / .632 / .608 / .633) | 18 |
+| C8 | kNN | F3 + MissForest, k 31 | .617 (.632 / .566 / .628 / .627 / .629) | 12 |
+| C9 | 가우시안 과정 분류기 | F3 + MissForest | .612 (.658 / .575 / .620 / .570 / .636) | 6 |
+| C10 | LDA | F3 + MissForest | .605 (.683 / .594 / .577 / .613 / .559) | 6 |
+| C11 | TabM식 MLP 앙상블 (직접 짠 간이 구현) | F3 + MissForest, hidden 256, dropout 0.1 | .631 (.636 / .617 / .622 / .638 / .640) | 24 |
+| C12 | TabM (pytabkit `TabM_D`) | F3 + MissForest, 기본값 | .653 (.650 / .643 / .664 / .653 / .655) | 6 |
+| C13 | MLP-PLR (pytabkit) | F3 + MissForest, 기본값 | .654 (.623 / .666 / .667 / .659 / .654) | 6 |
+| C14 | RealMLP (pytabkit) | F1 + MissForest, 기본값 | .618 (.625 / .565 / .631 / .660 / .608) | 6 |
+| C15 | RealTabR (pytabkit) | F1 + MissForest, 기본값 | .632 (.611 / .636 / .663 / .603 / .647) | 6 |
+| C16 | xRFM (pytabkit) | F1 + MICE-clip, 기본값 | .611 (.636 / .526 / .643 / .656 / .593) | 6 |
+| C17 | TabICL v2 | F3 + MissForest, n_estimators 32 | .641 (.654 / .620 / .645 / .667 / .618) | 18 |
+| C18 | HGNN, 귀납형 (직접 짠 간이 구현) | F1 + MissForest, kNN 하이퍼엣지 k 10, hidden 32 | .614 (.639 / .571 / .625 / .621 / .616) | 48 |
+
+- 이 val 값은 val로 설정을 고른 값이라 낙관적이다(L11a–d와 같다). 테스트는 고른 설정 하나를 한 번만 채점한다.
+- C11과 C18은 논문의 방법을 직접 짠 간이 구현이다. 공식 구현이 아니다. 결과 표에 그렇게 적는다.
+- 뺀 것: 임퓨터만 바꾼 부스터 격자(kNN·평균 임퓨터, GRAPE·확산 임퓨터)는 모델 계열이 C2–C6과 같아서 뺀다. 2,109개 격자 밖의 설정이다.
+
+### 이미 본 수치 (숨기지 않고 적는다)
+
+- C1–C6의 계열은 L13(2,109개 설정 평균 앙상블)의 구성원이다. L13의 테스트 AUROC .672는 이미 봤다. 계열별, 설정별 테스트 값은 계산한 적이 없다.
+- 이 절의 설정 선택은 저장된 val 결과만으로 했다. 테스트 라벨과 테스트 행 예측은 읽지 않았다.
+
+### 실행
+
+- A군(C1–C6): 테스트 실행 때 UBAI에서 만든 예측(`results/final_test/ubai/leakfree_cpu.pkl`)을 그대로 쓴다. 새로 학습하지 않는다.
+- B군(C7–C18): UBAI에서 val 행과 테스트 행의 확률만 새로 만든다(`ubai/final_test_baselines.sbatch`, `ubai/final_test_baselines_gpu.sbatch`, 설정 목록 `baseline_manifest.csv`, `baseline_manifest_gpu.csv`). 학습 방식은 val 실행과 같다. 테스트 라벨은 이 PC의 채점 실행에서만 읽는다.
+- 관문은 2절과 같다. seed 5개 평균 val AUROC가 위 표의 값과 .005 안이어야 테스트를 채점한다. 벗어난 모델은 채점하지 않고 보고한다. 저장된 val 예측과의 차이도 함께 적는다.
+- 채점 코드는 고정한 설정이 저장된 val 결과에서 실제로 계열 최고인지 다시 확인하고, 다르면 멈춘다.
+- 결과는 `final_test_results.csv`에 같은 형식으로 더한다. 이미 채점한 모델은 다시 채점하지 않는다.
+
+```powershell
+.venv\Scripts\python -I scripts\score_final_test_baselines.py data_option3\abide.csv results\final_test --val-only
+.venv\Scripts\python -I scripts\score_final_test_baselines.py data_option3\abide.csv results\final_test
+```
+
+B군의 예측이 늦게 끝나면 위 두 줄을 A군에 먼저 실행하고, B군 예측이 온 뒤에 다시 실행한다. 다시 실행해도 A군은 다시 채점되지 않는다.
+
+### ABIDE II
+
+이 절의 모델은 ABIDE II에서 채점하지 않는다. UBAI 격자 코드에 ABIDE II용 전처리가 없다(8절과 같은 이유).

@@ -1,0 +1,12 @@
+feat,imp,model,hp
+F3 clean+ind+derived,missforest,svm,"{""C"": 1.0}"
+F3 clean+ind+derived,missforest,knn,"{""k"": 31}"
+F3 clean+ind+derived,missforest,gpc,{}
+F3 clean+ind+derived,missforest,lda,{}
+F3 clean+ind+derived,missforest,tabm,"{""hidden"": 256, ""dropout"": 0.1}"
+F3 clean+ind+derived,missforest,tabm_d,{}
+F3 clean+ind+derived,missforest,mlpplr,{}
+F1 clean,missforest,realmlp,{}
+F1 clean,missforest,realtabr,{}
+F1 clean,miceclip,xrfm,{}
+F1 clean,missforest,hgnn,"{""edges"": ""knn"", ""k"": 10, ""hidden"": 32}"
