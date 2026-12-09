@@ -1,6 +1,12 @@
 file	taken from branch
 ABIDE_progress_analysis.ipynb	soyeon
 course_notebook/Medical_Classification.ipynb	soyeon
+models/index.csv	soyeon
+models/reproduce_models.ipynb	soyeon
+notebooks/executed/generalization_study_executed.ipynb	myeonghee
+notebooks/executed/generalization_study_sth_executed.ipynb	myeonghee
+notebooks/executed/phenotype_fightin_words_executed.ipynb	myeonghee
+notebooks/executed/phenotype_fightin_words_sth_executed.ipynb	myeonghee
 notebooks/generalization_study.ipynb	myeonghee
 notebooks/generalization_study_sth.ipynb	myeonghee
 notebooks/phenotype_fightin_words.ipynb	myeonghee

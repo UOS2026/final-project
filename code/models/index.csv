@@ -1,0 +1,31 @@
+name,family,feature_set,imputer,hp,seed,val_acc,val_auc,matches_grid,file,size_kb
+00_baseline_zero_mlp,mlp,F0 baseline,zero,{},0,0.6396,0.6673,True,stage2_inductive/00_baseline_zero_mlp/seed0.joblib,239
+00_baseline_zero_mlp,mlp,F0 baseline,zero,{},1,0.6036,0.6443,True,stage2_inductive/00_baseline_zero_mlp/seed1.joblib,239
+00_baseline_zero_mlp,mlp,F0 baseline,zero,{},2,0.6261,0.6334,True,stage2_inductive/00_baseline_zero_mlp/seed2.joblib,239
+00_baseline_zero_mlp,mlp,F0 baseline,zero,{},3,0.6532,0.6537,True,stage2_inductive/00_baseline_zero_mlp/seed3.joblib,241
+00_baseline_zero_mlp,mlp,F0 baseline,zero,{},4,0.5856,0.5933,True,stage2_inductive/00_baseline_zero_mlp/seed4.joblib,238
+01_rf_F3_miceclip,rf,F3 clean+ind+derived,miceclip,"{""leaf"": 3, ""mf"": ""sqrt""}",0,0.6171,0.6696,True,stage2_inductive/01_rf_F3_miceclip/seed0.joblib,109933
+01_rf_F3_miceclip,rf,F3 clean+ind+derived,miceclip,"{""leaf"": 3, ""mf"": ""sqrt""}",1,0.5946,0.627,True,stage2_inductive/01_rf_F3_miceclip/seed1.joblib,109417
+01_rf_F3_miceclip,rf,F3 clean+ind+derived,miceclip,"{""leaf"": 3, ""mf"": ""sqrt""}",2,0.6622,0.6922,True,stage2_inductive/01_rf_F3_miceclip/seed2.joblib,108906
+01_rf_F3_miceclip,rf,F3 clean+ind+derived,miceclip,"{""leaf"": 3, ""mf"": ""sqrt""}",3,0.6622,0.6848,True,stage2_inductive/01_rf_F3_miceclip/seed3.joblib,111092
+01_rf_F3_miceclip,rf,F3 clean+ind+derived,miceclip,"{""leaf"": 3, ""mf"": ""sqrt""}",4,0.6171,0.6899,True,stage2_inductive/01_rf_F3_miceclip/seed4.joblib,109073
+02_xgb_F3_mice,xgb,F3 clean+ind+derived,mice,"{""depth"": 3, ""mcw"": 1}",0,0.6126,0.6715,True,stage2_inductive/02_xgb_F3_mice/seed0.joblib,109493
+02_xgb_F3_mice,xgb,F3 clean+ind+derived,mice,"{""depth"": 3, ""mcw"": 1}",1,0.5991,0.6491,True,stage2_inductive/02_xgb_F3_mice/seed1.joblib,108971
+02_xgb_F3_mice,xgb,F3 clean+ind+derived,mice,"{""depth"": 3, ""mcw"": 1}",2,0.6441,0.6665,True,stage2_inductive/02_xgb_F3_mice/seed2.joblib,108450
+02_xgb_F3_mice,xgb,F3 clean+ind+derived,mice,"{""depth"": 3, ""mcw"": 1}",3,0.6622,0.6824,True,stage2_inductive/02_xgb_F3_mice/seed3.joblib,110651
+02_xgb_F3_mice,xgb,F3 clean+ind+derived,mice,"{""depth"": 3, ""mcw"": 1}",4,0.5721,0.6543,True,stage2_inductive/02_xgb_F3_mice/seed4.joblib,108595
+03_mlp_F3_mice,mlp,F3 clean+ind+derived,mice,{},0,0.6757,0.709,True,stage2_inductive/03_mlp_F3_mice/seed0.joblib,109765
+03_mlp_F3_mice,mlp,F3 clean+ind+derived,mice,{},1,0.6216,0.636,True,stage2_inductive/03_mlp_F3_mice/seed1.joblib,109253
+03_mlp_F3_mice,mlp,F3 clean+ind+derived,mice,{},2,0.6532,0.7003,True,stage2_inductive/03_mlp_F3_mice/seed2.joblib,108729
+03_mlp_F3_mice,mlp,F3 clean+ind+derived,mice,{},3,0.6351,0.6492,True,stage2_inductive/03_mlp_F3_mice/seed3.joblib,110919
+03_mlp_F3_mice,mlp,F3 clean+ind+derived,mice,{},4,0.5991,0.5842,True,stage2_inductive/03_mlp_F3_mice/seed4.joblib,108881
+04_hgb_F1_mice,hgb,F1 clean,mice,"{""lr"": 0.05, ""iters"": 100, ""depth"": 2}",0,0.5676,0.6332,True,stage2_inductive/04_hgb_F1_mice/seed0.joblib,58090
+04_hgb_F1_mice,hgb,F1 clean,mice,"{""lr"": 0.05, ""iters"": 100, ""depth"": 2}",1,0.6351,0.6739,True,stage2_inductive/04_hgb_F1_mice/seed1.joblib,57594
+04_hgb_F1_mice,hgb,F1 clean,mice,"{""lr"": 0.05, ""iters"": 100, ""depth"": 2}",2,0.6306,0.7038,True,stage2_inductive/04_hgb_F1_mice/seed2.joblib,57881
+04_hgb_F1_mice,hgb,F1 clean,mice,"{""lr"": 0.05, ""iters"": 100, ""depth"": 2}",3,0.6171,0.6551,True,stage2_inductive/04_hgb_F1_mice/seed3.joblib,58470
+04_hgb_F1_mice,hgb,F1 clean,mice,"{""lr"": 0.05, ""iters"": 100, ""depth"": 2}",4,0.5856,0.6035,True,stage2_inductive/04_hgb_F1_mice/seed4.joblib,58099
+05_lr_F1_median,lr,F1 clean,median,"{""C"": 0.3, ""penalty"": ""l1""}",0,0.6441,0.6776,False,stage2_inductive/05_lr_F1_median/seed0.joblib,5
+05_lr_F1_median,lr,F1 clean,median,"{""C"": 0.3, ""penalty"": ""l1""}",1,0.6036,0.6352,False,stage2_inductive/05_lr_F1_median/seed1.joblib,5
+05_lr_F1_median,lr,F1 clean,median,"{""C"": 0.3, ""penalty"": ""l1""}",2,0.5766,0.6233,False,stage2_inductive/05_lr_F1_median/seed2.joblib,6
+05_lr_F1_median,lr,F1 clean,median,"{""C"": 0.3, ""penalty"": ""l1""}",3,0.5991,0.6497,False,stage2_inductive/05_lr_F1_median/seed3.joblib,5
+05_lr_F1_median,lr,F1 clean,median,"{""C"": 0.3, ""penalty"": ""l1""}",4,0.6171,0.6227,True,stage2_inductive/05_lr_F1_median/seed4.joblib,5
