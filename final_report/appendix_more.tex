@@ -385,7 +385,7 @@ the specialist is at chance (.49--.52).}{학습 행에서 ``깨진 관계''를 �
 16 & \bi{Inside ABIDE~II the label site share is twice chance and the penalty hurts}{ABIDE~II 안에서는 라벨의 기관 몫이 우연의 두 배이고 벌점이 해롭다} & \bi{labels .13--.19 (chance .08); penalty $-.026$ to $-.051$}{라벨 .13--.19 (우연 .08); 벌점 $-.026$에서 $-.051$} \\
 17 & \bi{The automatic rule limits the loss there}{자동 규칙은 거기서 손실을 줄인다} & \bi{$-.009$; unseen sites $+.002$}{$-.009$; 처음 보는 기관 $+.002$} \\
 18 & \bi{Uncorrected penalty collapses on unseen ABIDE~II sites}{보정하지 않은 벌점은 처음 보는 ABIDE~II 기관에서 크게 떨어진다} & \bi{.565 vs.\ corrected .620 (plain .641)}{.565 대 보정 .620 (보통 .641)} \\
-19 & \bi{The simplest forest is best on ABIDE~II}{ABIDE~II에서는 가장 단순한 포레스트가 가장 높다} & \bi{plain forest .668}{보통 포레스트 .668} \\
+19 & \bi{The simplest forest is best on ABIDE~II}{ABIDE~II에서는 가장 단순한 포레스트가 가장 높다} & \bi{forest on inputs as given (no derived columns) .668; plain forest .643}{입력 그대로(파생 열 없음)의 포레스트 .668; 보통 포레스트 .643} \\
 \bottomrule
 \end{longtable}}
 
@@ -411,13 +411,13 @@ ComBat $\to$ RF & .643 & -- & \bi{published}{발표된 방법} \\
 \bottomrule
 \end{tabular}
 \end{center}
-\bi{ABIDE~II check. Train on ABIDE~I (222 rows), score all 1{,}114 ABIDE~II subjects: plain forest
-.668; with derived columns .643; label centring .642; penalty .638; chance-corrected .627; rule
+\bi{ABIDE~II check. Train on ABIDE~I (222 rows), score all 1{,}114 ABIDE~II subjects: forest on inputs as given (no derived
+columns) .668; plain forest (with derived columns, as everywhere else) .643; label centring .642; penalty ($\mu{=}4$) .638; chance-corrected ($\mu{=}16$) .627; rule
 .629. Train inside ABIDE~II (222 rows), score the other 892: plain .735; rule .726; penalty .709;
-centring .696; chance-corrected .690. Unseen ABIDE~II site groups: plain .641; rule .643; corrected
-.620; penalty .565.}{ABIDE~II 확인. ABIDE~I(222행)로 학습해 ABIDE~II 1{,}114명 전체를 채점하면 보통
-포레스트 .668, 파생 열 포함 .643, 라벨 중심화 .642, 벌점 .638, 우연 보정 .627, 규칙 .629다. ABIDE~II
-안(222행)에서 학습해 나머지 892명을 채점하면 보통 .735, 규칙 .726, 벌점 .709, 중심화 .696, 우연 보정
+centring .696; chance-corrected ($\mu{=}16$) .690. Unseen ABIDE~II site groups: plain .641; rule .643; corrected
+.620; penalty .565.}{ABIDE~II 확인. ABIDE~I(222행)로 학습해 ABIDE~II 1{,}114명 전체를 채점하면 입력 그대로(파생 열 없음)의
+포레스트 .668, 보통 포레스트(파생 열 포함, 다른 곳과 같음) .643, 라벨 중심화 .642, 벌점($\mu{=}4$) .638, 우연 보정($\mu{=}16$) .627, 규칙 .629다. ABIDE~II
+안(222행)에서 학습해 나머지 892명을 채점하면 보통 .735, 규칙 .726, 벌점 .709, 중심화 .696, 우연 보정($\mu{=}16$)
 .690이다. ABIDE~II의 처음 보는 기관 묶음에서는 보통 .641, 규칙 .643, 보정 .620, 벌점 .565다.}
 
 %============================================================================================
@@ -428,14 +428,12 @@ centring .696; chance-corrected .690. Unseen ABIDE~II site groups: plain .641; r
 \bi{Observed cells are hidden at rates .2 / .4 / .6 under MCAR, site-block and MNAR mechanisms; the
 leak rule is refit on the masked training rows. Unmasked: baseline .564, RF .659, H .678, S+T+R .681,
 S+T+R+H .686 (this run uses one median-imputed GLM in place of the 12-variant average, so the last two values are .001 above Table~\ref{tab:main}). Mean over the 9 settings: baseline .550, RF .621, S+T+R .644, S+T+R+H .648. S+T+R+H beats the
-baseline in all 9 settings ($p\le.035$), the RF by $+.027$ (40 of 45 seed--setting units,
-$p<.001$) and S+T+R by $+.004$ (28/45, $p{=}.017$). The leak rule blanks 20 cells without masking and
+baseline in all 9 settings ($p\le.035$), the RF by $+.027$ (40 of 45 seed--setting units) and S+T+R by $+.004$ (28/45). The nine settings of a seed share its split, so we test the five per-seed means: $p{=}.046$ against the RF and $p{=}.13$ against S+T+R (treating the 45 units as independent would give $p<.001$ and $.017$). The leak rule blanks 20 cells without masking and
 70--79 under MCAR/MNAR. On the original inputs (November), MissForest + RF stayed above the baseline
 in all 9 settings and GRAPE fell from .659 to .628--.652 at rate .4.}{관측 칸을 MCAR, 기관 블록, MNAR
 방식으로 .2 / .4 / .6 비율로 가리고, 누수 규칙은 가려진 학습 행에서 다시 맞췄다. 가리지 않았을 때:
 기준선 .564, RF .659, H .678, S+T+R .681, S+T+R+H .686(이 실험은 12개 변형 평균 대신 중앙값 대체 GLM 하나를 쓴다. 그래서 뒤의 두 값이 표~\ref{tab:main}보다 .001 높다). 9개 조건 평균: 기준선 .550, RF .621, S+T+R .644,
-S+T+R+H .648. S+T+R+H는 9개 조건 모두에서 기준선을 넘고($p\le.035$), RF보다 $+.027$(45개 중 40개,
-$p<.001$), S+T+R보다 $+.004$(28/45, $p{=}.017$) 높다. 누수 규칙은 가리지 않으면 20칸, MCAR/MNAR에서는
+S+T+R+H .648. S+T+R+H는 9개 조건 모두에서 기준선을 넘고($p\le.035$), RF보다 $+.027$(45개 중 40개), S+T+R보다 $+.004$(28/45) 높다. 한 seed의 9개 조건은 같은 분할을 쓰므로 seed별 평균 5개로 검정했다. RF 대비 $p{=}.046$, S+T+R 대비 $p{=}.13$이다(45개를 독립으로 보면 $p<.001$, $.017$이 된다). 누수 규칙은 가리지 않으면 20칸, MCAR/MNAR에서는
 70--79칸을 지운다. 원래 입력(11월)에서는 MissForest + RF가 9개 조건 모두에서 기준선보다 높았고
 GRAPE는 비율 .4에서 .659에서 .628--.652로 내려갔다.}
 
@@ -447,20 +445,20 @@ cross-validation. Subgroups (pooled over seeds; sex is included because diagnosi
 S+T+R+H and .430 for the baseline. Group DRO~\cite{sagawa2020groupdro} raised the worst group by $+.037$ (5/5 seeds,
 $p{=}.011$) for a boosting model on the original inputs. Calibration on validation, with the ABIDE case mix of about half ASD (measures as recommended
 in~\cite{vancalster2019calib}): Brier score .228, calibration slope 1.51 $\pm$ .82. At 3.2\% prevalence:
-positive predictive value .044, 23 positives per true case,
-decision-curve gain at most 7.2 per 1{,}000 at threshold .04. A 24-token ``Fightin' Words''
-classifier~\cite{monroe2008fightin} gives .602; its tokens follow the literature, e.g.\ a verbal--performance IQ gap of 15 or more~\cite{joseph2002}, whose direction changes with age~\cite{mayes2003}, and left-handedness~\cite{markou2017handedness} from the Edinburgh score~\cite{oldfield1971}. Additions that did not help S+T+R+H: a token model
+positive predictive value .044 and 23 positives per true case at sensitivity .80 (cutoff read from each seed's validation ROC),
+decision-curve gain at most 7.2 per 1{,}000 at threshold .04. A classifier on 24 tokens chosen by ``Fightin' Words''
+log-odds~\cite{monroe2008fightin} gives .602; its tokens follow the literature, e.g.\ a verbal--nonverbal discrepancy~\cite{joseph2002} (our token: a VIQ--PIQ gap of 15 or more), which is larger in young children than in older ones~\cite{mayes2003}, and left-handedness~\cite{markou2017handedness} from the Edinburgh score~\cite{oldfield1971}. Additions that did not help S+T+R+H: a token model
 as fifth member ($-.007$), other GLMs (within $\pm.005$), stacking (.656). Missed ASD subjects
-(207 of 559) lean VIQ$\ge$115 ($z{=}+5.7$), FIQ$\ge$115 ($+5.0$), low motion ($+3.1$) and adult
+(207 of 559 subject--seed rows at probability .5; the five validation sets overlap, so the $z$-values are descriptive) lean VIQ$\ge$115 ($z{=}+5.7$), FIQ$\ge$115 ($+5.0$), low motion ($+3.1$) and adult
 ($+2.9$); false-alarm controls lean high motion ($+5.9$) and PIQ$<$85 ($+4.4$).}{기관별 AUROC와 그 기관의
 IQ 차이: IQ 열을 뺀 RF에서도 $\rho{=}.56$($p{=}.024$)이다. 기관 단위 교차검증은 무작위 교차검증보다
 .021 $\pm$ .015 낮게 나온다. 하위집단(seed를 합친 값. 진단이 남성 쪽으로 치우치고 여성의 표현형은 가려질 수 있어 성별을 넣었다~\cite{cruz2025,hull2020}): 성별 $\times$ 나이 집단이 모두 .64
 이상이다(여자 아동 .768, 남자 성인 .645). seed별 가장 나쁜 집단의 평균은 S+T+R+H .561 $\pm$ .099,
 기준선 .430이다. Group DRO~\cite{sagawa2020groupdro}는 원래 입력의 부스팅 모델에서 가장 나쁜 집단을 $+.037$ 올렸다(5/5 seed,
-$p{=}.011$). 보정은 ASD가 절반쯤인 ABIDE 구성 그대로 validation에서 쟀다(지표는~\cite{vancalster2019calib}의 권고를 따랐다): Brier 점수 .228, 보정 기울기 1.51 $\pm$ .82. 유병률 3.2\%에서는 양성 예측도 .044, 실제 한
-명당 양성 23명, 결정 곡선 이득은 기준 .04에서 1{,}000명당 최대 7.2명이다. 24개 토큰 ``Fightin'
-Words'' 분류기~\cite{monroe2008fightin}는 .602다. 토큰은 문헌을 따랐다. 예를 들어 언어성--동작성 IQ 차이 15 이상~\cite{joseph2002}(방향은 나이에 따라 달라진다~\cite{mayes2003}), Edinburgh 점수~\cite{oldfield1971}로 본 왼손잡이~\cite{markou2017handedness}다. S+T+R+H에 더해도 오르지 않은 것: 다섯째 구성원으로
-토큰 모델($-.007$), 다른 GLM($\pm.005$ 이내), 스태킹(.656). 놓친 ASD(559명 중 207명)는
+$p{=}.011$). 보정은 ASD가 절반쯤인 ABIDE 구성 그대로 validation에서 쟀다(지표는~\cite{vancalster2019calib}의 권고를 따랐다): Brier 점수 .228, 보정 기울기 1.51 $\pm$ .82. 유병률 3.2\%에서는 민감도 .80에서(문턱값은 seed별 validation ROC에서 읽음) 양성 예측도 .044, 실제 한
+명당 양성 23명, 결정 곡선 이득은 기준 .04에서 1{,}000명당 최대 7.2명이다. ``Fightin'
+Words'' 로그 오즈~\cite{monroe2008fightin}로 고른 토큰 24개의 분류기는 .602다. 토큰은 문헌을 따랐다. 예를 들어 언어성--비언어성 능력 차이~\cite{joseph2002}(우리 토큰은 VIQ--PIQ 차이 15 이상. 이 차이는 어린 아동에서 더 크다~\cite{mayes2003}), Edinburgh 점수~\cite{oldfield1971}로 본 왼손잡이~\cite{markou2017handedness}다. S+T+R+H에 더해도 오르지 않은 것: 다섯째 구성원으로
+토큰 모델($-.007$), 다른 GLM($\pm.005$ 이내), 스태킹(.656). 놓친 ASD(확률 .5 기준, 피험자--seed 행 559개 중 207개. 다섯 validation 집합이 겹치므로 $z$값은 기술 통계다)는
 VIQ$\ge$115($z{=}+5.7$), FIQ$\ge$115($+5.0$), 적은 움직임($+3.1$), 성인($+2.9$)에 몰려 있다. 잘못 잡은
 대조군은 많은 움직임($+5.9$), PIQ$<$85($+4.4$)에 몰려 있다.}
 
