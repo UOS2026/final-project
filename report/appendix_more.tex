@@ -369,12 +369,12 @@ the specialist is at chance (.49--.52).}{학습 행에서 ``깨진 관계''를 �
 \endhead
 1 & \bi{Site share of the label variance is at chance}{라벨 분산의 기관 몫은 우연 수준이다} & \bi{.026--.061 per seed; chance $(S{-}1)/(n{-}1)=.043$}{seed별 .026--.061; 우연 $(S{-}1)/(n{-}1)=.043$} \\
 2 & \bi{Site share of a plain forest's score is large}{보통 포레스트 점수의 기관 몫은 크다} & .25--.30 \\
-3 & \bi{The graph a forest learns is a site graph}{포레스트가 배우는 그래프는 기관 그래프다} & \bi{same-site neighbour weight .28 (chance .07); same-label .52 (chance .50)}{같은 기관 이웃의 무게 .28 (우연 .07); 같은 라벨 .52 (우연 .50)} \\
+3 & \bi{The graph a forest learns is a site graph}{포레스트가 배우는 그래프는 기관 그래프다} & \bi{same-site neighbor weight .28 (chance .07); same-label .52 (chance .50)}{같은 기관 이웃의 무게 .28 (우연 .07); 같은 라벨 .52 (우연 .50)} \\
 4 & \bi{Removing the site column changes nothing}{기관 열을 빼도 달라지지 않는다} & \bi{forest .609 $\to$ .607}{포레스트 .609 $\to$ .607} \\
 5 & \bi{Handling site raises discrimination}{기관을 다루면 변별력이 오른다} & \bi{split penalty $+.018$ [$+.004$, $+.032$]; without derived columns $+.044$ [$+.024$, $+.064$]}{분기 벌점 $+.018$ [$+.004$, $+.032$]; 파생 열 없이 $+.044$ [$+.024$, $+.064$]} \\
 6 & \bi{Shuffled site labels remove the effect}{기관 표시를 섞으면 효과가 사라진다} & \bi{$-.005$, $-.001$, $-.002$ (three methods)}{$-.005$, $-.001$, $-.002$ (세 방법)} \\
-7 & \bi{The harm is not in who votes}{해로움은 누가 투표하느냐에 있지 않다} & \bi{removing same-site neighbours $-.008$ [$-.014$, $-.002$]}{같은 기관 이웃 제거 $-.008$ [$-.014$, $-.002$]} \\
-8 & \bi{The harm enters through site means of the labels}{해로움은 라벨의 기관 평균을 통해 들어온다} & \bi{centring labels within site $+.014$ [$+.007$, $+.022$]}{라벨을 기관 안에서 중심화 $+.014$ [$+.007$, $+.022$]} \\
+7 & \bi{The harm is not in who votes}{해로움은 누가 투표하느냐에 있지 않다} & \bi{removing same-site neighbors $-.008$ [$-.014$, $-.002$]}{같은 기관 이웃 제거 $-.008$ [$-.014$, $-.002$]} \\
+8 & \bi{The harm enters through site means of the labels}{해로움은 라벨의 기관 평균을 통해 들어온다} & \bi{centering labels within site $+.014$ [$+.007$, $+.022$]}{라벨을 기관 안에서 중심화 $+.014$ [$+.007$, $+.022$]} \\
 9 & \bi{The effect sits in the denominator of the split gain}{효과는 분기 이득의 분모에 있다} & \bi{split-only equals full ($+.002$ [$-.006$, $+.010$]); gradient-only diverges}{분기에만 넣어도 전체와 같다 ($+.002$ [$-.006$, $+.010$]); 기울기에만 넣으면 발산한다} \\
 10 & \bi{The penalty raises tree strength, not diversity}{벌점은 다양성이 아니라 트리의 강도를 올린다} & \bi{strength .076 $\to$ .096; mean correlation .098 $\to$ .110}{강도 .076 $\to$ .096; 평균 상관 .098 $\to$ .110} \\
 11 & \bi{Uncorrected penalty raises the site share on unseen sites}{보정하지 않은 벌점은 처음 보는 기관에서 기관 몫을 올린다} & .22 $\to$ .36 ($\mu{=}4$), .62 ($\mu{=}16$) \\
@@ -397,8 +397,8 @@ the specialist is at chance (.49--.52).}{학습 행에서 ``깨진 관계''를 �
 \midrule
 \bi{Nothing}{처리 없음} & .644 & .627 & \\
 \bi{Subtract site mean from scores (post hoc)}{점수에서 기관 평균을 뺌 (사후)} & .651 & \bi{not applicable}{해당 없음} & \bi{known}{알려짐} \\
-\bi{Centre inputs within site}{입력을 기관 안에서 중심화} & .649 & .610 & \bi{known}{알려짐} \\
-\bi{Centre labels within site}{라벨을 기관 안에서 중심화} & .659 & .635 & \bi{known (fixed effects)}{알려짐 (고정 효과)} \\
+\bi{Centerinputs within site}{입력을 기관 안에서 중심화} & .649 & .610 & \bi{known}{알려짐} \\
+\bi{Center labels within site}{라벨을 기관 안에서 중심화} & .659 & .635 & \bi{known (fixed effects)}{알려짐 (고정 효과)} \\
 \bi{Split penalty, $\mu{=}4$}{분기 벌점, $\mu{=}4$} & .662 & .634 & \bi{closed form not found}{닫힌 식은 찾지 못함} \\
 \bi{Chance-corrected penalty, $\mu{=}4$ / 16}{우연 보정 벌점, $\mu{=}4$ / 16} & .669 / .666 & .646 / .648 & \bi{correction known; use in the gain not found}{보정은 알려짐; 이득 안에서 쓴 것은 찾지 못함} \\
 \bi{Chance-corrected + label centring}{우연 보정 + 라벨 중심화} & .665 & .653 & \\
@@ -412,9 +412,9 @@ ComBat $\to$ RF & .643 & -- & \bi{published}{발표된 방법} \\
 \end{tabular}
 \end{center}
 \bi{ABIDE~II check. Train on ABIDE~I (222 rows), score all 1{,}114 ABIDE~II subjects: forest on inputs as given (no derived
-columns) .668; plain forest (with derived columns, as everywhere else) .643; label centring .642; penalty ($\mu{=}4$) .638; chance-corrected ($\mu{=}16$) .627; rule
+columns) .668; plain forest (with derived columns, as everywhere else) .643; label centering .642; penalty ($\mu{=}4$) .638; chance-corrected ($\mu{=}16$) .627; rule
 .629. Train inside ABIDE~II (222 rows), score the other 892: plain .735; rule .726; penalty .709;
-centring .696; chance-corrected ($\mu{=}16$) .690. Unseen ABIDE~II site groups: plain .641; rule .643; corrected
+centering .696; chance-corrected ($\mu{=}16$) .690. Unseen ABIDE~II site groups: plain .641; rule .643; corrected
 .620; penalty .565.}{ABIDE~II 확인. ABIDE~I(222행)로 학습해 ABIDE~II 1{,}114명 전체를 채점하면 입력 그대로(파생 열 없음)의
 포레스트 .668, 보통 포레스트(파생 열 포함, 다른 곳과 같음) .643, 라벨 중심화 .642, 벌점($\mu{=}4$) .638, 우연 보정($\mu{=}16$) .627, 규칙 .629다. ABIDE~II
 안(222행)에서 학습해 나머지 892명을 채점하면 보통 .735, 규칙 .726, 벌점 .709, 중심화 .696, 우연 보정($\mu{=}16$)
@@ -440,7 +440,7 @@ GRAPE는 비율 .4에서 .659에서 .628--.652로 내려갔다.}
 \subsection{\bi{Generalization, subgroups and prevalence}{일반화, 하위집단, 유병률}}
 \bi{Site AUROC against the site's IQ gap: $\rho{=}.56$ ($p{=}.024$) even for an RF without IQ
 columns. Site-grouped cross-validation is .021 $\pm$ .015 more pessimistic than random
-cross-validation. Subgroups (pooled over seeds; sex is included because diagnosis is biased towards males and the female phenotype can be camouflaged~\cite{cruz2025,hull2020}): all sex $\times$ age groups are at least .64
+cross-validation. Subgroups (pooled over seeds; sex is included because diagnosis is biased toward males and the female phenotype can be camouflaged~\cite{cruz2025,hull2020}): all sex $\times$ age groups are at least .64
 (female children .768, male adults .645); the worst group per seed averages .561 $\pm$ .099 for
 S+T+R+H and .430 for the baseline. Group DRO~\cite{sagawa2020groupdro} raised the worst group by $+.037$ (5/5 seeds,
 $p{=}.011$) for a boosting model on the original inputs. Calibration on validation, with the ABIDE case mix of about half ASD (measures as recommended
@@ -466,8 +466,8 @@ VIQ$\ge$115($z{=}+5.7$), FIQ$\ge$115($+5.0$), 적은 움직임($+3.1$), 성인($
 \bi{Original inputs (November): at 50\% coverage the ensemble accuracy rises from .622 to .714
 (baseline .647; $+.067$, $p{=}.021$). Leak-free: S+T+R+H .714 against .555 for the baseline at 50\%
 coverage ($+.159$, 5/5, $p{=}.012$). Class-wise conformal prediction calibrated on training-row
-out-of-fold scores: $\alpha{=}.05$: 15.3\% labelled, accuracy .810; $\alpha{=}.10$: coverage .930
-(ASD .945, TC .915), 28.5\% labelled, accuracy .755; $\alpha{=}.20$: 54.8\% labelled, .711. Marginal
+out-of-fold scores: $\alpha{=}.05$: 15.3\% labeled, accuracy .810; $\alpha{=}.10$: coverage .930
+(ASD .945, TC .915), 28.5\% labeled, accuracy .755; $\alpha{=}.20$: 54.8\% labeled, .711. Marginal
 conformal prediction under-covers female ASD subjects (.736 at target .80).}{원래 입력(11월): 포함
 비율 50\%에서 앙상블 정확도가 .622에서 .714로 오른다(기준선 .647, $+.067$, $p{=}.021$). 누수 제거:
 포함 비율 50\%에서 S+T+R+H .714, 기준선 .555($+.159$, 5/5, $p{=}.012$). 학습 행 out-of-fold 점수로
@@ -561,7 +561,7 @@ abstracts, not exhaustive). ``Not found'' means not found in these searches.}{�
 \toprule
 \bi{Item}{항목} & \bi{Verdict}{결론} \\
 \midrule
-\bi{Penalising site means of the score}{점수의 기관 평균에 벌점} & \bi{known (anchor regression, fairness penalties, mixed effects)}{알려짐 (앵커 회귀, 공정성 벌점, 혼합 효과)} \\
+\bi{Penalizing site means of the score}{점수의 기관 평균에 벌점} & \bi{known (anchor regression, fairness penalties, mixed effects)}{알려짐 (앵커 회귀, 공정성 벌점, 혼합 효과)} \\
 \bi{Closed-form site term inside the split gain; its chance correction}{분기 이득 안의 닫힌 식 기관 항; 그 우연 보정} & \bi{not found; a new closed form inside a known family}{찾지 못함; 알려진 계열 안의 새 닫힌 식} \\
 \bi{Forest output as an operator on training labels}{포레스트 출력을 학습 라벨에 대한 연산자로 보기} & \bi{known in a close form~\cite{lin2006rfann}}{가까운 형태로 알려짐~\cite{lin2006rfann}} \\
 \bi{Site and label mixing diagnostics of the forest graph}{포레스트 그래프의 기관·라벨 섞임 진단} & \bi{not found; application level}{찾지 못함; 응용 수준} \\
@@ -569,7 +569,7 @@ abstracts, not exhaustive). ``Not found'' means not found in these searches.}{�
 \bi{Exact value / process split of a forest's class separation}{포레스트 집단 분리량의 정확한 값 / 과정 분해} & \bi{components known; this combination not found}{구성 요소는 알려짐; 이 조합은 찾지 못함} \\
 \bi{PCF: stratified splits on measured rows, no increment for missing rows}{PCF: 측정된 행에서 층화 분기, 결측 행은 증분 없음} & \bi{components known (stratified tests, abstaining trees); full design not found}{구성 요소는 알려짐 (층화 검정, 기권하는 트리); 전체 설계는 찾지 못함} \\
 \bi{PC-GLM: term masking with a within-site pairwise likelihood}{PC-GLM: 항 가리기와 기관 안 쌍별 가능도} & \bi{components known; term masking not found}{구성 요소는 알려짐; 항 가리기는 찾지 못함} \\
-\bi{Typicality distance, normative deviation}{전형성 거리, 규준 편차} & \bi{known (normative modelling, Mahalanobis--Taguchi)}{알려짐 (규준 모델, Mahalanobis--Taguchi)} \\
+\bi{Typicality distance, normative deviation}{전형성 거리, 규준 편차} & \bi{known (normative modeling, Mahalanobis--Taguchi)}{알려짐 (규준 모델, Mahalanobis--Taguchi)} \\
 \bi{Relation-violation scores per subject}{피험자별 관계 어긋남 점수} & \bi{known (sample-specific networks, cellwise outliers)}{알려짐 (표본별 네트워크, 칸 단위 이상치)} \\
 \bi{Silent-ASD mixture}{조용한 ASD 혼합 모델} & \bi{statistical skeleton known}{통계적 뼈대는 알려짐} \\
 \bi{IQ test names and measurement status following diagnosis in the ABIDE table}{ABIDE 표에서 IQ 검사 이름과 측정 여부가 진단을 따라간다는 것} & \bi{not found}{찾지 못함} \\
