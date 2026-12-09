@@ -38,7 +38,7 @@ K=B\,\mathrm{diag}(n_s)^{-1}B^{\top}-\tfrac1n\mathbf{1}\mathbf{1}^{\top}.
 \end{equation}
 \bi{$B$ is the row-by-site indicator matrix, $\bar u_s$ and $\bar u$ are the site mean and the
 overall mean of $u$, and $\Omega(f)$ is the sum of the squared child increments. $K\mathbf{1}=0$,
-so the overall level of the score is not penalised. This is the penalty of
+so the overall level of the score is not penalized. This is the penalty of
 Sec.~\ref{sec:site} with the usual factor $\tfrac12$.}{$B$는 행과 기관의 소속 행렬,
 $\bar u_s$와 $\bar u$는 $u$의 기관 평균과 전체 평균, $\Omega(f)$는 자식 증분의 제곱합이다.
 $K\mathbf{1}=0$이므로 점수의 전체 수준은 벌점을 받지 않는다. \ref{sec:site}절의 벌점에
@@ -137,7 +137,7 @@ $\operatorname{tr}K=E-1$ and $K\mathbf{1}=0$, where $E$ is the number of sites, 
 \begin{equation}\label{eq:f-ccdiscount}
 \mathrm{Gain}=\mathrm{Gain}_0\cdot\frac{h}{h+\mu\,\max\Bigl(\phi^2-\dfrac{E-1}{m-1},\;0\Bigr)} .
 \end{equation}
-\bi{$(E-1)/(m-1)$ is the expected $\phi^2$ of a random split. A split is penalised only for
+\bi{$(E-1)/(m-1)$ is the expected $\phi^2$ of a random split. A split is penalized only for
 following site more than chance.}{$(E-1)/(m-1)$은 무작위 분기의 $\phi^2$ 기대값이다. 분기는 우연보다 더
 기관을 따라갈 때만 벌점을 받는다.}
 
@@ -206,7 +206,7 @@ Cochran--Mantel--Haenszel 카이제곱~\cite{mantel1959}이다.}
 \bi{where both sums run over the strata with $n_z\ge2$. A stratum in which only one class has a
 measured value ($r_z=0$ or $r_z=n_z$) adds zero to the numerator and to the denominator, so it
 cannot influence the choice of the split. \emph{Increments and missing values.} The children
-$C\in\{A_L,A_R\}$ receive increments centred within stratum, and a subject is scored by the
+$C\in\{A_L,A_R\}$ receive increments centerd within stratum, and a subject is scored by the
 recursion}{두 합은 $n_z\ge2$인 층에 대한 것이다. 한 클래스만 측정된 층($r_z=0$ 또는 $r_z=n_z$)은 분자와
 분모에 모두 0을 더한다. 그래서 그런 층은 분기 선택에 영향을 주지 못한다. \emph{증분과 결측.} 자식
 $C\in\{A_L,A_R\}$은 층 안에서 중심화한 증분을 받고, 피험자의 점수는 다음 재귀식으로 구한다.}
@@ -235,8 +235,8 @@ missing value cannot move the score'' in Sec.~\ref{sec:site}.}{$\bar y^{A}_{z}$�
 
 \bi{\emph{PC-GLM.} The terms are those of the quadratic GLM of Sec.~\ref{sec:modeldefs} without the
 intercept (VIQ, FIQ, PIQ, mean FD, VIQ$^2$, FIQ$^2$, VIQ$\times$FIQ), computed from columns
-standardised on the measured training rows. Let $o_{ik}=1$ if every column of term $k$ is
-measured for subject $i$, and $0$ otherwise. The term value $\psi_{ik}$ is centred on the training
+standardized on the measured training rows. Let $o_{ik}=1$ if every column of term $k$ is
+measured for subject $i$, and $0$ otherwise. The term value $\psi_{ik}$ is centerd on the training
 rows where it is defined and set to $0$ where it is not: no imputed value and no missing
 indicator. For site $s$ with $n_{s1}$ ASD and $n_{s0}$ TC training subjects, every pair of an ASD
 subject $i$ and a TC subject $i'$ of the site enters a pairwise
@@ -382,7 +382,7 @@ difference.}{집합은 (열, 측정된 학습 값의 4분위 구간)마다 하�
 one regressor is added; orthogonal least squares~\cite{chen1989ols} selects regressors by this
 quantity. Linear weights on overlapping row sets taken from trees are
 RuleFit~\cite{friedman2008rulefit}. Boosting on bins of single columns and of pairs of columns is
-the GA$^2$M family~\cite{lou2013ga2m}. A tree read as a ridge-penalised linear model on node
+the GA$^2$M family~\cite{lou2013ga2m}. A tree read as a ridge-penalized linear model on node
 indicators is in~\cite{agarwal2022hs}. We ran no separate literature search for this attempt, so
 it is not listed in Appendix~\ref{app:novelty}. The rewrite only puts the leaf weight and split
 gain of XGBoost and the Gini rule of the random forest into one frame.}{\eqref{eq:f-hw}는 소속 행렬을
@@ -398,7 +398,7 @@ gain of XGBoost and the Gini rule of the random forest into one frame.}{\eqref{e
 \bi{\texttt{python scripts/check\_appendix\_formulas.py} checks \eqref{eq:f-gain}--\eqref{eq:f-e0},
 \eqref{eq:f-ccdiscount}, \eqref{eq:f-cmh}, the zero-sum property in \eqref{eq:f-pcf} and that the
 PC-GLM code maximises \eqref{eq:f-pcglm}, on synthetic data (no ABIDE row is needed). It also
-checks \eqref{eq:f-hw}--\eqref{eq:f-hsplit} against a direct minimisation of $Q$. The route
+checks \eqref{eq:f-hw}--\eqref{eq:f-hsplit} against a direct minimization of $Q$. The route
 identity \eqref{eq:f-cells} is checked inside \texttt{scripts/run\_route\_split.py} on the fitted
 forests.}{\texttt{python scripts/check\_appendix\_formulas.py}는 \eqref{eq:f-gain}--\eqref{eq:f-e0},
 \eqref{eq:f-ccdiscount}, \eqref{eq:f-cmh}, \eqref{eq:f-pcf}의 합이 0인 성질, 그리고 PC-GLM 코드가
