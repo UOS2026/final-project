@@ -60,7 +60,7 @@ We reproduced four recent joint imputation--classification methods~\cite{iicn202
 \paragraph{Tabular learners.} We compare random forests~\cite{breiman2001rf}, gradient boosting~\cite{chen2016xgboost,ke2017lightgbm,prokhorenkova2018catboost}, deep tabular models~\cite{gorishniy2021revisiting,gorishniy2025tabm}, pretrained tabular models~\cite{hollmann2025tabpfn,qu2025tabicl} and hypergraph networks~\cite{feng2019hgnn}.
 \paragraph{Leakage, sites and study design.} Kapoor and Narayanan~\cite{kapoor2023leakage} list leakage types; ours is closest to a feature that is a proxy for the outcome. 
 Case--control designs overestimate diagnostic accuracy~\cite{lijmer1999,rutjes2006}. 
-Site effects are handled by ComBat~\cite{johnson2007combat}, mixed-effects forests~\cite{hajjem2014merf}, GPBoost~\cite{sigrist2022gpboost}, anchor regression~\cite{rothenhausler2021anchor} and stratified ests~\cite{mantel1959}; within-stratum pairwise likelihoods remove stratum effects~\cite{liang2000pairwise}. 
+Site effects are handled by ComBat~\cite{johnson2007combat}, mixed-effects forests~\cite{hajjem2014merf}, GPBoost~\cite{sigrist2022gpboost}, anchor regression~\cite{rothenhausler2021anchor} and stratified tests~\cite{mantel1959}; within-stratum pairwise likelihoods remove stratum effects~\cite{liang2000pairwise}. 
 Normative models~\cite{marquand2016normative} score a subject by deviation from controls, and cellwise outlier detection uses relations between columns~\cite{rousseeuw2018ddc}.
 \paragraph{Evaluation.} We follow TRIPOD+AI~\cite{collins2024tripodai} for calibration and subgroup reporting, decision curves~\cite{vickers2006dca}, prior shift correction~\cite{saerens2002prior}, confound-matched evaluation~\cite{chyzhyk2022confounds} and conformal prediction~\cite{vovk2005conformal}.
 
@@ -247,7 +247,7 @@ S+T+R (ablation: without H) & .680{\scriptsize$\pm$.035} & \tST \\
 The typicality distance regresses each measure on age and sex in training controls and scores a subject by the Mahalanobis distance of its observed residuals from them. 
 It is a one-class score: no ASD subject enters the fit. 
 On three IQ scores it gives .636. 
-Training a classifier with ASD labels on the same features adds $+.010$ to $+.015$ (3/5seeds, $p\ge.32$). 
+Training a classifier with ASD labels on the same features adds $+.010$ to $+.015$ (3/5 seeds, $p\ge.32$). 
 Using the control correlations (broken relations) adds $+.003$: over 342 column pairs, a violated relation is no more informative than a deviating value ($-.001$).
 Supervised models on this table mostly learn deviation from controls.
 \paragraph{Shift plus variance.} Within site, the ASD/TC variance ratio is 1.84 (VIQ), 1.74 (FIQ) and 1.73 (PIQ) (Fig.~\ref{fig:iqspread}), and the mean shift is $-.19$ to $-.35$ SD. 
@@ -282,13 +282,13 @@ Tables: Appendix~\ref{app:ceiling}.
 The models of this subsection are used only for analysis; none of them is part of the final model, and their formulas are in Appendix~\ref{app:formulas}.
 \paragraph{Forests learn the site.} 
 The site share of the label variance is at chance level (.03--.06; chance .043), but the site share of a plain forest's score is .25--.30. 
-When the forest is read as a weighted graph over training subjects, same-site neighbors carry 4$\times$ the chance weight, whereas same-label neighbours carry only 1.05$\times$. 
+When the forest is read as a weighted graph over training subjects, same-site neighbors carry 4$\times$ the chance weight, whereas same-label neighbors carry only 1.05$\times$. 
 Removing the site column does not change this.
 \paragraph{A site penalty in the loss.} 
 We add a quadratic penalty $\mu\sum_s n_s(\bar f_s-\bar f)^2$ on the site means of the score to the second-order objective of a tree. 
 It enters the denominator of the split gain in closed form, with the Gini forest as a special case. 
 A \emph{chance-corrected} version subtracts the expectation of the term under a random split, so a split is penalized only when it follows the site more than a random split would.
-Published methods give no gain (ComBat$\to$RF .643,MERF .652, GPBoost .609; the reference RF with median imputation and no site handling .650). 
+Published methods give no gain (ComBat$\to$RF .643, MERF .652, GPBoost .609; the reference RF with median imputation and no site handling .650). 
 The chance-corrected penalty ($\mu{=}4$) raises validation AUROC by $+.025$ [$+.010$, $+.039$] over the plain forest (uncorrected: $+.018$ [$+.004$, $+.032$]) and, with $\mu{=}16$, by $+.021$ [$+.004$, $+.038$] on held-out sites of ABIDE~I, whereas a shuffled-site control removes the effect. 
 Simply centering the training labels within site is not distinguishable from it on the official split (.659 vs.\ .669; $+.010$ [$-.004$, $+.025$]).
 \paragraph{It does not transfer.} 
