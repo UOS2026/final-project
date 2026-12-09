@@ -71,12 +71,12 @@ TabM, FT-Transformer, MLP-PLR, RealTabR, RealMLP, xRFM & L & .611--.654 & RF .65
 \bi{Process-neutral boosting, soft / hard projection}{과정 중립 부스팅, 약한 / 강한 사영} & L & .634 / .576 & \bi{own XGB .610}{자체 구현 XGB .610} & \bi{helps; hurts}{도움; 해로움} \\
 \bi{Site term in split gain: boosting / forest}{분기 이득 안의 기관 항: 부스팅 / 포레스트} & L & .641 / .648 & .615 / .609 & \bi{helps}{도움} \\
 \bi{Tree formula with five findings built in: missing rows get no increment, site term, bagged rounds, interval splits, IQ-difference columns}{발견 다섯 가지를 넣은 트리 식: 결측 행은 증분 없음, 기관 항, 라운드마다 배깅, 구간 분기, IQ 차이 열} & L & .665 & \bi{plain .644}{보통 .644} & \bi{helps}{도움} \\
-\bi{Chance-corrected site term, $\mu{=}4$}{우연 보정 기관 항, $\mu{=}4$} & L & \bi{.669 (unseen sites $+.021$)}{.669 (처음 보는 기관 $+.021$)} & \bi{plain .644}{보통 .644} & \bi{helps}{도움} \\
+\bi{Chance-corrected site term, $\mu{=}4$}{우연 보정 기관 항, $\mu{=}4$} & L & \bi{.669 (unseen sites .646 vs.\ .627; $\mu{=}16$: $+.021$)}{.669 (처음 보는 기관 .646 대 .627; $\mu{=}16$: $+.021$)} & \bi{plain .644}{보통 .644} & \bi{helps}{도움} \\
 \bi{Label site-centring before a plain forest}{보통 포레스트 앞에서 라벨을 기관 안 중심화} & L & .659 & \bi{plain .644}{보통 .644} & \bi{helps}{도움} \\
 \bi{Same-site edge down-weighting; Newton steps on forest graph}{같은 기관 간선의 가중치 낮춤; 포레스트 그래프 위의 뉴턴 단계} & L & .636; .627 & .644 & \bi{hurts}{해로움} \\
 \bi{Automatic $\mu$ rule}{$\mu$ 자동 규칙} & L & .665 & \bi{tuned .669}{튜닝한 값 .669} & \bi{no gain}{이득 없음} \\
 \bi{Published site baselines: ComBat$\to$RF, MERF, GPBoost}{발표된 기관 보정 방법: ComBat$\to$RF, MERF, GPBoost} & L & .643; .652; .609 & RF .650 & \bi{no gain}{이득 없음} \\
-\bi{Site formulas on ABIDE~II (train I, score II)}{ABIDE~II에서의 기관 식 (I로 학습, II로 채점)} & L$\to$II & \bi{plain .668; corrected .627}{보통 .668; 보정 .627} & -- & \bi{hurts}{해로움} \\
+\bi{Site formulas on ABIDE~II (train I, score II)}{ABIDE~II에서의 기관 식 (I로 학습, II로 채점)} & L$\to$II & \bi{inputs as given .668; plain .643; corrected ($\mu{=}16$) .627}{입력 그대로 .668; 보통 .643; 보정($\mu{=}16$) .627} & -- & \bi{hurts}{해로움} \\
 \bi{Row trees (trees over subjects)}{행 트리 (피험자 위의 트리)} & L & \bi{best .613}{최고 .613} & \bi{forest .644}{포레스트 .644} & \bi{no gain}{이득 없음} \\
 \bi{Split gain rewritten for overlapping row sets (hyperedges) and table bins instead of tree leaves (Appendix~\ref{app:f-hyper})}{분기 이득을 트리 잎 대신 겹치는 행 집합(하이퍼에지)과 표 구간에 대해 다시 쓴 식 (부록~\ref{app:f-hyper})} & L & .627 & \bi{forest .644}{포레스트 .644} & \bi{no gain}{이득 없음} \\
 \bi{Route split (value vs.\ process)}{경로 분해 (값 대 과정)} & O / L & \bi{share 25\% / 8\%}{과정 몫 25\% / 8\%} & -- & \bi{diagnostic}{진단용} \\
